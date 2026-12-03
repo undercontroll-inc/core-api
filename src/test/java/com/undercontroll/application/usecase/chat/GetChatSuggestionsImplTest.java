@@ -17,7 +17,6 @@ import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.model.chat.ShopSnapshot;
 import com.undercontroll.domain.model.chat.ShopSnapshotFactory;
 import com.undercontroll.domain.model.chat.GroundedQuestionGenerator;
-import com.undercontroll.infrastructure.gateway.ShopSnapshotLoaderImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -60,7 +59,7 @@ class GetChatSuggestionsImplTest {
 
     @BeforeEach
     void setUp() {
-        ShopSnapshotLoader loader = new ShopSnapshotLoaderImpl(
+        ShopSnapshotLoader loader = new LoadShopSnapshotService(
                 orderGateway,
                 componentGateway,
                 demandGateway,

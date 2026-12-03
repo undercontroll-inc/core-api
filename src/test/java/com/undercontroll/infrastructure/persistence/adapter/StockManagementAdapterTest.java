@@ -4,8 +4,7 @@ import com.undercontroll.domain.exception.ComponentNotFoundException;
 import com.undercontroll.domain.exception.InsufficientComponentException;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.infrastructure.persistence.entity.ComponentPartJpaEntity;
-import com.undercontroll.infrastructure.gateway.StockManagementGatewayImpl;
-import com.undercontroll.infrastructure.mapper.ComponentPartMapper;
+import com.undercontroll.infrastructure.persistence.mapper.ComponentPartMapper;
 import com.undercontroll.infrastructure.persistence.repository.ComponentJpaRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -30,7 +29,7 @@ class StockManagementAdapterTest {
     private ComponentPartMapper componentPartMapper;
 
     @InjectMocks
-    private StockManagementGatewayImpl stockManagementAdapter;
+    private StockManagementRepositoryAdapter stockManagementAdapter;
 
     private ComponentPart component;
     private ComponentPartJpaEntity componentJpaEntity;

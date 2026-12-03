@@ -1,11 +1,11 @@
 package com.undercontroll.infrastructure.scheduling;
 
-import com.undercontroll.infrastructure.gateway.DeliveryClaim;
+import com.undercontroll.infrastructure.persistence.adapter.DeliveryClaim;
 import io.micrometer.observation.Observation;
 import io.micrometer.observation.ObservationRegistry;
 import com.undercontroll.application.port.out.TicketNotificationPort;
 import com.undercontroll.domain.model.ticket.DeliveryState;
-import com.undercontroll.infrastructure.gateway.TicketDeliveryQueue;
+import com.undercontroll.infrastructure.persistence.adapter.TicketDeliveryQueue;
 import io.micrometer.core.instrument.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;

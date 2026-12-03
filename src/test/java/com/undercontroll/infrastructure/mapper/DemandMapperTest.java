@@ -1,5 +1,9 @@
 package com.undercontroll.infrastructure.mapper;
 
+import com.undercontroll.infrastructure.persistence.mapper.DemandMapperImpl;
+
+import com.undercontroll.infrastructure.persistence.mapper.ComponentPartMapperImpl;
+
 import com.undercontroll.domain.model.Demand;
 import com.undercontroll.infrastructure.persistence.entity.ComponentPartJpaEntity;
 import com.undercontroll.infrastructure.persistence.entity.DemandJpaEntity;
@@ -10,9 +14,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import com.undercontroll.infrastructure.persistence.mapper.DemandMapper;
 
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(classes = {DemandMapperImpl.class, ComponentPartMapperImpl.class})

@@ -21,6 +21,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import com.undercontroll.infrastructure.persistence.adapter.RefreshTokenRepositoryAdapter;
 
 @ExtendWith(MockitoExtension.class)
 class RefreshTokenAdapterTest {
@@ -28,11 +29,11 @@ class RefreshTokenAdapterTest {
     @Mock
     private RefreshTokenJpaRepository refreshTokenRepository;
 
-    private RefreshTokenAdapter adapter;
+    private RefreshTokenRepositoryAdapter adapter;
 
     @BeforeEach
     void setUp() {
-        adapter = new RefreshTokenAdapter(refreshTokenRepository);
+        adapter = new RefreshTokenRepositoryAdapter(refreshTokenRepository);
         ReflectionTestUtils.setField(adapter, "refreshTokenExpirationDays", 7L);
     }
 

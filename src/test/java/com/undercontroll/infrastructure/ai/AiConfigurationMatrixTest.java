@@ -12,7 +12,7 @@ import com.undercontroll.domain.model.insight.InsightJobSettings;
 import com.undercontroll.infrastructure.ai.config.AiFeatureSettings;
 import com.undercontroll.infrastructure.ai.config.AiProvider;
 import com.undercontroll.infrastructure.ai.config.ChatModelFactory;
-import com.undercontroll.infrastructure.mapper.InsightsPayloadJsonMapper;
+import com.undercontroll.infrastructure.persistence.mapper.InsightsPayloadJsonMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.convert.ApplicationConversionService;
