@@ -1,7 +1,6 @@
 package com.undercontroll.application.dto.common;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -16,7 +15,7 @@ public class ExceptionHandlerResponse {
     private String code;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private List<FieldError> errors;
+    private List<ExceptionHandlerResponseFieldError> errors;
 
     public ExceptionHandlerResponse() {
     }
@@ -43,7 +42,7 @@ public class ExceptionHandlerResponse {
             String path,
             LocalDateTime timestamp,
             String code,
-            List<FieldError> errors
+            List<ExceptionHandlerResponseFieldError> errors
     ) {
         this.status = status;
         this.error = error;
@@ -102,14 +101,12 @@ public class ExceptionHandlerResponse {
         this.code = code;
     }
 
-    public List<FieldError> getErrors() {
+    public List<ExceptionHandlerResponseFieldError> getErrors() {
         return errors;
     }
 
-    public void setErrors(List<FieldError> errors) {
+    public void setErrors(List<ExceptionHandlerResponseFieldError> errors) {
         this.errors = errors;
     }
 
-    public record FieldError(String field, String message) {
-    }
 }

@@ -1,11 +1,11 @@
 package com.undercontroll.application.mapper;
 
+import com.undercontroll.application.dto.orderitem.CreateOrderItemCommand;
 import com.undercontroll.application.dto.orderitem.CreateOrderItemRequest;
 import com.undercontroll.application.dto.orderitem.OrderItemDto;
-import com.undercontroll.application.dto.orderitem.UpdateOrderItemRequest;
-import com.undercontroll.application.port.in.orderitem.CreateOrderItemUseCase;
 import com.undercontroll.application.dto.orderitem.OrderItemOutput;
-import com.undercontroll.application.port.in.orderitem.UpdateOrderItemUseCase;
+import com.undercontroll.application.dto.orderitem.UpdateOrderItemCommand;
+import com.undercontroll.application.dto.orderitem.UpdateOrderItemRequest;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
@@ -19,9 +19,9 @@ public interface OrderItemDtoMapper {
 
     @Mapping(target = "volt", source = "voltage")
     @Mapping(target = "series", source = "serial")
-    CreateOrderItemUseCase.Input toInput(CreateOrderItemRequest request);
+    CreateOrderItemCommand toInput(CreateOrderItemRequest request);
 
     @Mapping(target = "volt", source = "voltage")
     @Mapping(target = "series", source = "serial")
-    UpdateOrderItemUseCase.Input toInput(UpdateOrderItemRequest request);
+    UpdateOrderItemCommand toInput(UpdateOrderItemRequest request);
 }

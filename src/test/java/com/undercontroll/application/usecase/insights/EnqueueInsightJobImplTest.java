@@ -1,21 +1,22 @@
 package com.undercontroll.application.usecase.insights;
 
-import com.undercontroll.domain.model.insight.InsightJobStatus;
+import com.undercontroll.application.dto.insights.EnqueueInsightJobResult;
+import com.undercontroll.application.dto.insights.EnqueueInsightJobStatus;
 import com.undercontroll.application.port.out.InsightMetricsGateway;
 import com.undercontroll.application.port.out.InsightsLlmGateway;
-import com.undercontroll.domain.repository.MarketSnapshotRepository;
 import com.undercontroll.domain.model.insight.InsightGenerationSettings;
 import com.undercontroll.domain.model.insight.InsightJob;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.domain.model.market.PublishedMarketSnapshot;
-import com.undercontroll.application.port.in.insights.EnqueueInsightJobUseCase.Result;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.ObjectProvider;
+import com.undercontroll.domain.repository.MarketSnapshotRepository;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.Optional;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.ObjectProvider;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.mock;
@@ -46,10 +47,10 @@ class EnqueueInsightJobImplTest {
     @Test
     @DisplayName("creates one job per snapshot and configuration")
     void enqueues() {
-        Result first = useCase.execute(false);
-        Result again = useCase.execute(false);
+        EnqueueInsightJobResult first = useCase.execute(false);
+        EnqueueInsightJobResult again = useCase.execute(false);
 
-        assertEquals(Result.Status.ENQUEUED, first.status());
+        assertEquals(EnqueueInsightJobStatus.ENQUEUED, first.status());
         InsightJob job = first.job();
         assertEquals(10L, job.snapshotId());
         assertEquals("2026-08", job.bucketKey());
@@ -69,7 +70,7 @@ class EnqueueInsightJobImplTest {
         jobs.fail(job.id(), "w", "AUTH: 401", NOW);
 
         assertEquals(InsightJobStatus.FAILED, useCase.execute(false).job().status());
-        Result requeued = useCase.execute(true);
+        EnqueueInsightJobResult requeued = useCase.execute(true);
 
         assertEquals(InsightJobStatus.PENDING, requeued.job().status());
         assertEquals(0, requeued.job().attemptCount());
@@ -79,11 +80,11 @@ class EnqueueInsightJobImplTest {
     @DisplayName("without a published snapshot or a provider nothing is enqueued")
     void skips() {
         when(snapshots.findPublished()).thenReturn(Optional.empty());
-        assertEquals(Result.awaitingData(), useCase.execute(true));
+        assertEquals(EnqueueInsightJobResult.awaitingData(), useCase.execute(true));
 
         when(llm.getIfAvailable()).thenReturn(null);
-        Result disabled = useCase.execute(true);
-        assertEquals(Result.Status.DISABLED, disabled.status());
+        EnqueueInsightJobResult disabled = useCase.execute(true);
+        assertEquals(EnqueueInsightJobStatus.DISABLED, disabled.status());
         assertNull(disabled.job());
         assertEquals(0, jobs.jobs.size());
     }

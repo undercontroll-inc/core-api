@@ -3,16 +3,17 @@ package com.undercontroll.infrastructure.gateway;
 import com.undercontroll.domain.repository.UploadIntentRepository;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.storage.UploadIntent;
+import com.undercontroll.domain.storage.UploadIntentStatus;
 import com.undercontroll.infrastructure.persistence.entity.StorageUploadJpaEntity;
 import com.undercontroll.infrastructure.persistence.repository.StorageUploadJpaRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @RequiredArgsConstructor
@@ -49,25 +50,25 @@ public class UploadIntentGatewayImpl implements UploadIntentRepository {
     @Override
     @Transactional
     public boolean markCompleted(UUID id, Instant now) {
-        return uploads.transition(id, UploadIntent.Status.COMPLETED, now, UploadIntent.Status.PENDING) == 1;
+        return uploads.transition(id, UploadIntentStatus.COMPLETED, now, UploadIntentStatus.PENDING) == 1;
     }
 
     @Override
     @Transactional
     public void markRejected(UUID id, Instant now) {
-        uploads.transition(id, UploadIntent.Status.REJECTED, now, UploadIntent.Status.PENDING);
+        uploads.transition(id, UploadIntentStatus.REJECTED, now, UploadIntentStatus.PENDING);
     }
 
     @Override
     @Transactional(readOnly = true)
     public long countPending(StorageArea area, String reference, Instant now) {
-        return uploads.countPending(area, reference, now, UploadIntent.Status.PENDING);
+        return uploads.countPending(area, reference, now, UploadIntentStatus.PENDING);
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<UploadIntent> findExpiredPending(Instant before, int limit) {
-        return uploads.findExpired(UploadIntent.Status.PENDING, before, PageRequest.of(0, limit)).stream()
+        return uploads.findExpired(UploadIntentStatus.PENDING, before, PageRequest.of(0, limit)).stream()
                 .map(UploadIntentGatewayImpl::toDomain)
                 .toList();
     }

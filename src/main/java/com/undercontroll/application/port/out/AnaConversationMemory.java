@@ -18,8 +18,4 @@ public interface AnaConversationMemory {
 
     Optional<ConversationLock> tryLock(ConversationKey key, Duration ttl);
 
-    interface ConversationLock {
-
-        void release();
-    }
 }

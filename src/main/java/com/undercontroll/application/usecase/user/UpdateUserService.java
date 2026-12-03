@@ -1,14 +1,15 @@
 package com.undercontroll.application.usecase.user;
 
+import com.undercontroll.application.dto.user.UpdateUserCommand;
 import com.undercontroll.application.port.in.user.UpdateUserUseCase;
-import com.undercontroll.domain.model.User;
+import com.undercontroll.application.port.out.PasswordHashGateway;
 import com.undercontroll.domain.exception.UserNotFoundException;
+import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.repository.UserRepository;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
-import com.undercontroll.application.port.out.PasswordHashGateway;
 import org.springframework.stereotype.Service;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -19,7 +20,7 @@ public class UpdateUserService implements UpdateUserUseCase {
 
     @Override
     @CacheEvict(value = {"users", "customers", "user"}, allEntries = true)
-    public void execute(Integer userId, Input request) {
+    public void execute(Integer userId, UpdateUserCommand request) {
         Optional<User> user = userGateway.findById(userId);
 
         if (user.isEmpty()) {

@@ -1,11 +1,10 @@
 package com.undercontroll.application.port.in.stockimport;
 
+import com.undercontroll.application.dto.stockimport.RequestStockImportUploadCommand;
 import com.undercontroll.domain.storage.UploadTicket;
 
 public interface RequestStockImportUploadUseCase {
 
-    UploadTicket execute(Input input);
+    UploadTicket execute(RequestStockImportUploadCommand input);
 
-    record Input(String contentType, Long sizeBytes, String fileName) {
-    }
 }

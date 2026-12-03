@@ -1,27 +1,27 @@
 package com.undercontroll.application.usecase;
 
-import com.undercontroll.domain.model.order.OrderStatus;
-import com.undercontroll.domain.exception.UnauthorizedOrderOperationException;
+import com.undercontroll.application.dto.order.GetOrdersResult;
+import com.undercontroll.application.dto.order.OrderOutput;
 import com.undercontroll.application.port.out.CurrentUserAdminPort;
 import com.undercontroll.application.port.out.CurrentUserIdPort;
-import com.undercontroll.domain.repository.OrderRepository;
-import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.domain.model.PaginatedResult;
-import com.undercontroll.application.port.in.order.GetOrdersUseCase;
-import com.undercontroll.application.dto.order.OrderOutput;
 import com.undercontroll.application.usecase.order.GetOrdersService;
-import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.application.usecase.order.OrderListingQuery;
+import com.undercontroll.domain.exception.UnauthorizedOrderOperationException;
+import com.undercontroll.domain.model.PaginatedResult;
+import com.undercontroll.domain.model.ShopProfile;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.repository.OrderRepository;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -65,7 +65,7 @@ class GetOrdersImplTest {
         when(currentUserAdminPort.isAdministrator()).thenReturn(true);
         when(orderGateway.findAllPaginated(DEFAULT_PAGE, DEFAULT_SIZE)).thenReturn(new PaginatedResult<>(List.of(order), 11L));
 
-        GetOrdersUseCase.Output output = getOrdersImpl.execute(null, DEFAULT_PAGE, DEFAULT_SIZE);
+        GetOrdersResult output = getOrdersImpl.execute(null, DEFAULT_PAGE, DEFAULT_SIZE);
 
         assertEquals(1, output.data().size());
         OrderOutput mapped = output.data().get(0);
@@ -83,7 +83,7 @@ class GetOrdersImplTest {
         when(currentUserAdminPort.isAdministrator()).thenReturn(true);
         when(orderGateway.findAllPaginated(5, 3)).thenReturn(new PaginatedResult<>(List.of(), 0L));
 
-        GetOrdersUseCase.Output output = getOrdersImpl.execute(null, 5, 3);
+        GetOrdersResult output = getOrdersImpl.execute(null, 5, 3);
 
         assertTrue(output.data().isEmpty());
         assertEquals(0, output.totalPages());
@@ -96,7 +96,7 @@ class GetOrdersImplTest {
         when(currentUserAdminPort.isAdministrator()).thenReturn(true);
         when(orderGateway.findByUserId(1)).thenReturn(List.of(order));
 
-        GetOrdersUseCase.Output output = getOrdersImpl.execute(1, DEFAULT_PAGE, DEFAULT_SIZE);
+        GetOrdersResult output = getOrdersImpl.execute(1, DEFAULT_PAGE, DEFAULT_SIZE);
 
         assertEquals(1, output.data().size());
         verify(orderGateway, never()).findAllPaginated(any(), any());
@@ -109,7 +109,7 @@ class GetOrdersImplTest {
         when(currentUserIdPort.require()).thenReturn(1);
         when(orderGateway.findByUserId(1)).thenReturn(List.of(order));
 
-        GetOrdersUseCase.Output output = getOrdersImpl.execute(1, DEFAULT_PAGE, DEFAULT_SIZE);
+        GetOrdersResult output = getOrdersImpl.execute(1, DEFAULT_PAGE, DEFAULT_SIZE);
 
         assertEquals(1, output.data().size());
         assertNull(output.data().get(0).technicalDescription());

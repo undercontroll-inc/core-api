@@ -1,25 +1,24 @@
 package com.undercontroll.infrastructure.ai;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.undercontroll.domain.model.Announcement;
+import com.undercontroll.domain.model.ComponentPart;
+import com.undercontroll.domain.model.Demand;
+import com.undercontroll.domain.model.PaginatedResult;
+import com.undercontroll.domain.model.User;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.repository.AnnouncementRepository;
 import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.domain.repository.OrderRepository;
-import com.undercontroll.domain.model.Announcement;
-import com.undercontroll.domain.model.ComponentPart;
-import com.undercontroll.domain.model.Demand;
-import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.domain.model.order.OrderItem;
-import com.undercontroll.domain.model.PaginatedResult;
-import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.support.Texts;
+import java.util.List;
+import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
-import java.util.List;
-import java.util.Locale;
 
 @Slf4j
 @Component
@@ -210,44 +209,4 @@ public class AnaShopTools {
         );
     }
 
-    public record OrderLine(
-            Integer id,
-            String status,
-            String customer,
-            String customerDescription,
-            String technicalDescription,
-            int itemCount
-    ) {
-    }
-
-    public record OrderPage(
-            List<OrderLine> orders,
-            int page,
-            long total,
-            @JsonProperty("has_more") boolean hasMore
-    ) {
-    }
-
-    public record OrderDetail(OrderLine order, List<ItemLine> items, List<DemandLine> demands, Double total, String store) {
-    }
-
-    public record ItemLine(Integer id, String brand, String model, String type, Double laborValue) {
-    }
-
-    public record PartLine(
-            Integer id,
-            String name,
-            String brand,
-            String category,
-            Long quantity,
-            Double price,
-            String supplier
-    ) {
-    }
-
-    public record DemandLine(Integer id, Integer orderId, Integer componentId, String componentName, Long quantity) {
-    }
-
-    public record AnnouncementLine(Integer id, String title, String content, String type) {
-    }
 }

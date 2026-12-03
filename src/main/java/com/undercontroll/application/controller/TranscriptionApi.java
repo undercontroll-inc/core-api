@@ -1,7 +1,7 @@
 package com.undercontroll.application.controller;
 
+import com.undercontroll.application.controller.doc.DocumentedErrorResponse;
 import com.undercontroll.application.dto.transcription.TranscribeAudioResponse;
-import com.undercontroll.application.controller.doc.ApiResponseDocumentation.ErrorResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -36,7 +36,7 @@ public interface TranscriptionApi {
                     + "WAV longer than the maximum duration, or a format the provider does not accept (code TRANSCRIPTION_INVALID)",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = ErrorResponse.class)
+                    schema = @Schema(implementation = DocumentedErrorResponse.class)
             )
     )
     @ApiResponse(
@@ -44,7 +44,7 @@ public interface TranscriptionApi {
             description = "Unauthorized",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = ErrorResponse.class)
+                    schema = @Schema(implementation = DocumentedErrorResponse.class)
             )
     )
     @ApiResponse(
@@ -52,7 +52,7 @@ public interface TranscriptionApi {
             description = "Forbidden",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = ErrorResponse.class)
+                    schema = @Schema(implementation = DocumentedErrorResponse.class)
             )
     )
     @ApiResponse(
@@ -60,7 +60,7 @@ public interface TranscriptionApi {
             description = "Speech-to-text is unavailable",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = ErrorResponse.class)
+                    schema = @Schema(implementation = DocumentedErrorResponse.class)
             )
     )
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)

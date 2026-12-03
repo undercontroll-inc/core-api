@@ -1,24 +1,25 @@
 package com.undercontroll.application.usecase.storage;
 
-import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.application.port.out.CurrentUserIdPort;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
-import com.undercontroll.domain.repository.UploadIntentRepository;
+import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.domain.model.stockimport.InvoiceFileType;
+import com.undercontroll.domain.repository.UploadIntentRepository;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.storage.StorageKeys;
 import com.undercontroll.domain.storage.StoredObject;
 import com.undercontroll.domain.storage.UploadIntent;
+import com.undercontroll.domain.storage.UploadIntentStatus;
 import com.undercontroll.domain.storage.UploadTicket;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service
@@ -53,7 +54,7 @@ public class StorageUploadService {
         Instant now = clock.instant();
         UploadIntent intent = intents.save(new UploadIntent(
                 UUID.randomUUID(), area, key, owner, reference, kind, clip(originalName), type.mimeType(), sizeBytes,
-                UploadIntent.Status.PENDING, upload.expiresAt(), now, null));
+                UploadIntentStatus.PENDING, upload.expiresAt(), now, null));
         log.info("Upload requested id={} area={} bytes={}", intent.id(), area, sizeBytes);
         return new UploadTicket(intent.id(), upload);
     }
@@ -64,10 +65,10 @@ public class StorageUploadService {
                 .filter(found -> found.ownerUserId().equals(currentUserIdPort.require()))
                 .filter(found -> reference == null || reference.equals(found.reference()))
                 .orElseThrow(() -> new InvalidUploadException("Upload não encontrado"));
-        if (intent.status() == UploadIntent.Status.COMPLETED) {
+        if (intent.status() == UploadIntentStatus.COMPLETED) {
             return intent;
         }
-        if (intent.status() == UploadIntent.Status.REJECTED) {
+        if (intent.status() == UploadIntentStatus.REJECTED) {
             throw new InvalidUploadException("Upload recusado; envie o arquivo de novo");
         }
         Instant now = clock.instant();
@@ -89,7 +90,7 @@ public class StorageUploadService {
         log.info("Upload completed id={} area={} bytes={}", intent.id(), area, stored.get().size());
         return new UploadIntent(intent.id(), intent.area(), intent.objectKey(), intent.ownerUserId(), intent.reference(),
                 intent.kind(), intent.originalName(), intent.contentType(), intent.sizeBytes(),
-                UploadIntent.Status.COMPLETED, intent.expiresAt(), intent.createdAt(), now);
+                UploadIntentStatus.COMPLETED, intent.expiresAt(), intent.createdAt(), now);
     }
 
     private void reject(UploadIntent intent, Instant now, String reason) {

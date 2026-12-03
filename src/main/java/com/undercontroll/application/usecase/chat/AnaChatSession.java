@@ -1,6 +1,6 @@
 package com.undercontroll.application.usecase.chat;
 
-import com.undercontroll.application.port.out.AnaConversationMemory.ConversationLock;
+import com.undercontroll.application.port.out.ConversationLock;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
 import com.undercontroll.domain.model.chat.ConversationKey;
 

@@ -1,26 +1,26 @@
 package com.undercontroll.application.usecase.component;
 
+import com.undercontroll.application.dto.component.ComponentOutput;
+import com.undercontroll.application.dto.component.RegisterComponentCommand;
+import com.undercontroll.application.dto.component.UpdateComponentCommand;
+import com.undercontroll.application.port.out.MetricName;
+import com.undercontroll.application.port.out.MetricsGateway;
 import com.undercontroll.domain.exception.ComponentNotFoundException;
 import com.undercontroll.domain.exception.InvalidComponentCreationException;
 import com.undercontroll.domain.exception.InvalidDeleteComponentException;
 import com.undercontroll.domain.exception.InvalidUpdateComponentException;
-import com.undercontroll.domain.repository.ComponentPartRepository;
-import com.undercontroll.application.port.out.MetricName;
-import com.undercontroll.application.port.out.MetricsGateway;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Demand;
 import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.application.dto.component.ComponentOutput;
-import com.undercontroll.application.port.in.component.RegisterComponentUseCase;
-import com.undercontroll.application.port.in.component.UpdateComponentUseCase;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -52,7 +52,7 @@ class ComponentUseCasesTest {
         });
 
         ComponentOutput output = new RegisterComponentService(componentGateway, metricsGateway).execute(
-                new RegisterComponentUseCase.Input("Capacitor", "45uF", "Epcos", "Elétrica", null, 2.5, "Loja")
+                new RegisterComponentCommand("Capacitor", "45uF", "Epcos", "Elétrica", null, 2.5, "Loja")
         );
 
         assertEquals(new ComponentOutput(7, "Capacitor", "45uF", "Epcos", 2.5, 0L, "Loja", "Elétrica"), output);
@@ -63,7 +63,7 @@ class ComponentUseCasesTest {
     @DisplayName("register rejects incomplete data")
     void registerInvalid() {
         RegisterComponentService useCase = new RegisterComponentService(componentGateway, metricsGateway);
-        RegisterComponentUseCase.Input input = new RegisterComponentUseCase.Input("Capacitor", "45uF", "Epcos", "Elétrica", 1, 0.0, "Loja");
+        RegisterComponentCommand input = new RegisterComponentCommand("Capacitor", "45uF", "Epcos", "Elétrica", 1, 0.0, "Loja");
 
         assertThrows(InvalidComponentCreationException.class, () -> useCase.execute(input));
         verify(componentGateway, never()).save(any());
@@ -77,7 +77,7 @@ class ComponentUseCasesTest {
         when(componentGateway.save(existing)).thenReturn(existing);
 
         ComponentOutput output = new UpdateComponentService(componentGateway, metricsGateway).execute(
-                3, new UpdateComponentUseCase.Input("Capacitor 50uF", "", null, 3.0, "Nova loja", "Motor")
+                3, new UpdateComponentCommand("Capacitor 50uF", "", null, 3.0, "Nova loja", "Motor")
         );
 
         assertEquals("Capacitor 50uF", output.item());
@@ -92,7 +92,7 @@ class ComponentUseCasesTest {
     @DisplayName("update validates the id and existence")
     void updateInvalid() {
         UpdateComponentService useCase = new UpdateComponentService(componentGateway, metricsGateway);
-        UpdateComponentUseCase.Input input = new UpdateComponentUseCase.Input(null, null, null, null, null, null);
+        UpdateComponentCommand input = new UpdateComponentCommand(null, null, null, null, null, null);
         when(componentGateway.findById(9)).thenReturn(Optional.empty());
 
         assertThrows(InvalidUpdateComponentException.class, () -> useCase.execute(0, input));

@@ -1,12 +1,13 @@
 package com.undercontroll.application.usecase.orderitem;
 
+import com.undercontroll.application.dto.orderitem.UpdateOrderItemCommand;
 import com.undercontroll.application.port.in.orderitem.UpdateOrderItemUseCase;
-import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.exception.InvalidOrderItemException;
 import com.undercontroll.domain.exception.OrderItemNotFoundException;
-import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.repository.OrderItemRepository;
+import com.undercontroll.domain.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -20,7 +21,7 @@ public class UpdateOrderItemService implements UpdateOrderItemUseCase {
     private final OrderRepository orderGateway;
 
     @Override
-    public void execute(Integer orderId, Integer orderItemId, Input request) {
+    public void execute(Integer orderId, Integer orderItemId, UpdateOrderItemCommand request) {
         if (orderItemId == null) {
             throw new InvalidOrderItemException("Order item ID cannot be null for update");
         }

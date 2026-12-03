@@ -1,10 +1,13 @@
 package com.undercontroll.application.controller.publicpage;
 
+import com.undercontroll.application.dto.order.PublicOrderView;
+import com.undercontroll.application.dto.order.PublicOrderViewBudget;
+import com.undercontroll.application.dto.order.PublicOrderViewDevice;
+import com.undercontroll.application.dto.order.PublicOrderViewShop;
 import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.domain.model.order.OrderMessages;
 import com.undercontroll.domain.model.order.OrderOutcome;
 import com.undercontroll.domain.model.order.OrderStatus;
-import com.undercontroll.domain.model.order.OrderMessages;
-import com.undercontroll.application.dto.order.PublicOrderView;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -29,17 +32,14 @@ public record PublicOrderPage(
         String decisionMessage,
         boolean readyForPickup,
         boolean repaired,
-        List<Step> timeline,
-        PublicOrderView.Shop shop
+        List<PublicOrderPageStep> timeline,
+        PublicOrderViewShop shop
 ) {
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.forLanguageTag("pt-BR"));
 
-    public record Step(String label, String date) {
-    }
-
     public static PublicOrderPage of(PublicOrderView view, String confirm, ZoneId zone) {
-        PublicOrderView.Budget budget = view.budget();
+        PublicOrderViewBudget budget = view.budget();
         boolean awaiting = view.status() == OrderStatus.AWAITING_APPROVAL;
         String confirmation = awaiting && ("APPROVED".equals(confirm) || "DECLINED".equals(confirm)) ? confirm : null;
         return new PublicOrderPage(
@@ -62,13 +62,13 @@ public record PublicOrderPage(
                 view.status() == OrderStatus.READY_FOR_PICKUP,
                 view.outcome() == OrderOutcome.REPAIRED,
                 view.timeline().stream()
-                        .map(entry -> new Step(entry.label(), entry.date() == null ? "" : DAY.format(entry.date())))
+                        .map(entry -> new PublicOrderPageStep(entry.label(), entry.date() == null ? "" : DAY.format(entry.date())))
                         .toList(),
                 view.shop()
         );
     }
 
-    private static String device(PublicOrderView.Device device) {
+    private static String device(PublicOrderViewDevice device) {
         if (device == null) {
             return "Seu aparelho";
         }

@@ -1,28 +1,24 @@
 package com.undercontroll.application.usecase.stockimport;
 
-import com.undercontroll.domain.model.stockimport.StockImportSourceType;
-import com.undercontroll.domain.model.stockimport.StockImportStage;
-import com.undercontroll.domain.model.stockimport.StockImportStatus;
-import com.undercontroll.domain.exception.InvalidStockImportException;
-import com.undercontroll.domain.exception.InvalidUploadException;
+import com.undercontroll.application.dto.stockimport.RequestStockImportUploadCommand;
 import com.undercontroll.application.exception.StockImportUnavailableException;
 import com.undercontroll.application.port.out.CurrentUserIdPort;
 import com.undercontroll.application.port.out.InvoiceExtractionGateway;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.application.port.out.PdfInspectorGateway;
 import com.undercontroll.application.port.out.StockImportDispatcher;
-import com.undercontroll.domain.repository.StockImportRepository;
+import com.undercontroll.application.usecase.storage.StorageUploadService;
+import com.undercontroll.domain.exception.InvalidStockImportException;
+import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.domain.model.stockimport.StockImport;
+import com.undercontroll.domain.model.stockimport.StockImportSourceType;
+import com.undercontroll.domain.model.stockimport.StockImportStage;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
+import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.storage.UploadIntent;
+import com.undercontroll.domain.storage.UploadIntentStatus;
 import com.undercontroll.domain.storage.UploadTicket;
-import com.undercontroll.application.port.in.stockimport.RequestStockImportUploadUseCase;
-import com.undercontroll.application.usecase.storage.StorageUploadService;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
-import org.springframework.beans.factory.ObjectProvider;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Instant;
@@ -30,6 +26,11 @@ import java.time.ZoneOffset;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.springframework.beans.factory.ObjectProvider;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -76,7 +77,7 @@ class CreateStockImportImplTest {
     private void uploaded(String contentType, byte[] content) {
         when(uploads.complete(UPLOAD, StorageArea.STOCK_IMPORTS, null)).thenReturn(new UploadIntent(UPLOAD, StorageArea.STOCK_IMPORTS,
                 "stock-imports/12/a.bin", 12, null, null, "nota.jpg", contentType, content.length,
-                UploadIntent.Status.COMPLETED, NOW, NOW, NOW));
+                UploadIntentStatus.COMPLETED, NOW, NOW, NOW));
         when(storage.read(eq(StorageArea.STOCK_IMPORTS), eq("stock-imports/12/a.bin"), anyLong())).thenReturn(content);
     }
 
@@ -119,12 +120,12 @@ class CreateStockImportImplTest {
         when(uploads.request(StorageArea.STOCK_IMPORTS, "image/heic", 10L, "a.heic", null, null)).thenThrow(new InvalidUploadException("Tipo"));
         when(ai.getIfAvailable()).thenReturn(null);
 
-        assertSame(ticket, create.execute(new RequestStockImportUploadUseCase.Input("text/xml", 10L, "nfe.xml")));
+        assertSame(ticket, create.execute(new RequestStockImportUploadCommand("text/xml", 10L, "nfe.xml")));
         assertThrows(StockImportUnavailableException.class,
-                () -> create.execute(new RequestStockImportUploadUseCase.Input("image/jpeg", 10L, "a.jpg")));
+                () -> create.execute(new RequestStockImportUploadCommand("image/jpeg", 10L, "a.jpg")));
         when(ai.getIfAvailable()).thenReturn(mock(InvoiceExtractionGateway.class));
         assertThrows(InvalidStockImportException.class,
-                () -> create.execute(new RequestStockImportUploadUseCase.Input("image/heic", 10L, "a.heic")));
+                () -> create.execute(new RequestStockImportUploadCommand("image/heic", 10L, "a.heic")));
     }
 
     @Test

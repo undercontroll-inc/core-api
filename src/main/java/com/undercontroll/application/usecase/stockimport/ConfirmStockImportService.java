@@ -1,34 +1,35 @@
 package com.undercontroll.application.usecase.stockimport;
 
-import com.undercontroll.domain.model.stockimport.StockImportItemAction;
-import com.undercontroll.domain.model.stockimport.StockImportStatus;
+import com.undercontroll.application.port.in.stockimport.ConfirmStockImportUseCase;
 import com.undercontroll.domain.exception.FieldViolation;
 import com.undercontroll.domain.exception.StockImportComponentNotFoundException;
 import com.undercontroll.domain.exception.StockImportInvalidStateException;
 import com.undercontroll.domain.exception.StockImportNotFoundException;
-import com.undercontroll.domain.repository.ComponentAliasRepository;
-import com.undercontroll.domain.repository.ComponentPartRepository;
-import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.stockimport.ItemResult;
 import com.undercontroll.domain.model.stockimport.NewComponentSpec;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.model.stockimport.StockImportItem;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
 import com.undercontroll.domain.model.stockimport.StockImportReview;
+import com.undercontroll.domain.model.stockimport.StockImportReviewItem;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
+import com.undercontroll.domain.repository.ComponentAliasRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.stockimport.StockImportKeys;
 import com.undercontroll.domain.stockimport.StockImportReviews;
 import com.undercontroll.domain.support.Texts;
-import com.undercontroll.application.port.in.stockimport.ConfirmStockImportUseCase;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
 @Service
@@ -88,7 +89,7 @@ public class ConfirmStockImportService implements ConfirmStockImportUseCase {
     private void requireComponents(StockImportReview review) {
         List<FieldViolation> missing = new ArrayList<>();
         for (int i = 0; i < review.items().size(); i++) {
-            StockImportReview.Item item = review.items().get(i);
+            StockImportReviewItem item = review.items().get(i);
             if (item.action() == StockImportItemAction.ADD_TO_EXISTING
                     && !componentGateway.existsById(item.componentId())) {
                 missing.add(new FieldViolation("items[" + i + "].componentId",

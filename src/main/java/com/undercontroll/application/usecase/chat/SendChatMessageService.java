@@ -1,8 +1,10 @@
 package com.undercontroll.application.usecase.chat;
 
+import com.undercontroll.application.dto.chat.SendChatMessageCommand;
+import com.undercontroll.application.dto.chat.SendChatMessageResult;
+import com.undercontroll.application.port.in.chat.SendChatMessageUseCase;
 import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.support.Durations;
-import com.undercontroll.application.port.in.chat.SendChatMessageUseCase;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -15,7 +17,7 @@ public class SendChatMessageService implements SendChatMessageUseCase {
     private final AnaTurnPreparer preparer;
 
     @Override
-    public Output execute(Input input) {
+    public SendChatMessageResult execute(SendChatMessageCommand input) {
         long started = System.nanoTime();
         AnaChatSession session = preparer.prepare(input.message(), input.conversationId());
         log.info("Ana chat requested userId={} conversationId={}", session.key().userId(), session.conversationId());
@@ -34,6 +36,6 @@ public class SendChatMessageService implements SendChatMessageUseCase {
                 reply.state(),
                 Durations.millisSince(started)
         );
-        return new Output(session.conversationId(), reply, session.userMessageId(), assistantMessageId);
+        return new SendChatMessageResult(session.conversationId(), reply, session.userMessageId(), assistantMessageId);
     }
 }

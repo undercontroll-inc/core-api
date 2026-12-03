@@ -1,23 +1,25 @@
 package com.undercontroll.application.usecase.insights;
 
-import com.undercontroll.domain.model.insight.InsightJobStatus;
-import com.undercontroll.domain.repository.InsightJobRepository;
-import com.undercontroll.domain.repository.InsightPublicationRepository;
+import com.undercontroll.application.dto.insights.GetMarketInsightsResult;
 import com.undercontroll.application.port.out.InsightsLlmGateway;
-import com.undercontroll.domain.repository.MarketSnapshotRepository;
+import com.undercontroll.domain.model.insight.CoberturaMatch;
 import com.undercontroll.domain.model.insight.InsightJob;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.domain.model.insight.InsightReadState;
 import com.undercontroll.domain.model.insight.InsightsPayload;
 import com.undercontroll.domain.model.insight.MarketInsightPublication;
+import com.undercontroll.domain.model.insight.Periodo;
 import com.undercontroll.domain.model.market.PublishedMarketSnapshot;
-import com.undercontroll.application.port.in.insights.GetMarketInsightsUseCase.Output;
+import com.undercontroll.domain.repository.InsightJobRepository;
+import com.undercontroll.domain.repository.InsightPublicationRepository;
+import com.undercontroll.domain.repository.MarketSnapshotRepository;
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.ObjectProvider;
-import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -30,7 +32,7 @@ class GetMarketInsightsImplTest {
     private static final Instant PUBLISHED = Instant.parse("2026-10-01T03:00:00Z");
     private static final Instant GENERATED = Instant.parse("2026-09-01T04:00:00Z");
     private static final InsightsPayload PAYLOAD = new InsightsPayload(
-            new InsightsPayload.Periodo("2026-08", "2026-07"), new InsightsPayload.CoberturaMatch(1, 0, 0, 0),
+            new Periodo("2026-08", "2026-07"), new CoberturaMatch(1, 0, 0, 0),
             List.of(), List.of(), List.of("Popularidade, não vendas."));
 
     private final MarketSnapshotRepository snapshots = mock(MarketSnapshotRepository.class);
@@ -52,7 +54,7 @@ class GetMarketInsightsImplTest {
     void awaitingData() {
         when(snapshots.findPublished()).thenReturn(Optional.empty());
 
-        assertEquals(Output.awaitingData(), useCase.execute());
+        assertEquals(GetMarketInsightsResult.awaitingData(), useCase.execute());
         verifyNoInteractions(publications, jobs);
     }
 
@@ -61,7 +63,7 @@ class GetMarketInsightsImplTest {
     void ready() {
         when(publications.findLatest()).thenReturn(Optional.of(publication(11L, "2026-09")));
 
-        Output output = useCase.execute();
+        GetMarketInsightsResult output = useCase.execute();
 
         assertEquals(InsightReadState.READY, output.state());
         assertEquals("2026-09", output.requestedBucketKey());
@@ -78,7 +80,7 @@ class GetMarketInsightsImplTest {
         when(publications.findLatest()).thenReturn(Optional.of(publication(10L, "2026-08")));
         when(jobs.findLatestForSnapshot(11L)).thenReturn(Optional.of(job(InsightJobStatus.RUNNING, null)));
 
-        Output output = useCase.execute();
+        GetMarketInsightsResult output = useCase.execute();
 
         assertEquals(InsightReadState.GENERATING, output.state());
         assertEquals("2026-09", output.requestedBucketKey());
@@ -92,7 +94,7 @@ class GetMarketInsightsImplTest {
         when(publications.findLatest()).thenReturn(Optional.empty());
         when(jobs.findLatestForSnapshot(11L)).thenReturn(Optional.of(job(InsightJobStatus.FAILED, "AUTH: 401 Unauthorized")));
 
-        Output output = useCase.execute();
+        GetMarketInsightsResult output = useCase.execute();
 
         assertEquals(InsightReadState.FAILED, output.state());
         assertEquals("AUTH", output.failureReason());
@@ -119,7 +121,7 @@ class GetMarketInsightsImplTest {
         assertEquals(InsightReadState.STALE, useCase.execute().state());
 
         when(publications.findLatest()).thenReturn(Optional.empty());
-        Output output = useCase.execute();
+        GetMarketInsightsResult output = useCase.execute();
         assertEquals(InsightReadState.FAILED, output.state());
         assertEquals("INSIGHTS_DISABLED", output.failureReason());
     }

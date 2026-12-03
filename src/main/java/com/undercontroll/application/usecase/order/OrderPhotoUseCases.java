@@ -1,28 +1,29 @@
 package com.undercontroll.application.usecase.order;
 
-import com.undercontroll.domain.model.order.OrderPhotoKind;
-import com.undercontroll.domain.exception.InvalidOrderPhotoException;
-import com.undercontroll.domain.exception.OrderPhotoLimitException;
-import com.undercontroll.domain.exception.OrderPhotoNotFoundException;
-import com.undercontroll.application.port.out.ObjectStorageGateway;
-import com.undercontroll.domain.repository.OrderPhotoRepository;
-import com.undercontroll.domain.repository.UploadIntentRepository;
-import com.undercontroll.domain.model.order.OrderPhoto;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.UploadIntent;
-import com.undercontroll.domain.storage.UploadTicket;
+import com.undercontroll.application.dto.order.OrderPhotoOutput;
+import com.undercontroll.application.dto.order.RequestOrderPhotoUploadCommand;
 import com.undercontroll.application.port.in.order.CompleteOrderPhotoUploadUseCase;
 import com.undercontroll.application.port.in.order.DeleteOrderPhotoUseCase;
 import com.undercontroll.application.port.in.order.ListOrderPhotosUseCase;
-import com.undercontroll.application.dto.order.OrderPhotoOutput;
 import com.undercontroll.application.port.in.order.RequestOrderPhotoUploadUseCase;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.application.usecase.storage.StorageUploadService;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
+import com.undercontroll.domain.exception.InvalidOrderPhotoException;
+import com.undercontroll.domain.exception.OrderPhotoLimitException;
+import com.undercontroll.domain.exception.OrderPhotoNotFoundException;
+import com.undercontroll.domain.model.order.OrderPhoto;
+import com.undercontroll.domain.model.order.OrderPhotoKind;
+import com.undercontroll.domain.repository.OrderPhotoRepository;
+import com.undercontroll.domain.repository.UploadIntentRepository;
+import com.undercontroll.domain.storage.StorageArea;
+import com.undercontroll.domain.storage.UploadIntent;
+import com.undercontroll.domain.storage.UploadTicket;
 import java.time.Clock;
 import java.util.List;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service
@@ -41,7 +42,7 @@ public class OrderPhotoUseCases implements RequestOrderPhotoUploadUseCase, Compl
     private final Clock clock;
 
     @Override
-    public UploadTicket execute(RequestOrderPhotoUploadUseCase.Input input) {
+    public UploadTicket execute(RequestOrderPhotoUploadCommand input) {
         orderAccess.require(input.orderId());
         if (input.kind() == null) {
             throw new InvalidOrderPhotoException("Informe o tipo da foto: LABEL, DEVICE ou DAMAGE");

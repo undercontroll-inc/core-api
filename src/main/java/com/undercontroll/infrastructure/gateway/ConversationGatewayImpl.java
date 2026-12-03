@@ -1,20 +1,24 @@
 package com.undercontroll.infrastructure.gateway;
 
 import com.undercontroll.domain.exception.ConversationNotFoundException;
-import com.undercontroll.domain.repository.ConversationRepository;
-import com.undercontroll.domain.model.chat.AnaReply;
+import com.undercontroll.domain.model.chat.AnaReplyState;
 import com.undercontroll.domain.model.chat.AppendedMessage;
-import com.undercontroll.domain.model.chat.ChatCursor;
-import com.undercontroll.domain.model.chat.ChatMessage;
+import com.undercontroll.domain.model.chat.ChatMessageRole;
 import com.undercontroll.domain.model.chat.Conversation;
 import com.undercontroll.domain.model.chat.ConversationKey;
+import com.undercontroll.domain.model.chat.ConversationPosition;
 import com.undercontroll.domain.model.chat.ConversationTitles;
 import com.undercontroll.domain.model.chat.StoredChatMessage;
+import com.undercontroll.domain.model.chat.TitleSource;
+import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.infrastructure.mapper.ChatPersistenceMapper;
 import com.undercontroll.infrastructure.persistence.entity.ChatConversationJpaEntity;
 import com.undercontroll.infrastructure.persistence.entity.ChatMessageJpaEntity;
 import com.undercontroll.infrastructure.persistence.repository.ChatConversationJpaRepository;
 import com.undercontroll.infrastructure.persistence.repository.ChatMessageJpaRepository;
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
@@ -22,9 +26,6 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
-import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
 
 @Repository
 public class ConversationGatewayImpl implements ConversationRepository {
@@ -74,18 +75,18 @@ public class ConversationGatewayImpl implements ConversationRepository {
     public AppendedMessage appendAssistantMessage(
             Long conversationId,
             String content,
-            AnaReply.State state,
+            AnaReplyState state,
             String reason,
             Instant now
     ) {
         ChatConversationJpaEntity conversation = conversations.findByIdForUpdate(conversationId)
                 .orElseThrow(() -> new ConversationNotFoundException(String.valueOf(conversationId)));
-        return append(conversation, ChatMessage.Role.ASSISTANT, content, state, reason, now);
+        return append(conversation, ChatMessageRole.ASSISTANT, content, state, reason, now);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<Conversation> list(Integer userId, ChatCursor.ConversationPosition after, int limit) {
+    public List<Conversation> list(Integer userId, ConversationPosition after, int limit) {
         PageRequest page = PageRequest.of(0, limit);
         List<ChatConversationJpaEntity> found = after == null
                 ? conversations.findRecent(userId, page)
@@ -110,7 +111,7 @@ public class ConversationGatewayImpl implements ConversationRepository {
                 .filter(conversation -> conversation.getDeletedAt() == null)
                 .map(conversation -> {
                     conversation.setTitle(title);
-                    conversation.setTitleSource(Conversation.TitleSource.USER);
+                    conversation.setTitleSource(TitleSource.USER);
                     conversation.setUpdatedAt(now);
                     return mapper.toDomain(conversations.saveAndFlush(conversation));
                 });
@@ -142,10 +143,10 @@ public class ConversationGatewayImpl implements ConversationRepository {
         if (conversation.getDeletedAt() != null) {
             throw new ConversationNotFoundException(key.conversationId());
         }
-        if (conversation.getMessageCount() == 0 && conversation.getTitleSource() == Conversation.TitleSource.AUTO) {
+        if (conversation.getMessageCount() == 0 && conversation.getTitleSource() == TitleSource.AUTO) {
             conversation.setTitle(ConversationTitles.title(content));
         }
-        return append(conversation, ChatMessage.Role.USER, content, AnaReply.State.COMPLETED, null, now);
+        return append(conversation, ChatMessageRole.USER, content, AnaReplyState.COMPLETED, null, now);
     }
 
     private void createIfAbsent(ConversationKey key, String content, Instant now) {
@@ -154,7 +155,7 @@ public class ConversationGatewayImpl implements ConversationRepository {
                     .userId(key.userId())
                     .publicId(key.conversationId())
                     .title(ConversationTitles.title(content))
-                    .titleSource(Conversation.TitleSource.AUTO)
+                    .titleSource(TitleSource.AUTO)
                     .messageCount(0)
                     .lastSeq(0)
                     .createdAt(now)
@@ -168,9 +169,9 @@ public class ConversationGatewayImpl implements ConversationRepository {
 
     private AppendedMessage append(
             ChatConversationJpaEntity conversation,
-            ChatMessage.Role role,
+            ChatMessageRole role,
             String content,
-            AnaReply.State state,
+            AnaReplyState state,
             String reason,
             Instant now
     ) {

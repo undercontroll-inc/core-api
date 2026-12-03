@@ -4,12 +4,7 @@ import com.google.genai.errors.ApiException;
 import com.undercontroll.application.exception.InsightLlmException;
 import com.undercontroll.application.exception.LlmOutputException;
 import com.undercontroll.domain.model.insight.LlmFailure;
-import org.springframework.ai.retry.NonTransientAiException;
-import org.springframework.ai.retry.TransientAiException;
-import org.springframework.http.HttpHeaders;
-import org.springframework.web.client.ResourceAccessException;
-import org.springframework.web.client.RestClientResponseException;
-import org.springframework.web.reactive.function.client.WebClientResponseException;
+import com.undercontroll.domain.model.insight.LlmFailureKind;
 import java.io.IOException;
 import java.net.SocketTimeoutException;
 import java.net.http.HttpTimeoutException;
@@ -19,6 +14,12 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.concurrent.TimeoutException;
+import org.springframework.ai.retry.NonTransientAiException;
+import org.springframework.ai.retry.TransientAiException;
+import org.springframework.http.HttpHeaders;
+import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.client.RestClientResponseException;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 public final class LlmErrorClassifier {
 
@@ -39,7 +40,7 @@ public final class LlmErrorClassifier {
             }
             current = current.getCause();
         }
-        return LlmFailure.of(LlmFailure.Kind.UNKNOWN);
+        return LlmFailure.of(LlmFailureKind.UNKNOWN);
     }
 
     private static LlmFailure direct(Throwable error, Clock clock) {
@@ -47,7 +48,7 @@ public final class LlmErrorClassifier {
             return insight.failure();
         }
         if (error instanceof LlmOutputException) {
-            return LlmFailure.of(LlmFailure.Kind.INVALID_OUTPUT);
+            return LlmFailure.of(LlmFailureKind.INVALID_OUTPUT);
         }
         if (error instanceof RestClientResponseException response) {
             return byStatus(response.getStatusCode().value(), retryAfter(response.getResponseHeaders(), clock));
@@ -60,37 +61,37 @@ public final class LlmErrorClassifier {
         }
         if (error instanceof TimeoutException || error instanceof SocketTimeoutException
                 || error instanceof HttpTimeoutException) {
-            return LlmFailure.of(LlmFailure.Kind.TIMEOUT);
+            return LlmFailure.of(LlmFailureKind.TIMEOUT);
         }
         if (error instanceof TransientAiException) {
-            return LlmFailure.of(LlmFailure.Kind.TRANSIENT);
+            return LlmFailure.of(LlmFailureKind.TRANSIENT);
         }
         if (error instanceof NonTransientAiException) {
-            return LlmFailure.of(LlmFailure.Kind.CONFIG);
+            return LlmFailure.of(LlmFailureKind.CONFIG);
         }
         if (error instanceof ResourceAccessException && !hasTimeoutCause(error)) {
-            return LlmFailure.of(LlmFailure.Kind.TRANSIENT);
+            return LlmFailure.of(LlmFailureKind.TRANSIENT);
         }
         if (error instanceof IOException && !hasTimeoutCause(error)) {
-            return LlmFailure.of(LlmFailure.Kind.TRANSIENT);
+            return LlmFailure.of(LlmFailureKind.TRANSIENT);
         }
         return null;
     }
 
     static LlmFailure byStatus(int status, Duration retryAfter) {
-        LlmFailure.Kind kind;
+        LlmFailureKind kind;
         if (status == 401 || status == 403) {
-            kind = LlmFailure.Kind.AUTH;
+            kind = LlmFailureKind.AUTH;
         } else if (status == 429) {
-            kind = LlmFailure.Kind.RATE_LIMITED;
+            kind = LlmFailureKind.RATE_LIMITED;
         } else if (status == 408 || status == 504) {
-            kind = LlmFailure.Kind.TIMEOUT;
+            kind = LlmFailureKind.TIMEOUT;
         } else if (status >= 500) {
-            kind = LlmFailure.Kind.TRANSIENT;
+            kind = LlmFailureKind.TRANSIENT;
         } else if (status >= 400) {
-            kind = LlmFailure.Kind.CONFIG;
+            kind = LlmFailureKind.CONFIG;
         } else {
-            kind = LlmFailure.Kind.UNKNOWN;
+            kind = LlmFailureKind.UNKNOWN;
         }
         return new LlmFailure(kind, status, retryAfter);
     }

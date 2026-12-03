@@ -3,8 +3,14 @@ package com.undercontroll.infrastructure.gateway;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.storage.UploadIntent;
+import com.undercontroll.domain.storage.UploadIntentStatus;
 import com.undercontroll.infrastructure.persistence.repository.StorageUploadJpaRepository;
 import com.undercontroll.infrastructure.scheduling.StorageUploadSweeper;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.UUID;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -13,11 +19,6 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import java.time.Clock;
-import java.time.Duration;
-import java.time.Instant;
-import java.time.ZoneOffset;
-import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -44,7 +45,7 @@ class UploadIntentGatewayImplTest {
 
     private UploadIntent pending(String key, Instant expiresAt) {
         return gateway.save(new UploadIntent(UUID.randomUUID(), StorageArea.ORDER_PHOTOS, key, 7, "12", "DEVICE", "a.jpg",
-                "image/jpeg", 10, UploadIntent.Status.PENDING, expiresAt, NOW, null));
+                "image/jpeg", 10, UploadIntentStatus.PENDING, expiresAt, NOW, null));
     }
 
     @Test
@@ -57,7 +58,7 @@ class UploadIntentGatewayImplTest {
         assertEquals(2, gateway.countPending(StorageArea.ORDER_PHOTOS, "12", NOW));
         assertTrue(gateway.markCompleted(first.id(), NOW));
         assertFalse(gateway.markCompleted(first.id(), NOW));
-        assertEquals(UploadIntent.Status.COMPLETED, gateway.findById(first.id()).orElseThrow().status());
+        assertEquals(UploadIntentStatus.COMPLETED, gateway.findById(first.id()).orElseThrow().status());
         assertEquals(1, gateway.countPending(StorageArea.ORDER_PHOTOS, "12", NOW));
         assertEquals(0, gateway.countPending(StorageArea.ORDER_PHOTOS, "13", NOW));
     }

@@ -1,15 +1,10 @@
 package com.undercontroll.application.port.in.chat;
 
-import com.undercontroll.domain.model.chat.Conversation;
-import com.undercontroll.domain.model.chat.MessagePage;
+import com.undercontroll.application.dto.chat.ListConversationMessagesCommand;
+import com.undercontroll.application.dto.chat.ListConversationMessagesResult;
 
 public interface ListConversationMessagesUseCase {
 
-    Output execute(Input input);
+    ListConversationMessagesResult execute(ListConversationMessagesCommand input);
 
-    record Input(String conversationId, String cursor, Integer limit) {
-    }
-
-    record Output(Conversation conversation, MessagePage page, String version) {
-    }
 }

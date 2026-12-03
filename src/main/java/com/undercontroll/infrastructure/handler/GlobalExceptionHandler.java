@@ -1,19 +1,19 @@
 package com.undercontroll.infrastructure.handler;
 
 import com.undercontroll.application.dto.common.ExceptionHandlerResponse;
+import com.undercontroll.application.dto.common.ExceptionHandlerResponseFieldError;
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.List;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.HttpHeaders;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import java.util.List;
 
 @Order(Ordered.LOWEST_PRECEDENCE)
 @RestControllerAdvice
@@ -24,8 +24,8 @@ public class GlobalExceptionHandler extends GenericExceptionHandler {
             MethodArgumentNotValidException e,
             HttpServletRequest request
     ) {
-        List<ExceptionHandlerResponse.FieldError> fieldErrors = e.getBindingResult().getFieldErrors().stream()
-                .map(error -> new ExceptionHandlerResponse.FieldError(error.getField(), error.getDefaultMessage()))
+        List<ExceptionHandlerResponseFieldError> fieldErrors = e.getBindingResult().getFieldErrors().stream()
+                .map(error -> new ExceptionHandlerResponseFieldError(error.getField(), error.getDefaultMessage()))
                 .toList();
 
         return this.buildErrorResponse(

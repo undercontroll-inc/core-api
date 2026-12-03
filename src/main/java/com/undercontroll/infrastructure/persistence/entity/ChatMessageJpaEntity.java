@@ -1,15 +1,14 @@
 package com.undercontroll.infrastructure.persistence.entity;
 
-import com.undercontroll.domain.model.chat.AnaReply;
-import com.undercontroll.domain.model.chat.ChatMessage;
+import com.undercontroll.domain.model.chat.AnaReplyState;
+import com.undercontroll.domain.model.chat.ChatMessageRole;
 import jakarta.persistence.*;
+import java.time.Instant;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import java.time.Instant;
 
 @Getter
 @Setter
@@ -35,14 +34,14 @@ public class ChatMessageJpaEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 10)
-    private ChatMessage.Role role;
+    private ChatMessageRole role;
 
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 10)
-    private AnaReply.State state;
+    private AnaReplyState state;
 
     @Column(length = 40)
     private String reason;

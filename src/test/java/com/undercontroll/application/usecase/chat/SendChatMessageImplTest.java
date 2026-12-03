@@ -1,19 +1,20 @@
 package com.undercontroll.application.usecase.chat;
 
+import com.undercontroll.application.dto.chat.SendChatMessageCommand;
+import com.undercontroll.application.dto.chat.SendChatMessageResult;
 import com.undercontroll.application.port.out.AnaChatGateway;
 import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
-import com.undercontroll.domain.support.Deadline;
 import com.undercontroll.domain.model.chat.ConversationKey;
-import com.undercontroll.application.port.in.chat.SendChatMessageUseCase;
+import com.undercontroll.domain.support.Deadline;
+import java.time.Duration;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import java.time.Duration;
-import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -49,7 +50,7 @@ class SendChatMessageImplTest {
         when(preparer.gateway()).thenReturn(gateway);
         when(gateway.reply(SESSION.turn())).thenReturn(reply);
 
-        SendChatMessageUseCase.Output output = useCase.execute(new SendChatMessageUseCase.Input("Oi", "kitchen"));
+        SendChatMessageResult output = useCase.execute(new SendChatMessageCommand("Oi", "kitchen"));
 
         assertEquals("kitchen", output.conversationId());
         assertSame(reply, output.reply());
@@ -66,7 +67,7 @@ class SendChatMessageImplTest {
         when(gateway.reply(persisted.turn())).thenReturn(reply);
         when(preparer.finish(persisted, reply)).thenReturn(101L);
 
-        SendChatMessageUseCase.Output output = useCase.execute(new SendChatMessageUseCase.Input("Oi", "kitchen"));
+        SendChatMessageResult output = useCase.execute(new SendChatMessageCommand("Oi", "kitchen"));
 
         assertEquals(100L, output.userMessageId());
         assertEquals(101L, output.assistantMessageId());
@@ -79,7 +80,7 @@ class SendChatMessageImplTest {
         when(preparer.gateway()).thenReturn(gateway);
         when(gateway.reply(SESSION.turn())).thenThrow(new IllegalStateException("down"));
 
-        SendChatMessageUseCase.Input input = new SendChatMessageUseCase.Input("Oi", "kitchen");
+        SendChatMessageCommand input = new SendChatMessageCommand("Oi", "kitchen");
         assertThrows(IllegalStateException.class, () -> useCase.execute(input));
         verify(preparer).finish(eq(SESSION), isNull());
     }

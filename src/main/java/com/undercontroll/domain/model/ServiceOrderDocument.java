@@ -9,14 +9,14 @@ public record ServiceOrderDocument(
         String data,
         String loja,
 
-        List<ProductInfo> produtos,
+        List<ServiceOrderProductInfo> produtos,
 
         String nome,
         String endereco,
         String telefone,
         String recepcao,
 
-        List<PartInfo> pecas,
+        List<ServiceOrderPartInfo> pecas,
         String total,
 
         String dataConserto,
@@ -27,15 +27,4 @@ public record ServiceOrderDocument(
         Boolean retornoGarantia
 ) {
 
-    public record ProductInfo(
-            String produto,
-            String volt,
-            String serie
-    ) {}
-
-    public record PartInfo(
-            Long quantidade,
-            String peca,
-            String valor
-    ) {}
 }

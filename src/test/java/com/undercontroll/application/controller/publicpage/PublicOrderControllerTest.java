@@ -1,35 +1,36 @@
 package com.undercontroll.application.controller.publicpage;
 
 import com.undercontroll.application.controller.impl.PublicOrderRestController;
-import com.undercontroll.application.mapper.OrderDtoMapperImpl;
+import com.undercontroll.application.dto.order.PublicOrderView;
+import com.undercontroll.application.dto.order.PublicOrderViewBudget;
+import com.undercontroll.application.dto.order.PublicOrderViewDevice;
+import com.undercontroll.application.dto.order.PublicOrderViewShop;
+import com.undercontroll.application.dto.order.PublicOrderViewTimelineEntry;
 import com.undercontroll.application.mapper.ComponentPartDtoMapperImpl;
+import com.undercontroll.application.mapper.OrderDtoMapperImpl;
 import com.undercontroll.application.mapper.OrderItemDtoMapperImpl;
 import com.undercontroll.application.mapper.UserDtoMapperImpl;
-import com.undercontroll.domain.model.order.ApprovalDecision;
-import com.undercontroll.domain.model.order.OrderStatus;
-import com.undercontroll.domain.exception.TrackingNotFoundException;
-import com.undercontroll.application.port.out.TokenGateway;
-import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.application.port.in.order.DecidePublicOrderUseCase;
 import com.undercontroll.application.port.in.order.GetPublicOrderUseCase;
-import com.undercontroll.application.dto.order.PublicOrderView;
+import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.domain.exception.TrackingNotFoundException;
+import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.infrastructure.handler.OrderExceptionHandler;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.ZoneId;
-import java.util.List;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -51,21 +52,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         UserDtoMapperImpl.class,
         OrderItemDtoMapperImpl.class,
         ComponentPartDtoMapperImpl.class,
-        PublicOrderControllerTest.Shop.class
+        PublicOrderControllerTestShop.class
 })
 @AutoConfigureMockMvc
 @WebMvcTest({PublicOrderController.class, PublicOrderRestController.class})
 class PublicOrderControllerTest {
 
     static final String TOKEN = "7Hq2xLmP9vKa3TzR8dNw4c";
-
-    static class Shop {
-        @Bean
-        ShopProfile shopProfile() {
-            return new ShopProfile("Pelluci", "(11) 4000-1234", "5511999990000", "Rua A, 10", "Seg a sex, 9h às 18h",
-                    90, ZoneId.of("America/Sao_Paulo"), "https://loja.example");
-        }
-    }
 
     @Autowired
     private MockMvc mockMvc;
@@ -82,17 +75,17 @@ class PublicOrderControllerTest {
     static PublicOrderView view(OrderStatus status, ApprovalDecision decision) {
         return new PublicOrderView(
                 TOKEN, 123, "Maria",
-                new PublicOrderView.Device("Liquidificador", "Arno", "LN50"),
+                new PublicOrderViewDevice("Liquidificador", "Arno", "LN50"),
                 status,
                 status == OrderStatus.AWAITING_APPROVAL ? "Aguardando sua aprovação" : "Em conserto",
                 null,
-                List.of(new PublicOrderView.TimelineEntry("Aparelho recebido", LocalDate.of(2026, 11, 3))),
+                List.of(new PublicOrderViewTimelineEntry("Aparelho recebido", LocalDate.of(2026, 11, 3))),
                 null,
-                new PublicOrderView.Budget(150.0, 30.0, 0.0, 180.0, "Garantia de 90 dias no conserto"),
+                new PublicOrderViewBudget(150.0, 30.0, 0.0, 180.0, "Garantia de 90 dias no conserto"),
                 decision,
                 decision == null ? null : Instant.parse("2026-11-07T15:00:00Z"),
                 status == OrderStatus.AWAITING_APPROVAL,
-                new PublicOrderView.Shop("Pelluci", "(11) 4000-1234", "1140001234", "https://wa.me/5511999990000", "Rua A, 10", "Seg a sex, 9h às 18h"));
+                new PublicOrderViewShop("Pelluci", "(11) 4000-1234", "1140001234", "https://wa.me/5511999990000", "Rua A, 10", "Seg a sex, 9h às 18h"));
     }
 
     @Test

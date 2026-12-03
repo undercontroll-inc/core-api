@@ -1,33 +1,34 @@
 package com.undercontroll.application.usecase.order;
 
-import com.undercontroll.domain.model.order.OrderPhotoKind;
+import com.undercontroll.application.dto.order.RequestOrderPhotoUploadCommand;
+import com.undercontroll.application.exception.LabelReadingUnavailableException;
+import com.undercontroll.application.port.out.LabelExtractionGateway;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
+import com.undercontroll.application.usecase.storage.StorageUploadService;
 import com.undercontroll.domain.exception.InvalidLabelReadingException;
 import com.undercontroll.domain.exception.InvalidOrderPhotoException;
 import com.undercontroll.domain.exception.InvalidUploadException;
-import com.undercontroll.application.exception.LabelReadingUnavailableException;
 import com.undercontroll.domain.exception.OrderPhotoLimitException;
 import com.undercontroll.domain.exception.OrderPhotoNotFoundException;
-import com.undercontroll.application.port.out.LabelExtractionGateway;
-import com.undercontroll.application.port.out.ObjectStorageGateway;
-import com.undercontroll.domain.repository.OrderPhotoRepository;
-import com.undercontroll.domain.repository.UploadIntentRepository;
 import com.undercontroll.domain.model.LabelReading;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.order.OrderPhoto;
+import com.undercontroll.domain.model.order.OrderPhotoKind;
+import com.undercontroll.domain.repository.OrderPhotoRepository;
+import com.undercontroll.domain.repository.UploadIntentRepository;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.storage.UploadIntent;
+import com.undercontroll.domain.storage.UploadIntentStatus;
 import com.undercontroll.domain.storage.UploadTicket;
-import com.undercontroll.application.port.in.order.RequestOrderPhotoUploadUseCase;
-import com.undercontroll.application.usecase.storage.StorageUploadService;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.ObjectProvider;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.Optional;
 import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.ObjectProvider;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -72,7 +73,7 @@ class OrderPhotoAndLabelTest {
     }
 
     private static UploadIntent completed(StorageArea area, String key, String kind) {
-        return new UploadIntent(UPLOAD, area, key, 7, "1", kind, null, "image/png", 6, UploadIntent.Status.COMPLETED, NOW, NOW, NOW);
+        return new UploadIntent(UPLOAD, area, key, 7, "1", kind, null, "image/png", 6, UploadIntentStatus.COMPLETED, NOW, NOW, NOW);
     }
 
     @Test
@@ -83,13 +84,13 @@ class OrderPhotoAndLabelTest {
         when(photos.countByOrderId(1)).thenReturn(3L);
         when(intents.countPending(StorageArea.ORDER_PHOTOS, "1", NOW)).thenReturn(2L);
 
-        assertSame(ticket, useCases.execute(new RequestOrderPhotoUploadUseCase.Input(1, OrderPhotoKind.DEVICE, "image/png", 6L)));
+        assertSame(ticket, useCases.execute(new RequestOrderPhotoUploadCommand(1, OrderPhotoKind.DEVICE, "image/png", 6L)));
 
         when(intents.countPending(StorageArea.ORDER_PHOTOS, "1", NOW)).thenReturn(3L);
         assertThrows(OrderPhotoLimitException.class,
-                () -> useCases.execute(new RequestOrderPhotoUploadUseCase.Input(1, OrderPhotoKind.DEVICE, "image/png", 6L)));
+                () -> useCases.execute(new RequestOrderPhotoUploadCommand(1, OrderPhotoKind.DEVICE, "image/png", 6L)));
         assertThrows(InvalidOrderPhotoException.class,
-                () -> useCases.execute(new RequestOrderPhotoUploadUseCase.Input(1, null, "image/png", 6L)));
+                () -> useCases.execute(new RequestOrderPhotoUploadCommand(1, null, "image/png", 6L)));
     }
 
     @Test
@@ -129,7 +130,7 @@ class OrderPhotoAndLabelTest {
         when(provider.getIfAvailable()).thenReturn(image -> new LabelReading(true, " liquidificador ", "Arno", "LN50", "SN1", "110 v", 1.4));
         ReadApplianceLabelService reader = new ReadApplianceLabelService(provider, uploads, storage);
         UploadIntent scan = new UploadIntent(UPLOAD, StorageArea.LABEL_SCANS, "label-scans/7/a.png", 7, null, null, null,
-                "image/png", 6, UploadIntent.Status.COMPLETED, NOW, NOW, NOW);
+                "image/png", 6, UploadIntentStatus.COMPLETED, NOW, NOW, NOW);
         when(uploads.complete(UPLOAD, StorageArea.LABEL_SCANS, null)).thenReturn(scan);
         when(storage.read(eq(StorageArea.LABEL_SCANS), eq("label-scans/7/a.png"), anyLong())).thenReturn(new byte[]{1});
 

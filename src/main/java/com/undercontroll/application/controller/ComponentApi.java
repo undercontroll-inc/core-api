@@ -1,6 +1,9 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.doc.ApiResponseDocumentation.*;
+import com.undercontroll.application.controller.doc.DeleteApiResponses;
+import com.undercontroll.application.controller.doc.GetApiResponses;
+import com.undercontroll.application.controller.doc.PostApiResponses;
+import com.undercontroll.application.controller.doc.PutApiResponses;
 import com.undercontroll.application.dto.component.ComponentDto;
 import com.undercontroll.application.dto.component.RegisterComponentRequest;
 import com.undercontroll.application.dto.component.UpdateComponentRequest;
@@ -8,11 +11,10 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @Tag(name = "Components", description = "APIs for managing electronic components and materials")
 @SecurityRequirement(name = "Bearer Authentication")

@@ -1,20 +1,22 @@
 package com.undercontroll.application.usecase.auth;
 
-import com.undercontroll.domain.exception.InvalidAuthException;
-import com.undercontroll.domain.repository.UserRepository;
-import com.undercontroll.domain.model.User;
-import com.undercontroll.application.port.in.auth.AuthUserUseCase;
+import com.undercontroll.application.dto.auth.AuthUserCommand;
+import com.undercontroll.application.dto.auth.AuthUserResult;
 import com.undercontroll.application.dto.user.UserOutput;
+import com.undercontroll.application.port.in.auth.AuthUserUseCase;
 import com.undercontroll.application.port.out.GoogleAuthGateway;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
+import com.undercontroll.application.port.out.PasswordHashGateway;
 import com.undercontroll.application.port.out.RefreshTokenGateway;
 import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.domain.exception.InvalidAuthException;
+import com.undercontroll.domain.model.User;
+import com.undercontroll.domain.repository.UserRepository;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import com.undercontroll.application.port.out.PasswordHashGateway;
 import org.springframework.stereotype.Service;
-import java.util.Optional;
 
 @Slf4j
 @Service
@@ -29,7 +31,7 @@ public class AuthUserService implements AuthUserUseCase {
     private final GoogleAuthGateway googleAuthGateway;
 
     @Override
-    public Output execute(Input request) {
+    public AuthUserResult execute(AuthUserCommand request) {
         Optional<User> userFound = userGateway.findByEmail(request.email());
         if (userFound.isEmpty()) {
             return fail();
@@ -44,10 +46,10 @@ public class AuthUserService implements AuthUserUseCase {
         String refreshToken = refreshTokenGateway.createRefreshToken(user.getId(), user.getEmail(), user.getUserType());
         metricsGateway.increment(MetricName.LOGIN_SUCCESS);
         log.info("Login succeeded userId={} provider={}", user.getId(), request.provider());
-        return new Output(accessToken, refreshToken, UserOutput.from(user));
+        return new AuthUserResult(accessToken, refreshToken, UserOutput.from(user));
     }
 
-    private boolean isAuthenticated(Input request, User user) {
+    private boolean isAuthenticated(AuthUserCommand request, User user) {
         return switch (request.provider()) {
             case PASSWORD -> request.password() != null
                     && !request.password().isBlank()
@@ -58,7 +60,7 @@ public class AuthUserService implements AuthUserUseCase {
         };
     }
 
-    private Output fail() {
+    private AuthUserResult fail() {
         metricsGateway.increment(MetricName.LOGIN_FAILED);
         log.warn("Login failed");
         throw new InvalidAuthException("Email or password is invalid");

@@ -2,18 +2,18 @@ package com.undercontroll.live;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.application.exception.TranscriptionUnavailableException;
-import com.undercontroll.domain.model.insight.InsightContract;
-import com.undercontroll.domain.model.insight.InsightDraftValidator;
-import com.undercontroll.domain.model.insight.InsightInputs;
 import com.undercontroll.domain.insight.InsightMarketFixtures;
 import com.undercontroll.domain.model.AudioClip;
 import com.undercontroll.domain.model.AudioFormat;
 import com.undercontroll.domain.model.insight.InsightCandidate;
+import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightDraft;
 import com.undercontroll.domain.model.insight.InsightDraftRequest;
+import com.undercontroll.domain.model.insight.InsightDraftValidator;
 import com.undercontroll.domain.model.insight.InsightGenerationInput;
 import com.undercontroll.domain.model.insight.InsightGenerationSettings;
-import com.undercontroll.domain.model.insight.LlmFailure;
+import com.undercontroll.domain.model.insight.InsightInputs;
+import com.undercontroll.domain.model.insight.LlmFailureKind;
 import com.undercontroll.infrastructure.ai.GeminiAudioTranscriptionAdapter;
 import com.undercontroll.infrastructure.ai.LlmErrorClassifier;
 import com.undercontroll.infrastructure.ai.OpenAiAudioTranscriptionAdapter;
@@ -23,6 +23,12 @@ import com.undercontroll.infrastructure.ai.config.AiProvider;
 import com.undercontroll.infrastructure.ai.config.ChatModelFactory;
 import com.undercontroll.infrastructure.metrics.TestMetrics;
 import io.micrometer.observation.ObservationRegistry;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -33,12 +39,6 @@ import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.openai.OpenAiAudioTranscriptionModel;
 import org.springframework.beans.factory.support.StaticListableBeanFactory;
 import org.springframework.core.io.ClassPathResource;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.time.Duration;
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -124,9 +124,9 @@ class LiveAiSmokeTest {
             assertTrue(text != null);
         } catch (TranscriptionUnavailableException ex) {
             if (ex.getCause() != null) {
-                LlmFailure.Kind kind = LlmErrorClassifier.classify(ex.getCause()).kind();
-                assertNotEquals(LlmFailure.Kind.AUTH, kind);
-                assertNotEquals(LlmFailure.Kind.CONFIG, kind);
+                LlmFailureKind kind = LlmErrorClassifier.classify(ex.getCause()).kind();
+                assertNotEquals(LlmFailureKind.AUTH, kind);
+                assertNotEquals(LlmFailureKind.CONFIG, kind);
             }
         }
     }

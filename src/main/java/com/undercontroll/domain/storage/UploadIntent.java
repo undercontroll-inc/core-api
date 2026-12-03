@@ -13,15 +13,10 @@ public record UploadIntent(
         String originalName,
         String contentType,
         long sizeBytes,
-        Status status,
+        UploadIntentStatus status,
         Instant expiresAt,
         Instant createdAt,
         Instant completedAt
 ) {
 
-    public enum Status {
-        PENDING,
-        COMPLETED,
-        REJECTED
-    }
 }

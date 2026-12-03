@@ -1,7 +1,11 @@
 package com.undercontroll.infrastructure.scheduling;
 
+import com.undercontroll.application.dto.insights.EnqueueInsightJobResult;
 import com.undercontroll.application.port.in.insights.EnqueueInsightJobUseCase;
 import com.undercontroll.infrastructure.logging.MdcKeys;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
@@ -9,9 +13,6 @@ import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
 
 @Slf4j
 @Component
@@ -31,7 +32,7 @@ public class MarketSnapshotPoller {
     public void poll() {
         MDC.put(MdcKeys.CORRELATION_ID, "insights-poll-" + UUID.randomUUID());
         try {
-            EnqueueInsightJobUseCase.Result result = enqueueInsightJobPort.execute(false);
+            EnqueueInsightJobResult result = enqueueInsightJobPort.execute(false);
             if (result.job() == null) {
                 log.debug("Market snapshot poll status={}", result.status());
                 return;

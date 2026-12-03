@@ -1,28 +1,29 @@
 package com.undercontroll.application.mapper;
 
+import com.undercontroll.application.dto.order.CreateOrderAppliance;
+import com.undercontroll.application.dto.order.CreateOrderCommand;
 import com.undercontroll.application.dto.order.CreateOrderRequest;
 import com.undercontroll.application.dto.order.GetAllOrdersResponse;
+import com.undercontroll.application.dto.order.GetOrdersResult;
 import com.undercontroll.application.dto.order.OrderEnrichedDto;
+import com.undercontroll.application.dto.order.OrderOutput;
+import com.undercontroll.application.dto.order.OrderPartInput;
+import com.undercontroll.application.dto.order.OrderPartOutput;
 import com.undercontroll.application.dto.order.PartDto;
+import com.undercontroll.application.dto.order.UpdateOrderAppliance;
+import com.undercontroll.application.dto.order.UpdateOrderCommand;
 import com.undercontroll.application.dto.order.UpdateOrderRequest;
 import com.undercontroll.application.dto.orderitem.OrderItemCreateOrderRequest;
-import com.undercontroll.application.dto.orderitem.UpdateOrderItemDto;
-import com.undercontroll.domain.model.order.OrderStatus;
-import com.undercontroll.domain.model.auth.UserType;
-import com.undercontroll.application.dto.component.ComponentOutput;
-import com.undercontroll.application.port.in.order.CreateOrderUseCase;
-import com.undercontroll.application.port.in.order.GetOrdersUseCase;
-import com.undercontroll.application.dto.order.OrderOutput;
-import com.undercontroll.application.dto.order.OrderPartOutput;
-import com.undercontroll.application.dto.order.OrderPartInput;
-import com.undercontroll.application.port.in.order.UpdateOrderUseCase;
 import com.undercontroll.application.dto.orderitem.OrderItemOutput;
+import com.undercontroll.application.dto.orderitem.UpdateOrderItemDto;
 import com.undercontroll.application.dto.user.UserOutput;
+import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.domain.model.order.OrderStatus;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
-import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -77,7 +78,7 @@ class OrderDtoMapperTest {
     @Test
     @DisplayName("maps paginated orders")
     void toResponse() {
-        GetAllOrdersResponse response = mapper.toResponse(new GetOrdersUseCase.Output(List.of(order()), 1L, 1, 0, 10));
+        GetAllOrdersResponse response = mapper.toResponse(new GetOrdersResult(List.of(order()), 1L, 1, 0, 10));
 
         assertEquals(1, response.data().size());
         assertEquals(1L, response.totalElements());
@@ -87,13 +88,13 @@ class OrderDtoMapperTest {
     @Test
     @DisplayName("maps create and update requests to port inputs")
     void toInput() {
-        CreateOrderUseCase.Input create = mapper.toInput(new CreateOrderRequest(
+        CreateOrderCommand create = mapper.toInput(new CreateOrderRequest(
                 1,
                 List.of(new OrderItemCreateOrderRequest("TV", "LG", "X1", "220V", "SN1", 50.0)),
                 List.of(new PartDto(5, 2)),
                 0.0, "10/01/2026", null, "Não gela", "Compressor", "PENDING", true, false, "NF-1"
         ));
-        UpdateOrderUseCase.Input update = mapper.toInput(new UpdateOrderRequest(
+        UpdateOrderCommand update = mapper.toInput(new UpdateOrderRequest(
                 null,
                 List.of(new UpdateOrderItemDto(9, "TV", "LG", "X1", "220V", "SN1", 70.0)),
                 List.of(new PartDto(5, 0)),
@@ -101,10 +102,10 @@ class OrderDtoMapperTest {
                 "Trocado"
         ));
 
-        assertEquals(new CreateOrderUseCase.Appliance("TV", "LG", "X1", "220V", "SN1", 50.0), create.appliances().get(0));
+        assertEquals(new CreateOrderAppliance("TV", "LG", "X1", "220V", "SN1", 50.0), create.appliances().get(0));
         assertEquals(new OrderPartInput(5, 2), create.parts().get(0));
         assertEquals("NF-1", create.nf());
-        assertEquals(new UpdateOrderUseCase.Appliance(9, "TV", "LG", "X1", "220V", "SN1", 70.0), update.appliances().get(0));
+        assertEquals(new UpdateOrderAppliance(9, "TV", "LG", "X1", "220V", "SN1", 70.0), update.appliances().get(0));
         assertEquals("Trocado", update.technicalDescription());
     }
 }

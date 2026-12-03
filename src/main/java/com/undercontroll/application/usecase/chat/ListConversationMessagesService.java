@@ -1,15 +1,17 @@
 package com.undercontroll.application.usecase.chat;
 
-import com.undercontroll.domain.exception.ConversationNotFoundException;
-import com.undercontroll.domain.repository.ConversationRepository;
+import com.undercontroll.application.dto.chat.ListConversationMessagesCommand;
+import com.undercontroll.application.dto.chat.ListConversationMessagesResult;
+import com.undercontroll.application.port.in.chat.ListConversationMessagesUseCase;
 import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.domain.exception.ConversationNotFoundException;
 import com.undercontroll.domain.model.chat.ChatCursor;
 import com.undercontroll.domain.model.chat.Conversation;
 import com.undercontroll.domain.model.chat.MessagePage;
-import com.undercontroll.application.port.in.chat.ListConversationMessagesUseCase;
+import com.undercontroll.domain.repository.ConversationRepository;
+import java.util.ArrayList;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import java.util.ArrayList;
 
 @Service
 @RequiredArgsConstructor
@@ -22,7 +24,7 @@ public class ListConversationMessagesService implements ListConversationMessages
     private final ConversationReadQuery readQuery;
 
     @Override
-    public Output execute(Input input) {
+    public ListConversationMessagesResult execute(ListConversationMessagesCommand input) {
         int limit = ConversationRequests.limit(input.limit(), DEFAULT_LIMIT);
 
         Integer beforeSeq = ChatCursor.parseMessages(input.cursor());
@@ -39,6 +41,6 @@ public class ListConversationMessagesService implements ListConversationMessages
         String version = conversation.id() + "-" + conversation.lastSeq() + "-"
                 + (beforeSeq == null ? "latest" : beforeSeq) + "-" + limit;
 
-        return new Output(conversation, page, version);
+        return new ListConversationMessagesResult(conversation, page, version);
     }
 }

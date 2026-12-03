@@ -3,14 +3,7 @@ package com.undercontroll.application.dto.dashboard;
 import java.util.List;
 
 public record TopComponentsResponse(
-        List<ComponentUsage> components
+        List<TopComponentsResponseComponentUsage> components
 ) {
-    public record ComponentUsage(
-            Integer componentId,
-            String name,
-            String brand,
-            String category,
-            Long totalQuantityUsed
-    ) {
-    }
+    
 }

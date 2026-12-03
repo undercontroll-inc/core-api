@@ -1,22 +1,24 @@
 package com.undercontroll.application.usecase.insights;
 
-import com.undercontroll.domain.model.insight.InsightJobStatus;
-import com.undercontroll.domain.repository.InsightJobRepository;
+import com.undercontroll.application.dto.insights.EnqueueInsightJobResult;
+import com.undercontroll.application.dto.insights.EnqueueInsightJobStatus;
+import com.undercontroll.application.port.in.insights.EnqueueInsightJobUseCase;
 import com.undercontroll.application.port.out.InsightMetricsGateway;
 import com.undercontroll.application.port.out.InsightsLlmGateway;
-import com.undercontroll.domain.repository.MarketSnapshotRepository;
 import com.undercontroll.domain.model.insight.InsightGenerationSettings;
 import com.undercontroll.domain.model.insight.InsightJob;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.domain.model.insight.NewInsightJob;
 import com.undercontroll.domain.model.market.PublishedMarketSnapshot;
-import com.undercontroll.application.port.in.insights.EnqueueInsightJobUseCase;
+import com.undercontroll.domain.repository.InsightJobRepository;
+import com.undercontroll.domain.repository.MarketSnapshotRepository;
+import java.time.Clock;
+import java.time.Instant;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
-import java.time.Clock;
-import java.time.Instant;
-import java.util.Optional;
 
 @Slf4j
 @Service
@@ -31,13 +33,13 @@ public class EnqueueInsightJobService implements EnqueueInsightJobUseCase {
     private final InsightMetricsGateway metrics;
 
     @Override
-    public Result execute(boolean requeueFailed) {
+    public EnqueueInsightJobResult execute(boolean requeueFailed) {
         if (insightsLlmGateway.getIfAvailable() == null) {
-            return Result.disabled();
+            return EnqueueInsightJobResult.disabled();
         }
         Optional<PublishedMarketSnapshot> published = marketSnapshotGateway.findPublished();
         if (published.isEmpty()) {
-            return Result.awaitingData();
+            return EnqueueInsightJobResult.awaitingData();
         }
         PublishedMarketSnapshot snapshot = published.get();
         metrics.snapshotPublished(snapshot.publishedAt());
@@ -54,6 +56,6 @@ public class EnqueueInsightJobService implements EnqueueInsightJobUseCase {
             log.info("Requeued failed insight job jobId={} snapshotId={}", job.id(), job.snapshotId());
             job = insightJobGateway.findById(job.id()).orElse(job);
         }
-        return new Result(Result.Status.ENQUEUED, job);
+        return new EnqueueInsightJobResult(EnqueueInsightJobStatus.ENQUEUED, job);
     }
 }

@@ -1,6 +1,6 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.doc.ApiResponseDocumentation.ErrorResponse;
+import com.undercontroll.application.controller.doc.DocumentedErrorResponse;
 import com.undercontroll.application.dto.insights.InsightJobResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -29,14 +29,14 @@ public interface MarketInsightJobsApi {
             content = @Content(schema = @Schema(implementation = InsightJobResponse.class))
     )
     @ApiResponse(responseCode = "401", description = "Missing or invalid token",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @ApiResponse(responseCode = "403", description = "Only ADMINISTRATOR",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @ApiResponse(responseCode = "409", description = "No snapshot published by the ETL yet (code AWAITING_DATA)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @ApiResponse(responseCode = "503",
             description = "Insights disabled (code INSIGHTS_DISABLED) or market views unavailable (code MARKET_DATA_UNAVAILABLE)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @PostMapping
     ResponseEntity<InsightJobResponse> requestJob();
 }

@@ -6,11 +6,15 @@ import com.undercontroll.application.exception.InvoiceExtractionException;
 import com.undercontroll.application.exception.LlmOutputException;
 import com.undercontroll.application.port.out.InvoiceExtractionGateway;
 import com.undercontroll.domain.model.insight.LlmFailure;
+import com.undercontroll.domain.model.insight.LlmFailureKind;
 import com.undercontroll.domain.model.stockimport.InvoiceExtraction;
 import com.undercontroll.domain.model.stockimport.InvoiceFile;
 import com.undercontroll.domain.support.Durations;
 import com.undercontroll.infrastructure.ai.config.AiFeatureSettings;
 import com.undercontroll.infrastructure.metrics.FeatureMetrics;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+import java.util.Set;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatResponse;
@@ -19,9 +23,6 @@ import org.springframework.ai.model.tool.StructuredOutputChatOptions;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.util.MimeType;
-import java.nio.charset.StandardCharsets;
-import java.util.Locale;
-import java.util.Set;
 
 @Slf4j
 public class SpringAiInvoiceExtractionAdapter implements InvoiceExtractionGateway {
@@ -84,8 +85,8 @@ public class SpringAiInvoiceExtractionAdapter implements InvoiceExtractionGatewa
                 file.sourceType(), settings.provider().label(), settings.model(), finishReason,
                 Durations.millisSince(started));
         if (finishReason != null && TRUNCATED.contains(finishReason.toUpperCase(Locale.ROOT))) {
-            metrics.record(LlmFailure.Kind.INVALID_OUTPUT.name(), finishReason, started);
-            throw new InvoiceExtractionException(LlmFailure.of(LlmFailure.Kind.INVALID_OUTPUT),
+            metrics.record(LlmFailureKind.INVALID_OUTPUT.name(), finishReason, started);
+            throw new InvoiceExtractionException(LlmFailure.of(LlmFailureKind.INVALID_OUTPUT),
                     "Invoice extraction was truncated (finish reason " + finishReason + ")", null);
         }
         String content = response == null || response.getResult() == null
@@ -99,8 +100,8 @@ public class SpringAiInvoiceExtractionAdapter implements InvoiceExtractionGatewa
             metrics.record("success", finishReason, started);
             return extraction;
         } catch (JsonProcessingException | LlmOutputException ex) {
-            metrics.record(LlmFailure.Kind.INVALID_OUTPUT.name(), finishReason, started);
-            throw new InvoiceExtractionException(LlmFailure.of(LlmFailure.Kind.INVALID_OUTPUT),
+            metrics.record(LlmFailureKind.INVALID_OUTPUT.name(), finishReason, started);
+            throw new InvoiceExtractionException(LlmFailure.of(LlmFailureKind.INVALID_OUTPUT),
                     "Invoice extraction is not valid JSON for " + InvoiceExtractionSchema.VERSION, ex);
         }
     }

@@ -3,13 +3,12 @@ package com.undercontroll.domain.market;
 import com.undercontroll.domain.model.insight.RepairRelation;
 import com.undercontroll.domain.model.market.MarketProductCurrent;
 import com.undercontroll.domain.model.market.MatchCoverage;
+import com.undercontroll.domain.model.market.RepairCatalogIndex;
 import com.undercontroll.domain.model.market.RepairCatalogItem;
 import com.undercontroll.domain.model.market.RepairCatalogMatcher;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class RepairCatalogMatcherTest {
@@ -42,7 +41,7 @@ class RepairCatalogMatcherTest {
     @Test
     @DisplayName("relations go from exact model to brand and category, and brands match on their own")
     void relations() {
-        RepairCatalogMatcher.CatalogIndex index = RepairCatalogMatcher.index(List.of(
+        RepairCatalogIndex index = RepairCatalogMatcher.index(List.of(
                 new RepairCatalogItem("Electrolux", "ME23S", "Microondas", 4,
                         "electrolux", "electrolux:me23s", "MLB-MICROWAVES")));
 

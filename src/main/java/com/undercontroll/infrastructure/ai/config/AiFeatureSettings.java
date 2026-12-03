@@ -1,9 +1,8 @@
 package com.undercontroll.infrastructure.ai.config;
 
+import java.time.Duration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import java.time.Duration;
 
 public record AiFeatureSettings(
         String feature,
@@ -86,8 +85,8 @@ public record AiFeatureSettings(
         if (requested == ThinkingPolicy.DEFAULT) {
             return requested;
         }
-        ModelCapabilities.ThinkingControl control = capabilities.thinkingControl();
-        if (control == ModelCapabilities.ThinkingControl.NONE) {
+        ThinkingControl control = capabilities.thinkingControl();
+        if (control == ThinkingControl.NONE) {
             log.info("AI feature {} ignores thinking={} because model {} has no thinking control",
                     feature, requested.label(), model);
             return ThinkingPolicy.DEFAULT;

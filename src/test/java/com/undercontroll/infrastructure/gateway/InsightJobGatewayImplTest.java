@@ -1,16 +1,25 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.model.insight.InsightAttemptStatus;
-import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.application.exception.InsightLeaseLostException;
+import com.undercontroll.domain.model.insight.CoberturaMatch;
 import com.undercontroll.domain.model.insight.InsightAttempt;
+import com.undercontroll.domain.model.insight.InsightAttemptStatus;
 import com.undercontroll.domain.model.insight.InsightJob;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.domain.model.insight.InsightsPayload;
 import com.undercontroll.domain.model.insight.MarketInsightPublication;
 import com.undercontroll.domain.model.insight.NewInsightJob;
+import com.undercontroll.domain.model.insight.Periodo;
 import com.undercontroll.infrastructure.mapper.InsightJobPersistenceMapperImpl;
 import com.undercontroll.infrastructure.mapper.InsightsPayloadCodec;
 import com.undercontroll.infrastructure.mapper.InsightsPayloadJsonMapperImpl;
+import com.undercontroll.infrastructure.persistence.repository.InsightAttemptJpaRepository;
+import com.undercontroll.infrastructure.persistence.repository.InsightJobJpaRepository;
+import com.undercontroll.infrastructure.persistence.repository.MarketInsightPublicationJpaRepository;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.List;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,13 +29,6 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.junit.jupiter.api.AfterEach;
-import com.undercontroll.infrastructure.persistence.repository.InsightAttemptJpaRepository;
-import com.undercontroll.infrastructure.persistence.repository.InsightJobJpaRepository;
-import com.undercontroll.infrastructure.persistence.repository.MarketInsightPublicationJpaRepository;
-import java.time.Duration;
-import java.time.Instant;
-import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -180,8 +182,8 @@ class InsightJobGatewayImplTest {
 
     private static MarketInsightPublication publication(long jobId, long attemptId, long snapshotId) {
         InsightsPayload payload = new InsightsPayload(
-                new InsightsPayload.Periodo("2026-09", "2026-08"),
-                new InsightsPayload.CoberturaMatch(1, 0, 0, 2),
+                new Periodo("2026-09", "2026-08"),
+                new CoberturaMatch(1, 0, 0, 2),
                 List.of(),
                 List.of(),
                 List.of("Popularidade, não vendas.")

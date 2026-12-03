@@ -1,15 +1,10 @@
 package com.undercontroll.application.port.in.auth;
 
-import com.undercontroll.domain.model.auth.AuthProvider;
-import com.undercontroll.application.dto.user.UserOutput;
+import com.undercontroll.application.dto.auth.AuthUserCommand;
+import com.undercontroll.application.dto.auth.AuthUserResult;
 
 public interface AuthUserUseCase {
 
-    Output execute(Input input);
+    AuthUserResult execute(AuthUserCommand input);
 
-    record Input(AuthProvider provider, String email, String password, String token) {
-    }
-
-    record Output(String accessToken, String refreshToken, UserOutput user) {
-    }
 }

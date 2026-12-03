@@ -1,11 +1,14 @@
 package com.undercontroll.application.usecase.analytics;
 
-import com.undercontroll.domain.repository.MarketViewRepository;
+import com.undercontroll.application.dto.analytics.GetMarketAnalyticsBrandHighlight;
+import com.undercontroll.application.dto.analytics.GetMarketAnalyticsCategoryHighlight;
+import com.undercontroll.application.dto.analytics.GetMarketAnalyticsResult;
 import com.undercontroll.application.port.in.analytics.GetMarketAnalyticsUseCase;
+import com.undercontroll.domain.repository.MarketViewRepository;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -17,16 +20,16 @@ public class GetMarketAnalyticsService implements GetMarketAnalyticsUseCase {
 
     @Override
     @Cacheable(value = "marketAnalytics", key = "'current'", unless = "#result.bucketKey() == null")
-    public Output execute() {
+    public GetMarketAnalyticsResult execute() {
         return marketViewGateway.findCurrentBucketKey()
                 .map(this::build)
-                .orElseGet(Output::empty);
+                .orElseGet(GetMarketAnalyticsResult::empty);
     }
 
-    private Output build(String bucketKey) {
-        List<BrandHighlight> brands = marketViewGateway.findTopBrands(bucketKey, TOP_N)
+    private GetMarketAnalyticsResult build(String bucketKey) {
+        List<GetMarketAnalyticsBrandHighlight> brands = marketViewGateway.findTopBrands(bucketKey, TOP_N)
                 .stream()
-                .map(row -> new BrandHighlight(
+                .map(row -> new GetMarketAnalyticsBrandHighlight(
                         row.brandName(),
                         row.brandSlug(),
                         row.productCount() == null ? 0L : row.productCount(),
@@ -34,9 +37,9 @@ public class GetMarketAnalyticsService implements GetMarketAnalyticsUseCase {
                         row.avgScore()
                 ))
                 .toList();
-        List<CategoryHighlight> categories = marketViewGateway.findTopCategories(bucketKey, TOP_N)
+        List<GetMarketAnalyticsCategoryHighlight> categories = marketViewGateway.findTopCategories(bucketKey, TOP_N)
                 .stream()
-                .map(row -> new CategoryHighlight(
+                .map(row -> new GetMarketAnalyticsCategoryHighlight(
                         row.domainId(),
                         row.categoryName(),
                         row.productCount() == null ? 0L : row.productCount(),
@@ -44,7 +47,7 @@ public class GetMarketAnalyticsService implements GetMarketAnalyticsUseCase {
                         row.risingCount()
                 ))
                 .toList();
-        return new Output(
+        return new GetMarketAnalyticsResult(
                 bucketKey,
                 marketViewGateway.countCurrentProducts(),
                 marketViewGateway.countDistinctBrands(),

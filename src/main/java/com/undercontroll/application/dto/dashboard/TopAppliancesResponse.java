@@ -3,12 +3,7 @@ package com.undercontroll.application.dto.dashboard;
 import java.util.List;
 
 public record TopAppliancesResponse(
-        List<ApplianceCount> appliances
+        List<TopAppliancesResponseApplianceCount> appliances
 ) {
-    public record ApplianceCount(
-            String type,
-            String brand,
-            Long count
-    ) {
-    }
+    
 }

@@ -1,15 +1,19 @@
 package com.undercontroll.application.controller;
 
 import com.undercontroll.application.controller.impl.OrderItemController;
+import com.undercontroll.application.dto.orderitem.CreateOrderItemCommand;
+import com.undercontroll.application.dto.orderitem.OrderItemOutput;
+import com.undercontroll.application.dto.orderitem.UpdateOrderItemCommand;
 import com.undercontroll.application.mapper.OrderItemDtoMapperImpl;
-import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.application.port.in.orderitem.CreateOrderItemUseCase;
 import com.undercontroll.application.port.in.orderitem.DeleteOrderItemUseCase;
 import com.undercontroll.application.port.in.orderitem.GetOrderItemByIdUseCase;
 import com.undercontroll.application.port.in.orderitem.GetOrderItemsUseCase;
-import com.undercontroll.application.dto.orderitem.OrderItemOutput;
 import com.undercontroll.application.port.in.orderitem.UpdateOrderItemUseCase;
+import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.infrastructure.config.SecurityConfig;
+import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,8 +23,6 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import java.util.List;
-import java.util.Optional;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -56,7 +58,7 @@ class OrderItemControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("creates and updates items mapping the request bodies")
     void createAndUpdate() throws Exception {
-        when(createOrderItemPort.execute(1, new CreateOrderItemUseCase.Input("LG", "X1", "TV", null, "220V", "SN1", 80.0)))
+        when(createOrderItemPort.execute(1, new CreateOrderItemCommand("LG", "X1", "TV", null, "220V", "SN1", 80.0)))
                 .thenReturn(ITEM);
 
         mockMvc.perform(post("/v1/api/orders/1/items")
@@ -71,7 +73,7 @@ class OrderItemControllerTest {
                         .content("{\"labor\":90.0}"))
                 .andExpect(status().isOk());
 
-        verify(updateOrderItemPort).execute(1, 10, new UpdateOrderItemUseCase.Input(null, 90.0, null, null, null, null, null, null));
+        verify(updateOrderItemPort).execute(1, 10, new UpdateOrderItemCommand(null, 90.0, null, null, null, null, null, null));
     }
 
     @Test

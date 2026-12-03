@@ -1,8 +1,8 @@
 package com.undercontroll.application.controller;
 
+import com.undercontroll.application.controller.doc.DocumentedErrorResponse;
+import com.undercontroll.application.controller.doc.GetApiResponses;
 import com.undercontroll.application.dto.analytics.MarketAnalyticsResponse;
-import com.undercontroll.application.controller.doc.ApiResponseDocumentation.GetApiResponses;
-import com.undercontroll.application.controller.doc.ApiResponseDocumentation.ErrorResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -26,7 +26,7 @@ public interface MarketAnalyticsApi {
             description = "Market views unavailable (code MARKET_DATA_UNAVAILABLE); not cached, retry later",
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = ErrorResponse.class)
+                    schema = @Schema(implementation = DocumentedErrorResponse.class)
             )
     )
     @GetMapping

@@ -1,14 +1,12 @@
 package com.undercontroll.domain.model.insight;
 
-import com.undercontroll.domain.model.market.MarketEvidence;
-import com.undercontroll.domain.model.market.RepairCatalogMatcher;
 import com.undercontroll.domain.model.market.MarketBrandSummary;
 import com.undercontroll.domain.model.market.MarketCategorySummary;
+import com.undercontroll.domain.model.market.MarketEvidence;
 import com.undercontroll.domain.model.market.MarketPriceMovement;
 import com.undercontroll.domain.model.market.MarketProductCurrent;
 import com.undercontroll.domain.model.market.MarketRisingProduct;
 import com.undercontroll.domain.model.market.RepairCatalogItem;
-
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -43,7 +41,7 @@ public final class InsightCandidateGenerator {
     }
 
     public static List<InsightCandidate> generate(InsightMarketData data) {
-        Context context = new Context(data);
+        InsightCandidateGeneratorContext context = new InsightCandidateGeneratorContext(data);
         return Stream.of(
                         rising(context),
                         priceAlerts(context),
@@ -56,7 +54,7 @@ public final class InsightCandidateGenerator {
                 .toList();
     }
 
-    private static List<InsightCandidate> rising(Context context) {
+    private static List<InsightCandidate> rising(InsightCandidateGeneratorContext context) {
         return context.data.risingProducts().stream()
                 .filter(product -> product.externalId() != null && product.rank() != null)
                 .sorted(Comparator.comparing(MarketRisingProduct::score, Comparator.nullsLast(Comparator.reverseOrder()))
@@ -91,7 +89,7 @@ public final class InsightCandidateGenerator {
                 .toList();
     }
 
-    private static List<InsightCandidate> priceAlerts(Context context) {
+    private static List<InsightCandidate> priceAlerts(InsightCandidateGeneratorContext context) {
         return context.data.priceMovements().stream()
                 .filter(MarketEvidence::reliableMovement)
                 .sorted(Comparator.comparing((MarketPriceMovement row) -> Math.abs(row.priceIndexDeltaPct())).reversed()
@@ -101,7 +99,7 @@ public final class InsightCandidateGenerator {
                 .toList();
     }
 
-    private static List<InsightCandidate> stockOpportunities(Context context) {
+    private static List<InsightCandidate> stockOpportunities(InsightCandidateGeneratorContext context) {
         return context.data.stockOpportunities().stream()
                 .filter(MarketEvidence::reliableMovement)
                 .filter(row -> row.priceIndexDeltaPct() < 0)
@@ -113,7 +111,7 @@ public final class InsightCandidateGenerator {
                 .toList();
     }
 
-    private static InsightCandidate movement(Context context, InsightType type, MarketPriceMovement row) {
+    private static InsightCandidate movement(InsightCandidateGeneratorContext context, InsightType type, MarketPriceMovement row) {
         List<InsightMetric> metrics = new ArrayList<>();
         metrics.add(new InsightMetric("variacao_preco_pct", row.priceIndexDeltaPct(), MetricUnit.PERCENT));
         metrics.add(new InsightMetric("produtos_pareados", row.pairedCount(), MetricUnit.COUNT));
@@ -139,7 +137,7 @@ public final class InsightCandidateGenerator {
         );
     }
 
-    private static List<InsightCandidate> repairOpportunities(Context context) {
+    private static List<InsightCandidate> repairOpportunities(InsightCandidateGeneratorContext context) {
         return context.data.uncoveredCategories().stream()
                 .filter(row -> row.domainId() != null && positive(row.risingCount()))
                 .filter(row -> context.index.relation(null, null, row.domainId()) == RepairRelation.SEM_MATCH)
@@ -150,7 +148,7 @@ public final class InsightCandidateGenerator {
                 .toList();
     }
 
-    private static List<InsightCandidate> recommendations(Context context) {
+    private static List<InsightCandidate> recommendations(InsightCandidateGeneratorContext context) {
         Map<String, Long> volumeByDomain = context.data.catalog().stream()
                 .filter(item -> item.domainId() != null)
                 .collect(Collectors.groupingBy(RepairCatalogItem::domainId, LinkedHashMap::new,
@@ -167,7 +165,7 @@ public final class InsightCandidateGenerator {
     }
 
     private static InsightCandidate category(
-            Context context,
+            InsightCandidateGeneratorContext context,
             InsightType type,
             MarketCategorySummary row,
             List<InsightMetric> extra
@@ -198,7 +196,7 @@ public final class InsightCandidateGenerator {
         );
     }
 
-    private static List<InsightCandidate> brands(Context context) {
+    private static List<InsightCandidate> brands(InsightCandidateGeneratorContext context) {
         return context.data.brandMomentum().stream()
                 .filter(row -> row.brandSlug() != null && positive(row.risingCount()))
                 .sorted(Comparator.comparing(MarketBrandSummary::risingCount, Comparator.reverseOrder())
@@ -231,15 +229,13 @@ public final class InsightCandidateGenerator {
                 .toList();
     }
 
-    private static List<InsightCandidate> dispersion(Context context) {
-        record Spread(MarketProductCurrent product, double pct) {
-        }
+    private static List<InsightCandidate> dispersion(InsightCandidateGeneratorContext context) {
         return context.data.priceDispersion().stream()
                 .filter(product -> product.externalId() != null && MarketEvidence.reliableMedian(product.validPriceCount()))
                 .filter(product -> product.priceMin() != null && product.priceMax() != null && product.priceMin() > 0)
-                .map(product -> new Spread(product, round((product.priceMax() - product.priceMin()) * 100.0 / product.priceMin())))
+                .map(product -> new PriceSpread(product, round((product.priceMax() - product.priceMin()) * 100.0 / product.priceMin())))
                 .filter(spread -> spread.pct() >= MIN_DISPERSION_PCT)
-                .sorted(Comparator.comparing(Spread::pct).reversed()
+                .sorted(Comparator.comparing(PriceSpread::pct).reversed()
                         .thenComparing(spread -> spread.product().externalId()))
                 .limit(DISPERSION_LIMIT)
                 .map(spread -> {
@@ -280,27 +276,4 @@ public final class InsightCandidateGenerator {
         return Math.round(value * 10.0) / 10.0;
     }
 
-    private static final class Context {
-
-        private final InsightMarketData data;
-        private final RepairCatalogMatcher.CatalogIndex index;
-        private final Map<String, String> categoryNames;
-
-        private Context(InsightMarketData data) {
-            this.data = data;
-            this.index = RepairCatalogMatcher.index(data.catalog());
-            this.categoryNames = data.categories().stream()
-                    .filter(row -> row.domainId() != null && row.categoryName() != null)
-                    .collect(Collectors.toMap(MarketCategorySummary::domainId, MarketCategorySummary::categoryName,
-                            (first, second) -> first));
-        }
-
-        String bucketKey() {
-            return data.bucketKey();
-        }
-
-        String categoryName(String domainId, String fallback) {
-            return categoryNames.getOrDefault(domainId, fallback);
-        }
-    }
 }

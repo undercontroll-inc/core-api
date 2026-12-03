@@ -1,18 +1,19 @@
 package com.undercontroll.infrastructure.auth;
 
+import com.undercontroll.application.port.out.RefreshTokenData;
+import com.undercontroll.application.port.out.RefreshTokenGateway;
 import com.undercontroll.domain.exception.InvalidTokenException;
 import com.undercontroll.domain.model.auth.UserType;
-import com.undercontroll.application.port.out.RefreshTokenGateway;
 import com.undercontroll.infrastructure.persistence.entity.RefreshTokenJpaEntity;
 import com.undercontroll.infrastructure.persistence.repository.RefreshTokenJpaRepository;
+import java.security.SecureRandom;
+import java.time.Instant;
+import java.util.Base64;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-import java.security.SecureRandom;
-import java.time.Instant;
-import java.util.Base64;
 
 @Slf4j
 @Component

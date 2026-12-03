@@ -13,14 +13,15 @@ import com.undercontroll.application.port.out.AudioTranscriptionGateway;
 import com.undercontroll.domain.model.AudioClip;
 import com.undercontroll.domain.model.AudioFormat;
 import com.undercontroll.domain.support.Durations;
-import com.undercontroll.infrastructure.metrics.FeatureMetrics;
 import com.undercontroll.infrastructure.ai.config.AiFeatureSettings;
 import com.undercontroll.infrastructure.ai.config.ModelCapabilities;
+import com.undercontroll.infrastructure.ai.config.ThinkingControl;
 import com.undercontroll.infrastructure.ai.config.ThinkingPolicy;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.util.StringUtils;
+import com.undercontroll.infrastructure.metrics.FeatureMetrics;
 import java.util.EnumSet;
 import java.util.Set;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.util.StringUtils;
 
 @Slf4j
 public class GeminiAudioTranscriptionAdapter implements AudioTranscriptionGateway {
@@ -108,7 +109,7 @@ public class GeminiAudioTranscriptionAdapter implements AudioTranscriptionGatewa
             return builder.build();
         }
         ThinkingConfig.Builder thinkingConfig = ThinkingConfig.builder().includeThoughts(false);
-        if (capabilities.thinkingControl() == ModelCapabilities.ThinkingControl.BUDGET) {
+        if (capabilities.thinkingControl() == ThinkingControl.BUDGET) {
             thinkingConfig.thinkingBudget(thinking.budgetTokens());
         } else {
             thinkingConfig.thinkingLevel(new ThinkingLevel(thinking.name()));

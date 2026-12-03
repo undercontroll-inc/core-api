@@ -1,12 +1,14 @@
 package com.undercontroll.application.usecase.announcement;
 
+import com.undercontroll.application.dto.announcement.UpdateAnnouncementCommand;
+import com.undercontroll.application.dto.announcement.UpdateAnnouncementResult;
+import com.undercontroll.application.port.in.announcement.UpdateAnnouncementUseCase;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.exception.AnnouncementNotFoundException;
 import com.undercontroll.domain.exception.InvalidAnnouncementException;
-import com.undercontroll.domain.repository.AnnouncementRepository;
-import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.model.Announcement;
+import com.undercontroll.domain.repository.AnnouncementRepository;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
-import com.undercontroll.application.port.in.announcement.UpdateAnnouncementUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
@@ -20,7 +22,7 @@ public class UpdateAnnouncementService implements UpdateAnnouncementUseCase {
 
     @Override
     @CacheEvict(value = {"announcements", "lastAnnouncement"}, allEntries = true)
-    public Output execute(Integer announcementId, Input input) {
+    public UpdateAnnouncementResult execute(Integer announcementId, UpdateAnnouncementCommand input) {
         if (input.imageUpload() != null && Boolean.TRUE.equals(input.removeImage())) {
             throw new InvalidAnnouncementException("Cannot upload and remove an image at the same time");
         }
@@ -57,7 +59,7 @@ public class UpdateAnnouncementService implements UpdateAnnouncementUseCase {
 
         Announcement saved = announcementGateway.save(announcement);
 
-        return new Output(
+        return new UpdateAnnouncementResult(
                 saved.getId(),
                 saved.getTitle(),
                 saved.getContent(),

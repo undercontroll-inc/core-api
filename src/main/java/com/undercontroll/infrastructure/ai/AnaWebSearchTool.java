@@ -1,16 +1,15 @@
 package com.undercontroll.infrastructure.ai;
 
 import com.undercontroll.domain.support.Durations;
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
-
-import java.time.Duration;
-import java.util.List;
-import java.util.Map;
 
 @Slf4j
 public class AnaWebSearchTool {
@@ -125,6 +124,4 @@ public class AnaWebSearchTool {
         return value == null ? "" : value.toString().trim();
     }
 
-    public record WebResult(String heading, String summary, List<String> related, String source) {
-    }
 }

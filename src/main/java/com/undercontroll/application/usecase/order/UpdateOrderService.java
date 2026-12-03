@@ -1,26 +1,30 @@
 package com.undercontroll.application.usecase.order;
 
-import com.undercontroll.domain.model.Demand;
-import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.domain.model.order.OrderItem;
-import com.undercontroll.domain.exception.OrderNotFoundException;
-import com.undercontroll.domain.exception.InvalidUpdateOrderException;
-import com.undercontroll.domain.repository.DemandRepository;
-import com.undercontroll.domain.repository.OrderRepository;
-import com.undercontroll.application.port.in.demand.CreateDemandUseCase;
-import com.undercontroll.application.dto.order.OrderPartInput;
+import com.undercontroll.application.dto.demand.CreateDemandCommand;
 import com.undercontroll.application.dto.order.OrderOutput;
+import com.undercontroll.application.dto.order.OrderPartInput;
+import com.undercontroll.application.dto.order.UpdateOrderAppliance;
+import com.undercontroll.application.dto.order.UpdateOrderCommand;
+import com.undercontroll.application.dto.orderitem.UpdateOrderItemCommand;
+import com.undercontroll.application.port.in.demand.CreateDemandUseCase;
 import com.undercontroll.application.port.in.order.UpdateOrderUseCase;
 import com.undercontroll.application.port.in.orderitem.UpdateOrderItemUseCase;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
+import com.undercontroll.domain.exception.InvalidUpdateOrderException;
+import com.undercontroll.domain.exception.OrderNotFoundException;
+import com.undercontroll.domain.model.Demand;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderItem;
+import com.undercontroll.domain.repository.DemandRepository;
+import com.undercontroll.domain.repository.OrderRepository;
+import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.util.List;
-import java.util.Optional;
 
 @Slf4j
 @Service
@@ -37,7 +41,7 @@ public class UpdateOrderService implements UpdateOrderUseCase {
     @Override
     @Transactional(rollbackFor = Exception.class)
     @CacheEvict(value = {"orders", "ordersByUser", "order", "orderParts", "dashboardMetrics"}, allEntries = true)
-    public OrderOutput execute(Integer orderId, Input request) {
+    public OrderOutput execute(Integer orderId, UpdateOrderCommand request) {
         try {
             log.info("Updating order {}", orderId);
 
@@ -68,13 +72,13 @@ public class UpdateOrderService implements UpdateOrderUseCase {
         }
     }
 
-    private void applyAppliances(Order order, Integer orderId, List<Appliance> appliances) {
+    private void applyAppliances(Order order, Integer orderId, List<UpdateOrderAppliance> appliances) {
         if (appliances == null) {
             return;
         }
-        for (Appliance dto : appliances) {
+        for (UpdateOrderAppliance dto : appliances) {
             if (dto.id() != null) {
-                updateOrderItemPort.execute(orderId, dto.id(), new UpdateOrderItemUseCase.Input(
+                updateOrderItemPort.execute(orderId, dto.id(), new UpdateOrderItemCommand(
                         null,
                         dto.laborValue(),
                         dto.volt(),
@@ -114,7 +118,7 @@ public class UpdateOrderService implements UpdateOrderUseCase {
             } else if (existing.isPresent()) {
                 demandGateway.deleteById(existing.get().getId());
             } else if (keep) {
-                createDemandPort.execute(order.getId(), new CreateDemandUseCase.Input(
+                createDemandPort.execute(order.getId(), new CreateDemandCommand(
                         part.componentId(),
                         part.quantity().longValue()
                 ));

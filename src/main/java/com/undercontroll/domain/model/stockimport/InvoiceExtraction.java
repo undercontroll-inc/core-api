@@ -20,14 +20,4 @@ public record InvoiceExtraction(
         items = items == null ? List.of() : List.copyOf(items);
     }
 
-    public record ExtractedItem(
-            String supplierCode,
-            String description,
-            BigDecimal quantity,
-            String unit,
-            BigDecimal unitPrice,
-            BigDecimal total,
-            double confidence
-    ) {
-    }
 }

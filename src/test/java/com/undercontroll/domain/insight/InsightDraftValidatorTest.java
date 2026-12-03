@@ -2,14 +2,13 @@ package com.undercontroll.domain.insight;
 
 import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightDraft;
+import com.undercontroll.domain.model.insight.InsightDraftItem;
 import com.undercontroll.domain.model.insight.InsightDraftValidator;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import static com.undercontroll.domain.insight.InsightCandidates.BRAND;
 import static com.undercontroll.domain.insight.InsightCandidates.PRICE;
 import static com.undercontroll.domain.insight.InsightCandidates.RISING;
@@ -26,7 +25,7 @@ class InsightDraftValidatorTest {
     @Test
     @DisplayName("a draft that only references candidate placeholders is valid")
     void valid() {
-        assertEquals(List.of(), validate(new InsightDraft.Item(PRICE.id(), PRICE_TEXT, ACTION)));
+        assertEquals(List.of(), validate(new InsightDraftItem(PRICE.id(), PRICE_TEXT, ACTION)));
         assertEquals(List.of(), InsightDraftValidator.validate(new InsightDraft(List.of()), List.of(), CONTRACT));
     }
 
@@ -34,9 +33,9 @@ class InsightDraftValidatorTest {
     @DisplayName("unknown, repeated and excess candidates are reported with their position")
     void references() {
         List<String> errors = validate(
-                new InsightDraft.Item("ALERTA_PRECO:MLB-FANS", PRICE_TEXT, ACTION),
-                new InsightDraft.Item(PRICE.id(), PRICE_TEXT, ACTION),
-                new InsightDraft.Item(PRICE.id(), PRICE_TEXT, ACTION),
+                new InsightDraftItem("ALERTA_PRECO:MLB-FANS", PRICE_TEXT, ACTION),
+                new InsightDraftItem(PRICE.id(), PRICE_TEXT, ACTION),
+                new InsightDraftItem(PRICE.id(), PRICE_TEXT, ACTION),
                 null
         );
 
@@ -50,10 +49,10 @@ class InsightDraftValidatorTest {
     @Test
     @DisplayName("numbers must come from the candidate's own placeholders")
     void numbers() {
-        List<String> foreign = validate(new InsightDraft.Item(RISING.id(),
+        List<String> foreign = validate(new InsightDraftItem(RISING.id(),
                 "{{assunto}} subiu e custa {{mediana_atual}} na mediana, sinal relevante para a oficina que já conserta o modelo.",
                 ACTION));
-        List<String> literal = validate(new InsightDraft.Item(PRICE.id(),
+        List<String> literal = validate(new InsightDraftItem(PRICE.id(),
                 "Os preços de {{categoria}} caíram 6,5% no mês, sinal de peças mais baratas para a oficina.", ACTION));
 
         assertEquals(1, foreign.size());
@@ -66,8 +65,8 @@ class InsightDraftValidatorTest {
     @DisplayName("sales claims, jargon, missing text and length are rejected")
     void language() {
         List<String> errors = validate(
-                new InsightDraft.Item(PRICE.id(), "{{categoria}} vendeu muito no bucket do mês, com rank alto e boa margem de lucro.", ""),
-                new InsightDraft.Item(BRAND.id(), "{{assunto}} cresceu.", "x".repeat(InsightContract.MAX_ACTION_LENGTH + 1))
+                new InsightDraftItem(PRICE.id(), "{{categoria}} vendeu muito no bucket do mês, com rank alto e boa margem de lucro.", ""),
+                new InsightDraftItem(BRAND.id(), "{{assunto}} cresceu.", "x".repeat(InsightContract.MAX_ACTION_LENGTH + 1))
         );
 
         assertTrue(errors.contains("insights[0].text claims sales volume; the data measures popularity and listed prices"));
@@ -77,7 +76,7 @@ class InsightDraftValidatorTest {
         assertTrue(errors.stream().anyMatch(error -> error.startsWith("insights[1].action has 221 characters")));
     }
 
-    private static List<String> validate(InsightDraft.Item... items) {
+    private static List<String> validate(InsightDraftItem... items) {
         return InsightDraftValidator.validate(new InsightDraft(new ArrayList<>(Arrays.asList(items))),
                 List.of(PRICE, RISING, BRAND), CONTRACT);
     }

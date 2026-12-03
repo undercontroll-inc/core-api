@@ -5,31 +5,32 @@ import com.undercontroll.application.exception.ConversationBusyException;
 import com.undercontroll.application.exception.ConversationMemoryUnavailableException;
 import com.undercontroll.application.port.out.AnaChatGateway;
 import com.undercontroll.application.port.out.AnaConversationMemory;
-import com.undercontroll.application.port.out.AnaConversationMemory.ConversationLock;
-import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.application.port.out.ConversationListVersion;
+import com.undercontroll.application.port.out.ConversationLock;
 import com.undercontroll.application.port.out.CurrentUserIdPort;
-import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.application.port.out.ShopSnapshotLoader;
-import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
 import com.undercontroll.domain.model.chat.AnaWebSearchNeed;
 import com.undercontroll.domain.model.chat.AppendedMessage;
 import com.undercontroll.domain.model.chat.ChatMessage;
+import com.undercontroll.domain.model.chat.ChatMessageRole;
 import com.undercontroll.domain.model.chat.ConversationKey;
 import com.undercontroll.domain.model.chat.ShopBriefingWriter;
 import com.undercontroll.domain.model.chat.StoredChatMessage;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.repository.ConversationRepository;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.support.Deadline;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 @Slf4j
 @Component
@@ -165,17 +166,17 @@ class AnaTurnPreparer {
         List<ChatMessage> history = new ArrayList<>();
         for (int i = recent.size() - 1; i >= 0; i--) {
             StoredChatMessage message = recent.get(i);
-            if (message.role() == ChatMessage.Role.ASSISTANT && message.completed()
-                    && !history.isEmpty() && history.getLast().role() == ChatMessage.Role.USER) {
+            if (message.role() == ChatMessageRole.ASSISTANT && message.completed()
+                    && !history.isEmpty() && history.getLast().role() == ChatMessageRole.USER) {
                 history.add(ChatMessage.assistant(message.content()));
-            } else if (message.role() == ChatMessage.Role.USER) {
-                if (!history.isEmpty() && history.getLast().role() == ChatMessage.Role.USER) {
+            } else if (message.role() == ChatMessageRole.USER) {
+                if (!history.isEmpty() && history.getLast().role() == ChatMessageRole.USER) {
                     history.removeLast();
                 }
                 history.add(ChatMessage.user(message.content()));
             }
         }
-        if (!history.isEmpty() && history.getLast().role() == ChatMessage.Role.USER) {
+        if (!history.isEmpty() && history.getLast().role() == ChatMessageRole.USER) {
             history.removeLast();
         }
         int from = Math.max(0, history.size() - historyWindow);

@@ -1,25 +1,18 @@
 package com.undercontroll.infrastructure.gateway;
 
 import com.undercontroll.domain.exception.ConversationNotFoundException;
-import com.undercontroll.domain.model.chat.AnaReply;
+import com.undercontroll.domain.model.chat.AnaReplyState;
 import com.undercontroll.domain.model.chat.AppendedMessage;
 import com.undercontroll.domain.model.chat.ChatCursor;
-import com.undercontroll.domain.model.chat.ChatMessage;
+import com.undercontroll.domain.model.chat.ChatMessageRole;
 import com.undercontroll.domain.model.chat.Conversation;
 import com.undercontroll.domain.model.chat.ConversationKey;
+import com.undercontroll.domain.model.chat.ConversationPosition;
 import com.undercontroll.domain.model.chat.StoredChatMessage;
+import com.undercontroll.domain.model.chat.TitleSource;
 import com.undercontroll.infrastructure.mapper.ChatPersistenceMapperImpl;
 import com.undercontroll.infrastructure.persistence.repository.ChatConversationJpaRepository;
 import com.undercontroll.infrastructure.persistence.repository.ChatMessageJpaRepository;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.context.annotation.Import;
-import org.springframework.transaction.annotation.Propagation;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -29,7 +22,14 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.stream.IntStream;
-
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -63,13 +63,13 @@ class ConversationGatewayImplTest {
         ConversationKey key = new ConversationKey(1, "kitchen");
         AppendedMessage user = gateway.appendUserMessage(key, "Quantos motores temos?", NOW);
         AppendedMessage reply = gateway.appendAssistantMessage(user.conversation().id(), "Temos 2 motores.",
-                AnaReply.State.COMPLETED, null, NOW.plusSeconds(3));
+                AnaReplyState.COMPLETED, null, NOW.plusSeconds(3));
 
         assertEquals(1, user.seq());
         assertEquals(2, reply.seq());
         Conversation conversation = gateway.findActive(1, "kitchen").orElseThrow();
         assertEquals("Quantos motores temos?", conversation.title());
-        assertEquals(Conversation.TitleSource.AUTO, conversation.titleSource());
+        assertEquals(TitleSource.AUTO, conversation.titleSource());
         assertEquals("Temos 2 motores.", conversation.preview());
         assertEquals(2, conversation.messageCount());
         assertEquals(2, conversation.lastSeq());
@@ -77,7 +77,7 @@ class ConversationGatewayImplTest {
 
         List<StoredChatMessage> latest = gateway.messagesBefore(conversation.id(), null, 10);
         assertEquals(List.of(2, 1), latest.stream().map(StoredChatMessage::seq).toList());
-        assertEquals(ChatMessage.Role.ASSISTANT, latest.getFirst().role());
+        assertEquals(ChatMessageRole.ASSISTANT, latest.getFirst().role());
         assertEquals(List.of(1), gateway.messagesBefore(conversation.id(), 2, 10).stream().map(StoredChatMessage::seq).toList());
     }
 
@@ -120,7 +120,7 @@ class ConversationGatewayImplTest {
 
         Conversation renamed = gateway.rename(1, "kitchen", "Estoque", NOW.plusSeconds(1)).orElseThrow();
         assertEquals("Estoque", renamed.title());
-        assertEquals(Conversation.TitleSource.USER, renamed.titleSource());
+        assertEquals(TitleSource.USER, renamed.titleSource());
         assertTrue(gateway.rename(2, "kitchen", "x", NOW).isEmpty());
 
         assertTrue(gateway.softDelete(1, "kitchen", NOW.plusSeconds(2)));
@@ -188,7 +188,7 @@ class ConversationGatewayImplTest {
         assertEquals(1, conversations.count());
     }
 
-    private static ChatCursor.ConversationPosition cursor(Conversation last) {
+    private static ConversationPosition cursor(Conversation last) {
         return ChatCursor.parseConversations(ChatCursor.conversations(last));
     }
 }

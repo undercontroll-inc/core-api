@@ -1,12 +1,15 @@
 package com.undercontroll.application.usecase.chat;
 
 import com.undercontroll.application.exception.AnaUnavailableException;
-import com.undercontroll.application.port.out.AnaChatGateway;
 import com.undercontroll.application.port.in.chat.ChatStreamSink;
+import com.undercontroll.application.port.out.AnaChatGateway;
 import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
-import com.undercontroll.domain.support.Deadline;
 import com.undercontroll.domain.model.chat.ConversationKey;
+import com.undercontroll.domain.support.Deadline;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -14,9 +17,6 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import java.time.Duration;
-import java.util.ArrayList;
-import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.ArgumentMatchers.any;
@@ -57,14 +57,14 @@ class StreamChatMessageImplTest {
     @Test
     @DisplayName("completed streams are recorded before done reaches the client")
     void completedIsRecorded() {
-        RecordingSink sink = new RecordingSink();
+        StreamChatMessageImplTestRecordingSink sink = new StreamChatMessageImplTestRecordingSink();
         ChatStreamSink wrapped = stream(sink);
 
         wrapped.delta("Tem ");
         wrapped.complete("Tem 2.");
         sink.cancel.run();
 
-        assertEquals(List.of("start:kitchen", "status:generating", "delta:Tem ", "done:Tem 2.", "cancelled"), sink.events);
+        assertEquals(List.of("start:kitchen", "status:generating", "delta:Tem ", "done:Tem 2.", "cancelled"), sink.recordedEvents);
         verify(preparer).finish(SESSION, AnaReply.completed("Tem 2."));
         verify(preparer, never()).abandon(any());
     }
@@ -72,17 +72,17 @@ class StreamChatMessageImplTest {
     @Test
     @DisplayName("partial replies are stored as partial; errors and cancels without content only release once")
     void nonCompletedReplies() {
-        RecordingSink partialSink = new RecordingSink();
+        StreamChatMessageImplTestRecordingSink partialSink = new StreamChatMessageImplTestRecordingSink();
         stream(partialSink).partial("Tem", "max_tokens");
-        RecordingSink errorSink = new RecordingSink();
+        StreamChatMessageImplTestRecordingSink errorSink = new StreamChatMessageImplTestRecordingSink();
         stream(errorSink).error("CHAT_UNAVAILABLE", "x");
-        RecordingSink cancelSink = new RecordingSink();
+        StreamChatMessageImplTestRecordingSink cancelSink = new StreamChatMessageImplTestRecordingSink();
         stream(cancelSink);
         cancelSink.cancel.run();
         cancelSink.cancel.run();
 
-        assertEquals("partial:max_tokens:Tem", partialSink.events.getLast());
-        assertEquals("error:CHAT_UNAVAILABLE", errorSink.events.getLast());
+        assertEquals("partial:max_tokens:Tem", partialSink.recordedEvents.getLast());
+        assertEquals("error:CHAT_UNAVAILABLE", errorSink.recordedEvents.getLast());
         verify(preparer).finish(SESSION, AnaReply.partial("Tem", "max_tokens"));
         verify(preparer, times(2)).abandon(SESSION);
     }
@@ -90,12 +90,12 @@ class StreamChatMessageImplTest {
     @Test
     @DisplayName("a cancel or error after streamed text stores what the user already saw as partial")
     void streamedTextIsKept() {
-        RecordingSink cancelSink = new RecordingSink();
+        StreamChatMessageImplTestRecordingSink cancelSink = new StreamChatMessageImplTestRecordingSink();
         ChatStreamSink canceled = stream(cancelSink);
         canceled.delta("Tem ");
         canceled.delta("dois");
         cancelSink.cancel.run();
-        RecordingSink errorSink = new RecordingSink();
+        StreamChatMessageImplTestRecordingSink errorSink = new StreamChatMessageImplTestRecordingSink();
         ChatStreamSink failed = stream(errorSink);
         failed.delta("Parcial");
         failed.error("CHAT_TIMEOUT", "x");
@@ -112,7 +112,7 @@ class StreamChatMessageImplTest {
         when(preparer.gateway()).thenReturn(gateway);
         when(preparer.finish(persisted, AnaReply.completed("Tem 2."))).thenReturn(101L);
         List<String> events = new ArrayList<>();
-        ChatStreamSink client = new RecordingSink() {
+        ChatStreamSink client = new StreamChatMessageImplTestRecordingSink() {
             @Override
             public void start(String conversationId, Long userMessageId) {
                 events.add("start:" + userMessageId);
@@ -136,63 +136,22 @@ class StreamChatMessageImplTest {
     @DisplayName("emits an error event and releases the conversation when the gateway disappears")
     void gatewayMissing() {
         when(preparer.gateway()).thenThrow(new AnaUnavailableException());
-        RecordingSink sink = new RecordingSink();
+        StreamChatMessageImplTestRecordingSink sink = new StreamChatMessageImplTestRecordingSink();
 
         useCase.stream(SESSION, sink);
 
-        assertEquals(List.of("error:CHAT_UNAVAILABLE"), sink.events);
+        assertEquals(List.of("error:CHAT_UNAVAILABLE"), sink.recordedEvents);
         verify(preparer).abandon(SESSION);
     }
 
-    private ChatStreamSink stream(RecordingSink sink) {
+    private ChatStreamSink stream(StreamChatMessageImplTestRecordingSink sink) {
         when(preparer.gateway()).thenReturn(gateway);
         ArgumentCaptor<ChatStreamSink> wrapped = ArgumentCaptor.forClass(ChatStreamSink.class);
         useCase.stream(SESSION, sink);
         verify(gateway, atLeastOnce()).streamReply(eq(SESSION.turn()), wrapped.capture());
         ChatStreamSink last = wrapped.getValue();
-        last.onCancel(() -> sink.events.add("cancelled"));
+        last.onCancel(() -> sink.recordedEvents.add("cancelled"));
         return last;
     }
 
-    private static class RecordingSink implements ChatStreamSink {
-
-        private final List<String> events = new ArrayList<>();
-        private Runnable cancel = () -> {
-        };
-
-        @Override
-        public void start(String conversationId) {
-            events.add("start:" + conversationId);
-        }
-
-        @Override
-        public void status(String phase) {
-            events.add("status:" + phase);
-        }
-
-        @Override
-        public void delta(String chunk) {
-            events.add("delta:" + chunk);
-        }
-
-        @Override
-        public void complete(String fullContent) {
-            events.add("done:" + fullContent);
-        }
-
-        @Override
-        public void partial(String content, String reason) {
-            events.add("partial:" + reason + ":" + content);
-        }
-
-        @Override
-        public void error(String code, String message) {
-            events.add("error:" + code);
-        }
-
-        @Override
-        public void onCancel(Runnable action) {
-            cancel = action;
-        }
-    }
 }

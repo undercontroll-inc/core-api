@@ -1,7 +1,6 @@
 package com.undercontroll.domain.model.chat;
 
 import com.undercontroll.domain.exception.InvalidChatHistoryRequestException;
-
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
@@ -14,9 +13,6 @@ public final class ChatCursor {
     private static final String SEPARATOR = "|";
 
     private ChatCursor() {
-    }
-
-    public record ConversationPosition(Instant lastMessageAt, long id) {
     }
 
     public static String conversations(Conversation last) {

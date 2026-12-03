@@ -1,6 +1,9 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.doc.ApiResponseDocumentation.*;
+import com.undercontroll.application.controller.doc.DeleteApiResponses;
+import com.undercontroll.application.controller.doc.GetApiResponses;
+import com.undercontroll.application.controller.doc.PostApiResponses;
+import com.undercontroll.application.controller.doc.PutApiResponses;
 import com.undercontroll.application.dto.announcement.AnnouncementDto;
 import com.undercontroll.application.dto.announcement.CreateAnnouncementRequest;
 import com.undercontroll.application.dto.announcement.CreateAnnouncementResponse;

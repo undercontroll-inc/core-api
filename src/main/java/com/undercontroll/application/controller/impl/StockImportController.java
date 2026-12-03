@@ -1,6 +1,7 @@
 package com.undercontroll.application.controller.impl;
 
 import com.undercontroll.application.controller.StockImportApi;
+import com.undercontroll.application.dto.stockimport.RequestStockImportUploadCommand;
 import com.undercontroll.application.dto.stockimport.StockImportDto;
 import com.undercontroll.application.dto.stockimport.StockImportReviewRequest;
 import com.undercontroll.application.dto.stockimport.StockImportSummaryDto;
@@ -9,20 +10,20 @@ import com.undercontroll.application.dto.storage.UploadRequest;
 import com.undercontroll.application.dto.storage.UploadTicketDto;
 import com.undercontroll.application.mapper.StockImportDtoMapper;
 import com.undercontroll.application.mapper.UploadDtoMapper;
-import com.undercontroll.application.port.in.stockimport.RequestStockImportUploadUseCase;
-import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.application.port.in.stockimport.CancelStockImportUseCase;
 import com.undercontroll.application.port.in.stockimport.ConfirmStockImportUseCase;
 import com.undercontroll.application.port.in.stockimport.CreateStockImportUseCase;
 import com.undercontroll.application.port.in.stockimport.GetStockImportUseCase;
 import com.undercontroll.application.port.in.stockimport.ListStockImportsUseCase;
+import com.undercontroll.application.port.in.stockimport.RequestStockImportUploadUseCase;
 import com.undercontroll.application.port.in.stockimport.RetryStockImportUseCase;
 import com.undercontroll.application.port.in.stockimport.UpdateStockImportUseCase;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -43,7 +44,7 @@ public class StockImportController implements StockImportApi {
     public ResponseEntity<UploadTicketDto> requestUpload(UploadRequest request) {
         UploadRequest body = request == null ? new UploadRequest(null, null, null) : request;
         return ResponseEntity.status(HttpStatus.CREATED).body(uploadMapper.toDto(requestStockImportUploadPort.execute(
-                new RequestStockImportUploadUseCase.Input(body.contentType(), body.sizeBytes(), body.fileName()))));
+                new RequestStockImportUploadCommand(body.contentType(), body.sizeBytes(), body.fileName()))));
     }
 
     @Override

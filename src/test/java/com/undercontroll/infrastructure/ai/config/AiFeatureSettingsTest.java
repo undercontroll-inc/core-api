@@ -1,10 +1,8 @@
 package com.undercontroll.infrastructure.ai.config;
 
+import java.time.Duration;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import java.time.Duration;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -108,8 +106,8 @@ class AiFeatureSettingsTest {
     void capabilities() {
         assertThat(ModelCapabilities.of(AiProvider.GEMINI, "gemini-3-transcribe").dedicatedTranscription()).isTrue();
         assertThat(ModelCapabilities.of(AiProvider.OPENAI, "o3").thinkingControl())
-                .isEqualTo(ModelCapabilities.ThinkingControl.REASONING_EFFORT);
+                .isEqualTo(ThinkingControl.REASONING_EFFORT);
         assertThat(ModelCapabilities.of(AiProvider.NONE, null).thinkingControl())
-                .isEqualTo(ModelCapabilities.ThinkingControl.NONE);
+                .isEqualTo(ThinkingControl.NONE);
     }
 }

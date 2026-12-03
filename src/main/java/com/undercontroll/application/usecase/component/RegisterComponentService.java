@@ -1,12 +1,13 @@
 package com.undercontroll.application.usecase.component;
 
-import com.undercontroll.application.port.in.component.RegisterComponentUseCase;
 import com.undercontroll.application.dto.component.ComponentOutput;
-import com.undercontroll.domain.model.ComponentPart;
-import com.undercontroll.domain.exception.InvalidComponentCreationException;
-import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.application.dto.component.RegisterComponentCommand;
+import com.undercontroll.application.port.in.component.RegisterComponentUseCase;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
+import com.undercontroll.domain.exception.InvalidComponentCreationException;
+import com.undercontroll.domain.model.ComponentPart;
+import com.undercontroll.domain.repository.ComponentPartRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
@@ -22,7 +23,7 @@ public class RegisterComponentService implements RegisterComponentUseCase {
 
     @Override
     @CacheEvict(value = {"components", "componentsByCategory", "componentsByName", "component"}, allEntries = true)
-    public ComponentOutput execute(Input request) {
+    public ComponentOutput execute(RegisterComponentCommand request) {
         validateCreate(request);
 
         ComponentPart component = ComponentPart.builder()
@@ -41,7 +42,7 @@ public class RegisterComponentService implements RegisterComponentUseCase {
         return ComponentOutput.from(savedComponent);
     }
 
-    private void validateCreate(Input request) {
+    private void validateCreate(RegisterComponentCommand request) {
         if (request.item() == null || request.item().isEmpty() ||
             request.description() == null || request.description().isEmpty() ||
             request.brand() == null || request.brand().isEmpty() ||

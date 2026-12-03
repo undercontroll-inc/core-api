@@ -1,7 +1,8 @@
 package com.undercontroll.application.usecase.auth;
 
-import com.undercontroll.domain.exception.InvalidPasswordResetException;
+import com.undercontroll.application.dto.auth.ResetPasswordCommand;
 import com.undercontroll.application.port.in.auth.ResetPasswordUseCase;
+import com.undercontroll.domain.exception.InvalidPasswordResetException;
 import com.undercontroll.domain.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -15,7 +16,7 @@ public class ResetPasswordService implements ResetPasswordUseCase {
     private final UserRepository userGateway;
 
     @Override
-    public void execute(Integer userId, Input request, String token) {
+    public void execute(Integer userId, ResetPasswordCommand request, String token) {
         log.info("Resetting password for user {}", userId);
 
         if (userId == null || userId <= 0) {

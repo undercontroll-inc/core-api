@@ -1,46 +1,55 @@
 package com.undercontroll.application.controller;
 
 import com.undercontroll.application.controller.impl.OrderLifecycleController;
+import com.undercontroll.application.dto.order.CreateTrackingLinkResult;
+import com.undercontroll.application.dto.order.OrderOutput;
+import com.undercontroll.application.dto.order.OrderPhotoOutput;
+import com.undercontroll.application.dto.order.RequestOrderPhotoUploadCommand;
+import com.undercontroll.application.dto.order.SendOrderBudgetResult;
+import com.undercontroll.application.dto.order.TransitionOrderCommand;
+import com.undercontroll.application.exception.LabelReadingUnavailableException;
 import com.undercontroll.application.mapper.ComponentPartDtoMapperImpl;
 import com.undercontroll.application.mapper.OrderDtoMapperImpl;
 import com.undercontroll.application.mapper.OrderItemDtoMapperImpl;
-import com.undercontroll.application.mapper.UserDtoMapperImpl;
-import com.undercontroll.domain.model.order.ApprovalDecision;
-import com.undercontroll.domain.model.order.OrderActor;
-import com.undercontroll.domain.model.order.OrderOutcome;
-import com.undercontroll.domain.model.order.OrderPhotoKind;
-import com.undercontroll.domain.model.order.OrderStatus;
-import com.undercontroll.domain.exception.InvalidLabelReadingException;
-import com.undercontroll.domain.exception.InvalidOrderTransitionException;
-import com.undercontroll.application.exception.LabelReadingUnavailableException;
-import com.undercontroll.domain.exception.OrderBudgetEmptyException;
-import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
-import com.undercontroll.domain.exception.OrderNotFoundException;
-import com.undercontroll.domain.exception.OrderPhotoLimitException;
-import com.undercontroll.application.port.out.TokenGateway;
-import com.undercontroll.domain.model.LabelReading;
-import com.undercontroll.domain.model.OrderStatusEvent;
-import com.undercontroll.application.port.in.order.CompleteOrderPhotoUploadUseCase;
-import com.undercontroll.application.port.in.order.RequestLabelUploadUseCase;
-import com.undercontroll.application.port.in.order.RequestOrderPhotoUploadUseCase;
-import com.undercontroll.domain.exception.InvalidUploadException;
-import com.undercontroll.domain.storage.PresignedUploadUrl;
-import com.undercontroll.domain.storage.UploadTicket;
 import com.undercontroll.application.mapper.UploadDtoMapper;
-import com.undercontroll.infrastructure.handler.StorageExceptionHandler;
+import com.undercontroll.application.mapper.UserDtoMapperImpl;
+import com.undercontroll.application.port.in.order.CompleteOrderPhotoUploadUseCase;
 import com.undercontroll.application.port.in.order.CreateTrackingLinkUseCase;
 import com.undercontroll.application.port.in.order.DecideOrderBudgetUseCase;
 import com.undercontroll.application.port.in.order.DeleteOrderPhotoUseCase;
 import com.undercontroll.application.port.in.order.ListOrderPhotosUseCase;
 import com.undercontroll.application.port.in.order.LookupOrderByTokenUseCase;
-import com.undercontroll.application.dto.order.OrderOutput;
-import com.undercontroll.application.dto.order.OrderPhotoOutput;
 import com.undercontroll.application.port.in.order.ReadApplianceLabelUseCase;
+import com.undercontroll.application.port.in.order.RequestLabelUploadUseCase;
+import com.undercontroll.application.port.in.order.RequestOrderPhotoUploadUseCase;
 import com.undercontroll.application.port.in.order.SendOrderBudgetUseCase;
 import com.undercontroll.application.port.in.order.TransitionOrderUseCase;
+import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.domain.exception.InvalidLabelReadingException;
+import com.undercontroll.domain.exception.InvalidOrderTransitionException;
+import com.undercontroll.domain.exception.InvalidUploadException;
+import com.undercontroll.domain.exception.OrderBudgetEmptyException;
+import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
+import com.undercontroll.domain.exception.OrderNotFoundException;
+import com.undercontroll.domain.exception.OrderPhotoLimitException;
+import com.undercontroll.domain.model.LabelReading;
+import com.undercontroll.domain.model.OrderStatusEvent;
+import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.domain.model.order.OrderActor;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderPhotoKind;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.storage.PresignedUploadUrl;
+import com.undercontroll.domain.storage.UploadTicket;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.infrastructure.handler.OrderExceptionHandler;
+import com.undercontroll.infrastructure.handler.StorageExceptionHandler;
 import com.undercontroll.infrastructure.handler.TranscriptionExceptionHandler;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,20 +60,14 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 import static org.mockito.ArgumentMatchers.any;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -114,7 +117,7 @@ class OrderLifecycleControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("transition returns the order with history, photos and lifecycle fields")
     void transition() throws Exception {
-        when(transitionOrderPort.execute(new TransitionOrderUseCase.Input(1, OrderStatus.IN_REPAIR, null, "ok")))
+        when(transitionOrderPort.execute(new TransitionOrderCommand(1, OrderStatus.IN_REPAIR, null, "ok")))
                 .thenReturn(output(OrderStatus.IN_REPAIR, null));
 
         mockMvc.perform(post("/v1/api/orders/1/transitions").contentType(MediaType.APPLICATION_JSON)
@@ -159,9 +162,9 @@ class OrderLifecycleControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("budget send and tracking link return the WhatsApp text; lookup returns the id")
     void links() throws Exception {
-        when(sendOrderBudgetPort.execute(1)).thenReturn(new SendOrderBudgetUseCase.Output(
+        when(sendOrderBudgetPort.execute(1)).thenReturn(new SendOrderBudgetResult(
                 "https://loja.example/p/7Hq2xLmP9vKa3TzR8dNw4c", "Olá, Maria! ...", output(OrderStatus.AWAITING_APPROVAL, null)));
-        when(createTrackingLinkPort.execute(1)).thenReturn(new CreateTrackingLinkUseCase.Output("https://loja.example/p/x", "Olá!"));
+        when(createTrackingLinkPort.execute(1)).thenReturn(new CreateTrackingLinkResult("https://loja.example/p/x", "Olá!"));
         when(lookupOrderByTokenPort.execute("7Hq2xLmP9vKa3TzR8dNw4c")).thenReturn(1);
 
         mockMvc.perform(post("/v1/api/orders/1/budget/send"))
@@ -224,7 +227,7 @@ class OrderLifecycleControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("photos: upload ticket 201, limit 409, complete 201, invalid upload 400, list and delete")
     void photos() throws Exception {
-        when(requestOrderPhotoUploadPort.execute(new RequestOrderPhotoUploadUseCase.Input(1, OrderPhotoKind.DEVICE, "image/jpeg", 183442L)))
+        when(requestOrderPhotoUploadPort.execute(new RequestOrderPhotoUploadCommand(1, OrderPhotoKind.DEVICE, "image/jpeg", 183442L)))
                 .thenReturn(ticket("order-photos/1/a.jpg"))
                 .thenThrow(new OrderPhotoLimitException(6));
         when(completeOrderPhotoUploadPort.execute(1, UPLOAD))

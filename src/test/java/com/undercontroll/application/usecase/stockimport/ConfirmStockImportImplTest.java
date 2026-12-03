@@ -1,28 +1,29 @@
 package com.undercontroll.application.usecase.stockimport;
 
-import com.undercontroll.domain.model.stockimport.StockImportItemAction;
-import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.exception.StockImportComponentNotFoundException;
 import com.undercontroll.domain.exception.StockImportInvalidStateException;
-import com.undercontroll.domain.repository.ComponentAliasRepository;
-import com.undercontroll.domain.repository.ComponentPartRepository;
-import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.stockimport.ItemResult;
 import com.undercontroll.domain.model.stockimport.NewComponentSpec;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.model.stockimport.StockImportItem;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
 import com.undercontroll.domain.model.stockimport.StockImportReview;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
+import com.undercontroll.domain.model.stockimport.StockImportReviewItem;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
+import com.undercontroll.domain.repository.ComponentAliasRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.StockImportRepository;
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -73,12 +74,12 @@ class ConfirmStockImportImplTest {
 
     private static StockImportReview review(Integer componentId) {
         return new StockImportReview(null, null, null, null, null, List.of(
-                new StockImportReview.Item(10L, "Resistor 10k", new BigDecimal("100"), "UN", new BigDecimal("0.15"),
+                new StockImportReviewItem(10L, "Resistor 10k", new BigDecimal("100"), "UN", new BigDecimal("0.15"),
                         StockImportItemAction.ADD_TO_EXISTING, componentId, true, null),
-                new StockImportReview.Item(11L, "Motor 220V", new BigDecimal("2.000"), "PC", new BigDecimal("89.90"),
+                new StockImportReviewItem(11L, "Motor 220V", new BigDecimal("2.000"), "PC", new BigDecimal("89.90"),
                         StockImportItemAction.CREATE_NEW, null, false,
                         new NewComponentSpec("Motor liquidificador 220V", "Arno", "Motores", null)),
-                new StockImportReview.Item(12L, "Frete", BigDecimal.ONE, null, null,
+                new StockImportReviewItem(12L, "Frete", BigDecimal.ONE, null, null,
                         StockImportItemAction.IGNORE, null, false, null)));
     }
 

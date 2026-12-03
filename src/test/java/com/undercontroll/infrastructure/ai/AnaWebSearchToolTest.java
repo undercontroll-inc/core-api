@@ -6,7 +6,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -25,7 +24,7 @@ class AnaWebSearchToolTest {
     @Test
     @DisplayName("rejects a blank search query without calling the internet")
     void blankQuery() {
-        assertEquals(ToolResult.Status.INVALID_INPUT, new AnaWebSearchTool(RestClient.builder()).searchWeb("  ").status());
+        assertEquals(ToolResultStatus.INVALID_INPUT, new AnaWebSearchTool(RestClient.builder()).searchWeb("  ").status());
     }
 
     @Test
@@ -37,9 +36,9 @@ class AnaWebSearchToolTest {
                          "RelatedTopics":[{"Text":"Troca gratuita"},{"Text":" "},"ignored"]}
                         """, MediaType.APPLICATION_JSON));
 
-        ToolResult<AnaWebSearchTool.WebResult> result = tool.searchWeb("recall liquidificador");
+        ToolResult<WebResult> result = tool.searchWeb("recall liquidificador");
 
-        assertEquals(ToolResult.Status.OK, result.status());
+        assertEquals(ToolResultStatus.OK, result.status());
         assertEquals("Recall", result.data().heading());
         assertEquals("Lote 2024 com defeito.", result.data().summary());
         assertEquals(java.util.List.of("Troca gratuita"), result.data().related());
@@ -53,7 +52,7 @@ class AnaWebSearchToolTest {
         server.expect(queryParam("q", "nada"))
                 .andRespond(withSuccess("{\"Heading\":\"\",\"Abstract\":\"\",\"RelatedTopics\":[]}", MediaType.APPLICATION_JSON));
 
-        assertEquals(ToolResult.Status.NOT_FOUND, tool.searchWeb("nada").status());
+        assertEquals(ToolResultStatus.NOT_FOUND, tool.searchWeb("nada").status());
     }
 
     @Test
@@ -62,20 +61,20 @@ class AnaWebSearchToolTest {
         server.expect(queryParam("q", "a")).andRespond(withServerError());
         server.expect(queryParam("q", "b")).andRespond(withStatus(HttpStatus.BAD_REQUEST));
 
-        ToolResult<AnaWebSearchTool.WebResult> serverError = tool.searchWeb("a");
-        ToolResult<AnaWebSearchTool.WebResult> clientError = tool.searchWeb("b");
+        ToolResult<WebResult> serverError = tool.searchWeb("a");
+        ToolResult<WebResult> clientError = tool.searchWeb("b");
 
-        assertEquals(ToolResult.Status.UNAVAILABLE, serverError.status());
+        assertEquals(ToolResultStatus.UNAVAILABLE, serverError.status());
         assertTrue(serverError.retryable());
         assertNotNull(serverError.traceId());
-        assertEquals(ToolResult.Status.UNAVAILABLE, clientError.status());
+        assertEquals(ToolResultStatus.UNAVAILABLE, clientError.status());
         assertFalse(clientError.retryable());
     }
 
     @Test
     @DisplayName("falls back to Abstract when AbstractText is blank")
     void abstractFallback() {
-        AnaWebSearchTool.WebResult result = AnaWebSearchTool.parse(java.util.Map.of("Abstract", "Resumo"));
+        WebResult result = AnaWebSearchTool.parse(java.util.Map.of("Abstract", "Resumo"));
 
         assertEquals("Resumo", result.summary());
         assertEquals(null, result.source());

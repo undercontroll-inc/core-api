@@ -1,36 +1,40 @@
 package com.undercontroll.application.usecase.order;
 
-import com.undercontroll.domain.model.order.ApprovalDecision;
-import com.undercontroll.domain.model.order.OrderActor;
-import com.undercontroll.domain.model.order.OrderOutcome;
-import com.undercontroll.domain.model.order.OrderPhotoKind;
-import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.application.dto.order.PublicOrderView;
+import com.undercontroll.application.dto.order.PublicOrderViewBudget;
+import com.undercontroll.application.dto.order.PublicOrderViewDevice;
+import com.undercontroll.application.dto.order.PublicOrderViewShop;
+import com.undercontroll.application.dto.order.PublicOrderViewTimelineEntry;
+import com.undercontroll.application.port.in.order.DecidePublicOrderUseCase;
+import com.undercontroll.application.port.in.order.GetPublicOrderUseCase;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.exception.InvalidOrderTransitionException;
 import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
 import com.undercontroll.domain.exception.TrackingNotFoundException;
-import com.undercontroll.domain.repository.OrderRepository;
-import com.undercontroll.domain.repository.OrderPhotoRepository;
-import com.undercontroll.domain.repository.OrderStatusEventRepository;
-import com.undercontroll.application.port.out.ObjectStorageGateway;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.OrderStatusEvent;
 import com.undercontroll.domain.model.ShopProfile;
+import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderActor;
+import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.order.OrderMessages;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderPhotoKind;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.model.order.TrackingTokens;
-import com.undercontroll.application.port.in.order.DecidePublicOrderUseCase;
-import com.undercontroll.application.port.in.order.GetPublicOrderUseCase;
-import com.undercontroll.application.dto.order.PublicOrderView;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
+import com.undercontroll.domain.repository.OrderPhotoRepository;
+import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.repository.OrderStatusEventRepository;
+import com.undercontroll.domain.storage.StorageArea;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service
@@ -105,13 +109,13 @@ public class PublicOrderService implements GetPublicOrderUseCase, DecidePublicOr
                 order.getTrackingToken(),
                 order.getId(),
                 OrderMessages.firstName(order.getUser()),
-                item == null ? null : new PublicOrderView.Device(item.getType(), item.getBrand(), item.getModel()),
+                item == null ? null : new PublicOrderViewDevice(item.getType(), item.getBrand(), item.getModel()),
                 order.getStatus(),
                 statusLabel(order),
                 order.getOutcome(),
                 timeline(order),
                 devicePhotoUrl,
-                order.getBudgetSentAt() == null ? null : new PublicOrderView.Budget(
+                order.getBudgetSentAt() == null ? null : new PublicOrderViewBudget(
                         order.getBudgetLaborTotal(),
                         order.getBudgetPartsTotal(),
                         order.getBudgetDiscount(),
@@ -121,7 +125,7 @@ public class PublicOrderService implements GetPublicOrderUseCase, DecidePublicOr
                 order.getApprovalDecision() == ApprovalDecision.PENDING ? null : order.getApprovalDecision(),
                 order.getDecidedAt(),
                 order.getStatus() == OrderStatus.AWAITING_APPROVAL,
-                new PublicOrderView.Shop(
+                new PublicOrderViewShop(
                         shop.name(),
                         blankToNull(shop.phone()),
                         blankToNull(shop.phoneDigits()),
@@ -142,15 +146,15 @@ public class PublicOrderService implements GetPublicOrderUseCase, DecidePublicOr
         };
     }
 
-    private List<PublicOrderView.TimelineEntry> timeline(Order order) {
-        List<PublicOrderView.TimelineEntry> entries = new ArrayList<>();
+    private List<PublicOrderViewTimelineEntry> timeline(Order order) {
+        List<PublicOrderViewTimelineEntry> entries = new ArrayList<>();
         LocalDate received = order.getReceived_at() != null ? order.getReceived_at()
                 : order.getCreatedAt() != null ? order.getCreatedAt().toLocalDate() : null;
-        entries.add(new PublicOrderView.TimelineEntry("Aparelho recebido", received));
+        entries.add(new PublicOrderViewTimelineEntry("Aparelho recebido", received));
         for (OrderStatusEvent event : statusEvents.findByOrderId(order.getId())) {
             String label = timelineLabel(event);
             if (label != null) {
-                entries.add(new PublicOrderView.TimelineEntry(label, date(event.createdAt())));
+                entries.add(new PublicOrderViewTimelineEntry(label, date(event.createdAt())));
             }
         }
         return entries;

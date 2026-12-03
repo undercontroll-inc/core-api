@@ -2,17 +2,16 @@ package com.undercontroll.domain.insight;
 
 import com.undercontroll.domain.model.insight.InsightRetryPolicy;
 import com.undercontroll.domain.model.insight.LlmFailure;
+import com.undercontroll.domain.model.insight.LlmFailureKind;
+import java.time.Duration;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import java.time.Duration;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class InsightRetryPolicyTest {
 
     private final InsightRetryPolicy policy = new InsightRetryPolicy(2, Duration.ofSeconds(1), Duration.ofSeconds(5));
-    private final LlmFailure transientFailure = LlmFailure.of(LlmFailure.Kind.TRANSIENT);
+    private final LlmFailure transientFailure = LlmFailure.of(LlmFailureKind.TRANSIENT);
 
     @Test
     @DisplayName("full jitter picks a delay between zero and an exponential ceiling capped at the maximum")
@@ -28,10 +27,10 @@ class InsightRetryPolicyTest {
     @Test
     @DisplayName("Retry-After is a floor for the delay")
     void retryAfterFloor() {
-        LlmFailure limited = new LlmFailure(LlmFailure.Kind.RATE_LIMITED, 429, Duration.ofSeconds(9));
+        LlmFailure limited = new LlmFailure(LlmFailureKind.RATE_LIMITED, 429, Duration.ofSeconds(9));
 
         assertEquals(Duration.ofSeconds(9), policy.backoff(1, limited, 1.0));
         assertEquals(Duration.ofMillis(800), policy.backoff(1,
-                new LlmFailure(LlmFailure.Kind.RATE_LIMITED, 429, Duration.ofMillis(100)), 0.8));
+                new LlmFailure(LlmFailureKind.RATE_LIMITED, 429, Duration.ofMillis(100)), 0.8));
     }
 }

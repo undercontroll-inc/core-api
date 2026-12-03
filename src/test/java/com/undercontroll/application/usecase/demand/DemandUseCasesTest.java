@@ -1,24 +1,24 @@
 package com.undercontroll.application.usecase.demand;
 
-import com.undercontroll.domain.exception.InvalidDemandException;
-import com.undercontroll.domain.exception.OrderNotFoundException;
-import com.undercontroll.domain.repository.ComponentPartRepository;
-import com.undercontroll.domain.repository.DemandRepository;
+import com.undercontroll.application.dto.demand.CreateDemandCommand;
+import com.undercontroll.application.dto.demand.DemandOutput;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
-import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.exception.InvalidDemandException;
+import com.undercontroll.domain.exception.OrderNotFoundException;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Demand;
 import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.application.port.in.demand.CreateDemandUseCase;
-import com.undercontroll.application.dto.demand.DemandOutput;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.DemandRepository;
+import com.undercontroll.domain.repository.OrderRepository;
+import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import java.util.List;
-import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -52,7 +52,7 @@ class DemandUseCasesTest {
         });
 
         DemandOutput output = new CreateDemandService(demandGateway, componentGateway, orderGateway, metricsGateway)
-                .execute(5, new CreateDemandUseCase.Input(10, 3L));
+                .execute(5, new CreateDemandCommand(10, 3L));
 
         assertEquals(new DemandOutput(25, 10, 5, 3L), output);
         verify(metricsGateway).increment(MetricName.DEMAND_CREATED);
@@ -66,9 +66,9 @@ class DemandUseCasesTest {
         when(componentGateway.findById(11)).thenReturn(Optional.empty());
         when(orderGateway.findById(6)).thenReturn(Optional.empty());
 
-        assertThrows(InvalidDemandException.class, () -> useCase.execute(5, new CreateDemandUseCase.Input(10, 0L)));
-        assertThrows(InvalidDemandException.class, () -> useCase.execute(5, new CreateDemandUseCase.Input(11, 1L)));
-        assertThrows(InvalidDemandException.class, () -> useCase.execute(6, new CreateDemandUseCase.Input(10, 1L)));
+        assertThrows(InvalidDemandException.class, () -> useCase.execute(5, new CreateDemandCommand(10, 0L)));
+        assertThrows(InvalidDemandException.class, () -> useCase.execute(5, new CreateDemandCommand(11, 1L)));
+        assertThrows(InvalidDemandException.class, () -> useCase.execute(6, new CreateDemandCommand(10, 1L)));
     }
 
     @Test

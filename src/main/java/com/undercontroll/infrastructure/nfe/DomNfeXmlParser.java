@@ -1,18 +1,9 @@
 package com.undercontroll.infrastructure.nfe;
 
-import com.undercontroll.domain.exception.InvalidNfeXmlException;
 import com.undercontroll.application.port.out.NfeXmlGateway;
+import com.undercontroll.domain.exception.InvalidNfeXmlException;
+import com.undercontroll.domain.model.stockimport.ExtractedItem;
 import com.undercontroll.domain.model.stockimport.InvoiceExtraction;
-import org.springframework.stereotype.Component;
-import org.w3c.dom.Document;
-import org.w3c.dom.Element;
-import org.w3c.dom.Node;
-import org.w3c.dom.NodeList;
-import org.xml.sax.SAXException;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -22,6 +13,16 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+import javax.xml.XMLConstants;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import org.springframework.stereotype.Component;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+import org.xml.sax.SAXException;
 
 @Component
 public class DomNfeXmlParser implements NfeXmlGateway {
@@ -34,10 +35,10 @@ public class DomNfeXmlParser implements NfeXmlGateway {
                 .orElseThrow(() -> new InvalidNfeXmlException("XML is not an NF-e (infNFe not found)"));
         Element ide = first(infNFe, "ide").orElseThrow(() -> new InvalidNfeXmlException("NF-e has no ide section"));
         Element emit = first(infNFe, "emit").orElse(null);
-        List<InvoiceExtraction.ExtractedItem> items = new ArrayList<>();
+        List<ExtractedItem> items = new ArrayList<>();
         NodeList details = infNFe.getElementsByTagNameNS("*", "det");
         for (int i = 0; i < details.getLength(); i++) {
-            first((Element) details.item(i), "prod").ifPresent(prod -> items.add(new InvoiceExtraction.ExtractedItem(
+            first((Element) details.item(i), "prod").ifPresent(prod -> items.add(new ExtractedItem(
                     text(prod, "cProd"),
                     text(prod, "xProd"),
                     decimal(prod, "qCom"),

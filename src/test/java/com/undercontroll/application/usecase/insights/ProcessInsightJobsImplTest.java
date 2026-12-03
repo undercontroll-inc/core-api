@@ -1,17 +1,18 @@
 package com.undercontroll.application.usecase.insights;
 
-import com.undercontroll.domain.model.insight.InsightJobStatus;
+import com.undercontroll.application.dto.insights.RunInsightJobOutcome;
+import com.undercontroll.application.port.in.insights.RunInsightJobUseCase;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.model.insight.InsightJobSettings;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.domain.model.insight.NewInsightJob;
-import com.undercontroll.application.port.in.insights.RunInsightJobUseCase;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -36,7 +37,7 @@ class ProcessInsightJobsImplTest {
     void processesDueJobs() {
         jobs.enqueue(new NewInsightJob(10L, "2026-08", "7", "a", "gemini", "m"), NOW);
         jobs.enqueue(new NewInsightJob(10L, "2026-08", "7", "b", "gemini", "m"), NOW.plusSeconds(60));
-        when(run.execute(any(), any())).thenReturn(RunInsightJobUseCase.Outcome.PUBLISHED);
+        when(run.execute(any(), any())).thenReturn(RunInsightJobOutcome.PUBLISHED);
 
         assertEquals(1, useCase.execute());
 

@@ -1,25 +1,31 @@
 package com.undercontroll.infrastructure.ai;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.undercontroll.infrastructure.metrics.AiMetrics;
-import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
-import com.undercontroll.infrastructure.metrics.TestMetrics;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.application.exception.InsightLlmException;
 import com.undercontroll.application.exception.LlmOutputException;
-import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightCandidate;
+import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightDraft;
+import com.undercontroll.domain.model.insight.InsightDraftItem;
 import com.undercontroll.domain.model.insight.InsightDraftRequest;
 import com.undercontroll.domain.model.insight.InsightGenerationInput;
 import com.undercontroll.domain.model.insight.InsightGenerationSettings;
 import com.undercontroll.domain.model.insight.InsightMetric;
 import com.undercontroll.domain.model.insight.InsightType;
 import com.undercontroll.domain.model.insight.LlmFailure;
+import com.undercontroll.domain.model.insight.LlmFailureKind;
 import com.undercontroll.domain.model.insight.MetricUnit;
 import com.undercontroll.domain.model.insight.RepairRelation;
 import com.undercontroll.domain.model.market.MatchCoverage;
+import com.undercontroll.infrastructure.metrics.AiMetrics;
+import com.undercontroll.infrastructure.metrics.TestMetrics;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.client.ChatClient;
@@ -35,10 +41,6 @@ import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.client.HttpClientErrorException;
-import java.time.Duration;
-import java.util.List;
-import java.util.Map;
-import java.util.function.Consumer;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -111,7 +113,7 @@ class SpringAiInsightsLlmAdapterTest {
 
         InsightDraft draft = adapter(geminiDefaults).draft(InsightDraftRequest.first(INPUT, CONTRACT));
 
-        assertEquals(List.of(new InsightDraft.Item("ALERTA_PRECO:MLB-MICROWAVES", "t", "a")), draft.insights());
+        assertEquals(List.of(new InsightDraftItem("ALERTA_PRECO:MLB-MICROWAVES", "t", "a")), draft.insights());
         assertEquals(1, registry.find(AiMetrics.CALL).tags("feature", "insights", "outcome", "success", "finish_reason", "stop")
                 .timer().count());
     }
@@ -123,15 +125,15 @@ class SpringAiInsightsLlmAdapterTest {
         InsightDraftRequest request = InsightDraftRequest.first(INPUT, CONTRACT);
 
         stubResponse("{\"insights\":[", "MAX_TOKENS");
-        assertEquals(LlmFailure.Kind.INVALID_OUTPUT, assertThrows(InsightLlmException.class,
+        assertEquals(LlmFailureKind.INVALID_OUTPUT, assertThrows(InsightLlmException.class,
                 () -> adapter.draft(request)).failure().kind());
         stubResponse(" ", "STOP");
         InsightLlmException empty = assertThrows(InsightLlmException.class, () -> adapter.draft(request));
-        assertEquals(LlmFailure.Kind.INVALID_OUTPUT, empty.failure().kind());
+        assertEquals(LlmFailureKind.INVALID_OUTPUT, empty.failure().kind());
         assertTrue(empty.getCause() instanceof LlmOutputException);
         stubResponse("not json", "STOP");
         InsightLlmException malformed = assertThrows(InsightLlmException.class, () -> adapter.draft(request));
-        assertEquals(LlmFailure.Kind.INVALID_OUTPUT, malformed.failure().kind());
+        assertEquals(LlmFailureKind.INVALID_OUTPUT, malformed.failure().kind());
         assertTrue(malformed.getCause() instanceof JsonProcessingException);
         assertEquals(1, registry.find(AiMetrics.CALL).tags("outcome", "invalid_output", "finish_reason", "max_tokens")
                 .timer().count());
@@ -149,7 +151,7 @@ class SpringAiInsightsLlmAdapterTest {
         InsightLlmException error = assertThrows(InsightLlmException.class,
                 () -> adapter(geminiDefaults).draft(InsightDraftRequest.first(INPUT, CONTRACT)));
 
-        assertEquals(new LlmFailure(LlmFailure.Kind.RATE_LIMITED, 429, Duration.ofSeconds(12)), error.failure());
+        assertEquals(new LlmFailure(LlmFailureKind.RATE_LIMITED, 429, Duration.ofSeconds(12)), error.failure());
         assertEquals(1, registry.find(AiMetrics.CALL).tag("outcome", "rate_limited").timer().count());
     }
 
@@ -170,7 +172,7 @@ class SpringAiInsightsLlmAdapterTest {
     @DisplayName("a repair call sends the previous draft and every validation error")
     void repairParams() {
         SpringAiInsightsLlmAdapter adapter = adapter(geminiDefaults);
-        InsightDraft previous = new InsightDraft(List.of(new InsightDraft.Item(CANDIDATE.id(), "caiu 6%", "a")));
+        InsightDraft previous = new InsightDraft(List.of(new InsightDraftItem(CANDIDATE.id(), "caiu 6%", "a")));
 
         Map<String, Object> first = adapter.params(InsightDraftRequest.first(INPUT, CONTRACT));
         Map<String, Object> repair = adapter.params(InsightDraftRequest.repair(INPUT, CONTRACT, previous,

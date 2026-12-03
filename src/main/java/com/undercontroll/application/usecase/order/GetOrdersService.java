@@ -1,9 +1,10 @@
 package com.undercontroll.application.usecase.order;
 
-import com.undercontroll.domain.exception.UnauthorizedOrderOperationException;
+import com.undercontroll.application.dto.order.GetOrdersResult;
+import com.undercontroll.application.port.in.order.GetOrdersUseCase;
 import com.undercontroll.application.port.out.CurrentUserAdminPort;
 import com.undercontroll.application.port.out.CurrentUserIdPort;
-import com.undercontroll.application.port.in.order.GetOrdersUseCase;
+import com.undercontroll.domain.exception.UnauthorizedOrderOperationException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +17,7 @@ public class GetOrdersService implements GetOrdersUseCase {
     private final CurrentUserIdPort currentUserIdPort;
 
     @Override
-    public Output execute(Integer userId, Integer page, Integer size) {
+    public GetOrdersResult execute(Integer userId, Integer page, Integer size) {
         boolean administrator = currentUserAdminPort.isAdministrator();
         if (!administrator) {
             requireOwnOrders(userId);

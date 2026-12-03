@@ -1,6 +1,6 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.doc.ApiResponseDocumentation.ErrorResponse;
+import com.undercontroll.application.controller.doc.DocumentedErrorResponse;
 import com.undercontroll.application.dto.order.PublicOrderDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -21,7 +21,7 @@ public interface PublicOrderApi {
     @ApiResponse(responseCode = "200", description = "Order",
             content = @Content(schema = @Schema(implementation = PublicOrderDto.class)))
     @ApiResponse(responseCode = "404", description = "Unknown or expired link (code TRACKING_NOT_FOUND)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @GetMapping("/{token}")
     ResponseEntity<PublicOrderDto> get(@PathVariable String token);
 }

@@ -1,6 +1,9 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.doc.ApiResponseDocumentation.*;
+import com.undercontroll.application.controller.doc.DeleteApiResponses;
+import com.undercontroll.application.controller.doc.GetApiResponses;
+import com.undercontroll.application.controller.doc.PatchApiResponses;
+import com.undercontroll.application.controller.doc.PostApiResponses;
 import com.undercontroll.application.dto.orderitem.CreateOrderItemRequest;
 import com.undercontroll.application.dto.orderitem.OrderItemDto;
 import com.undercontroll.application.dto.orderitem.UpdateOrderItemRequest;
@@ -8,10 +11,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @Tag(name = "Order Items", description = "APIs for managing appliances (order items) belonging to a repair order")
 @SecurityRequirement(name = "Bearer Authentication")

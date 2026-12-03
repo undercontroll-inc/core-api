@@ -1,32 +1,34 @@
 package com.undercontroll.application.usecase.order;
 
-import com.undercontroll.application.port.in.order.CreateOrderUseCase;
+import com.undercontroll.application.dto.demand.CreateDemandCommand;
+import com.undercontroll.application.dto.order.CreateOrderCommand;
 import com.undercontroll.application.dto.order.OrderOutput;
 import com.undercontroll.application.dto.order.OrderPartInput;
 import com.undercontroll.application.port.in.demand.CreateDemandUseCase;
-import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.domain.model.ShopProfile;
-import com.undercontroll.domain.model.order.OrderItem;
-import com.undercontroll.domain.model.ComponentPart;
-import com.undercontroll.domain.model.User;
-import com.undercontroll.domain.model.order.OrderStatus;
-import com.undercontroll.domain.repository.OrderRepository;
-import com.undercontroll.domain.repository.UserRepository;
-import com.undercontroll.application.port.out.StockManagementGateway;
+import com.undercontroll.application.port.in.order.CreateOrderUseCase;
 import com.undercontroll.application.port.out.CurrentUserAdminPort;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import com.undercontroll.application.port.out.StockManagementGateway;
+import com.undercontroll.domain.model.ComponentPart;
+import com.undercontroll.domain.model.ShopProfile;
+import com.undercontroll.domain.model.User;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderItem;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.repository.UserRepository;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
 @Service
@@ -45,7 +47,7 @@ public class CreateOrderService implements CreateOrderUseCase {
     @Override
     @Transactional(rollbackFor = Exception.class)
     @CacheEvict(value = {"orders", "ordersByUser", "order", "orderParts", "dashboardMetrics"}, allEntries = true)
-    public OrderOutput execute(Input request) {
+    public OrderOutput execute(CreateOrderCommand request) {
         long startTime = System.currentTimeMillis();
         log.info("Creating new order for user {}", request.userId());
 
@@ -109,7 +111,7 @@ public class CreateOrderService implements CreateOrderUseCase {
         for (OrderPartInput part : request.parts()) {
             ComponentPart component = validatedComponents.get(part.componentId());
 
-            createDemandPort.execute(savedOrder.getId(), new CreateDemandUseCase.Input(
+            createDemandPort.execute(savedOrder.getId(), new CreateDemandCommand(
                     component.getId(),
                     Long.valueOf(part.quantity())
             ));

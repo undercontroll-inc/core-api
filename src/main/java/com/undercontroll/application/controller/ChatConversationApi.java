@@ -1,6 +1,6 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.doc.ApiResponseDocumentation.ErrorResponse;
+import com.undercontroll.application.controller.doc.DocumentedErrorResponse;
 import com.undercontroll.application.dto.chat.ConversationMessagesDto;
 import com.undercontroll.application.dto.chat.ConversationPageDto;
 import com.undercontroll.application.dto.chat.ConversationSummaryDto;
@@ -32,11 +32,11 @@ public interface ChatConversationApi {
     @ApiResponse(responseCode = "200", description = "Page of conversations",
             content = @Content(schema = @Schema(implementation = ConversationPageDto.class)))
     @ApiResponse(responseCode = "400", description = "Invalid cursor or limit (code VALIDATION_ERROR)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @ApiResponse(responseCode = "401", description = "Missing or invalid token",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @ApiResponse(responseCode = "403", description = "Only ADMINISTRATOR",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @GetMapping
     ResponseEntity<ConversationPageDto> list(
             @Parameter(description = "nextCursor from the previous page") @RequestParam(required = false) String cursor,
@@ -47,7 +47,7 @@ public interface ChatConversationApi {
     @ApiResponse(responseCode = "200", description = "Conversation",
             content = @Content(schema = @Schema(implementation = ConversationSummaryDto.class)))
     @ApiResponse(responseCode = "404", description = "Not found or deleted (code CONVERSATION_NOT_FOUND)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @GetMapping("/{conversationId}")
     ResponseEntity<ConversationSummaryDto> get(@PathVariable String conversationId);
 
@@ -60,9 +60,9 @@ public interface ChatConversationApi {
             content = @Content(schema = @Schema(implementation = ConversationMessagesDto.class)))
     @ApiResponse(responseCode = "304", description = "Not modified since the given ETag")
     @ApiResponse(responseCode = "400", description = "Invalid cursor or limit (code VALIDATION_ERROR)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @ApiResponse(responseCode = "404", description = "Not found or deleted (code CONVERSATION_NOT_FOUND)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @GetMapping("/{conversationId}/messages")
     ResponseEntity<ConversationMessagesDto> messages(
             @PathVariable String conversationId,
@@ -75,9 +75,9 @@ public interface ChatConversationApi {
     @ApiResponse(responseCode = "200", description = "Renamed",
             content = @Content(schema = @Schema(implementation = ConversationSummaryDto.class)))
     @ApiResponse(responseCode = "400", description = "Blank title or over 120 characters (code VALIDATION_ERROR)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @ApiResponse(responseCode = "404", description = "Not found or deleted (code CONVERSATION_NOT_FOUND)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @PatchMapping(value = "/{conversationId}", consumes = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<ConversationSummaryDto> rename(
             @PathVariable String conversationId,

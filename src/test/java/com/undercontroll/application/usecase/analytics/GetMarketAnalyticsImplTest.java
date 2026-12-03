@@ -1,17 +1,17 @@
 package com.undercontroll.application.usecase.analytics;
 
-import com.undercontroll.domain.repository.MarketViewRepository;
+import com.undercontroll.application.dto.analytics.GetMarketAnalyticsResult;
 import com.undercontroll.domain.model.market.MarketBrandSummary;
 import com.undercontroll.domain.model.market.MarketCategorySummary;
-import com.undercontroll.application.port.in.analytics.GetMarketAnalyticsUseCase;
+import com.undercontroll.domain.repository.MarketViewRepository;
+import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import java.util.List;
-import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -31,7 +31,7 @@ class GetMarketAnalyticsImplTest {
     void emptyWhenNoBucket() {
         when(marketViewGateway.findCurrentBucketKey()).thenReturn(Optional.empty());
 
-        GetMarketAnalyticsUseCase.Output response = getMarketAnalytics.execute();
+        GetMarketAnalyticsResult response = getMarketAnalytics.execute();
 
         assertNull(response.bucketKey());
         assertEquals(0L, response.totalProducts());
@@ -54,7 +54,7 @@ class GetMarketAnalyticsImplTest {
                         77.1, 90.0, 599.0, 500.0, 700.0, 10.0, 11.1, 5.0, 2L, 0L, 4L)
         ));
 
-        GetMarketAnalyticsUseCase.Output response = getMarketAnalytics.execute();
+        GetMarketAnalyticsResult response = getMarketAnalytics.execute();
 
         assertEquals("2026-08", response.bucketKey());
         assertEquals(20L, response.totalProducts());

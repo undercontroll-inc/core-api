@@ -1,18 +1,10 @@
 package com.undercontroll.application.port.in.chat;
 
-import com.undercontroll.domain.model.chat.AnaReply;
+import com.undercontroll.application.dto.chat.SendChatMessageCommand;
+import com.undercontroll.application.dto.chat.SendChatMessageResult;
 
 public interface SendChatMessageUseCase {
 
-    Output execute(Input input);
+    SendChatMessageResult execute(SendChatMessageCommand input);
 
-    record Input(String message, String conversationId) {
-    }
-
-    record Output(String conversationId, AnaReply reply, Long userMessageId, Long assistantMessageId) {
-
-        public Output(String conversationId, AnaReply reply) {
-            this(conversationId, reply, null, null);
-        }
-    }
 }

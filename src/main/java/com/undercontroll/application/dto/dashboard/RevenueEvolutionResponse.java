@@ -1,16 +1,9 @@
 package com.undercontroll.application.dto.dashboard;
 
-import java.time.LocalDate;
 import java.util.List;
 
 public record RevenueEvolutionResponse(
-        List<DataPoint> dataPoints
+        List<RevenueEvolutionResponseDataPoint> dataPoints
 ) {
-    public record DataPoint(
-            LocalDate date,
-            Double revenue,
-            Double profit,
-            Long orderCount
-    ) {
-    }
+    
 }

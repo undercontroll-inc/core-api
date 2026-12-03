@@ -1,12 +1,12 @@
 package com.undercontroll.infrastructure.pdf;
 
 import com.undercontroll.domain.model.ServiceOrderDocument;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
+import com.undercontroll.domain.model.ServiceOrderPartInfo;
+import com.undercontroll.domain.model.ServiceOrderProductInfo;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
-
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class ITextPdfExportAdapterTest {
@@ -18,9 +18,9 @@ class ITextPdfExportAdapterTest {
     void rendersPdf() {
         byte[] pdf = adapter.exportOS(new ServiceOrderDocument(
                 "12", "12", "NF-1", "10/01/2026", "Loja",
-                List.of(new ServiceOrderDocument.ProductInfo("TV LG X1", "220V", "SN1")),
+                List.of(new ServiceOrderProductInfo("TV LG X1", "220V", "SN1")),
                 "ana@x.com", "Rua 1", "1199", "10/01/2026",
-                List.of(new ServiceOrderDocument.PartInfo(2L, "Capacitor", "R$ 5,00"), new ServiceOrderDocument.PartInfo(null, null, null)),
+                List.of(new ServiceOrderPartInfo(2L, "Capacitor", "R$ 5,00"), new ServiceOrderPartInfo(null, null, null)),
                 "R$ 55,00", null, "Técnico", true, null, false
         ));
 

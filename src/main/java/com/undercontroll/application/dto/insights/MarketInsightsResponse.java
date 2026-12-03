@@ -1,9 +1,7 @@
 package com.undercontroll.application.dto.insights;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-
 import java.util.List;
-import java.util.Map;
 
 @Schema(description = "Insights of the published market snapshot with an explicit state. "
         + "Payload fields belong to availableBucketKey, which differs from requestedBucketKey when the content is stale.")
@@ -36,52 +34,4 @@ public record MarketInsightsResponse(
         List<String> limitations
 ) {
 
-    public record MatchCoverageResponse(
-            int exact,
-            int brandCategory,
-            int category,
-            int none
-    ) {
-        public static MatchCoverageResponse empty() {
-            return new MatchCoverageResponse(0, 0, 0, 0);
-        }
-    }
-
-    public record InsightItemResponse(
-            @Schema(description = "Stable id of the server-computed candidate behind this insight")
-            String id,
-            String type,
-            String text,
-            String category,
-            String categoryName,
-            EvidenceResponse evidence,
-            String confidence,
-            String repairRelation,
-            String suggestedAction
-    ) {
-    }
-
-    public record EvidenceResponse(
-            String view,
-            @Schema(description = "Metrics of the candidate, by name, exactly as the server computed them")
-            Map<String, Object> fields
-    ) {
-    }
-
-    public record RisingProductResponse(
-            String name,
-            String brand,
-            String model,
-            String category,
-            Integer rank,
-            Integer positionDelta,
-            Double score,
-            @Schema(description = "Median listed price; null when fewer than three valid prices were observed")
-            Double medianPrice,
-            @Schema(description = "Number of observed offers with a valid price behind the median")
-            Integer validPriceCount,
-            String confidence,
-            Boolean servedByClient
-    ) {
-    }
 }

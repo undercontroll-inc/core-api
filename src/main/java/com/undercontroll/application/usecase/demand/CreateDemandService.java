@@ -1,15 +1,16 @@
 package com.undercontroll.application.usecase.demand;
 
-import com.undercontroll.application.port.in.demand.CreateDemandUseCase;
+import com.undercontroll.application.dto.demand.CreateDemandCommand;
 import com.undercontroll.application.dto.demand.DemandOutput;
+import com.undercontroll.application.port.in.demand.CreateDemandUseCase;
+import com.undercontroll.application.port.out.MetricName;
+import com.undercontroll.application.port.out.MetricsGateway;
+import com.undercontroll.domain.exception.InvalidDemandException;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Demand;
 import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.domain.exception.InvalidDemandException;
 import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.domain.repository.DemandRepository;
-import com.undercontroll.application.port.out.MetricName;
-import com.undercontroll.application.port.out.MetricsGateway;
 import com.undercontroll.domain.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,7 +27,7 @@ public class CreateDemandService implements CreateDemandUseCase {
     private final MetricsGateway metricsGateway;
 
     @Override
-    public DemandOutput execute(Integer orderId, Input request) {
+    public DemandOutput execute(Integer orderId, CreateDemandCommand request) {
         if (request.quantity() == null || request.quantity() <= 0) {
             throw new InvalidDemandException("Quantity should be greater than 0 and not null");
         }

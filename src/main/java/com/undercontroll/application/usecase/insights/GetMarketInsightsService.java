@@ -1,19 +1,20 @@
 package com.undercontroll.application.usecase.insights;
 
-import com.undercontroll.domain.repository.InsightJobRepository;
-import com.undercontroll.domain.repository.InsightPublicationRepository;
+import com.undercontroll.application.dto.insights.GetMarketInsightsResult;
+import com.undercontroll.application.port.in.insights.GetMarketInsightsUseCase;
 import com.undercontroll.application.port.out.InsightsLlmGateway;
-import com.undercontroll.domain.repository.MarketSnapshotRepository;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.model.insight.InsightReadState;
 import com.undercontroll.domain.model.insight.MarketInsightPublication;
 import com.undercontroll.domain.model.market.PublishedMarketSnapshot;
-import com.undercontroll.application.port.in.insights.GetMarketInsightsUseCase;
+import com.undercontroll.domain.repository.InsightJobRepository;
+import com.undercontroll.domain.repository.InsightPublicationRepository;
+import com.undercontroll.domain.repository.MarketSnapshotRepository;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -32,10 +33,10 @@ public class GetMarketInsightsService implements GetMarketInsightsUseCase {
             key = "'current'",
             unless = "#result.state() != T(com.undercontroll.domain.model.insight.InsightReadState).READY"
     )
-    public Output execute() {
+    public GetMarketInsightsResult execute() {
         Optional<PublishedMarketSnapshot> published = marketSnapshotGateway.findPublished();
         if (published.isEmpty()) {
-            return Output.awaitingData();
+            return GetMarketInsightsResult.awaitingData();
         }
         PublishedMarketSnapshot snapshot = published.get();
         Optional<MarketInsightPublication> latest = insightPublicationGateway.findLatest();
@@ -57,13 +58,13 @@ public class GetMarketInsightsService implements GetMarketInsightsUseCase {
                 : output(InsightReadState.FAILED, snapshot, latest, INSIGHTS_DISABLED);
     }
 
-    private static Output output(
+    private static GetMarketInsightsResult output(
             InsightReadState state,
             PublishedMarketSnapshot snapshot,
             Optional<MarketInsightPublication> publication,
             String failureReason
     ) {
-        return new Output(
+        return new GetMarketInsightsResult(
                 state,
                 snapshot.bucketKey(),
                 snapshot.publishedAt(),

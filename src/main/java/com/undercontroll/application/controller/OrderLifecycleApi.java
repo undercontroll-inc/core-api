@@ -1,24 +1,26 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.doc.ApiResponseDocumentation.ErrorResponse;
+import com.undercontroll.application.controller.doc.DocumentedErrorResponse;
 import com.undercontroll.application.dto.order.BudgetDecisionRequest;
 import com.undercontroll.application.dto.order.LabelReadingResponse;
 import com.undercontroll.application.dto.order.OrderEnrichedDto;
 import com.undercontroll.application.dto.order.OrderLookupResponse;
 import com.undercontroll.application.dto.order.OrderPhotoDto;
 import com.undercontroll.application.dto.order.PhotoUploadRequest;
-import com.undercontroll.application.dto.storage.UploadReference;
-import com.undercontroll.application.dto.storage.UploadRequest;
-import com.undercontroll.application.dto.storage.UploadTicketDto;
 import com.undercontroll.application.dto.order.SendBudgetResponse;
 import com.undercontroll.application.dto.order.TrackingLinkResponse;
 import com.undercontroll.application.dto.order.TransitionOrderRequest;
+import com.undercontroll.application.dto.storage.UploadReference;
+import com.undercontroll.application.dto.storage.UploadRequest;
+import com.undercontroll.application.dto.storage.UploadTicketDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
+import java.util.UUID;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -28,9 +30,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
-import java.util.List;
-import java.util.UUID;
 
 @Tag(name = "Order lifecycle", description = "Status transitions, budget approval, tracking link, photos and label reading")
 @SecurityRequirement(name = "Bearer Authentication")
@@ -42,25 +41,25 @@ public interface OrderLifecycleApi {
                     + "IN_REPAIR→READY_FOR_PICKUP; READY_FOR_PICKUP→DELIVERED.")
     @ApiResponse(responseCode = "200", description = "Order after the transition")
     @ApiResponse(responseCode = "400", description = "Empty budget (code ORDER_BUDGET_EMPTY)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @ApiResponse(responseCode = "409", description = "Invalid transition (ORDER_INVALID_TRANSITION) or concurrent change (ORDER_CONCURRENT_UPDATE)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @PostMapping(value = "/{orderId}/transitions", consumes = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<OrderEnrichedDto> transition(@PathVariable Integer orderId, @RequestBody TransitionOrderRequest request);
 
     @Operation(summary = "Send the budget: snapshot the values, move to AWAITING_APPROVAL and get the WhatsApp text")
     @ApiResponse(responseCode = "200", description = "Tracking link, text and order")
     @ApiResponse(responseCode = "400", description = "Budget total is zero (code ORDER_BUDGET_EMPTY)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @ApiResponse(responseCode = "409", description = "Order is not RECEIVED (code ORDER_INVALID_TRANSITION)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @PostMapping("/{orderId}/budget/send")
     ResponseEntity<SendBudgetResponse> sendBudget(@PathVariable Integer orderId);
 
     @Operation(summary = "Register the customer's answer received by phone or WhatsApp (idempotent)")
     @ApiResponse(responseCode = "200", description = "Order after the decision")
     @ApiResponse(responseCode = "409", description = "Not awaiting approval or already decided differently (code ORDER_INVALID_TRANSITION)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @PostMapping(value = "/{orderId}/budget/decision", consumes = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<OrderEnrichedDto> decideBudget(@PathVariable Integer orderId, @RequestBody BudgetDecisionRequest request);
 
@@ -70,7 +69,7 @@ public interface OrderLifecycleApi {
 
     @Operation(summary = "Find the order of a scanned tracking QR code")
     @ApiResponse(responseCode = "404", description = "No order for this token (code ORDER_NOT_FOUND)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @GetMapping("/lookup")
     ResponseEntity<OrderLookupResponse> lookup(@RequestParam String token);
 
@@ -78,17 +77,17 @@ public interface OrderLifecycleApi {
     @ApiResponse(responseCode = "201", description = "Upload ticket",
             content = @Content(schema = @Schema(implementation = UploadTicketDto.class)))
     @ApiResponse(responseCode = "400", description = "Type not JPEG/PNG/WEBP or over 10MB (code LABEL_READING_INVALID)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @ApiResponse(responseCode = "503", description = "Label reading disabled (code LABEL_READING_UNAVAILABLE)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @PostMapping(value = "/label-reading/uploads", consumes = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<UploadTicketDto> requestLabelUpload(@RequestBody UploadRequest request);
 
     @Operation(summary = "Read the uploaded label with AI (step 2: after the PUT)")
     @ApiResponse(responseCode = "400", description = "Upload missing, expired or content does not match (code LABEL_READING_INVALID)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @ApiResponse(responseCode = "503", description = "Label reading disabled or failed (code LABEL_READING_UNAVAILABLE)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @PostMapping(value = "/label-reading", consumes = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<LabelReadingResponse> readLabel(@RequestBody UploadReference request);
 
@@ -96,16 +95,16 @@ public interface OrderLifecycleApi {
     @ApiResponse(responseCode = "201", description = "Upload ticket",
             content = @Content(schema = @Schema(implementation = UploadTicketDto.class)))
     @ApiResponse(responseCode = "400", description = "Invalid kind, type or size (code ORDER_PHOTO_INVALID / UPLOAD_INVALID)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @ApiResponse(responseCode = "409", description = "Order already has 6 photos, counting pending uploads (code ORDER_PHOTO_LIMIT)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @PostMapping(value = "/{orderId}/photos/uploads", consumes = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<UploadTicketDto> requestPhotoUpload(@PathVariable Integer orderId, @RequestBody PhotoUploadRequest request);
 
     @Operation(summary = "Confirm an order photo after the PUT (idempotent)")
     @ApiResponse(responseCode = "201", description = "Photo stored")
     @ApiResponse(responseCode = "400", description = "Not uploaded yet, expired, size or content mismatch (code UPLOAD_INVALID)",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @PostMapping("/{orderId}/photos/uploads/{uploadId}/complete")
     ResponseEntity<OrderPhotoDto> completePhotoUpload(@PathVariable Integer orderId, @PathVariable UUID uploadId);
 

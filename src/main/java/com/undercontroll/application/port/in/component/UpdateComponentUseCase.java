@@ -1,18 +1,10 @@
 package com.undercontroll.application.port.in.component;
 
 import com.undercontroll.application.dto.component.ComponentOutput;
+import com.undercontroll.application.dto.component.UpdateComponentCommand;
 
 public interface UpdateComponentUseCase {
 
-    ComponentOutput execute(Integer componentId, Input input);
+    ComponentOutput execute(Integer componentId, UpdateComponentCommand input);
 
-    record Input(
-            String item,
-            String description,
-            String brand,
-            Double price,
-            String supplier,
-            String category
-    ) {
-    }
 }

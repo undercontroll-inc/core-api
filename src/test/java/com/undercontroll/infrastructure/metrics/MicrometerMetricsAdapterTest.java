@@ -3,9 +3,9 @@ package com.undercontroll.infrastructure.metrics;
 import com.undercontroll.application.port.out.MetricName;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+import java.util.Arrays;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import java.util.Arrays;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class MicrometerMetricsAdapterTest {
@@ -23,7 +23,7 @@ class MicrometerMetricsAdapterTest {
         assertThat(registry.find("inventory.insufficient.stock").counter()).isNotNull();
         assertThat(registry.find("order.processing.time").timer()).isNotNull();
         assertThat(registry.getMeters()).hasSize(MetricName.values().length + 1);
-        assertThat(Arrays.stream(MetricName.values()).map(MicrometerMetricsAdapter.MeterSpec::of).distinct())
+        assertThat(Arrays.stream(MetricName.values()).map(MeterSpec::of).distinct())
                 .hasSize(MetricName.values().length);
     }
 

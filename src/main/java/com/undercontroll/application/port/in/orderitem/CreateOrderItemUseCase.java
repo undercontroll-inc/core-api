@@ -1,19 +1,10 @@
 package com.undercontroll.application.port.in.orderitem;
 
+import com.undercontroll.application.dto.orderitem.CreateOrderItemCommand;
 import com.undercontroll.application.dto.orderitem.OrderItemOutput;
 
 public interface CreateOrderItemUseCase {
 
-    OrderItemOutput execute(Integer orderId, Input input);
+    OrderItemOutput execute(Integer orderId, CreateOrderItemCommand input);
 
-    record Input(
-            String brand,
-            String model,
-            String type,
-            String imageUrl,
-            String volt,
-            String series,
-            Double laborValue
-    ) {
-    }
 }

@@ -1,10 +1,11 @@
 package com.undercontroll.application.usecase.chat;
 
+import com.undercontroll.application.dto.chat.ListConversationsCommand;
+import com.undercontroll.application.port.in.chat.ListConversationsUseCase;
 import com.undercontroll.application.port.out.ConversationListVersion;
 import com.undercontroll.application.port.out.CurrentUserIdPort;
 import com.undercontroll.domain.model.chat.ChatCursor;
 import com.undercontroll.domain.model.chat.ConversationPage;
-import com.undercontroll.application.port.in.chat.ListConversationsUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -19,7 +20,7 @@ public class ListConversationsService implements ListConversationsUseCase {
     private final ConversationReadQuery readQuery;
 
     @Override
-    public ConversationPage execute(Input input) {
+    public ConversationPage execute(ListConversationsCommand input) {
         int limit = ConversationRequests.limit(input.limit(), DEFAULT_LIMIT);
         ChatCursor.parseConversations(input.cursor());
         Integer userId = currentUserIdPort.require();

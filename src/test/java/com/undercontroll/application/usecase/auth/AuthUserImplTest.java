@@ -1,24 +1,25 @@
 package com.undercontroll.application.usecase.auth;
 
-import com.undercontroll.domain.model.auth.AuthProvider;
-import com.undercontroll.domain.model.auth.UserType;
-import com.undercontroll.domain.exception.InvalidAuthException;
+import com.undercontroll.application.dto.auth.AuthUserCommand;
+import com.undercontroll.application.dto.auth.AuthUserResult;
 import com.undercontroll.application.port.out.GoogleAuthGateway;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
+import com.undercontroll.application.port.out.PasswordHashGateway;
 import com.undercontroll.application.port.out.RefreshTokenGateway;
 import com.undercontroll.application.port.out.TokenGateway;
-import com.undercontroll.domain.repository.UserRepository;
+import com.undercontroll.domain.exception.InvalidAuthException;
 import com.undercontroll.domain.model.User;
-import com.undercontroll.application.port.in.auth.AuthUserUseCase;
+import com.undercontroll.domain.model.auth.AuthProvider;
+import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.domain.repository.UserRepository;
+import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import com.undercontroll.application.port.out.PasswordHashGateway;
-import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.never;
@@ -60,7 +61,7 @@ class AuthUserImplTest {
         when(tokenGateway.generateToken("42", UserType.ADMINISTRATOR)).thenReturn("access");
         when(refreshTokenGateway.createRefreshToken(42, "ana@x.com", UserType.ADMINISTRATOR)).thenReturn("refresh");
 
-        AuthUserUseCase.Output output = useCase.execute(new AuthUserUseCase.Input(AuthProvider.PASSWORD, "ana@x.com", "secret", null));
+        AuthUserResult output = useCase.execute(new AuthUserCommand(AuthProvider.PASSWORD, "ana@x.com", "secret", null));
 
         assertEquals("access", output.accessToken());
         assertEquals("refresh", output.refreshToken());
@@ -75,7 +76,7 @@ class AuthUserImplTest {
         when(googleAuthGateway.verify("id-token", "ana@x.com")).thenReturn(true);
         when(tokenGateway.generateToken("42", UserType.ADMINISTRATOR)).thenReturn("access");
 
-        AuthUserUseCase.Output output = useCase.execute(new AuthUserUseCase.Input(AuthProvider.GOOGLE, "ana@x.com", null, "id-token"));
+        AuthUserResult output = useCase.execute(new AuthUserCommand(AuthProvider.GOOGLE, "ana@x.com", null, "id-token"));
 
         assertEquals("access", output.accessToken());
     }
@@ -87,11 +88,11 @@ class AuthUserImplTest {
         when(userGateway.findByEmail("ana@x.com")).thenReturn(Optional.of(user));
         when(passwordEncoder.matches("wrong", "hash")).thenReturn(false);
 
-        assertThrows(InvalidAuthException.class, () -> useCase.execute(new AuthUserUseCase.Input(AuthProvider.PASSWORD, "nobody@x.com", "x", null)));
-        assertThrows(InvalidAuthException.class, () -> useCase.execute(new AuthUserUseCase.Input(null, "ana@x.com", "x", null)));
-        assertThrows(InvalidAuthException.class, () -> useCase.execute(new AuthUserUseCase.Input(AuthProvider.PASSWORD, "ana@x.com", "wrong", null)));
-        assertThrows(InvalidAuthException.class, () -> useCase.execute(new AuthUserUseCase.Input(AuthProvider.PASSWORD, "ana@x.com", " ", null)));
-        assertThrows(InvalidAuthException.class, () -> useCase.execute(new AuthUserUseCase.Input(AuthProvider.GOOGLE, "ana@x.com", null, " ")));
+        assertThrows(InvalidAuthException.class, () -> useCase.execute(new AuthUserCommand(AuthProvider.PASSWORD, "nobody@x.com", "x", null)));
+        assertThrows(InvalidAuthException.class, () -> useCase.execute(new AuthUserCommand(null, "ana@x.com", "x", null)));
+        assertThrows(InvalidAuthException.class, () -> useCase.execute(new AuthUserCommand(AuthProvider.PASSWORD, "ana@x.com", "wrong", null)));
+        assertThrows(InvalidAuthException.class, () -> useCase.execute(new AuthUserCommand(AuthProvider.PASSWORD, "ana@x.com", " ", null)));
+        assertThrows(InvalidAuthException.class, () -> useCase.execute(new AuthUserCommand(AuthProvider.GOOGLE, "ana@x.com", null, " ")));
 
         verify(metricsGateway, org.mockito.Mockito.times(5)).increment(MetricName.LOGIN_FAILED);
         verify(tokenGateway, never()).generateToken(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());

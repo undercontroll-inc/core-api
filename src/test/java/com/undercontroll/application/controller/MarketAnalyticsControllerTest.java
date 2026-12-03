@@ -1,11 +1,15 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.mapper.MarketAnalyticsDtoMapperImpl;
 import com.undercontroll.application.controller.impl.MarketAnalyticsController;
-import com.undercontroll.application.port.in.analytics.GetMarketAnalyticsUseCase;
-import com.undercontroll.infrastructure.config.SecurityConfig;
-import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.application.dto.analytics.GetMarketAnalyticsBrandHighlight;
+import com.undercontroll.application.dto.analytics.GetMarketAnalyticsCategoryHighlight;
+import com.undercontroll.application.dto.analytics.GetMarketAnalyticsResult;
 import com.undercontroll.application.exception.MarketDataUnavailableException;
+import com.undercontroll.application.mapper.MarketAnalyticsDtoMapperImpl;
+import com.undercontroll.application.port.in.analytics.GetMarketAnalyticsUseCase;
+import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.infrastructure.config.SecurityConfig;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,7 +19,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import java.util.List;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -39,7 +42,7 @@ class MarketAnalyticsControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("GET /v1/api/analytics returns 200 with empty lists when there is no bucket")
     void emptyAnalytics() throws Exception {
-        when(getMarketAnalyticsPort.execute()).thenReturn(GetMarketAnalyticsUseCase.Output.empty());
+        when(getMarketAnalyticsPort.execute()).thenReturn(GetMarketAnalyticsResult.empty());
 
         mockMvc.perform(get("/v1/api/analytics"))
                 .andExpect(status().isOk())
@@ -53,12 +56,12 @@ class MarketAnalyticsControllerTest {
     @DisplayName("GET /v1/api/analytics returns ranking highlights for the current bucket")
     void analyticsOk() throws Exception {
         when(getMarketAnalyticsPort.execute()).thenReturn(
-                new GetMarketAnalyticsUseCase.Output(
+                new GetMarketAnalyticsResult(
                         "2026-08",
                         20L,
                         8L,
-                        List.of(new GetMarketAnalyticsUseCase.BrandHighlight("Mondial", "mondial", 2L, 1, 81.3)),
-                        List.of(new GetMarketAnalyticsUseCase.CategoryHighlight("MLB-MICROWAVES", "Micro-ondas", 5L, 77.1, 2L))
+                        List.of(new GetMarketAnalyticsBrandHighlight("Mondial", "mondial", 2L, 1, 81.3)),
+                        List.of(new GetMarketAnalyticsCategoryHighlight("MLB-MICROWAVES", "Micro-ondas", 5L, 77.1, 2L))
                 )
         );
 

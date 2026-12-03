@@ -1,27 +1,29 @@
 package com.undercontroll.application.usecase;
 
+import com.undercontroll.application.dto.auth.CreatePasswordEventCommand;
+import com.undercontroll.application.dto.user.CreateUserCommand;
+import com.undercontroll.application.dto.user.CreateUserResult;
+import com.undercontroll.application.port.in.auth.CreatePasswordEventUseCase;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
 import com.undercontroll.application.port.out.NotificationGateway;
-import com.undercontroll.domain.exception.InvalidUserException;
-import com.undercontroll.application.port.in.auth.CreatePasswordEventUseCase;
-import com.undercontroll.application.port.in.user.CreateUserUseCase;
+import com.undercontroll.application.port.out.PasswordHashGateway;
 import com.undercontroll.application.usecase.user.CreateUserService;
+import com.undercontroll.domain.exception.InvalidUserException;
+import com.undercontroll.domain.model.PasswordEvent;
+import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.model.auth.PasswordEventType;
 import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.model.event.UserCreatedEvent;
-import com.undercontroll.domain.model.PasswordEvent;
-import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.repository.UserRepository;
+import java.time.LocalDateTime;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import com.undercontroll.application.port.out.PasswordHashGateway;
-import java.time.LocalDateTime;
-import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -50,7 +52,7 @@ class CreateUserImplTest {
 
     @Test
     void execute_shouldPublishUserCreatedEvent_whenUserTypeIsCustomer() {
-        CreateUserUseCase.Input request = new CreateUserUseCase.Input(
+        CreateUserCommand request = new CreateUserCommand(
                 "Maria",
                 "maria@teste.com",
                 "11999999999",
@@ -69,7 +71,7 @@ class CreateUserImplTest {
         when(userGateway.findByEmail(request.email())).thenReturn(Optional.empty());
         when(userGateway.findByPhone(request.phone())).thenReturn(Optional.empty());
         when(userGateway.findByCpf(request.cpf())).thenReturn(Optional.empty());
-        when(createPasswordEventPort.execute(any(CreatePasswordEventUseCase.Input.class)))
+        when(createPasswordEventPort.execute(any(CreatePasswordEventCommand.class)))
                 .thenReturn(PasswordEvent.builder()
                         .type(PasswordEventType.CREATE)
                         .value("generated-pass")
@@ -86,7 +88,7 @@ class CreateUserImplTest {
                 .build();
         when(userGateway.save(any(User.class))).thenReturn(savedUser);
 
-        CreateUserUseCase.Output output = useCase.execute(request);
+        CreateUserResult output = useCase.execute(request);
 
         assertThat(output.name()).isEqualTo("Maria");
         assertThat(output.userType()).isEqualTo(UserType.CUSTOMER);
@@ -102,7 +104,7 @@ class CreateUserImplTest {
 
     @Test
     void execute_shouldNotPublishUserCreatedEvent_whenUserTypeIsAdministrator() {
-        CreateUserUseCase.Input request = new CreateUserUseCase.Input(
+        CreateUserCommand request = new CreateUserCommand(
                 "Admin",
                 "admin@teste.com",
                 "11888888888",
@@ -136,7 +138,7 @@ class CreateUserImplTest {
 
     @Test
     void execute_shouldRejectDuplicatedEmailAndCountFailure() {
-        CreateUserUseCase.Input request = validInput();
+        CreateUserCommand request = validInput();
         when(userGateway.findByEmail(request.email())).thenReturn(Optional.of(new User()));
 
         assertThrows(InvalidUserException.class, () -> useCase.execute(request));
@@ -147,7 +149,7 @@ class CreateUserImplTest {
 
     @Test
     void execute_shouldRejectMissingRequiredFields() {
-        CreateUserUseCase.Input request = new CreateUserUseCase.Input(
+        CreateUserCommand request = new CreateUserCommand(
                 " ", "x@teste.com", "1199", "Silva", "pass", "Rua", "123", null,
                 UserType.CUSTOMER, false, false, false, "03143000"
         );
@@ -157,8 +159,8 @@ class CreateUserImplTest {
         verify(userGateway, never()).findByEmail(any());
     }
 
-    private static CreateUserUseCase.Input validInput() {
-        return new CreateUserUseCase.Input(
+    private static CreateUserCommand validInput() {
+        return new CreateUserCommand(
                 "Maria", "maria@teste.com", "11999999999", "Silva", "any-pass", "Rua A",
                 "12345678901", null, UserType.CUSTOMER, true, false, true, "03143000"
         );

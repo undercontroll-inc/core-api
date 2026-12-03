@@ -1,21 +1,24 @@
 package com.undercontroll.application.usecase.user;
 
-import com.undercontroll.application.port.in.user.CreateUserUseCase;
-import com.undercontroll.domain.model.auth.PasswordEventType;
+import com.undercontroll.application.dto.auth.CreatePasswordEventCommand;
+import com.undercontroll.application.dto.user.CreateUserCommand;
+import com.undercontroll.application.dto.user.CreateUserResult;
 import com.undercontroll.application.port.in.auth.CreatePasswordEventUseCase;
-import com.undercontroll.application.port.out.NotificationGateway;
-import com.undercontroll.domain.model.event.UserCreatedEvent;
-import com.undercontroll.domain.model.User;
-import com.undercontroll.domain.model.auth.UserType;
-import com.undercontroll.domain.exception.InvalidUserException;
-import com.undercontroll.domain.repository.UserRepository;
+import com.undercontroll.application.port.in.user.CreateUserUseCase;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
+import com.undercontroll.application.port.out.NotificationGateway;
+import com.undercontroll.application.port.out.PasswordHashGateway;
+import com.undercontroll.domain.exception.InvalidUserException;
+import com.undercontroll.domain.model.User;
+import com.undercontroll.domain.model.auth.PasswordEventType;
+import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.domain.model.event.UserCreatedEvent;
+import com.undercontroll.domain.repository.UserRepository;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import com.undercontroll.application.port.out.PasswordHashGateway;
 import org.springframework.stereotype.Service;
-import java.util.Optional;
 
 @Slf4j
 @Service
@@ -29,7 +32,7 @@ public class CreateUserService implements CreateUserUseCase {
     private final NotificationGateway notificationGateway;
 
     @Override
-    public Output execute(Input request) {
+    public CreateUserResult execute(CreateUserCommand request) {
         try {
             validateCreateUserRequest(request);
 
@@ -52,7 +55,7 @@ public class CreateUserService implements CreateUserUseCase {
                     request.userType().equals(UserType.ADMINISTRATOR)
                             ? request.password()
                             : createPasswordEventPort.execute(
-                                    new CreatePasswordEventUseCase.Input(
+                                    new CreatePasswordEventCommand(
                                             PasswordEventType.CREATE,
                                             null,
                                             request.phone(),
@@ -89,7 +92,7 @@ public class CreateUserService implements CreateUserUseCase {
 
             metricsGateway.increment(MetricName.ACCOUNT_CREATED);
             log.info("User created userId={} type={}", createdUser.getId(), createdUser.getUserType());
-            return new Output(
+            return new CreateUserResult(
                     createdUser.getName(),
                     createdUser.getEmail(),
                     createdUser.getLastName(),
@@ -106,7 +109,7 @@ public class CreateUserService implements CreateUserUseCase {
         }
     }
 
-    private void validateCreateUserRequest(Input request) {
+    private void validateCreateUserRequest(CreateUserCommand request) {
         if (request.name() == null || request.name().trim().isEmpty()) {
             throw new InvalidUserException("User name cannot be empty");
         }

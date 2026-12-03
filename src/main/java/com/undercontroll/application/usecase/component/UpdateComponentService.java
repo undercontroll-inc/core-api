@@ -1,13 +1,14 @@
 package com.undercontroll.application.usecase.component;
 
-import com.undercontroll.application.port.in.component.UpdateComponentUseCase;
 import com.undercontroll.application.dto.component.ComponentOutput;
-import com.undercontroll.domain.model.ComponentPart;
-import com.undercontroll.domain.exception.ComponentNotFoundException;
-import com.undercontroll.domain.exception.InvalidUpdateComponentException;
-import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.application.dto.component.UpdateComponentCommand;
+import com.undercontroll.application.port.in.component.UpdateComponentUseCase;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
+import com.undercontroll.domain.exception.ComponentNotFoundException;
+import com.undercontroll.domain.exception.InvalidUpdateComponentException;
+import com.undercontroll.domain.model.ComponentPart;
+import com.undercontroll.domain.repository.ComponentPartRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
@@ -23,7 +24,7 @@ public class UpdateComponentService implements UpdateComponentUseCase {
 
     @Override
     @CacheEvict(value = {"components", "componentsByCategory", "componentsByName", "component"}, allEntries = true)
-    public ComponentOutput execute(Integer componentId, Input request) {
+    public ComponentOutput execute(Integer componentId, UpdateComponentCommand request) {
         validateUpdate(componentId);
 
         ComponentPart component = componentGateway.findById(componentId)

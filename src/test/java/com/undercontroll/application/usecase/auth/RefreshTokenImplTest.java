@@ -1,17 +1,17 @@
 package com.undercontroll.application.usecase.auth;
 
-import com.undercontroll.application.port.in.auth.RefreshTokenUseCase;
-import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.application.dto.auth.RefreshTokenResult;
+import com.undercontroll.application.port.out.RefreshTokenData;
 import com.undercontroll.application.port.out.RefreshTokenGateway;
-import com.undercontroll.application.port.out.RefreshTokenGateway.RefreshTokenData;
 import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.domain.model.auth.UserType;
+import java.time.Instant;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import java.time.Instant;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
@@ -45,7 +45,7 @@ class RefreshTokenImplTest {
                 .thenReturn("new-refresh");
         when(tokenGateway.generateToken("42", UserType.CUSTOMER)).thenReturn("new-access");
 
-        RefreshTokenUseCase.Output response = useCase.execute("old-refresh");
+        RefreshTokenResult response = useCase.execute("old-refresh");
 
         assertThat(response.accessToken()).isEqualTo("new-access");
         assertThat(response.refreshToken()).isEqualTo("new-refresh");

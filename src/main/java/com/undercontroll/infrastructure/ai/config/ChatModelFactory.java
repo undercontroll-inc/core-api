@@ -4,6 +4,8 @@ import com.google.genai.Client;
 import com.google.genai.types.HttpOptions;
 import com.google.genai.types.HttpRetryOptions;
 import io.micrometer.observation.ObservationRegistry;
+import java.time.Duration;
+import java.util.Locale;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.google.genai.GoogleGenAiChatModel;
 import org.springframework.ai.google.genai.GoogleGenAiChatOptions;
@@ -25,9 +27,6 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.client.DefaultResponseErrorHandler;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.reactive.function.client.WebClient;
-
-import java.time.Duration;
-import java.util.Locale;
 
 @Component
 public class ChatModelFactory {
@@ -126,7 +125,7 @@ public class ChatModelFactory {
         if (thinking == ThinkingPolicy.DEFAULT) {
             return builder.build();
         }
-        if (settings.capabilities().thinkingControl() == ModelCapabilities.ThinkingControl.BUDGET) {
+        if (settings.capabilities().thinkingControl() == ThinkingControl.BUDGET) {
             builder.thinkingBudget(thinking.budgetTokens());
         } else {
             builder.thinkingLevel(thinking == ThinkingPolicy.HIGH ? GoogleGenAiThinkingLevel.HIGH : GoogleGenAiThinkingLevel.LOW);
@@ -136,7 +135,7 @@ public class ChatModelFactory {
 
     static OpenAiChatOptions openAiOptions(AiFeatureSettings settings) {
         OpenAiChatOptions.Builder builder = OpenAiChatOptions.builder().model(settings.model());
-        if (settings.capabilities().thinkingControl() == ModelCapabilities.ThinkingControl.REASONING_EFFORT) {
+        if (settings.capabilities().thinkingControl() == ThinkingControl.REASONING_EFFORT) {
             builder.maxCompletionTokens(settings.maxOutputTokens());
             if (settings.thinking() != ThinkingPolicy.DEFAULT) {
                 builder.reasoningEffort(settings.thinking().name().toLowerCase(Locale.ROOT));

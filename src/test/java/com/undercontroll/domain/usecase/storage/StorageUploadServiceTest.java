@@ -1,24 +1,26 @@
 package com.undercontroll.domain.usecase.storage;
 
-import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.application.port.out.CurrentUserIdPort;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
+import com.undercontroll.application.usecase.storage.StorageUploadService;
+import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.domain.repository.UploadIntentRepository;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.storage.StoredObject;
 import com.undercontroll.domain.storage.UploadIntent;
+import com.undercontroll.domain.storage.UploadIntentStatus;
 import com.undercontroll.domain.storage.UploadTicket;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -32,7 +34,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import com.undercontroll.application.usecase.storage.StorageUploadService;
 
 class StorageUploadServiceTest {
 
@@ -54,7 +55,7 @@ class StorageUploadServiceTest {
         when(intents.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
     }
 
-    private UploadIntent intent(UploadIntent.Status status, Instant expiresAt, Integer owner) {
+    private UploadIntent intent(UploadIntentStatus status, Instant expiresAt, Integer owner) {
         return new UploadIntent(UUID.randomUUID(), StorageArea.ORDER_PHOTOS, "order-photos/12/a.jpg", owner, "12", "DEVICE",
                 null, "image/jpeg", 6, status, expiresAt, NOW, null);
     }
@@ -69,7 +70,7 @@ class StorageUploadServiceTest {
         String key = saved.getValue().objectKey();
         assertTrue(key.matches("order-photos/12/[0-9a-f-]{36}\\.jpg"), key);
         assertFalse(key.contains("passwd"));
-        assertEquals(UploadIntent.Status.PENDING, saved.getValue().status());
+        assertEquals(UploadIntentStatus.PENDING, saved.getValue().status());
         assertEquals(7, saved.getValue().ownerUserId());
         assertEquals(ticket.uploadId(), saved.getValue().id());
 
@@ -83,17 +84,17 @@ class StorageUploadServiceTest {
     @Test
     @DisplayName("complete checks the stored object and marks it completed; a repeat is idempotent")
     void complete() {
-        UploadIntent pending = intent(UploadIntent.Status.PENDING, NOW.plusSeconds(60), 7);
+        UploadIntent pending = intent(UploadIntentStatus.PENDING, NOW.plusSeconds(60), 7);
         when(intents.findById(pending.id())).thenReturn(Optional.of(pending));
         when(storage.stat(StorageArea.ORDER_PHOTOS, "order-photos/12/a.jpg")).thenReturn(Optional.of(new StoredObject(6, "image/jpeg")));
         when(storage.readHead(eq(StorageArea.ORDER_PHOTOS), eq("order-photos/12/a.jpg"), anyInt())).thenReturn(JPEG);
 
         UploadIntent completed = service.complete(pending.id(), StorageArea.ORDER_PHOTOS, "12");
 
-        assertEquals(UploadIntent.Status.COMPLETED, completed.status());
+        assertEquals(UploadIntentStatus.COMPLETED, completed.status());
         verify(intents).markCompleted(pending.id(), NOW);
 
-        UploadIntent done = intent(UploadIntent.Status.COMPLETED, NOW, 7);
+        UploadIntent done = intent(UploadIntentStatus.COMPLETED, NOW, 7);
         when(intents.findById(done.id())).thenReturn(Optional.of(done));
         assertEquals(done, service.complete(done.id(), StorageArea.ORDER_PHOTOS, "12"));
     }
@@ -101,9 +102,9 @@ class StorageUploadServiceTest {
     @Test
     @DisplayName("wrong owner, area or reference looks like an unknown upload")
     void foreignUpload() {
-        UploadIntent other = intent(UploadIntent.Status.PENDING, NOW.plusSeconds(60), 99);
+        UploadIntent other = intent(UploadIntentStatus.PENDING, NOW.plusSeconds(60), 99);
         when(intents.findById(other.id())).thenReturn(Optional.of(other));
-        UploadIntent mine = intent(UploadIntent.Status.PENDING, NOW.plusSeconds(60), 7);
+        UploadIntent mine = intent(UploadIntentStatus.PENDING, NOW.plusSeconds(60), 7);
         when(intents.findById(mine.id())).thenReturn(Optional.of(mine));
 
         assertThrows(InvalidUploadException.class, () -> service.complete(other.id(), StorageArea.ORDER_PHOTOS, "12"));
@@ -115,7 +116,7 @@ class StorageUploadServiceTest {
     @Test
     @DisplayName("a size or content mismatch deletes the object and rejects the upload")
     void rejects() {
-        UploadIntent sizeMismatch = intent(UploadIntent.Status.PENDING, NOW.plusSeconds(60), 7);
+        UploadIntent sizeMismatch = intent(UploadIntentStatus.PENDING, NOW.plusSeconds(60), 7);
         when(intents.findById(sizeMismatch.id())).thenReturn(Optional.of(sizeMismatch));
         when(storage.stat(StorageArea.ORDER_PHOTOS, "order-photos/12/a.jpg")).thenReturn(Optional.of(new StoredObject(9, "image/jpeg")));
 
@@ -123,7 +124,7 @@ class StorageUploadServiceTest {
         verify(storage).delete(StorageArea.ORDER_PHOTOS, "order-photos/12/a.jpg");
         verify(intents).markRejected(sizeMismatch.id(), NOW);
 
-        UploadIntent fake = intent(UploadIntent.Status.PENDING, NOW.plusSeconds(60), 7);
+        UploadIntent fake = intent(UploadIntentStatus.PENDING, NOW.plusSeconds(60), 7);
         when(intents.findById(fake.id())).thenReturn(Optional.of(fake));
         when(storage.stat(StorageArea.ORDER_PHOTOS, "order-photos/12/a.jpg")).thenReturn(Optional.of(new StoredObject(6, "image/jpeg")));
         when(storage.readHead(eq(StorageArea.ORDER_PHOTOS), any(), anyInt())).thenReturn("%PDF-1".getBytes());
@@ -134,8 +135,8 @@ class StorageUploadServiceTest {
     @Test
     @DisplayName("not uploaded yet is a retryable 400; after expiry it is rejected")
     void notUploaded() {
-        UploadIntent early = intent(UploadIntent.Status.PENDING, NOW.plusSeconds(60), 7);
-        UploadIntent late = intent(UploadIntent.Status.PENDING, NOW.minusSeconds(1), 7);
+        UploadIntent early = intent(UploadIntentStatus.PENDING, NOW.plusSeconds(60), 7);
+        UploadIntent late = intent(UploadIntentStatus.PENDING, NOW.minusSeconds(1), 7);
         when(intents.findById(early.id())).thenReturn(Optional.of(early));
         when(intents.findById(late.id())).thenReturn(Optional.of(late));
         when(storage.stat(any(), any())).thenReturn(Optional.empty());

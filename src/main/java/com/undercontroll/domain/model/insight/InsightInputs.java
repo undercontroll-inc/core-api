@@ -1,10 +1,10 @@
 package com.undercontroll.domain.model.insight;
 
 import com.undercontroll.domain.model.market.MarketEvidence;
-import com.undercontroll.domain.model.market.RepairCatalogMatcher;
 import com.undercontroll.domain.model.market.MarketProductCurrent;
 import com.undercontroll.domain.model.market.MatchCoverage;
-
+import com.undercontroll.domain.model.market.RepairCatalogIndex;
+import com.undercontroll.domain.model.market.RepairCatalogMatcher;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,11 +43,11 @@ public final class InsightInputs {
         );
     }
 
-    static List<InsightsPayload.ProdutoEmAlta> risingProducts(InsightMarketData data) {
-        RepairCatalogMatcher.CatalogIndex index = RepairCatalogMatcher.index(data.catalog());
+    static List<ProdutoEmAlta> risingProducts(InsightMarketData data) {
+        RepairCatalogIndex index = RepairCatalogMatcher.index(data.catalog());
         return data.risingProducts().stream()
                 .limit(RISING_PRODUCTS_LIMIT)
-                .map(product -> new InsightsPayload.ProdutoEmAlta(
+                .map(product -> new ProdutoEmAlta(
                         product.title(),
                         product.brand(),
                         product.model(),

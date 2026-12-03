@@ -1,6 +1,9 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.doc.ApiResponseDocumentation.*;
+import com.undercontroll.application.controller.doc.DeleteApiResponses;
+import com.undercontroll.application.controller.doc.GetApiResponses;
+import com.undercontroll.application.controller.doc.PatchApiResponses;
+import com.undercontroll.application.controller.doc.PostApiResponses;
 import com.undercontroll.application.dto.auth.ResetPasswordRequest;
 import com.undercontroll.application.dto.user.CreateUserRequest;
 import com.undercontroll.application.dto.user.CreateUserResponse;
@@ -11,9 +14,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import java.util.List;
 
 @Tag(name = "Users", description = "User management APIs")
 @RequestMapping(value = "/v1/api/users")

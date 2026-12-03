@@ -1,24 +1,28 @@
 package com.undercontroll.application.controller;
 
 import com.undercontroll.application.controller.impl.ChatController;
+import com.undercontroll.application.controller.sse.AnaChatSseSupport;
+import com.undercontroll.application.controller.sse.SseChatStreamSink;
+import com.undercontroll.application.dto.chat.SendChatMessageCommand;
+import com.undercontroll.application.dto.chat.SendChatMessageResult;
 import com.undercontroll.application.exception.AnaUnavailableException;
 import com.undercontroll.application.exception.ConversationBusyException;
-import com.undercontroll.domain.model.chat.AnaReply;
-import com.undercontroll.domain.model.chat.AnaTurnRequest;
-import com.undercontroll.domain.support.Deadline;
-import com.undercontroll.domain.model.chat.ConversationKey;
 import com.undercontroll.application.port.in.chat.ChatStreamSink;
 import com.undercontroll.application.port.in.chat.GetChatSuggestionsUseCase;
 import com.undercontroll.application.port.in.chat.SendChatMessageUseCase;
 import com.undercontroll.application.port.in.chat.StreamChatMessageUseCase;
+import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.application.usecase.chat.AnaChatSession;
+import com.undercontroll.domain.model.chat.AnaReply;
+import com.undercontroll.domain.model.chat.AnaTurnRequest;
+import com.undercontroll.domain.model.chat.ConversationKey;
+import com.undercontroll.domain.support.Deadline;
 import com.undercontroll.infrastructure.config.AsyncConfig;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.infrastructure.handler.ChatExceptionHandler;
 import com.undercontroll.infrastructure.logging.MdcTaskDecorator;
-import com.undercontroll.application.port.out.TokenGateway;
-import com.undercontroll.application.controller.sse.AnaChatSseSupport;
-import com.undercontroll.application.controller.sse.SseChatStreamSink;
+import java.time.Duration;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,8 +35,6 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import java.time.Duration;
-import java.util.List;
 import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -81,7 +83,7 @@ class ChatControllerTest {
     @WithMockUser(username = "12", roles = "ADMINISTRATOR")
     @DisplayName("POST /v1/api/chats/messages returns the assistant reply")
     void sendMessage() throws Exception {
-        when(sendChatMessagePort.execute(any())).thenReturn(new SendChatMessageUseCase.Output("kitchen", AnaReply.completed("Tem 2 consertos abertos.")));
+        when(sendChatMessagePort.execute(any())).thenReturn(new SendChatMessageResult("kitchen", AnaReply.completed("Tem 2 consertos abertos.")));
 
         mockMvc.perform(post("/v1/api/chats/messages")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -96,7 +98,7 @@ class ChatControllerTest {
     @WithMockUser(username = "12", roles = "ADMINISTRATOR")
     @DisplayName("POST /v1/api/chats/messages flags truncated replies as partial")
     void sendMessagePartial() throws Exception {
-        when(sendChatMessagePort.execute(any())).thenReturn(new SendChatMessageUseCase.Output("default", AnaReply.partial("Tem 2 cons", "max_tokens")));
+        when(sendChatMessagePort.execute(any())).thenReturn(new SendChatMessageResult("default", AnaReply.partial("Tem 2 cons", "max_tokens")));
 
         mockMvc.perform(post("/v1/api/chats/messages")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -244,7 +246,7 @@ class ChatControllerTest {
     @WithMockUser(username = "12", roles = "ADMINISTRATOR")
     @DisplayName("an invalid conversation id is rejected and the id reaches the use case")
     void conversationIdValidation() throws Exception {
-        when(sendChatMessagePort.execute(any())).thenReturn(new SendChatMessageUseCase.Output("a-1", AnaReply.completed("ok")));
+        when(sendChatMessagePort.execute(any())).thenReturn(new SendChatMessageResult("a-1", AnaReply.completed("ok")));
 
         mockMvc.perform(post("/v1/api/chats/messages")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -254,6 +256,6 @@ class ChatControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"content\":\"Oi\",\"conversationId\":\"a-1\"}"))
                 .andExpect(status().isOk());
-        verify(sendChatMessagePort).execute(new SendChatMessageUseCase.Input("Oi", "a-1"));
+        verify(sendChatMessagePort).execute(new SendChatMessageCommand("Oi", "a-1"));
     }
 }

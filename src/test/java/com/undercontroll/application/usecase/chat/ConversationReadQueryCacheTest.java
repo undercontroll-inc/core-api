@@ -1,28 +1,25 @@
 package com.undercontroll.application.usecase.chat;
 
-import com.undercontroll.domain.repository.ConversationRepository;
-import com.undercontroll.domain.model.chat.AnaReply;
+import com.undercontroll.domain.model.chat.AnaReplyState;
 import com.undercontroll.domain.model.chat.ChatCursor;
-import com.undercontroll.domain.model.chat.ChatMessage;
+import com.undercontroll.domain.model.chat.ChatMessageRole;
 import com.undercontroll.domain.model.chat.Conversation;
 import com.undercontroll.domain.model.chat.ConversationPage;
 import com.undercontroll.domain.model.chat.MessagePage;
 import com.undercontroll.domain.model.chat.StoredChatMessage;
+import com.undercontroll.domain.model.chat.TitleSource;
+import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.infrastructure.config.RedisConfig;
+import java.time.Instant;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.CacheManager;
-import org.springframework.cache.annotation.EnableCaching;
-import org.springframework.cache.concurrent.ConcurrentMapCacheManager;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
-import java.time.Instant;
-import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.any;
@@ -34,25 +31,10 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@SpringJUnitConfig(ConversationReadQueryCacheTest.Config.class)
+@SpringJUnitConfig(ConversationReadQueryCacheTestConfig.class)
 class ConversationReadQueryCacheTest {
 
     private static final Instant NOW = Instant.parse("2026-11-07T12:00:00Z");
-
-    @Configuration
-    @EnableCaching
-    static class Config {
-
-        @Bean
-        CacheManager cacheManager() {
-            return new ConcurrentMapCacheManager();
-        }
-
-        @Bean
-        ConversationReadQuery conversationReadQuery(ConversationRepository conversations) {
-            return new ConversationReadQuery(conversations);
-        }
-    }
 
     @MockitoBean
     private ConversationRepository conversations;
@@ -122,10 +104,10 @@ class ConversationReadQueryCacheTest {
     }
 
     private static Conversation conversation(long id) {
-        return new Conversation(id, 1, "c" + id, "t", Conversation.TitleSource.AUTO, "p", 1, 1, NOW, NOW, NOW.plusSeconds(id));
+        return new Conversation(id, 1, "c" + id, "t", TitleSource.AUTO, "p", 1, 1, NOW, NOW, NOW.plusSeconds(id));
     }
 
     private static StoredChatMessage message(int seq) {
-        return new StoredChatMessage((long) seq, seq, ChatMessage.Role.USER, "m" + seq, AnaReply.State.COMPLETED, null, NOW);
+        return new StoredChatMessage((long) seq, seq, ChatMessageRole.USER, "m" + seq, AnaReplyState.COMPLETED, null, NOW);
     }
 }

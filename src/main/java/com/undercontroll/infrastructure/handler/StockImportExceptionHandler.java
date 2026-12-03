@@ -2,14 +2,16 @@ package com.undercontroll.infrastructure.handler;
 
 import com.undercontroll.application.controller.impl.StockImportController;
 import com.undercontroll.application.dto.common.ExceptionHandlerResponse;
+import com.undercontroll.application.dto.common.ExceptionHandlerResponseFieldError;
+import com.undercontroll.application.exception.StockImportUnavailableException;
 import com.undercontroll.domain.exception.FieldViolation;
 import com.undercontroll.domain.exception.InvalidStockImportException;
 import com.undercontroll.domain.exception.StockImportComponentNotFoundException;
 import com.undercontroll.domain.exception.StockImportInvalidStateException;
 import com.undercontroll.domain.exception.StockImportNotFoundException;
-import com.undercontroll.application.exception.StockImportUnavailableException;
 import com.undercontroll.domain.exception.StockImportValidationException;
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.List;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
@@ -19,7 +21,6 @@ import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
-import java.util.List;
 
 @Order(Ordered.HIGHEST_PRECEDENCE + 1)
 @RestControllerAdvice(assignableTypes = StockImportController.class)
@@ -75,9 +76,9 @@ public class StockImportExceptionHandler extends GenericExceptionHandler {
                 VALIDATION_ERROR);
     }
 
-    private static List<ExceptionHandlerResponse.FieldError> fieldErrors(List<FieldViolation> violations) {
+    private static List<ExceptionHandlerResponseFieldError> fieldErrors(List<FieldViolation> violations) {
         return violations.stream()
-                .map(violation -> new ExceptionHandlerResponse.FieldError(violation.field(), violation.message()))
+                .map(violation -> new ExceptionHandlerResponseFieldError(violation.field(), violation.message()))
                 .toList();
     }
 }

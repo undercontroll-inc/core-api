@@ -1,33 +1,34 @@
 package com.undercontroll.infrastructure.handler;
 
 import com.undercontroll.application.dto.common.ExceptionHandlerResponse;
-import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.http.HttpStatus;
-import org.springframework.orm.ObjectOptimisticLockingFailureException;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
-import java.util.List;
-import com.undercontroll.domain.exception.InvalidOrderPhotoException;
-import com.undercontroll.domain.exception.OrderBudgetEmptyException;
-import com.undercontroll.domain.exception.InvalidOrderTransitionException;
+import com.undercontroll.application.dto.common.ExceptionHandlerResponseFieldError;
 import com.undercontroll.application.exception.LabelReadingUnavailableException;
-import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
 import com.undercontroll.application.exception.PdfGenerationException;
+import com.undercontroll.application.exception.TempFileException;
+import com.undercontroll.application.exception.TemplateLoadException;
+import com.undercontroll.domain.exception.ImmutableOrderException;
+import com.undercontroll.domain.exception.InsufficientComponentException;
 import com.undercontroll.domain.exception.InvalidDeleteOrderException;
 import com.undercontroll.domain.exception.InvalidLabelReadingException;
-import com.undercontroll.application.exception.TempFileException;
 import com.undercontroll.domain.exception.InvalidOrderDateException;
-import com.undercontroll.domain.exception.TrackingNotFoundException;
-import com.undercontroll.domain.exception.OrderStatusPatchNotAllowedException;
-import com.undercontroll.application.exception.TemplateLoadException;
-import com.undercontroll.domain.exception.OrderPhotoNotFoundException;
-import com.undercontroll.domain.exception.OrderPhotoLimitException;
-import com.undercontroll.domain.exception.UnauthorizedOrderOperationException;
+import com.undercontroll.domain.exception.InvalidOrderPhotoException;
+import com.undercontroll.domain.exception.InvalidOrderTransitionException;
 import com.undercontroll.domain.exception.InvalidUpdateOrderException;
-import com.undercontroll.domain.exception.ImmutableOrderException;
+import com.undercontroll.domain.exception.OrderBudgetEmptyException;
+import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
 import com.undercontroll.domain.exception.OrderNotFoundException;
-import com.undercontroll.domain.exception.InsufficientComponentException;
+import com.undercontroll.domain.exception.OrderPhotoLimitException;
+import com.undercontroll.domain.exception.OrderPhotoNotFoundException;
+import com.undercontroll.domain.exception.OrderStatusPatchNotAllowedException;
+import com.undercontroll.domain.exception.TrackingNotFoundException;
+import com.undercontroll.domain.exception.UnauthorizedOrderOperationException;
+import jakarta.servlet.http.HttpServletRequest;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class OrderExceptionHandler extends GenericExceptionHandler {
@@ -122,7 +123,6 @@ public class OrderExceptionHandler extends GenericExceptionHandler {
         );
     }
 
-
     @ExceptionHandler(InvalidOrderTransitionException.class)
     public ResponseEntity<ExceptionHandlerResponse> handleInvalidTransition(
             InvalidOrderTransitionException ex, HttpServletRequest request
@@ -158,7 +158,7 @@ public class OrderExceptionHandler extends GenericExceptionHandler {
             OrderStatusPatchNotAllowedException ex, HttpServletRequest request
     ) {
         return buildErrorResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), request.getRequestURI(), VALIDATION_ERROR,
-                List.of(new ExceptionHandlerResponse.FieldError("status", ex.getMessage())));
+                List.of(new ExceptionHandlerResponseFieldError("status", ex.getMessage())));
     }
 
     @ExceptionHandler(TrackingNotFoundException.class)

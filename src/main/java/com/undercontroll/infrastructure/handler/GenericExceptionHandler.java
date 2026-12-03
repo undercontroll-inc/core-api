@@ -1,18 +1,18 @@
 package com.undercontroll.infrastructure.handler;
 
 import com.undercontroll.application.dto.common.ExceptionHandlerResponse;
-import lombok.extern.slf4j.Slf4j;
+import com.undercontroll.application.dto.common.ExceptionHandlerResponseFieldError;
 import com.undercontroll.infrastructure.logging.RequestMdcFilter;
-import org.springframework.web.context.request.RequestContextHolder;
-import org.springframework.web.context.request.ServletRequestAttributes;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.util.List;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-
-import java.time.LocalDateTime;
-import java.time.ZoneOffset;
-import java.util.List;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 @Slf4j
 @Order(Ordered.LOWEST_PRECEDENCE - 1)
@@ -40,7 +40,7 @@ public abstract class GenericExceptionHandler {
             String message,
             String path,
             String code,
-            List<ExceptionHandlerResponse.FieldError> errors
+            List<ExceptionHandlerResponseFieldError> errors
     ) {
         return buildErrorResponse(status, message, path, code, errors, null);
     }
@@ -60,7 +60,7 @@ public abstract class GenericExceptionHandler {
             String message,
             String path,
             String code,
-            List<ExceptionHandlerResponse.FieldError> errors,
+            List<ExceptionHandlerResponseFieldError> errors,
             Throwable cause
     ) {
         logHttpError(status, code, cause);

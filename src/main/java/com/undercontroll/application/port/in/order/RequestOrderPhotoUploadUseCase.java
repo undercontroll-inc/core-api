@@ -1,12 +1,10 @@
 package com.undercontroll.application.port.in.order;
 
-import com.undercontroll.domain.model.order.OrderPhotoKind;
+import com.undercontroll.application.dto.order.RequestOrderPhotoUploadCommand;
 import com.undercontroll.domain.storage.UploadTicket;
 
 public interface RequestOrderPhotoUploadUseCase {
 
-    UploadTicket execute(Input input);
+    UploadTicket execute(RequestOrderPhotoUploadCommand input);
 
-    record Input(Integer orderId, OrderPhotoKind kind, String contentType, Long sizeBytes) {
-    }
 }

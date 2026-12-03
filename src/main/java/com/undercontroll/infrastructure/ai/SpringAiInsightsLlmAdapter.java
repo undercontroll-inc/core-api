@@ -5,28 +5,29 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.application.exception.InsightLlmException;
 import com.undercontroll.application.exception.LlmOutputException;
 import com.undercontroll.application.port.out.InsightsLlmGateway;
-import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightCandidate;
+import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightDraft;
 import com.undercontroll.domain.model.insight.InsightDraftRequest;
 import com.undercontroll.domain.model.insight.InsightGenerationInput;
 import com.undercontroll.domain.model.insight.InsightGenerationSettings;
 import com.undercontroll.domain.model.insight.InsightMonthLabel;
 import com.undercontroll.domain.model.insight.LlmFailure;
+import com.undercontroll.domain.model.insight.LlmFailureKind;
 import com.undercontroll.domain.support.Durations;
 import com.undercontroll.infrastructure.metrics.FeatureMetrics;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.model.ChatResponse;
-import org.springframework.ai.chat.prompt.ChatOptions;
-import org.springframework.ai.model.tool.StructuredOutputChatOptions;
-import org.springframework.core.io.Resource;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.model.ChatResponse;
+import org.springframework.ai.chat.prompt.ChatOptions;
+import org.springframework.ai.model.tool.StructuredOutputChatOptions;
+import org.springframework.core.io.Resource;
 
 @Slf4j
 public class SpringAiInsightsLlmAdapter implements InsightsLlmGateway {
@@ -92,8 +93,8 @@ public class SpringAiInsightsLlmAdapter implements InsightsLlmGateway {
                 input.bucketKey(), request.repairing(), settings.provider(), settings.model(), finishReason,
                 Durations.millisSince(started));
         if (finishReason != null && TRUNCATED.contains(finishReason.toUpperCase(Locale.ROOT))) {
-            metrics.record(LlmFailure.Kind.INVALID_OUTPUT.name(), finishReason, started);
-            throw new InsightLlmException(LlmFailure.of(LlmFailure.Kind.INVALID_OUTPUT),
+            metrics.record(LlmFailureKind.INVALID_OUTPUT.name(), finishReason, started);
+            throw new InsightLlmException(LlmFailure.of(LlmFailureKind.INVALID_OUTPUT),
                     "Insight draft was truncated (finish reason " + finishReason + ")", null);
         }
         String content = response == null || response.getResult() == null
@@ -107,8 +108,8 @@ public class SpringAiInsightsLlmAdapter implements InsightsLlmGateway {
             metrics.record("success", finishReason, started);
             return draft;
         } catch (JsonProcessingException | LlmOutputException ex) {
-            metrics.record(LlmFailure.Kind.INVALID_OUTPUT.name(), finishReason, started);
-            throw new InsightLlmException(LlmFailure.of(LlmFailure.Kind.INVALID_OUTPUT),
+            metrics.record(LlmFailureKind.INVALID_OUTPUT.name(), finishReason, started);
+            throw new InsightLlmException(LlmFailure.of(LlmFailureKind.INVALID_OUTPUT),
                     ex instanceof LlmOutputException ? ex.getMessage()
                             : "Insight draft is not valid JSON for " + InsightContract.VERSION, ex);
         }

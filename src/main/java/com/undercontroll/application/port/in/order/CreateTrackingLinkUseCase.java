@@ -1,11 +1,9 @@
 package com.undercontroll.application.port.in.order;
 
-
+import com.undercontroll.application.dto.order.CreateTrackingLinkResult;
 
 public interface CreateTrackingLinkUseCase {
 
-    Output execute(Integer orderId);
+    CreateTrackingLinkResult execute(Integer orderId);
 
-    record Output(String trackingUrl, String whatsappText) {
-    }
 }

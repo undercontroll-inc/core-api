@@ -14,17 +14,17 @@ public final class InsightNarrativeRenderer {
     }
 
     public static InsightsPayload renderPayload(InsightDraft draft, InsightGenerationInput input) {
-        List<InsightsPayload.InsightItem> insights = draft.insights().stream()
+        List<InsightItem> insights = draft.insights().stream()
                 .map(item -> {
                     InsightCandidate candidate = input.candidate(item.candidateId())
                             .orElseThrow(() -> new IllegalArgumentException("Unknown candidate " + item.candidateId()));
-                    return new InsightsPayload.InsightItem(
+                    return new InsightItem(
                             candidate.id(),
                             render(item.text(), candidate),
                             candidate.type().name(),
                             candidate.domainId(),
                             candidate.categoryName(),
-                            new InsightsPayload.Evidencia(candidate.evidenceView(), candidate.evidenceFields()),
+                            new Evidencia(candidate.evidenceView(), candidate.evidenceFields()),
                             candidate.confidence(),
                             candidate.repairRelation().name(),
                             render(item.action(), candidate)
@@ -32,8 +32,8 @@ public final class InsightNarrativeRenderer {
                 })
                 .toList();
         return new InsightsPayload(
-                new InsightsPayload.Periodo(input.bucketKey(), input.comparisonBucketKey()),
-                InsightsPayload.CoberturaMatch.from(input.coverage()),
+                new Periodo(input.bucketKey(), input.comparisonBucketKey()),
+                CoberturaMatch.from(input.coverage()),
                 insights,
                 input.risingProducts(),
                 input.limitations()

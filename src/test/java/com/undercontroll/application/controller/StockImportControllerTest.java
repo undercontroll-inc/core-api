@@ -1,41 +1,45 @@
 package com.undercontroll.application.controller;
 
 import com.undercontroll.application.controller.impl.StockImportController;
+import com.undercontroll.application.dto.stockimport.RequestStockImportUploadCommand;
+import com.undercontroll.application.exception.StockImportUnavailableException;
 import com.undercontroll.application.mapper.StockImportDtoMapper;
 import com.undercontroll.application.mapper.UploadDtoMapper;
-import com.undercontroll.domain.storage.PresignedUploadUrl;
-import com.undercontroll.domain.storage.UploadTicket;
-import com.undercontroll.application.port.in.stockimport.RequestStockImportUploadUseCase;
-import java.util.Map;
-import java.util.UUID;
-import com.undercontroll.domain.model.stockimport.StockImportItemAction;
-import com.undercontroll.domain.model.stockimport.StockImportMatchType;
-import com.undercontroll.domain.model.stockimport.StockImportSourceType;
-import com.undercontroll.domain.model.stockimport.StockImportStage;
-import com.undercontroll.domain.model.stockimport.StockImportStatus;
-import com.undercontroll.domain.exception.FieldViolation;
-import com.undercontroll.domain.exception.InvalidStockImportException;
-import com.undercontroll.domain.exception.StockImportComponentNotFoundException;
-import com.undercontroll.domain.exception.StockImportInvalidStateException;
-import com.undercontroll.domain.exception.StockImportNotFoundException;
-import com.undercontroll.application.exception.StockImportUnavailableException;
-import com.undercontroll.domain.exception.StockImportValidationException;
-import com.undercontroll.application.port.out.TokenGateway;
-import com.undercontroll.domain.model.stockimport.MatchCandidate;
-import com.undercontroll.domain.model.stockimport.StockImport;
-import com.undercontroll.domain.model.stockimport.StockImportItem;
-import com.undercontroll.domain.model.stockimport.StockImportReview;
 import com.undercontroll.application.port.in.stockimport.CancelStockImportUseCase;
 import com.undercontroll.application.port.in.stockimport.ConfirmStockImportUseCase;
 import com.undercontroll.application.port.in.stockimport.CreateStockImportUseCase;
 import com.undercontroll.application.port.in.stockimport.GetStockImportUseCase;
 import com.undercontroll.application.port.in.stockimport.ListStockImportsUseCase;
+import com.undercontroll.application.port.in.stockimport.RequestStockImportUploadUseCase;
 import com.undercontroll.application.port.in.stockimport.RetryStockImportUseCase;
 import com.undercontroll.application.port.in.stockimport.UpdateStockImportUseCase;
+import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.domain.exception.FieldViolation;
+import com.undercontroll.domain.exception.InvalidStockImportException;
+import com.undercontroll.domain.exception.StockImportComponentNotFoundException;
+import com.undercontroll.domain.exception.StockImportInvalidStateException;
+import com.undercontroll.domain.exception.StockImportNotFoundException;
+import com.undercontroll.domain.exception.StockImportValidationException;
+import com.undercontroll.domain.model.stockimport.MatchCandidate;
+import com.undercontroll.domain.model.stockimport.StockImport;
+import com.undercontroll.domain.model.stockimport.StockImportItem;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
+import com.undercontroll.domain.model.stockimport.StockImportMatchType;
+import com.undercontroll.domain.model.stockimport.StockImportReview;
+import com.undercontroll.domain.model.stockimport.StockImportSourceType;
+import com.undercontroll.domain.model.stockimport.StockImportStage;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
+import com.undercontroll.domain.storage.PresignedUploadUrl;
+import com.undercontroll.domain.storage.UploadTicket;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.infrastructure.handler.GlobalExceptionHandler;
 import com.undercontroll.infrastructure.handler.StockImportExceptionHandler;
 import com.undercontroll.infrastructure.handler.TranscriptionExceptionHandler;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -47,9 +51,6 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import java.math.BigDecimal;
-import java.time.Instant;
-import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -147,7 +148,7 @@ class StockImportControllerTest {
     @WithMockUser(username = "12", roles = "ADMINISTRATOR")
     @DisplayName("upload ticket, then POST with the uploadId returns 202 with PROCESSING and stage")
     void create() throws Exception {
-        when(requestStockImportUploadPort.execute(new RequestStockImportUploadUseCase.Input("application/pdf", 52000L, "nota.pdf")))
+        when(requestStockImportUploadPort.execute(new RequestStockImportUploadCommand("application/pdf", 52000L, "nota.pdf")))
                 .thenReturn(new UploadTicket(UPLOAD, new PresignedUploadUrl("http://minio:9000/undercontroll-uploads/stock-imports/12/a.pdf?sig",
                         "PUT", Map.of("Content-Type", "application/pdf", "Content-Length", "52000"), "stock-imports/12/a.pdf",
                         Instant.parse("2026-11-08T12:05:00Z"))));

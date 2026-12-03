@@ -1,17 +1,19 @@
 package com.undercontroll.application.usecase.order;
 
-import com.undercontroll.application.port.out.ObjectStorageGateway;
-import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.application.port.in.order.ExportOrderUseCase;
-import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.domain.model.ShopProfile;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.application.port.out.PdfExportGateway;
 import com.undercontroll.domain.model.ServiceOrderDocument;
+import com.undercontroll.domain.model.ServiceOrderPartInfo;
+import com.undercontroll.domain.model.ServiceOrderProductInfo;
+import com.undercontroll.domain.model.ShopProfile;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.storage.StorageArea;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import java.time.format.DateTimeFormatter;
-import java.util.List;
 
 @Slf4j
 @Service
@@ -31,16 +33,16 @@ public class ExportOrderService implements ExportOrderUseCase {
 
         Order order = orderAccess.requireVisible(orderId);
 
-        List<ServiceOrderDocument.ProductInfo> produtos = order.getOrderItems().stream()
-                .map(item -> new ServiceOrderDocument.ProductInfo(
+        List<ServiceOrderProductInfo> produtos = order.getOrderItems().stream()
+                .map(item -> new ServiceOrderProductInfo(
                         item.getType() + " " + item.getBrand() + " " + item.getModel(),
                         item.getVolt(),
                         item.getSeries()
                 ))
                 .toList();
 
-        List<ServiceOrderDocument.PartInfo> pecas = order.getDemands().stream()
-                .map(part -> new ServiceOrderDocument.PartInfo(
+        List<ServiceOrderPartInfo> pecas = order.getDemands().stream()
+                .map(part -> new ServiceOrderPartInfo(
                         part.getQuantity(),
                         part.getComponent().getName(),
                         String.format("R$ %.2f", part.getComponent().getPrice() * part.getQuantity())

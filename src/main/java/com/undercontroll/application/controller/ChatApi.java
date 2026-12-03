@@ -1,11 +1,11 @@
 package com.undercontroll.application.controller;
 
+import com.undercontroll.application.controller.doc.DocumentedErrorResponse;
+import com.undercontroll.application.controller.doc.GetApiResponses;
+import com.undercontroll.application.controller.doc.PostApiResponses;
 import com.undercontroll.application.dto.chat.ChatSuggestionsResponse;
 import com.undercontroll.application.dto.chat.SendChatMessageRequest;
 import com.undercontroll.application.dto.chat.SendChatMessageResponse;
-import com.undercontroll.application.controller.doc.ApiResponseDocumentation.ErrorResponse;
-import com.undercontroll.application.controller.doc.ApiResponseDocumentation.GetApiResponses;
-import com.undercontroll.application.controller.doc.ApiResponseDocumentation.PostApiResponses;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -35,7 +35,7 @@ public interface ChatApi {
                     description = "Bad request (blank content or invalid conversationId)",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = ErrorResponse.class)
+                            schema = @Schema(implementation = DocumentedErrorResponse.class)
                     )
             ),
             @ApiResponse(
@@ -43,7 +43,7 @@ public interface ChatApi {
                     description = "Unauthorized",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = ErrorResponse.class)
+                            schema = @Schema(implementation = DocumentedErrorResponse.class)
                     )
             ),
             @ApiResponse(
@@ -51,7 +51,7 @@ public interface ChatApi {
                     description = "Forbidden",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = ErrorResponse.class)
+                            schema = @Schema(implementation = DocumentedErrorResponse.class)
                     )
             ),
             @ApiResponse(
@@ -59,7 +59,7 @@ public interface ChatApi {
                     description = "The conversationId was deleted; start a new one (code CONVERSATION_NOT_FOUND)",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = ErrorResponse.class)
+                            schema = @Schema(implementation = DocumentedErrorResponse.class)
                     )
             ),
             @ApiResponse(
@@ -67,7 +67,7 @@ public interface ChatApi {
                     description = "Another message of this conversation is still being answered (code CHAT_CONVERSATION_BUSY)",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = ErrorResponse.class)
+                            schema = @Schema(implementation = DocumentedErrorResponse.class)
                     )
             ),
             @ApiResponse(
@@ -75,7 +75,7 @@ public interface ChatApi {
                     description = "Ana is unavailable",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = ErrorResponse.class)
+                            schema = @Schema(implementation = DocumentedErrorResponse.class)
                     )
             )
     })
@@ -97,7 +97,7 @@ public interface ChatApi {
                     description = "Bad request",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = ErrorResponse.class)
+                            schema = @Schema(implementation = DocumentedErrorResponse.class)
                     )
             ),
             @ApiResponse(
@@ -105,7 +105,7 @@ public interface ChatApi {
                     description = "Unauthorized",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = ErrorResponse.class)
+                            schema = @Schema(implementation = DocumentedErrorResponse.class)
                     )
             ),
             @ApiResponse(
@@ -113,7 +113,7 @@ public interface ChatApi {
                     description = "Forbidden",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = ErrorResponse.class)
+                            schema = @Schema(implementation = DocumentedErrorResponse.class)
                     )
             ),
             @ApiResponse(
@@ -121,7 +121,7 @@ public interface ChatApi {
                     description = "The conversationId was deleted; start a new one (code CONVERSATION_NOT_FOUND)",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = ErrorResponse.class)
+                            schema = @Schema(implementation = DocumentedErrorResponse.class)
                     )
             ),
             @ApiResponse(
@@ -129,7 +129,7 @@ public interface ChatApi {
                     description = "Another message of this conversation is still being answered (code CHAT_CONVERSATION_BUSY)",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = ErrorResponse.class)
+                            schema = @Schema(implementation = DocumentedErrorResponse.class)
                     )
             ),
             @ApiResponse(
@@ -137,7 +137,7 @@ public interface ChatApi {
                     description = "Ana is unavailable",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = ErrorResponse.class)
+                            schema = @Schema(implementation = DocumentedErrorResponse.class)
                     )
             )
     })

@@ -1,9 +1,11 @@
 package com.undercontroll.infrastructure.ai;
 
-import com.undercontroll.infrastructure.metrics.AiMetrics;
-import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
-import com.undercontroll.infrastructure.metrics.TestMetrics;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.undercontroll.infrastructure.metrics.AiMetrics;
+import com.undercontroll.infrastructure.metrics.TestMetrics;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+import java.util.ArrayList;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.messages.AssistantMessage;
@@ -16,19 +18,13 @@ import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.model.tool.ToolCallingChatOptions;
-import org.springframework.ai.model.tool.ToolCallingManager;
 import org.springframework.ai.model.tool.ToolExecutionResult;
-import org.springframework.ai.tool.definition.ToolDefinition;
-
-import java.util.ArrayList;
-import java.util.List;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class BudgetedToolCallingManagerTest {
 
-    private final RecordingManager delegate = new RecordingManager();
+    private final BudgetedToolCallingManagerTestRecordingManager delegate = new BudgetedToolCallingManagerTestRecordingManager();
     private final SimpleMeterRegistry registry = new SimpleMeterRegistry();
     private final BudgetedToolCallingManager manager = new BudgetedToolCallingManager(delegate, new ObjectMapper(), 2, 1,
             TestMetrics.feature(registry, "ana"));
@@ -99,7 +95,7 @@ class BudgetedToolCallingManagerTest {
         }
 
         assertThatThrownBy(() -> manager.executeToolCalls(new Prompt(history), toolCalls(call("9", "get_order"))))
-                .isInstanceOf(BudgetedToolCallingManager.ToolBudgetExceededException.class);
+                .isInstanceOf(ToolBudgetExceededException.class);
         assertThat(registry.find(AiMetrics.TOOL_CALLS).tags("tool", "get_order", "outcome", "stopped").counter().count())
                 .isEqualTo(1.0);
         assertThatThrownBy(() -> manager.executeToolCalls(new Prompt(history),
@@ -129,25 +125,4 @@ class BudgetedToolCallingManagerTest {
         return ((ToolResponseMessage) result.conversationHistory().getLast()).getResponses();
     }
 
-    private static final class RecordingManager implements ToolCallingManager {
-
-        private final List<List<String>> executed = new ArrayList<>();
-
-        @Override
-        public List<ToolDefinition> resolveToolDefinitions(ToolCallingChatOptions chatOptions) {
-            return List.of();
-        }
-
-        @Override
-        public ToolExecutionResult executeToolCalls(Prompt prompt, ChatResponse chatResponse) {
-            AssistantMessage assistant = chatResponse.getResult().getOutput();
-            executed.add(assistant.getToolCalls().stream().map(ToolCall::name).toList());
-            List<Message> history = new ArrayList<>(prompt.getInstructions());
-            history.add(assistant);
-            history.add(ToolResponseMessage.builder().responses(assistant.getToolCalls().stream()
-                    .map(call -> new ToolResponse(call.id(), call.name(), "ran:" + call.name()))
-                    .toList()).build());
-            return ToolExecutionResult.builder().conversationHistory(history).build();
-        }
-    }
 }

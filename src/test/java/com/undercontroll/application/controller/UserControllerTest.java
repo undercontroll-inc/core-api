@@ -1,17 +1,29 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.domain.model.AccessTokenClaims;
-import com.undercontroll.application.mapper.UserDtoMapperImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.application.dto.user.CreateUserRequest;
-import com.undercontroll.application.dto.auth.ResetPasswordRequest;
-import com.undercontroll.application.dto.user.UpdateUserRequest;
-import com.undercontroll.application.port.in.auth.ResetPasswordUseCase;
-import com.undercontroll.domain.model.auth.UserType;
-import com.undercontroll.domain.exception.InvalidTokenException;
-import com.undercontroll.application.port.out.TokenGateway;
-import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.application.controller.impl.UserController;
+import com.undercontroll.application.dto.auth.ResetPasswordCommand;
+import com.undercontroll.application.dto.auth.ResetPasswordRequest;
+import com.undercontroll.application.dto.user.CreateUserCommand;
+import com.undercontroll.application.dto.user.CreateUserRequest;
+import com.undercontroll.application.dto.user.CreateUserResult;
+import com.undercontroll.application.dto.user.UpdateUserCommand;
+import com.undercontroll.application.dto.user.UpdateUserRequest;
+import com.undercontroll.application.dto.user.UserOutput;
+import com.undercontroll.application.mapper.UserDtoMapperImpl;
+import com.undercontroll.application.port.in.auth.ResetPasswordUseCase;
+import com.undercontroll.application.port.in.user.CreateUserUseCase;
+import com.undercontroll.application.port.in.user.DeleteUserUseCase;
+import com.undercontroll.application.port.in.user.GetUserUseCase;
+import com.undercontroll.application.port.in.user.GetUsersUseCase;
+import com.undercontroll.application.port.in.user.UpdateUserUseCase;
+import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.domain.exception.InvalidTokenException;
+import com.undercontroll.domain.model.AccessTokenClaims;
+import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.infrastructure.config.SecurityConfig;
+import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,19 +32,11 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import java.util.List;
-import java.util.Optional;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-import com.undercontroll.application.dto.user.UserOutput;
-import com.undercontroll.application.port.in.user.GetUserUseCase;
-import com.undercontroll.application.port.in.user.DeleteUserUseCase;
-import com.undercontroll.application.port.in.user.GetUsersUseCase;
-import com.undercontroll.application.port.in.user.CreateUserUseCase;
-import com.undercontroll.application.port.in.user.UpdateUserUseCase;
 
 @WebMvcTest(UserController.class)
 @Import({SecurityConfig.class, UserDtoMapperImpl.class})
@@ -79,12 +83,12 @@ class UserControllerTest {
                 false, false, true, "12345-678"
         );
 
-        CreateUserUseCase.Output response = new CreateUserUseCase.Output(
+        CreateUserResult response = new CreateUserResult(
                 "John", "john@example.com", "Doe", "Street 123",
                 "12345678900", "12345-678", "11999999999", null, UserType.CUSTOMER
         );
 
-        when(createUserPort.execute(any(CreateUserUseCase.Input.class))).thenReturn(response);
+        when(createUserPort.execute(any(CreateUserCommand.class))).thenReturn(response);
 
         mockMvc.perform(post("/v1/api/users")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -94,7 +98,7 @@ class UserControllerTest {
                 .andExpect(jsonPath("$.email").value("john@example.com"))
                 .andExpect(jsonPath("$.userType").value("CUSTOMER"));
 
-        verify(createUserPort, times(1)).execute(any(CreateUserUseCase.Input.class));
+        verify(createUserPort, times(1)).execute(any(CreateUserCommand.class));
     }
 
     @Test
@@ -111,7 +115,7 @@ class UserControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk());
 
-        verify(updateUserPort, times(1)).execute(eq(1), any(UpdateUserUseCase.Input.class));
+        verify(updateUserPort, times(1)).execute(eq(1), any(UpdateUserCommand.class));
     }
 
     @Test
@@ -244,7 +248,7 @@ class UserControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk());
 
-        verify(resetPasswordPort, times(1)).execute(eq(1), any(ResetPasswordUseCase.Input.class), eq("mock-customer-token"));
+        verify(resetPasswordPort, times(1)).execute(eq(1), any(ResetPasswordCommand.class), eq("mock-customer-token"));
     }
 
     @Test
@@ -260,7 +264,7 @@ class UserControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk());
 
-        verify(resetPasswordPort, times(1)).execute(eq(2), any(ResetPasswordUseCase.Input.class), eq("mock-admin-token"));
+        verify(resetPasswordPort, times(1)).execute(eq(2), any(ResetPasswordCommand.class), eq("mock-admin-token"));
     }
 
     @Test

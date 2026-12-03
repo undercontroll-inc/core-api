@@ -4,6 +4,10 @@ import com.undercontroll.application.controller.ChatConversationApi;
 import com.undercontroll.application.dto.chat.ConversationMessagesDto;
 import com.undercontroll.application.dto.chat.ConversationPageDto;
 import com.undercontroll.application.dto.chat.ConversationSummaryDto;
+import com.undercontroll.application.dto.chat.ListConversationMessagesCommand;
+import com.undercontroll.application.dto.chat.ListConversationMessagesResult;
+import com.undercontroll.application.dto.chat.ListConversationsCommand;
+import com.undercontroll.application.dto.chat.RenameConversationCommand;
 import com.undercontroll.application.dto.chat.RenameConversationRequest;
 import com.undercontroll.application.mapper.ChatConversationDtoMapper;
 import com.undercontroll.application.port.in.chat.DeleteConversationUseCase;
@@ -33,7 +37,7 @@ public class ChatConversationController implements ChatConversationApi {
     public ResponseEntity<ConversationPageDto> list(String cursor, Integer limit) {
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.noStore().cachePrivate())
-                .body(mapper.toDto(listConversationsPort.execute(new ListConversationsUseCase.Input(cursor, limit))));
+                .body(mapper.toDto(listConversationsPort.execute(new ListConversationsCommand(cursor, limit))));
     }
 
     @Override
@@ -48,8 +52,8 @@ public class ChatConversationController implements ChatConversationApi {
             Integer limit,
             WebRequest webRequest
     ) {
-        ListConversationMessagesUseCase.Output output = listConversationMessagesPort.execute(
-                new ListConversationMessagesUseCase.Input(conversationId, cursor, limit));
+        ListConversationMessagesResult output = listConversationMessagesPort.execute(
+                new ListConversationMessagesCommand(conversationId, cursor, limit));
         String etag = "\"" + output.version() + "\"";
         CacheControl cacheControl = CacheControl.noCache().cachePrivate();
         if (webRequest.checkNotModified(etag)) {
@@ -65,7 +69,7 @@ public class ChatConversationController implements ChatConversationApi {
     public ResponseEntity<ConversationSummaryDto> rename(String conversationId, RenameConversationRequest request) {
         String title = request == null ? null : request.title();
         return ResponseEntity.ok(mapper.toDto(renameConversationPort.execute(
-                new RenameConversationUseCase.Input(conversationId, title))));
+                new RenameConversationCommand(conversationId, title))));
     }
 
     @Override

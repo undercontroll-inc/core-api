@@ -1,17 +1,24 @@
 package com.undercontroll.application.mapper;
 
 import com.undercontroll.application.dto.stockimport.StockImportDto;
+import com.undercontroll.application.dto.stockimport.StockImportDtoInvoice;
+import com.undercontroll.application.dto.stockimport.StockImportDtoSupplier;
 import com.undercontroll.application.dto.stockimport.StockImportItemDto;
+import com.undercontroll.application.dto.stockimport.StockImportItemDtoCandidate;
+import com.undercontroll.application.dto.stockimport.StockImportItemDtoMatch;
+import com.undercontroll.application.dto.stockimport.StockImportItemDtoNewComponent;
+import com.undercontroll.application.dto.stockimport.StockImportItemDtoResult;
 import com.undercontroll.application.dto.stockimport.StockImportReviewRequest;
+import com.undercontroll.application.dto.stockimport.StockImportReviewRequestInvoice;
 import com.undercontroll.application.dto.stockimport.StockImportSummaryDto;
 import com.undercontroll.domain.model.stockimport.MatchCandidate;
 import com.undercontroll.domain.model.stockimport.NewComponentSpec;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.model.stockimport.StockImportItem;
 import com.undercontroll.domain.model.stockimport.StockImportReview;
-import org.springframework.stereotype.Component;
-
+import com.undercontroll.domain.model.stockimport.StockImportReviewItem;
 import java.util.List;
+import org.springframework.stereotype.Component;
 
 @Component
 public class StockImportDtoMapper {
@@ -20,10 +27,10 @@ public class StockImportDtoMapper {
         if (request == null) {
             return null;
         }
-        StockImportDto.Supplier supplier = request.supplier();
-        StockImportReviewRequest.Invoice invoice = request.invoice();
-        List<StockImportReview.Item> items = request.items() == null ? null : request.items().stream()
-                .map(item -> item == null ? null : new StockImportReview.Item(
+        StockImportDtoSupplier supplier = request.supplier();
+        StockImportReviewRequestInvoice invoice = request.invoice();
+        List<StockImportReviewItem> items = request.items() == null ? null : request.items().stream()
+                .map(item -> item == null ? null : new StockImportReviewItem(
                         item.id(),
                         item.description(),
                         item.quantity(),
@@ -57,8 +64,8 @@ public class StockImportDtoMapper {
                 stockImport.fileName(),
                 stockImport.failureReason(),
                 stockImport.failureMessage(),
-                new StockImportDto.Supplier(stockImport.supplierName(), stockImport.supplierCnpj()),
-                new StockImportDto.Invoice(stockImport.invoiceNumber(), stockImport.invoiceSeries(),
+                new StockImportDtoSupplier(stockImport.supplierName(), stockImport.supplierCnpj()),
+                new StockImportDtoInvoice(stockImport.invoiceNumber(), stockImport.invoiceSeries(),
                         stockImport.issuedAt(), stockImport.accessKey(), stockImport.total()),
                 stockImport.itemsTotal(),
                 stockImport.warnings(),
@@ -98,7 +105,7 @@ public class StockImportDtoMapper {
                 item.total(),
                 item.confidence(),
                 item.warnings(),
-                new StockImportItemDto.Match(
+                new StockImportItemDtoMatch(
                         item.matchType(),
                         item.matchedComponentId(),
                         item.matchConfidence(),
@@ -106,14 +113,14 @@ public class StockImportDtoMapper {
                 item.action(),
                 item.componentId(),
                 item.updatePrice(),
-                spec == null ? null : new StockImportItemDto.NewComponent(spec.name(), spec.brand(), spec.category(), spec.description()),
-                item.result() == null ? null : new StockImportItemDto.Result(item.result().componentId(),
+                spec == null ? null : new StockImportItemDtoNewComponent(spec.name(), spec.brand(), spec.category(), spec.description()),
+                item.result() == null ? null : new StockImportItemDtoResult(item.result().componentId(),
                         item.result().created(), item.result().previousQuantity(), item.result().newQuantity())
         );
     }
 
-    private StockImportItemDto.Candidate toDto(MatchCandidate candidate) {
-        return new StockImportItemDto.Candidate(candidate.componentId(), candidate.name(), candidate.brand(),
+    private StockImportItemDtoCandidate toDto(MatchCandidate candidate) {
+        return new StockImportItemDtoCandidate(candidate.componentId(), candidate.name(), candidate.brand(),
                 candidate.currentQuantity(), candidate.price(), candidate.score());
     }
 }

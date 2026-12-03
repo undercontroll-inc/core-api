@@ -1,9 +1,11 @@
 package com.undercontroll.application.dto.insights;
 
+import com.undercontroll.domain.model.insight.CoberturaMatch;
+import com.undercontroll.domain.model.insight.InsightItem;
 import com.undercontroll.domain.model.insight.InsightMonthLabel;
 import com.undercontroll.domain.model.insight.InsightType;
 import com.undercontroll.domain.model.insight.InsightsPayload;
-import com.undercontroll.application.port.in.insights.GetMarketInsightsUseCase;
+import com.undercontroll.domain.model.insight.ProdutoEmAlta;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -13,12 +15,12 @@ public final class InsightsResponseMapper {
     private InsightsResponseMapper() {
     }
 
-    public static MarketInsightsResponse from(GetMarketInsightsUseCase.Output output) {
+    public static MarketInsightsResponse from(GetMarketInsightsResult output) {
         InsightsPayload payload = output.payload();
-        InsightsPayload.CoberturaMatch cobertura = payload == null ? null : payload.coberturaMatch();
-        MarketInsightsResponse.MatchCoverageResponse match = cobertura == null
-                ? MarketInsightsResponse.MatchCoverageResponse.empty()
-                : new MarketInsightsResponse.MatchCoverageResponse(
+        CoberturaMatch cobertura = payload == null ? null : payload.coberturaMatch();
+        MatchCoverageResponse match = cobertura == null
+                ? MatchCoverageResponse.empty()
+                : new MatchCoverageResponse(
                 cobertura.nivel1Exato(),
                 cobertura.nivel2MarcaCategoria(),
                 cobertura.nivel3Categoria(),
@@ -53,26 +55,26 @@ public final class InsightsResponseMapper {
         return instant == null ? null : instant.toString();
     }
 
-    private static MarketInsightsResponse.InsightItemResponse mapInsight(InsightsPayload.InsightItem item) {
+    private static InsightItemResponse mapInsight(InsightItem item) {
         Map<String, Object> fields = item.evidencia() == null || item.evidencia().campos() == null
                 ? Map.of()
                 : item.evidencia().campos();
         String view = item.evidencia() == null ? null : item.evidencia().view();
-        return new MarketInsightsResponse.InsightItemResponse(
+        return new InsightItemResponse(
                 item.candidateId(),
                 InsightType.normalize(item.tipo()),
                 item.texto(),
                 item.categoria(),
                 item.categoriaNome(),
-                new MarketInsightsResponse.EvidenceResponse(view, fields),
+                new EvidenceResponse(view, fields),
                 item.confianca(),
                 item.relacaoComConsertos(),
                 item.acaoSugerida()
         );
     }
 
-    private static MarketInsightsResponse.RisingProductResponse mapRising(InsightsPayload.ProdutoEmAlta product) {
-        return new MarketInsightsResponse.RisingProductResponse(
+    private static RisingProductResponse mapRising(ProdutoEmAlta product) {
+        return new RisingProductResponse(
                 product.nome(),
                 product.marca(),
                 product.modelo(),

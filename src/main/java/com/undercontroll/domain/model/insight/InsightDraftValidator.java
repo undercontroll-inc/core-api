@@ -38,7 +38,7 @@ public final class InsightDraftValidator {
                 .collect(Collectors.toMap(InsightCandidate::id, Function.identity(), (first, second) -> first));
         Set<String> used = new HashSet<>();
         for (int index = 0; index < draft.insights().size(); index++) {
-            InsightDraft.Item item = draft.insights().get(index);
+            InsightDraftItem item = draft.insights().get(index);
             String path = "insights[" + index + "]";
             if (item == null) {
                 errors.add(path + " is empty");

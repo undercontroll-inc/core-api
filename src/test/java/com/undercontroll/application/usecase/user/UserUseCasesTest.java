@@ -1,20 +1,20 @@
 package com.undercontroll.application.usecase.user;
 
-import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.application.dto.user.UpdateUserCommand;
+import com.undercontroll.application.dto.user.UserOutput;
+import com.undercontroll.application.port.out.PasswordHashGateway;
 import com.undercontroll.domain.exception.InvalidUserException;
 import com.undercontroll.domain.exception.UserNotFoundException;
-import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.domain.model.User;
-import com.undercontroll.application.port.in.user.UpdateUserUseCase;
-import com.undercontroll.application.dto.user.UserOutput;
+import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.domain.repository.UserRepository;
+import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import com.undercontroll.application.port.out.PasswordHashGateway;
-import java.util.List;
-import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -69,7 +69,7 @@ class UserUseCasesTest {
         when(userGateway.findById(1)).thenReturn(Optional.of(existing));
         when(passwordEncoder.encode("new")).thenReturn("encoded-new");
 
-        new UpdateUserService(userGateway, passwordEncoder).execute(1, new UpdateUserUseCase.Input(
+        new UpdateUserService(userGateway, passwordEncoder).execute(1, new UpdateUserCommand(
                 "Ana", "Souza", "new", "Rua 2", "123", "1198", "avatar", "01000-000", true, false, false, UserType.ADMINISTRATOR
         ));
 
@@ -91,7 +91,7 @@ class UserUseCasesTest {
         User existing = user(1, "ana");
         when(userGateway.findById(1)).thenReturn(Optional.of(existing));
 
-        new UpdateUserService(userGateway, passwordEncoder).execute(1, new UpdateUserUseCase.Input(
+        new UpdateUserService(userGateway, passwordEncoder).execute(1, new UpdateUserCommand(
                 null, null, " ", null, null, null, null, null, null, null, null, null
         ));
 
@@ -103,7 +103,7 @@ class UserUseCasesTest {
     @DisplayName("update and delete fail for unknown users")
     void unknownUser() {
         when(userGateway.findById(9)).thenReturn(Optional.empty());
-        UpdateUserUseCase.Input input = new UpdateUserUseCase.Input(null, null, null, null, null, null, null, null, null, null, null, null);
+        UpdateUserCommand input = new UpdateUserCommand(null, null, null, null, null, null, null, null, null, null, null, null);
 
         assertThrows(UserNotFoundException.class, () -> new UpdateUserService(userGateway, passwordEncoder).execute(9, input));
         assertThrows(UserNotFoundException.class, () -> new DeleteUserService(userGateway).execute(9));

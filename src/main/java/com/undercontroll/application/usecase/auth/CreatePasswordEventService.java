@@ -1,17 +1,18 @@
 package com.undercontroll.application.usecase.auth;
 
+import com.undercontroll.application.dto.auth.CreatePasswordEventCommand;
 import com.undercontroll.application.port.in.auth.CreatePasswordEventUseCase;
+import com.undercontroll.domain.exception.InvalidPasswordResetException;
 import com.undercontroll.domain.model.PasswordEvent;
 import com.undercontroll.domain.model.auth.PasswordEventStatus;
 import com.undercontroll.domain.model.auth.PasswordEventType;
-import com.undercontroll.domain.exception.InvalidPasswordResetException;
 import com.undercontroll.domain.repository.PasswordEventRepository;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service
@@ -21,7 +22,7 @@ public class CreatePasswordEventService implements CreatePasswordEventUseCase {
     private final PasswordEventRepository passwordEventGateway;
 
     @Override
-    public PasswordEvent execute(Input request) {
+    public PasswordEvent execute(CreatePasswordEventCommand request) {
         String value = request.userPhone();
 
         if (request.type().equals(PasswordEventType.RESET)) {

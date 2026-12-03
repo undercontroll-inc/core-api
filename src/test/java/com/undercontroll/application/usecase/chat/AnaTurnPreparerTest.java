@@ -1,29 +1,38 @@
 package com.undercontroll.application.usecase.chat;
 
-import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.application.exception.AnaUnavailableException;
 import com.undercontroll.application.exception.ConversationBusyException;
 import com.undercontroll.application.exception.ConversationMemoryUnavailableException;
 import com.undercontroll.application.port.out.AnaChatGateway;
 import com.undercontroll.application.port.out.AnaConversationMemory;
-import com.undercontroll.application.port.out.AnaConversationMemory.ConversationLock;
-import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.application.port.out.ConversationListVersion;
+import com.undercontroll.application.port.out.ConversationLock;
 import com.undercontroll.application.port.out.CurrentUserIdPort;
-import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.application.port.out.ShopSnapshotLoader;
-import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.model.chat.AnaReply;
+import com.undercontroll.domain.model.chat.AnaReplyState;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
 import com.undercontroll.domain.model.chat.AppendedMessage;
-import com.undercontroll.domain.model.chat.Conversation;
-import com.undercontroll.domain.model.chat.StoredChatMessage;
-import com.undercontroll.domain.support.Deadline;
 import com.undercontroll.domain.model.chat.ChatMessage;
+import com.undercontroll.domain.model.chat.ChatMessageRole;
+import com.undercontroll.domain.model.chat.Conversation;
 import com.undercontroll.domain.model.chat.ConversationKey;
 import com.undercontroll.domain.model.chat.ShopSnapshot;
+import com.undercontroll.domain.model.chat.StoredChatMessage;
+import com.undercontroll.domain.model.chat.TitleSource;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderItem;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.repository.ConversationRepository;
+import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.support.Deadline;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -31,12 +40,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.ObjectProvider;
-import java.time.Clock;
-import java.time.Duration;
-import java.time.Instant;
-import java.time.ZoneOffset;
-import java.util.List;
-import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -59,7 +62,7 @@ class AnaTurnPreparerTest {
     private static final Duration LOCK_TTL = Duration.ofSeconds(90);
     private static final Instant NOW = Instant.parse("2026-11-07T12:00:00Z");
     private static final Conversation CONVERSATION = new Conversation(
-            55L, 7, "kitchen", "Oi", Conversation.TitleSource.AUTO, "Oi", 1, 1, NOW, NOW, NOW);
+            55L, 7, "kitchen", "Oi", TitleSource.AUTO, "Oi", 1, 1, NOW, NOW, NOW);
 
     @Mock
     private ObjectProvider<AnaChatGateway> anaChatGateway;
@@ -249,12 +252,12 @@ class AnaTurnPreparerTest {
         when(memory.tryLock(KEY, LOCK_TTL)).thenReturn(Optional.of(lock));
         when(memory.load(KEY)).thenReturn(List.of());
         when(conversations.messagesBefore(55L, 7, 20)).thenReturn(List.of(
-                message(6, ChatMessage.Role.ASSISTANT, "Parcial", AnaReply.State.PARTIAL),
-                message(5, ChatMessage.Role.USER, "Pergunta sem resposta completa"),
-                message(4, ChatMessage.Role.ASSISTANT, "Tem 2.", AnaReply.State.COMPLETED),
-                message(3, ChatMessage.Role.USER, "Quantos motores?"),
-                message(2, ChatMessage.Role.ASSISTANT, "Olá!", AnaReply.State.COMPLETED),
-                message(1, ChatMessage.Role.USER, "Oi")));
+                message(6, ChatMessageRole.ASSISTANT, "Parcial", AnaReplyState.PARTIAL),
+                message(5, ChatMessageRole.USER, "Pergunta sem resposta completa"),
+                message(4, ChatMessageRole.ASSISTANT, "Tem 2.", AnaReplyState.COMPLETED),
+                message(3, ChatMessageRole.USER, "Quantos motores?"),
+                message(2, ChatMessageRole.ASSISTANT, "Olá!", AnaReplyState.COMPLETED),
+                message(1, ChatMessageRole.USER, "Oi")));
 
         AnaChatSession session = preparer.prepare("E fusíveis?", "kitchen");
 
@@ -272,8 +275,8 @@ class AnaTurnPreparerTest {
         stored(3);
         when(memory.tryLock(KEY, LOCK_TTL)).thenThrow(new ConversationMemoryUnavailableException(new IllegalStateException("redis")));
         when(conversations.messagesBefore(55L, 3, 20)).thenReturn(List.of(
-                message(2, ChatMessage.Role.ASSISTANT, "Olá!", AnaReply.State.COMPLETED),
-                message(1, ChatMessage.Role.USER, "Oi")));
+                message(2, ChatMessageRole.ASSISTANT, "Olá!", AnaReplyState.COMPLETED),
+                message(1, ChatMessageRole.USER, "Oi")));
 
         AnaChatSession session = preparer.prepare("Tudo bem?", "kitchen");
 
@@ -285,7 +288,7 @@ class AnaTurnPreparerTest {
     @DisplayName("finish stores the reply, bumps the list version and returns the stored id")
     void finishStoresReply() {
         AnaChatSession session = persistedSession();
-        when(conversations.appendAssistantMessage(55L, "Tem 2.", AnaReply.State.COMPLETED, null, NOW))
+        when(conversations.appendAssistantMessage(55L, "Tem 2.", AnaReplyState.COMPLETED, null, NOW))
                 .thenReturn(new AppendedMessage(CONVERSATION, 101L, 2));
 
         assertEquals(101L, preparer.finish(session, AnaReply.completed("Tem 2.")));
@@ -299,7 +302,7 @@ class AnaTurnPreparerTest {
     @DisplayName("partial replies are stored with their reason but stay out of the Redis window")
     void finishStoresPartial() {
         AnaChatSession session = persistedSession();
-        when(conversations.appendAssistantMessage(55L, "Tem", AnaReply.State.PARTIAL, "max_tokens", NOW))
+        when(conversations.appendAssistantMessage(55L, "Tem", AnaReplyState.PARTIAL, "max_tokens", NOW))
                 .thenReturn(new AppendedMessage(CONVERSATION, 102L, 2));
 
         assertEquals(102L, preparer.finish(session, AnaReply.partial("Tem", "max_tokens")));
@@ -334,11 +337,11 @@ class AnaTurnPreparerTest {
                 .thenReturn(new AppendedMessage(CONVERSATION, 100L, seq));
     }
 
-    private static StoredChatMessage message(int seq, ChatMessage.Role role, String content) {
-        return message(seq, role, content, AnaReply.State.COMPLETED);
+    private static StoredChatMessage message(int seq, ChatMessageRole role, String content) {
+        return message(seq, role, content, AnaReplyState.COMPLETED);
     }
 
-    private static StoredChatMessage message(int seq, ChatMessage.Role role, String content, AnaReply.State state) {
+    private static StoredChatMessage message(int seq, ChatMessageRole role, String content, AnaReplyState state) {
         return new StoredChatMessage((long) seq, seq, role, content, state, null, NOW);
     }
 

@@ -1,17 +1,21 @@
 package com.undercontroll.infrastructure.ai;
 
+import com.undercontroll.domain.model.Announcement;
+import com.undercontroll.domain.model.ComponentPart;
+import com.undercontroll.domain.model.Demand;
+import com.undercontroll.domain.model.PaginatedResult;
+import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.model.announcement.AnnouncementType;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.repository.AnnouncementRepository;
 import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.domain.repository.OrderRepository;
-import com.undercontroll.domain.model.Announcement;
-import com.undercontroll.domain.model.ComponentPart;
-import com.undercontroll.domain.model.Demand;
-import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.domain.model.order.OrderItem;
-import com.undercontroll.domain.model.PaginatedResult;
-import com.undercontroll.domain.model.User;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -20,15 +24,11 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.ai.support.ToolCallbacks;
 import org.springframework.ai.tool.ToolCallback;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
-import java.util.stream.IntStream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.never;
@@ -72,7 +72,7 @@ class AnaShopToolsTest {
                         .build()
         ));
 
-        AnaShopTools.OrderDetail detail = tools.getOrder(9).data();
+        OrderDetail detail = tools.getOrder(9).data();
 
         assertEquals(9, detail.order().id());
         assertEquals("João Silva", detail.order().customer());
@@ -91,7 +91,7 @@ class AnaShopToolsTest {
                 ComponentPart.builder().id(1).name("Resistência").quantity(2L).build()
         ));
 
-        List<AnaShopTools.PartLine> parts = tools.searchComponents(null, null).data();
+        List<PartLine> parts = tools.searchComponents(null, null).data();
 
         assertEquals(1, parts.size());
         verify(componentGateway, never()).findAll(anyInt());
@@ -104,7 +104,7 @@ class AnaShopToolsTest {
                 ComponentPart.builder().id(1).name("Resistência").quantity(4L).build()
         ));
 
-        List<AnaShopTools.PartLine> parts = tools.searchComponents("resistência", null).data();
+        List<PartLine> parts = tools.searchComponents("resistência", null).data();
 
         assertEquals(1, parts.size());
         assertEquals(4L, parts.get(0).quantity());
@@ -119,7 +119,7 @@ class AnaShopToolsTest {
                 ComponentPart.builder().id(2).name("Resistência 220").quantity(1L).build()
         ));
 
-        List<AnaShopTools.PartLine> parts = tools.searchComponents(null, "resistencias").data();
+        List<PartLine> parts = tools.searchComponents(null, "resistencias").data();
 
         assertEquals(1, parts.size());
         verify(componentGateway, never()).findByCategory(anyString(), anyInt());
@@ -130,9 +130,9 @@ class AnaShopToolsTest {
     void missingOrder() {
         when(orderGateway.findDetailById(99)).thenReturn(Optional.empty());
 
-        ToolResult<AnaShopTools.OrderDetail> result = tools.getOrder(99);
+        ToolResult<OrderDetail> result = tools.getOrder(99);
 
-        assertEquals(ToolResult.Status.NOT_FOUND, result.status());
+        assertEquals(ToolResultStatus.NOT_FOUND, result.status());
         assertFalse(result.retryable());
         assertNull(result.data());
     }
@@ -142,9 +142,9 @@ class AnaShopToolsTest {
     void getOrderReportsGatewayFailure() {
         when(orderGateway.findDetailById(9)).thenThrow(new IllegalStateException("cannot simultaneously fetch multiple bags"));
 
-        ToolResult<AnaShopTools.OrderDetail> result = tools.getOrder(9);
+        ToolResult<OrderDetail> result = tools.getOrder(9);
 
-        assertEquals(ToolResult.Status.UNAVAILABLE, result.status());
+        assertEquals(ToolResultStatus.UNAVAILABLE, result.status());
         assertTrue(result.retryable());
         assertNotNull(result.traceId());
         assertTrue(result.message().contains("não diga que não existe"));
@@ -153,8 +153,8 @@ class AnaShopToolsTest {
     @Test
     @DisplayName("getOrder rejects a missing id without touching the database")
     void getOrderInvalidInput() {
-        assertEquals(ToolResult.Status.INVALID_INPUT, tools.getOrder(null).status());
-        assertEquals(ToolResult.Status.INVALID_INPUT, tools.getOrder(0).status());
+        assertEquals(ToolResultStatus.INVALID_INPUT, tools.getOrder(null).status());
+        assertEquals(ToolResultStatus.INVALID_INPUT, tools.getOrder(0).status());
         verifyNoInteractions(orderGateway);
     }
 
@@ -164,8 +164,8 @@ class AnaShopToolsTest {
         when(componentGateway.searchByName("motor", AnaShopTools.LIMIT)).thenReturn(List.of());
         when(componentGateway.findLowestStock(AnaShopTools.LIMIT)).thenThrow(new IllegalStateException("db down"));
 
-        assertEquals(ToolResult.Status.NOT_FOUND, tools.searchComponents("motor", null).status());
-        assertEquals(ToolResult.Status.UNAVAILABLE, tools.searchComponents(null, null).status());
+        assertEquals(ToolResultStatus.NOT_FOUND, tools.searchComponents("motor", null).status());
+        assertEquals(ToolResultStatus.UNAVAILABLE, tools.searchComponents(null, null).status());
     }
 
     @Test
@@ -176,11 +176,11 @@ class AnaShopToolsTest {
                 .thenReturn(Optional.empty())
                 .thenThrow(new IllegalStateException("db down"));
 
-        ToolResult<AnaShopTools.AnnouncementLine> ok = tools.getLastAnnouncement();
+        ToolResult<AnnouncementLine> ok = tools.getLastAnnouncement();
         assertEquals("Feriado", ok.data().title());
         assertEquals("HOLIDAY", ok.data().type());
-        assertEquals(ToolResult.Status.NOT_FOUND, tools.getLastAnnouncement().status());
-        assertEquals(ToolResult.Status.UNAVAILABLE, tools.getLastAnnouncement().status());
+        assertEquals(ToolResultStatus.NOT_FOUND, tools.getLastAnnouncement().status());
+        assertEquals(ToolResultStatus.UNAVAILABLE, tools.getLastAnnouncement().status());
     }
 
     @Test
@@ -194,16 +194,16 @@ class AnaShopToolsTest {
         when(orderGateway.findPageByStatusIn(List.of(OrderStatus.DELIVERED), 0, AnaShopTools.LIMIT))
                 .thenReturn(new PaginatedResult<>(List.of(), 0));
 
-        ToolResult<AnaShopTools.OrderPage> first = tools.listOrders(null, null);
-        ToolResult<AnaShopTools.OrderPage> second = tools.listOrders("Prontos", 2);
+        ToolResult<OrderPage> first = tools.listOrders(null, null);
+        ToolResult<OrderPage> second = tools.listOrders("Prontos", 2);
 
         assertEquals(16, first.data().total());
         assertTrue(first.data().hasMore());
         assertEquals(5, first.data().orders().get(0).id());
         assertEquals(2, second.data().page());
         assertFalse(second.data().hasMore());
-        assertEquals(ToolResult.Status.NOT_FOUND, tools.listOrders("entregues", 0).status());
-        assertEquals(ToolResult.Status.INVALID_INPUT, tools.listOrders("cancelados", 1).status());
+        assertEquals(ToolResultStatus.NOT_FOUND, tools.listOrders("entregues", 0).status());
+        assertEquals(ToolResultStatus.INVALID_INPUT, tools.listOrders("cancelados", 1).status());
     }
 
     @Test
@@ -217,7 +217,7 @@ class AnaShopToolsTest {
         assertEquals(List.of(OrderStatus.IN_REPAIR), AnaShopTools.statuses("em conserto"));
         assertEquals(List.of(OrderStatus.READY_FOR_PICKUP), AnaShopTools.statuses("pronto"));
         assertEquals(List.of(OrderStatus.DELIVERED), AnaShopTools.statuses("entregue"));
-        assertEquals(ToolResult.Status.UNAVAILABLE, tools.listOrders("todos", 1).status());
+        assertEquals(ToolResultStatus.UNAVAILABLE, tools.listOrders("todos", 1).status());
     }
 
     @Test

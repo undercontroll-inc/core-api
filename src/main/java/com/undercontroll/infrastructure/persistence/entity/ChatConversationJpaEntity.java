@@ -1,14 +1,13 @@
 package com.undercontroll.infrastructure.persistence.entity;
 
-import com.undercontroll.domain.model.chat.Conversation;
+import com.undercontroll.domain.model.chat.TitleSource;
 import jakarta.persistence.*;
+import java.time.Instant;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import java.time.Instant;
 
 @Getter
 @Setter
@@ -38,7 +37,7 @@ public class ChatConversationJpaEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "title_source", nullable = false, length = 10)
-    private Conversation.TitleSource titleSource;
+    private TitleSource titleSource;
 
     @Column(name = "last_message_preview", length = 160)
     private String lastMessagePreview;

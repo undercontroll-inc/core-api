@@ -1,14 +1,8 @@
 package com.undercontroll.domain.model.insight;
 
-import com.undercontroll.domain.model.insight.InsightGenerationInput;
-import com.undercontroll.domain.model.insight.InsightInputs;
-import com.undercontroll.domain.model.insight.InsightMarketData;
-import com.undercontroll.domain.model.insight.InsightsPayload;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import java.util.List;
-
 import static com.undercontroll.domain.insight.InsightMarketFixtures.BUCKET;
 import static com.undercontroll.domain.insight.InsightMarketFixtures.data;
 import static com.undercontroll.domain.insight.InsightMarketFixtures.product;
@@ -30,12 +24,12 @@ class InsightInputsTest {
         assertEquals(1, input.coverage().category() + input.coverage().brandCategory());
         assertEquals(12, input.candidates().size());
         assertEquals(List.of(InsightInputs.POPULARITY), input.limitations());
-        InsightsPayload.ProdutoEmAlta first = input.risingProducts().getFirst();
+        ProdutoEmAlta first = input.risingProducts().getFirst();
         assertEquals("Micro-ondas Electrolux 20L", first.nome());
         assertEquals(579.9, first.precoMediano());
         assertEquals(8, first.precosValidos());
         assertTrue(first.atendidoPeloCliente());
-        InsightsPayload.ProdutoEmAlta second = input.risingProducts().get(1);
+        ProdutoEmAlta second = input.risingProducts().get(1);
         assertNull(second.precoMediano());
         assertTrue(second.atendidoPeloCliente());
     }

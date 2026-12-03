@@ -1,21 +1,21 @@
 package com.undercontroll.application.usecase.auth;
 
+import com.undercontroll.application.dto.auth.CreatePasswordEventCommand;
+import com.undercontroll.application.dto.auth.ResetPasswordCommand;
+import com.undercontroll.domain.exception.InvalidPasswordResetException;
+import com.undercontroll.domain.model.PasswordEvent;
 import com.undercontroll.domain.model.auth.PasswordEventStatus;
 import com.undercontroll.domain.model.auth.PasswordEventType;
-import com.undercontroll.domain.exception.InvalidPasswordResetException;
 import com.undercontroll.domain.repository.PasswordEventRepository;
 import com.undercontroll.domain.repository.UserRepository;
-import com.undercontroll.domain.model.PasswordEvent;
-import com.undercontroll.application.port.in.auth.CreatePasswordEventUseCase;
-import com.undercontroll.application.port.in.auth.ResetPasswordUseCase;
+import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import java.util.List;
-import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -39,7 +39,7 @@ class PasswordUseCasesTest {
         when(passwordEventGateway.save(any(PasswordEvent.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         PasswordEvent event = new CreatePasswordEventService(passwordEventGateway)
-                .execute(new CreatePasswordEventUseCase.Input(PasswordEventType.CREATE, "agent", "1199", "ignored"));
+                .execute(new CreatePasswordEventCommand(PasswordEventType.CREATE, "agent", "1199", "ignored"));
 
         assertEquals("1199", event.getValue());
         assertEquals(PasswordEventStatus.ACTIVE, event.getStatus());
@@ -55,7 +55,7 @@ class PasswordUseCasesTest {
         when(passwordEventGateway.save(any(PasswordEvent.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         PasswordEvent event = new CreatePasswordEventService(passwordEventGateway)
-                .execute(new CreatePasswordEventUseCase.Input(PasswordEventType.RESET, null, "1199", "new-pass"));
+                .execute(new CreatePasswordEventCommand(PasswordEventType.RESET, null, "1199", "new-pass"));
 
         assertEquals("new-pass", event.getValue());
         assertEquals(PasswordEventStatus.USED, active.getStatus());
@@ -70,7 +70,7 @@ class PasswordUseCasesTest {
         when(passwordEventGateway.findByCreatedAtBetweenAndType(any(), any(), eq(PasswordEventType.RESET)))
                 .thenReturn(List.of(new PasswordEvent()));
         CreatePasswordEventService useCase = new CreatePasswordEventService(passwordEventGateway);
-        CreatePasswordEventUseCase.Input input = new CreatePasswordEventUseCase.Input(PasswordEventType.RESET, null, "1199", "x");
+        CreatePasswordEventCommand input = new CreatePasswordEventCommand(PasswordEventType.RESET, null, "1199", "x");
 
         assertThrows(InvalidPasswordResetException.class, () -> useCase.execute(input));
     }
@@ -79,11 +79,11 @@ class PasswordUseCasesTest {
     @DisplayName("reset password validates user id, password and token")
     void resetPasswordValidation() {
         ResetPasswordService useCase = new ResetPasswordService(userGateway);
-        ResetPasswordUseCase.Input valid = new ResetPasswordUseCase.Input("new", false);
+        ResetPasswordCommand valid = new ResetPasswordCommand("new", false);
 
         assertDoesNotThrow(() -> useCase.execute(1, valid, "token"));
         assertThrows(InvalidPasswordResetException.class, () -> useCase.execute(0, valid, "token"));
-        assertThrows(InvalidPasswordResetException.class, () -> useCase.execute(1, new ResetPasswordUseCase.Input("", false), "token"));
+        assertThrows(InvalidPasswordResetException.class, () -> useCase.execute(1, new ResetPasswordCommand("", false), "token"));
         assertThrows(InvalidPasswordResetException.class, () -> useCase.execute(1, valid, ""));
     }
 }

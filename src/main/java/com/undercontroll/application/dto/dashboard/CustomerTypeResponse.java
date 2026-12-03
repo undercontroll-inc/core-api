@@ -1,15 +1,9 @@
 package com.undercontroll.application.dto.dashboard;
 
-import java.time.LocalDate;
 import java.util.List;
 
 public record CustomerTypeResponse(
-        List<DataPoint> dataPoints
+        List<CustomerTypeResponseDataPoint> dataPoints
 ) {
-    public record DataPoint(
-            LocalDate date,
-            Long recurrentCustomers,
-            Long newCustomers
-    ) {
-    }
+    
 }

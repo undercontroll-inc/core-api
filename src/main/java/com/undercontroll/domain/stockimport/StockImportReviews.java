@@ -1,13 +1,14 @@
 package com.undercontroll.domain.stockimport;
 
-import com.undercontroll.domain.model.stockimport.StockImportItemAction;
-import com.undercontroll.domain.model.stockimport.StockImportMatchType;
 import com.undercontroll.domain.exception.FieldViolation;
 import com.undercontroll.domain.exception.StockImportValidationException;
 import com.undercontroll.domain.model.stockimport.NewComponentSpec;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.model.stockimport.StockImportItem;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
+import com.undercontroll.domain.model.stockimport.StockImportMatchType;
 import com.undercontroll.domain.model.stockimport.StockImportReview;
+import com.undercontroll.domain.model.stockimport.StockImportReviewItem;
 import com.undercontroll.domain.support.Texts;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -59,7 +60,7 @@ public final class StockImportReviews {
 
         int nextLine = current.items().stream().mapToInt(StockImportItem::lineNumber).max().orElse(0) + 1;
         List<StockImportItem> items = new ArrayList<>();
-        for (StockImportReview.Item reviewed : review.items()) {
+        for (StockImportReviewItem reviewed : review.items()) {
             StockImportItem base = reviewed.id() == null
                     ? StockImportItem.builder()
                     .lineNumber(nextLine++)
@@ -95,7 +96,7 @@ public final class StockImportReviews {
     private static void validate(
             List<FieldViolation> violations,
             int index,
-            StockImportReview.Item item,
+            StockImportReviewItem item,
             Map<Long, StockImportItem> existing,
             Set<Long> seen,
             boolean confirming
@@ -143,7 +144,7 @@ public final class StockImportReviews {
         }
     }
 
-    private static StockImportItem applyItem(StockImportItem base, StockImportReview.Item reviewed) {
+    private static StockImportItem applyItem(StockImportItem base, StockImportReviewItem reviewed) {
         boolean pricingChanged = !sameNumber(base.quantity(), reviewed.quantity())
                 || !sameNumber(base.unitPrice(), reviewed.unitPrice());
         BigDecimal total = base.total();
