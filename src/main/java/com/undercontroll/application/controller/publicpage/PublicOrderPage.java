@@ -3,7 +3,7 @@ package com.undercontroll.application.controller.publicpage;
 import com.undercontroll.domain.enums.ApprovalDecision;
 import com.undercontroll.domain.enums.OrderOutcome;
 import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.order.OrderMessages;
+import com.undercontroll.domain.model.order.OrderMessages;
 import com.undercontroll.domain.usecase.order.PublicOrderView;
 
 import java.time.ZoneId;

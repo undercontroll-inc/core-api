@@ -3,7 +3,7 @@ package com.undercontroll.application.usecase;
 import com.undercontroll.domain.usecase.order.impl.DeleteOrderImpl;
 import com.undercontroll.domain.exception.InvalidDeleteOrderException;
 import com.undercontroll.domain.exception.OrderNotFoundException;
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.enums.OrderStatus;
 import com.undercontroll.domain.gateway.OrderGateway;
 import org.junit.jupiter.api.BeforeEach;

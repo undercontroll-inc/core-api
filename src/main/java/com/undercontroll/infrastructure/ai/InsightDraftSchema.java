@@ -4,7 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.undercontroll.domain.insight.InsightContract;
+import com.undercontroll.domain.model.insight.InsightContract;
 
 import java.util.List;
 

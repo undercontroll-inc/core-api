@@ -7,7 +7,7 @@ import com.undercontroll.domain.gateway.OrderGateway;
 import com.undercontroll.domain.gateway.OrderPhotoGateway;
 import com.undercontroll.domain.gateway.OrderStatusEventGateway;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.usecase.order.OrderOutput;

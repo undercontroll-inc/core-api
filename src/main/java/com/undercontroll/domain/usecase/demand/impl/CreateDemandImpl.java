@@ -4,7 +4,7 @@ import com.undercontroll.domain.usecase.demand.CreateDemandPort;
 import com.undercontroll.domain.usecase.demand.DemandOutput;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Demand;
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.exception.InvalidDemandException;
 import com.undercontroll.domain.gateway.ComponentGateway;
 import com.undercontroll.domain.gateway.DemandGateway;

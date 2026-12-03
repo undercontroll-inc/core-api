@@ -1,10 +1,9 @@
-package com.undercontroll.domain.insight;
+package com.undercontroll.domain.model.insight;
 
 import com.undercontroll.domain.gateway.MarketViewGateway;
 import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.market.RepairCatalogFactory;
-import com.undercontroll.domain.market.RepairCatalogMatcher;
-import com.undercontroll.domain.model.insight.InsightMarketData;
+import com.undercontroll.domain.model.market.RepairCatalogFactory;
+import com.undercontroll.domain.model.market.RepairCatalogMatcher;
 import com.undercontroll.domain.model.market.MarketCategorySummary;
 import com.undercontroll.domain.model.market.RepairCatalogItem;
 import lombok.RequiredArgsConstructor;

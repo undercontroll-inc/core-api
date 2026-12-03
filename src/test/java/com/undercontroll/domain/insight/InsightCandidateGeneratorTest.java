@@ -1,11 +1,6 @@
 package com.undercontroll.domain.insight;
 
-import com.undercontroll.domain.model.insight.InsightCandidate;
-import com.undercontroll.domain.model.insight.InsightMarketData;
-import com.undercontroll.domain.model.insight.InsightMetric;
-import com.undercontroll.domain.model.insight.InsightType;
-import com.undercontroll.domain.model.insight.MetricUnit;
-import com.undercontroll.domain.model.insight.RepairRelation;
+import com.undercontroll.domain.model.insight.*;
 import com.undercontroll.domain.model.market.MarketRisingProduct;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

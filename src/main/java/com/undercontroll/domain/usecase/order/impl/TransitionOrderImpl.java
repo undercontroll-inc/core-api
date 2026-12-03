@@ -3,7 +3,7 @@ package com.undercontroll.domain.usecase.order.impl;
 import com.undercontroll.domain.enums.OrderActor;
 import com.undercontroll.domain.exception.InvalidOrderTransitionException;
 import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.usecase.order.OrderOutput;
 import com.undercontroll.domain.usecase.order.TransitionOrderPort;
 import lombok.RequiredArgsConstructor;

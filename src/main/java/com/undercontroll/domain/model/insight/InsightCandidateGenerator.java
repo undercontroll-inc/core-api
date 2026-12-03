@@ -1,13 +1,7 @@
-package com.undercontroll.domain.insight;
+package com.undercontroll.domain.model.insight;
 
-import com.undercontroll.domain.market.MarketEvidence;
-import com.undercontroll.domain.market.RepairCatalogMatcher;
-import com.undercontroll.domain.model.insight.InsightCandidate;
-import com.undercontroll.domain.model.insight.InsightMarketData;
-import com.undercontroll.domain.model.insight.InsightMetric;
-import com.undercontroll.domain.model.insight.InsightType;
-import com.undercontroll.domain.model.insight.MetricUnit;
-import com.undercontroll.domain.model.insight.RepairRelation;
+import com.undercontroll.domain.model.market.MarketEvidence;
+import com.undercontroll.domain.model.market.RepairCatalogMatcher;
 import com.undercontroll.domain.model.market.MarketBrandSummary;
 import com.undercontroll.domain.model.market.MarketCategorySummary;
 import com.undercontroll.domain.model.market.MarketPriceMovement;

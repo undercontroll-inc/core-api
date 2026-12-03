@@ -1,4 +1,4 @@
-package com.undercontroll.domain.market;
+package com.undercontroll.domain.model.market;
 
 import java.text.Normalizer;
 import java.util.regex.Pattern;

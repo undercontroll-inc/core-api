@@ -1,4 +1,4 @@
-package com.undercontroll.domain.order;
+package com.undercontroll.domain.model.order;
 
 import java.math.BigInteger;
 import java.security.SecureRandom;

@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.mapper;
 
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.infrastructure.persistence.entity.OrderJpaEntity;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

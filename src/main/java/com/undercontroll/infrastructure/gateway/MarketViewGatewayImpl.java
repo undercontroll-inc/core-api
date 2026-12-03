@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.gateway;
 
 import com.undercontroll.domain.exception.MarketDataUnavailableException;
 import com.undercontroll.domain.gateway.MarketViewGateway;
-import com.undercontroll.domain.market.MarketEvidence;
+import com.undercontroll.domain.model.market.MarketEvidence;
 import com.undercontroll.domain.model.market.MarketBrandSummary;
 import com.undercontroll.domain.model.market.MarketCategorySummary;
 import com.undercontroll.domain.model.market.MarketPriceMovement;

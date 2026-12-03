@@ -1,14 +1,13 @@
 package com.undercontroll.domain.usecase.order.impl;
 
 import com.undercontroll.domain.exception.OrderNotFoundException;
-import com.undercontroll.domain.gateway.OrderGateway;
 import com.undercontroll.domain.gateway.PdfExportGateway;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Demand;
-import com.undercontroll.domain.model.Order;
-import com.undercontroll.domain.model.OrderItem;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.ServiceOrderDocument;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.model.ShopProfile;
@@ -18,14 +17,12 @@ import java.time.ZoneId;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;

@@ -13,7 +13,7 @@ import com.undercontroll.domain.gateway.NfeXmlGateway;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.gateway.StockImportGateway;
-import com.undercontroll.domain.insight.InsightRetryPolicy;
+import com.undercontroll.domain.model.insight.InsightRetryPolicy;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.stockimport.ComponentMatch;
 import com.undercontroll.domain.model.stockimport.InvoiceExtraction;

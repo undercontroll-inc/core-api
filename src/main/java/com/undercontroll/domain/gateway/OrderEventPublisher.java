@@ -1,7 +1,7 @@
 package com.undercontroll.domain.gateway;
 
-import com.undercontroll.domain.event.OrderBudgetDecidedEvent;
-import com.undercontroll.domain.event.OrderStatusChangedEvent;
+import com.undercontroll.domain.model.event.OrderBudgetDecidedEvent;
+import com.undercontroll.domain.model.event.OrderStatusChangedEvent;
 
 public interface OrderEventPublisher {
 

@@ -1,5 +1,6 @@
 package com.undercontroll.domain.market;
 
+import com.undercontroll.domain.model.market.RepairCatalogFactory;
 import com.undercontroll.domain.model.market.RepairCatalogItem;
 import com.undercontroll.domain.model.market.RepairCatalogRow;
 import org.junit.jupiter.api.DisplayName;

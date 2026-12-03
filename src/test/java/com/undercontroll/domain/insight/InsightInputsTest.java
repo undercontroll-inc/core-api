@@ -1,6 +1,7 @@
 package com.undercontroll.domain.insight;
 
 import com.undercontroll.domain.model.insight.InsightGenerationInput;
+import com.undercontroll.domain.model.insight.InsightInputs;
 import com.undercontroll.domain.model.insight.InsightMarketData;
 import com.undercontroll.domain.model.insight.InsightsPayload;
 import org.junit.jupiter.api.DisplayName;

@@ -4,6 +4,7 @@ import com.undercontroll.domain.model.insight.RepairRelation;
 import com.undercontroll.domain.model.market.MarketProductCurrent;
 import com.undercontroll.domain.model.market.MatchCoverage;
 import com.undercontroll.domain.model.market.RepairCatalogItem;
+import com.undercontroll.domain.model.market.RepairCatalogMatcher;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

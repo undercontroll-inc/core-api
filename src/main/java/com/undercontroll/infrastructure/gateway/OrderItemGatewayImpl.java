@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.model.OrderItem;
+import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.gateway.OrderItemGateway;
 import com.undercontroll.infrastructure.mapper.OrderItemMapper;
 import com.undercontroll.infrastructure.persistence.entity.OrderItemJpaEntity;

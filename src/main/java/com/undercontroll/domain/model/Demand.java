@@ -1,5 +1,6 @@
 package com.undercontroll.domain.model;
 
+import com.undercontroll.domain.model.order.Order;
 import lombok.*;
 
 @Getter

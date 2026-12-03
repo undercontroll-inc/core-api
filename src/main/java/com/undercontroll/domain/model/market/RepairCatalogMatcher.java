@@ -1,9 +1,6 @@
-package com.undercontroll.domain.market;
+package com.undercontroll.domain.model.market;
 
 import com.undercontroll.domain.model.insight.RepairRelation;
-import com.undercontroll.domain.model.market.MarketProductCurrent;
-import com.undercontroll.domain.model.market.MatchCoverage;
-import com.undercontroll.domain.model.market.RepairCatalogItem;
 
 import java.util.HashSet;
 import java.util.List;

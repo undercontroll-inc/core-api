@@ -1,7 +1,5 @@
 package com.undercontroll.domain.model.insight;
 
-import com.undercontroll.domain.insight.InsightContract;
-
 import java.util.List;
 
 public record InsightDraftRequest(

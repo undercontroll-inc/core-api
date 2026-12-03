@@ -1,9 +1,9 @@
 package com.undercontroll.domain.usecase.order.impl;
 
 import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.ShopProfile;
-import com.undercontroll.domain.order.OrderMessages;
+import com.undercontroll.domain.model.order.OrderMessages;
 import com.undercontroll.domain.usecase.order.CreateTrackingLinkPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

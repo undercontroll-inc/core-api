@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.messaging;
 
-import com.undercontroll.domain.event.OrderBudgetDecidedEvent;
-import com.undercontroll.domain.event.OrderStatusChangedEvent;
+import com.undercontroll.domain.model.event.OrderBudgetDecidedEvent;
+import com.undercontroll.domain.model.event.OrderStatusChangedEvent;
 import com.undercontroll.domain.gateway.NotificationGateway;
 import com.undercontroll.domain.gateway.OrderEventPublisher;
 import lombok.RequiredArgsConstructor;

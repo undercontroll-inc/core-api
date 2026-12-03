@@ -1,6 +1,6 @@
 package com.undercontroll.domain.usecase.order_item;
 
-import com.undercontroll.domain.model.OrderItem;
+import com.undercontroll.domain.model.order.OrderItem;
 
 import java.time.LocalDateTime;
 

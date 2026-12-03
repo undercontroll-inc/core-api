@@ -1,9 +1,7 @@
-package com.undercontroll.domain.order;
+package com.undercontroll.domain.model.order;
 
 import com.undercontroll.domain.enums.OrderOutcome;
 import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.model.Order;
-import com.undercontroll.domain.model.OrderItem;
 import com.undercontroll.domain.model.User;
 
 import java.util.List;

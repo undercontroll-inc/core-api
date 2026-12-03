@@ -1,6 +1,4 @@
-package com.undercontroll.domain.insight;
-
-import com.undercontroll.domain.model.insight.LlmFailure;
+package com.undercontroll.domain.model.insight;
 
 import java.time.Duration;
 

@@ -1,4 +1,4 @@
-package com.undercontroll.domain.event;
+package com.undercontroll.domain.model.event;
 
 import java.time.Duration;
 import java.util.UUID;

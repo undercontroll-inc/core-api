@@ -1,6 +1,4 @@
-package com.undercontroll.domain.market;
-
-import com.undercontroll.domain.model.market.MarketCategorySummary;
+package com.undercontroll.domain.model.market;
 
 import java.util.Collection;
 import java.util.LinkedHashMap;

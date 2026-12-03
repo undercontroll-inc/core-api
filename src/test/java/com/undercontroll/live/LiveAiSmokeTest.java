@@ -2,9 +2,9 @@ package com.undercontroll.live;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.domain.exception.TranscriptionUnavailableException;
-import com.undercontroll.domain.insight.InsightContract;
-import com.undercontroll.domain.insight.InsightDraftValidator;
-import com.undercontroll.domain.insight.InsightInputs;
+import com.undercontroll.domain.model.insight.InsightContract;
+import com.undercontroll.domain.model.insight.InsightDraftValidator;
+import com.undercontroll.domain.model.insight.InsightInputs;
 import com.undercontroll.domain.insight.InsightMarketFixtures;
 import com.undercontroll.domain.model.AudioClip;
 import com.undercontroll.domain.model.AudioFormat;

@@ -5,7 +5,7 @@ import com.undercontroll.domain.exception.UnauthorizedOrderOperation;
 import com.undercontroll.domain.gateway.CurrentUserAdminPort;
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
 import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.PaginatedResult;
 import com.undercontroll.domain.usecase.order.GetOrdersPort;
 import com.undercontroll.domain.usecase.order.OrderOutput;

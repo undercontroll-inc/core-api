@@ -1,6 +1,6 @@
 package com.undercontroll.domain.usecase.announcement.impl;
 
-import com.undercontroll.domain.event.AnnouncementCreatedEvent;
+import com.undercontroll.domain.model.event.AnnouncementCreatedEvent;
 import com.undercontroll.domain.gateway.AnnouncementGateway;
 import com.undercontroll.domain.gateway.MetricName;
 import com.undercontroll.domain.gateway.MetricsGateway;

@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.gateway;
 
 import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.PaginatedResult;
 import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
 import com.undercontroll.domain.gateway.OrderGateway;

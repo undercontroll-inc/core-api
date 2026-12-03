@@ -9,7 +9,7 @@ import com.undercontroll.domain.usecase.user.CreateUserPort;
 import com.undercontroll.domain.usecase.user.impl.CreateUserImpl;
 import com.undercontroll.domain.enums.PasswordEventType;
 import com.undercontroll.domain.enums.UserType;
-import com.undercontroll.domain.event.UserCreatedEvent;
+import com.undercontroll.domain.model.event.UserCreatedEvent;
 import com.undercontroll.domain.model.PasswordEvent;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.gateway.UserGateway;

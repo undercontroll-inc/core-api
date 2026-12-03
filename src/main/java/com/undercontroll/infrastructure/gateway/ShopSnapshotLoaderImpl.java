@@ -6,7 +6,7 @@ import com.undercontroll.domain.gateway.ComponentGateway;
 import com.undercontroll.domain.gateway.DemandGateway;
 import com.undercontroll.domain.gateway.OrderGateway;
 import com.undercontroll.domain.gateway.ShopSnapshotLoader;
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.chat.ShopSnapshot;
 import com.undercontroll.domain.model.chat.ShopSnapshotFactory;
 import lombok.RequiredArgsConstructor;

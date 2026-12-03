@@ -3,6 +3,7 @@ package com.undercontroll.domain.insight;
 import com.undercontroll.domain.gateway.MarketViewGateway;
 import com.undercontroll.domain.gateway.OrderGateway;
 import com.undercontroll.domain.model.insight.InsightMarketData;
+import com.undercontroll.domain.model.insight.InsightMarketDataLoader;
 import com.undercontroll.domain.model.market.MarketCategorySummary;
 import com.undercontroll.domain.model.market.RepairCatalogRow;
 import org.junit.jupiter.api.DisplayName;

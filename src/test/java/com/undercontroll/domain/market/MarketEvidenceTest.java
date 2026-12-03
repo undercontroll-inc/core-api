@@ -1,5 +1,6 @@
 package com.undercontroll.domain.market;
 
+import com.undercontroll.domain.model.market.MarketEvidence;
 import com.undercontroll.domain.model.market.MarketPriceMovement;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

@@ -1,5 +1,6 @@
 package com.undercontroll.domain.insight;
 
+import com.undercontroll.domain.model.insight.InsightContract;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

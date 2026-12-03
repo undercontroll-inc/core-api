@@ -1,7 +1,7 @@
 package com.undercontroll.domain.gateway;
 
 import com.undercontroll.domain.enums.OrderPhotoKind;
-import com.undercontroll.domain.model.OrderPhoto;
+import com.undercontroll.domain.model.order.OrderPhoto;
 
 import java.util.List;
 import java.util.Optional;

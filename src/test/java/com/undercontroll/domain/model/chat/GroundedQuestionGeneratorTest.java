@@ -1,8 +1,8 @@
 package com.undercontroll.domain.model.chat;
 
 import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.model.Order;
-import com.undercontroll.domain.model.OrderItem;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.chat.ShopSnapshot.DemandFact;
 import com.undercontroll.domain.model.chat.ShopSnapshot.RepairFact;
 import com.undercontroll.domain.model.chat.ShopSnapshot.StockFact;

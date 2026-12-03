@@ -8,7 +8,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.domain.exception.InsightLlmException;
 import com.undercontroll.domain.exception.LlmOutputException;
-import com.undercontroll.domain.insight.InsightContract;
+import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightCandidate;
 import com.undercontroll.domain.model.insight.InsightDraft;
 import com.undercontroll.domain.model.insight.InsightDraftRequest;

@@ -4,7 +4,7 @@ import com.undercontroll.domain.exception.OrderNotFoundException;
 import com.undercontroll.domain.gateway.CurrentUserAdminPort;
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
 import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

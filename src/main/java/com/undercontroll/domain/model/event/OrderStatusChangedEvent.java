@@ -1,4 +1,4 @@
-package com.undercontroll.domain.event;
+package com.undercontroll.domain.model.event;
 
 import com.undercontroll.domain.enums.OrderActor;
 import com.undercontroll.domain.enums.OrderOutcome;

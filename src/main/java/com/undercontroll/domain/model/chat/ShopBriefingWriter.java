@@ -1,6 +1,6 @@
 package com.undercontroll.domain.model.chat;
 
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.chat.ShopSnapshot.DemandFact;
 import com.undercontroll.domain.model.chat.ShopSnapshot.RepairFact;
 import com.undercontroll.domain.support.Texts;

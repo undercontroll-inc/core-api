@@ -1,8 +1,8 @@
 package com.undercontroll.infrastructure.messaging;
 
 import com.undercontroll.domain.enums.AnnouncementType;
-import com.undercontroll.domain.event.AnnouncementCreatedEvent;
-import com.undercontroll.domain.event.UserCreatedEvent;
+import com.undercontroll.domain.model.event.AnnouncementCreatedEvent;
+import com.undercontroll.domain.model.event.UserCreatedEvent;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.infrastructure.messaging.producers.NotificationProducer;
 import org.junit.jupiter.api.BeforeEach;

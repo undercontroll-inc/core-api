@@ -1,9 +1,9 @@
 package com.undercontroll.domain.gateway;
 
-import com.undercontroll.domain.event.OrderBudgetDecidedEvent;
-import com.undercontroll.domain.event.OrderStatusChangedEvent;
-import com.undercontroll.domain.event.AnnouncementCreatedEvent;
-import com.undercontroll.domain.event.UserCreatedEvent;
+import com.undercontroll.domain.model.event.OrderBudgetDecidedEvent;
+import com.undercontroll.domain.model.event.OrderStatusChangedEvent;
+import com.undercontroll.domain.model.event.AnnouncementCreatedEvent;
+import com.undercontroll.domain.model.event.UserCreatedEvent;
 
 public interface NotificationGateway {
 

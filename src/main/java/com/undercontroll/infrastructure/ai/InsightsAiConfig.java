@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.ai;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.domain.gateway.InsightsLlmGateway;
-import com.undercontroll.domain.insight.InsightRetryPolicy;
+import com.undercontroll.domain.model.insight.InsightRetryPolicy;
 import com.undercontroll.domain.model.insight.InsightGenerationSettings;
 import com.undercontroll.domain.model.insight.InsightJobSettings;
 import com.undercontroll.domain.support.Sleeper;
@@ -10,7 +10,7 @@ import com.undercontroll.infrastructure.ai.config.AiFeatureSettings;
 import com.undercontroll.infrastructure.ai.config.ChatModelFactory;
 import com.undercontroll.infrastructure.ai.config.ConditionalOnAiFeature;
 import com.undercontroll.infrastructure.metrics.AiMetrics;
-import com.undercontroll.domain.insight.InsightContract;
+import com.undercontroll.domain.model.insight.InsightContract;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.template.st.StTemplateRenderer;

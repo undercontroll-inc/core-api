@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.announcement;
 
 import com.undercontroll.domain.enums.AnnouncementType;
-import com.undercontroll.domain.event.AnnouncementCreatedEvent;
+import com.undercontroll.domain.model.event.AnnouncementCreatedEvent;
 import com.undercontroll.domain.exception.AnnouncementNotFoundException;
 import com.undercontroll.domain.exception.InvalidAnnouncementException;
 import com.undercontroll.domain.gateway.AnnouncementGateway;

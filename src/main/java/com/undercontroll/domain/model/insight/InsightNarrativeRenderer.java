@@ -1,11 +1,4 @@
-package com.undercontroll.domain.insight;
-
-import com.undercontroll.domain.model.insight.InsightCandidate;
-import com.undercontroll.domain.model.insight.InsightDraft;
-import com.undercontroll.domain.model.insight.InsightGenerationInput;
-import com.undercontroll.domain.model.insight.InsightMetric;
-import com.undercontroll.domain.model.insight.InsightMonthLabel;
-import com.undercontroll.domain.model.insight.InsightsPayload;
+package com.undercontroll.domain.model.insight;
 
 import java.math.RoundingMode;
 import java.text.NumberFormat;

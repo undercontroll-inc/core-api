@@ -9,7 +9,7 @@ import com.undercontroll.domain.gateway.MetricName;
 import com.undercontroll.domain.gateway.MetricsGateway;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Demand;
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.usecase.component.ComponentOutput;
 import com.undercontroll.domain.usecase.component.RegisterComponentPort;
 import com.undercontroll.domain.usecase.component.UpdateComponentPort;

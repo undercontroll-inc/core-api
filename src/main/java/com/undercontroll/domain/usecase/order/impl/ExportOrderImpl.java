@@ -3,7 +3,7 @@ package com.undercontroll.domain.usecase.order.impl;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.usecase.order.ExportOrderPort;
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.domain.gateway.PdfExportGateway;
 import com.undercontroll.domain.model.ServiceOrderDocument;

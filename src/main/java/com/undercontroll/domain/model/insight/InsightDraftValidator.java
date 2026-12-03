@@ -1,7 +1,4 @@
-package com.undercontroll.domain.insight;
-
-import com.undercontroll.domain.model.insight.InsightCandidate;
-import com.undercontroll.domain.model.insight.InsightDraft;
+package com.undercontroll.domain.model.insight;
 
 import java.util.ArrayList;
 import java.util.HashSet;

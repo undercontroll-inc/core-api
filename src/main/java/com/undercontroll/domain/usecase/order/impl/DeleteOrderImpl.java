@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.order.impl;
 
 import com.undercontroll.domain.usecase.order.DeleteOrderPort;
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.exception.OrderNotFoundException;
 import com.undercontroll.domain.exception.InvalidDeleteOrderException;
 import com.undercontroll.domain.gateway.OrderGateway;

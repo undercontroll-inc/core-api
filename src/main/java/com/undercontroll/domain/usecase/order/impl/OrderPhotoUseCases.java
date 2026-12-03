@@ -7,7 +7,7 @@ import com.undercontroll.domain.exception.OrderPhotoNotFoundException;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
 import com.undercontroll.domain.gateway.OrderPhotoGateway;
 import com.undercontroll.domain.gateway.UploadIntentGateway;
-import com.undercontroll.domain.model.OrderPhoto;
+import com.undercontroll.domain.model.order.OrderPhoto;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.storage.UploadIntent;
 import com.undercontroll.domain.storage.UploadTicket;

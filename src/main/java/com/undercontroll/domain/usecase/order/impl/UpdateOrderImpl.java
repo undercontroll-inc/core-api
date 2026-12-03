@@ -1,8 +1,8 @@
 package com.undercontroll.domain.usecase.order.impl;
 
 import com.undercontroll.domain.model.Demand;
-import com.undercontroll.domain.model.Order;
-import com.undercontroll.domain.model.OrderItem;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.exception.OrderNotFoundException;
 import com.undercontroll.domain.exception.InvalidUpdateOrderException;
 import com.undercontroll.domain.gateway.DemandGateway;

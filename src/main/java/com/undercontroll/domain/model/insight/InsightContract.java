@@ -1,6 +1,4 @@
-package com.undercontroll.domain.insight;
-
-import com.undercontroll.domain.model.insight.InsightCandidate;
+package com.undercontroll.domain.model.insight;
 
 import java.util.LinkedHashSet;
 import java.util.Set;

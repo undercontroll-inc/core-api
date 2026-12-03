@@ -1,8 +1,4 @@
-package com.undercontroll.domain.market;
-
-import com.undercontroll.domain.model.market.MarketCategorySummary;
-import com.undercontroll.domain.model.market.RepairCatalogItem;
-import com.undercontroll.domain.model.market.RepairCatalogRow;
+package com.undercontroll.domain.model.market;
 
 import java.util.List;
 

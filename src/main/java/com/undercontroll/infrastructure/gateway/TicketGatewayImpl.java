@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.gateway;
 
 import java.time.Duration;
 import org.springframework.context.ApplicationEventPublisher;
-import com.undercontroll.domain.event.TicketClosedEvent;
+import com.undercontroll.domain.model.event.TicketClosedEvent;
 import com.undercontroll.domain.exception.DeliveryStateConflictException;
 import com.undercontroll.domain.exception.TicketNotFoundException;
 import com.undercontroll.domain.exception.UserNotFoundException;

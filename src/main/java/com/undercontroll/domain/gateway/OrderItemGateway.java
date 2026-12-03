@@ -1,6 +1,6 @@
 package com.undercontroll.domain.gateway;
 
-import com.undercontroll.domain.model.OrderItem;
+import com.undercontroll.domain.model.order.OrderItem;
 
 import java.util.List;
 import java.util.Optional;
