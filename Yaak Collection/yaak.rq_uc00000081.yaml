@@ -1,0 +1,49 @@
+type: http_request
+model: http_request
+id: rq_uc00000081
+createdAt: 2026-11-25T12:00:00.000000
+updatedAt: 2026-11-25T12:00:00.000000
+workspaceId: wk_ucCoreApi1
+folderId: fl_ucTickets1
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "origin": "AUTOMATIC",
+      "clientReportId": "8b34e519-d2a0-4606-a2c9-29b52ae84b51",
+      "stackTrace": "TimeoutException: loading orders",
+      "screenOpened": "Orders",
+      "os": "Android",
+      "appVersion": "2.4.0"
+    }
+bodyType: application/json
+description: "Use a new clientReportId for each occurrence. Reuse it on retry to receive the original ticket (200 instead of 201)."
+headers:
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: ct000081
+method: POST
+name: Create automatic ticket
+sortPriority: 2000.0
+url: ${[ base_url ]}/v1/api/tickets
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto

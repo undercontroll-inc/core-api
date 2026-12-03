@@ -20,6 +20,8 @@ WORKDIR /app
 
 COPY --from=build --chown=app:app /build/target/core-0.0.1-SNAPSHOT.jar app.jar
 
+RUN mkdir -p /app/logs && chown app:app /app/logs
+
 USER app
 
 EXPOSE 8080

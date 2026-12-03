@@ -59,6 +59,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -209,6 +210,16 @@ class OrderLifecycleControllerTest {
         mockMvc.perform(post("/v1/api/orders/label-reading").contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isServiceUnavailable())
                 .andExpect(jsonPath("$.code").value("LABEL_READING_UNAVAILABLE"));
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMINISTRATOR")
+    @DisplayName("legacy multipart POST on /photos is 405 with Allow header, not 500")
+    void legacyPhotoMultipartIsMethodNotAllowed() throws Exception {
+        mockMvc.perform(post("/v1/api/orders/1/photos").contentType(MediaType.MULTIPART_FORM_DATA).content("x"))
+                .andExpect(status().isMethodNotAllowed())
+                .andExpect(header().string("Allow", org.hamcrest.Matchers.containsString("GET")))
+                .andExpect(jsonPath("$.code").value("METHOD_NOT_ALLOWED"));
     }
 
     @Test

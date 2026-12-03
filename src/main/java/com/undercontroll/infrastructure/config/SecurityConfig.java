@@ -23,7 +23,6 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.security.web.util.matcher.IpAddressMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
-import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import jakarta.servlet.DispatcherType;
 import java.util.List;
@@ -87,6 +86,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/v1/api/announcements").hasRole("ADMINISTRATOR")
                         .requestMatchers(HttpMethod.PUT, ANNOUNCEMENTS).hasRole("ADMINISTRATOR")
                         .requestMatchers(HttpMethod.DELETE, ANNOUNCEMENTS).hasRole("ADMINISTRATOR")
+                        .requestMatchers(HttpMethod.POST, "/v1/api/tickets").authenticated()
+                        .requestMatchers("/v1/api/tickets", "/v1/api/tickets/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/v1/api/dashboard/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/v1/api/analytics/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/v1/api/insights/**").hasRole("ADMINISTRATOR")
@@ -141,9 +142,7 @@ public class SecurityConfig {
         configuration.setExposedHeaders(List.of(HttpHeaders.CONTENT_TYPE));
         configuration.setAllowCredentials(false);
 
-        UrlBasedCorsConfigurationSource origin = new UrlBasedCorsConfigurationSource();
-        origin.registerCorsConfiguration("/**", configuration);
-        return origin;
+        return request -> request.getRequestURI().startsWith(request.getContextPath() + "/p/") ? null : configuration;
     }
 
 }

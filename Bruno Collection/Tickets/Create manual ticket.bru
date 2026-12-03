@@ -1,0 +1,26 @@
+meta {
+  name: Create manual ticket
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/v1/api/tickets
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "origin": "MANUAL",
+    "content": "O pedido continua aberto depois de tocar em Salvar.",
+    "screenOpened": "OrderDetails",
+    "os": "Android",
+    "deviceModel": "Pixel 8",
+    "appVersion": "2.4.0"
+  }
+}
+
+docs {
+  Authenticated user with an email or phone. Copy the returned id to the ticket ID environment variable.
+}

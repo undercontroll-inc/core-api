@@ -19,7 +19,11 @@ public class AfterCommitOrderEventPublisher implements OrderEventPublisher {
 
     @Override
     public void statusChanged(OrderStatusChangedEvent event) {
-        afterCommit(() -> notificationGateway.handleOrderStatusChanged(event));
+        afterCommit(() -> {
+            log.atInfo().addKeyValue("event", "order.status_changed").addKeyValue("orderId", event.orderId())
+                    .addKeyValue("from", event.from()).addKeyValue("to", event.to()).log("Order status changed");
+            notificationGateway.handleOrderStatusChanged(event);
+        });
     }
 
     @Override

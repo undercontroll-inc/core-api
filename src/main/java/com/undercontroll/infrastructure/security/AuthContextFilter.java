@@ -71,7 +71,7 @@ public class AuthContextFilter extends OncePerRequestFilter {
             SecurityContextHolder.clearContext();
             request.setAttribute(JsonAuthenticationEntryPoint.FAILURE_CODE_ATTRIBUTE, e.getErrorCode());
             request.setAttribute(JsonAuthenticationEntryPoint.FAILURE_MESSAGE_ATTRIBUTE, e.getMessage());
-            log.debug("JWT rejected for {}: {}", request.getRequestURI(), e.getMessage());
+            log.debug("Request authorization failed");
         }
 
         filterChain.doFilter(request, response);

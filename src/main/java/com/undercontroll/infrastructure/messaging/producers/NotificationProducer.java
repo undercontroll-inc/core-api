@@ -72,9 +72,9 @@ public class NotificationProducer implements NotificationGateway {
         );
         try {
             rabbitTemplate.convertAndSend(notificationExchange, routingKey, payload);
-            log.info("Published notification type={} orderId={}", type, orderId);
+            log.atInfo().addKeyValue("event", "notification.published").addKeyValue("type", type).addKeyValue("orderId", orderId).log("Submitted notification to RabbitMQ");
         } catch (RuntimeException ex) {
-            log.error("Failed to publish notification type={} orderId={}", type, orderId, ex);
+            log.atError().addKeyValue("event", "notification.publish_failed").addKeyValue("type", type).addKeyValue("exception", ex.getClass().getSimpleName()).log("RabbitMQ publication failed");
         }
     }
 
@@ -99,9 +99,9 @@ public class NotificationProducer implements NotificationGateway {
         );
         try {
             rabbitTemplate.convertAndSend(notificationExchange, announcementRoutingKey, payload);
-            log.info("Published notification type=ANNOUNCEMENT_CREATED announcementId={}", announcementId);
+            log.atInfo().addKeyValue("event", "notification.published").addKeyValue("type", "ANNOUNCEMENT_CREATED").log("Submitted notification to RabbitMQ");
         } catch (RuntimeException ex) {
-            log.error("Failed to publish notification type=ANNOUNCEMENT_CREATED announcementId={}", announcementId, ex);
+            log.atError().addKeyValue("event", "notification.publish_failed").addKeyValue("type", "ANNOUNCEMENT_CREATED").addKeyValue("exception", ex.getClass().getSimpleName()).log("RabbitMQ publication failed");
             throw ex;
         }
     }
@@ -126,9 +126,9 @@ public class NotificationProducer implements NotificationGateway {
 
         try {
             rabbitTemplate.convertAndSend(notificationExchange, userCreatedRoutingKey, payload);
-            log.info("Published notification type=USER_CREATED");
+            log.atInfo().addKeyValue("event", "notification.published").addKeyValue("type", "USER_CREATED").log("Submitted notification to RabbitMQ");
         } catch (RuntimeException ex) {
-            log.error("Failed to publish notification type=USER_CREATED", ex);
+            log.atError().addKeyValue("event", "notification.publish_failed").addKeyValue("type", "USER_CREATED").addKeyValue("exception", ex.getClass().getSimpleName()).log("RabbitMQ publication failed");
             throw ex;
         }
     }

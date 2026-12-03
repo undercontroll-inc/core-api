@@ -33,7 +33,7 @@ public class JsonAuthenticationEntryPoint implements AuthenticationEntryPoint {
             code = InvalidTokenException.UNAUTHENTICATED;
             message = "Authentication is required";
         }
-        log.debug("Unauthorized request path={} code={}", request.getRequestURI(), code);
+        log.debug("Request authorization failed");
         SecurityErrorWriter.write(
                 objectMapper,
                 request,

@@ -1,0 +1,24 @@
+package com.undercontroll.domain.usecase.ticket.impl;
+
+import com.undercontroll.domain.exception.InvalidTicketException;
+import com.undercontroll.domain.gateway.TicketGateway;
+import com.undercontroll.domain.model.ticket.TicketStatus;
+import com.undercontroll.domain.model.ticket.TicketSummary;
+import com.undercontroll.domain.usecase.ticket.ListTicketsUseCase;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class ListTicketsUseCaseImpl implements ListTicketsUseCase {
+    private final TicketGateway ticketGateway;
+
+    @Override
+    public List<TicketSummary> execute(TicketStatus status, int page, int size) {
+        if (page < 0 || size < 1 || size > 100 || (long) page * size > Integer.MAX_VALUE) {
+            throw new InvalidTicketException("Invalid page or size (1-100)");
+        }
+        return ticketGateway.list(status, page, size);
+    }
+}

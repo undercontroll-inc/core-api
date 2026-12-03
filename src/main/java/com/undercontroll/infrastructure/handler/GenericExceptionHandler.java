@@ -2,6 +2,9 @@ package com.undercontroll.infrastructure.handler;
 
 import com.undercontroll.application.dto.common.ExceptionHandlerResponse;
 import lombok.extern.slf4j.Slf4j;
+import com.undercontroll.infrastructure.logging.RequestMdcFilter;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
@@ -17,6 +20,7 @@ public abstract class GenericExceptionHandler {
 
     public static final String VALIDATION_ERROR = "VALIDATION_ERROR";
     public static final String INTERNAL_SERVER_ERROR = "INTERNAL_SERVER_ERROR";
+    public static final String METHOD_NOT_ALLOWED = "METHOD_NOT_ALLOWED";
 
     protected ResponseEntity<ExceptionHandlerResponse> buildErrorResponse(HttpStatus status, String message, String path) {
         return buildErrorResponse(status, message, path, null, null, null);
@@ -59,7 +63,7 @@ public abstract class GenericExceptionHandler {
             List<ExceptionHandlerResponse.FieldError> errors,
             Throwable cause
     ) {
-        logHttpError(status, message, path, code, errors, cause);
+        logHttpError(status, code, cause);
         ExceptionHandlerResponse error = new ExceptionHandlerResponse(
                 status.value(),
                 status.getReasonPhrase(),
@@ -72,31 +76,15 @@ public abstract class GenericExceptionHandler {
         return new ResponseEntity<>(error, status);
     }
 
-    private void logHttpError(
-            HttpStatus status,
-            String message,
-            String path,
-            String code,
-            List<ExceptionHandlerResponse.FieldError> errors,
-            Throwable cause
-    ) {
-        int fieldErrors = errors == null ? 0 : errors.size();
+    private void logHttpError(HttpStatus status, String code, Throwable cause) {
         if (status.is5xxServerError()) {
-            if (cause != null) {
-                log.error("status={} code={} path={} message={}", status.value(), code, path, message, cause);
-            } else {
-                log.error("status={} code={} path={} message={}", status.value(), code, path, message);
-            }
-            return;
+            String route = RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes attrs
+                    ? RequestMdcFilter.routePattern(attrs.getRequest()) : "unmatched";
+            log.atError().addKeyValue("route", route).addKeyValue("event", "http.error").addKeyValue("status", status.value())
+                    .addKeyValue("code", code).addKeyValue("exception", cause == null ? null : cause.getClass().getName())
+                    .addKeyValue("stack", cause == null ? null : java.util.Arrays.stream(cause.getStackTrace())
+                            .limit(12).map(StackTraceElement::toString).toList())
+                    .log("Request processing failed");
         }
-        log.warn(
-                "status={} code={} path={} message={} fieldErrors={}",
-                status.value(),
-                code,
-                path,
-                message,
-                fieldErrors
-        );
     }
-
 }

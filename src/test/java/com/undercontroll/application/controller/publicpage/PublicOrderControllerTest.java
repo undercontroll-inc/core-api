@@ -149,6 +149,26 @@ class PublicOrderControllerTest {
     }
 
     @Test
+    @DisplayName("the decision form works when the browser sends Origin: null because of Referrer-Policy no-referrer")
+    void decideWithNullOrigin() throws Exception {
+        when(decidePublicOrderPort.execute(TOKEN, ApprovalDecision.APPROVED)).thenReturn(view(OrderStatus.IN_REPAIR, ApprovalDecision.APPROVED));
+
+        mockMvc.perform(post("/p/" + TOKEN + "/decision")
+                        .header("Origin", "null")
+                        .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                        .param("decision", "APPROVED"))
+                .andExpect(status().isSeeOther())
+                .andExpect(redirectedUrl("/p/" + TOKEN));
+    }
+
+    @Test
+    @DisplayName("the API still rejects origins outside the allow list")
+    void apiKeepsCors() throws Exception {
+        mockMvc.perform(get("/v1/public/orders/" + TOKEN).header("Origin", "https://evil.example"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     @DisplayName("after the decision the buttons are gone and the recorded decision is shown")
     void decided() throws Exception {
         when(getPublicOrderPort.execute(TOKEN)).thenReturn(view(OrderStatus.IN_REPAIR, ApprovalDecision.APPROVED));
