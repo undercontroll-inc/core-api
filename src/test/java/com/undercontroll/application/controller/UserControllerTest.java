@@ -6,10 +6,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.application.dto.user.CreateUserRequest;
 import com.undercontroll.application.dto.auth.ResetPasswordRequest;
 import com.undercontroll.application.dto.user.UpdateUserRequest;
-import com.undercontroll.domain.usecase.auth.ResetPasswordPort;
+import com.undercontroll.application.port.in.auth.ResetPasswordUseCase;
 import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.exception.InvalidTokenException;
-import com.undercontroll.domain.gateway.TokenGateway;
+import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.application.controller.impl.UserController;
 import org.junit.jupiter.api.DisplayName;
@@ -27,12 +27,12 @@ import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-import com.undercontroll.domain.usecase.user.UserOutput;
-import com.undercontroll.domain.usecase.user.GetUserPort;
-import com.undercontroll.domain.usecase.user.DeleteUserPort;
-import com.undercontroll.domain.usecase.user.GetUsersPort;
-import com.undercontroll.domain.usecase.user.CreateUserPort;
-import com.undercontroll.domain.usecase.user.UpdateUserPort;
+import com.undercontroll.application.dto.user.UserOutput;
+import com.undercontroll.application.port.in.user.GetUserUseCase;
+import com.undercontroll.application.port.in.user.DeleteUserUseCase;
+import com.undercontroll.application.port.in.user.GetUsersUseCase;
+import com.undercontroll.application.port.in.user.CreateUserUseCase;
+import com.undercontroll.application.port.in.user.UpdateUserUseCase;
 
 @WebMvcTest(UserController.class)
 @Import({SecurityConfig.class, UserDtoMapperImpl.class})
@@ -45,22 +45,22 @@ class UserControllerTest {
     private ObjectMapper objectMapper;
 
     @MockitoBean
-    private CreateUserPort createUserPort;
+    private CreateUserUseCase createUserPort;
 
     @MockitoBean
-    private UpdateUserPort updateUserPort;
+    private UpdateUserUseCase updateUserPort;
 
     @MockitoBean
-    private GetUsersPort getUsersPort;
+    private GetUsersUseCase getUsersPort;
 
     @MockitoBean
-    private GetUserPort getUserPort;
+    private GetUserUseCase getUserPort;
 
     @MockitoBean
-    private DeleteUserPort deleteUserPort;
+    private DeleteUserUseCase deleteUserPort;
 
     @MockitoBean
-    private ResetPasswordPort resetPasswordPort;
+    private ResetPasswordUseCase resetPasswordPort;
 
     // Required because AuthContextFilter depends on TokenPort
     @MockitoBean
@@ -79,12 +79,12 @@ class UserControllerTest {
                 false, false, true, "12345-678"
         );
 
-        CreateUserPort.Output response = new CreateUserPort.Output(
+        CreateUserUseCase.Output response = new CreateUserUseCase.Output(
                 "John", "john@example.com", "Doe", "Street 123",
                 "12345678900", "12345-678", "11999999999", null, UserType.CUSTOMER
         );
 
-        when(createUserPort.execute(any(CreateUserPort.Input.class))).thenReturn(response);
+        when(createUserPort.execute(any(CreateUserUseCase.Input.class))).thenReturn(response);
 
         mockMvc.perform(post("/v1/api/users")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -94,7 +94,7 @@ class UserControllerTest {
                 .andExpect(jsonPath("$.email").value("john@example.com"))
                 .andExpect(jsonPath("$.userType").value("CUSTOMER"));
 
-        verify(createUserPort, times(1)).execute(any(CreateUserPort.Input.class));
+        verify(createUserPort, times(1)).execute(any(CreateUserUseCase.Input.class));
     }
 
     @Test
@@ -111,7 +111,7 @@ class UserControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk());
 
-        verify(updateUserPort, times(1)).execute(eq(1), any(UpdateUserPort.Input.class));
+        verify(updateUserPort, times(1)).execute(eq(1), any(UpdateUserUseCase.Input.class));
     }
 
     @Test
@@ -244,7 +244,7 @@ class UserControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk());
 
-        verify(resetPasswordPort, times(1)).execute(eq(1), any(ResetPasswordPort.Input.class), eq("mock-customer-token"));
+        verify(resetPasswordPort, times(1)).execute(eq(1), any(ResetPasswordUseCase.Input.class), eq("mock-customer-token"));
     }
 
     @Test
@@ -260,7 +260,7 @@ class UserControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk());
 
-        verify(resetPasswordPort, times(1)).execute(eq(2), any(ResetPasswordPort.Input.class), eq("mock-admin-token"));
+        verify(resetPasswordPort, times(1)).execute(eq(2), any(ResetPasswordUseCase.Input.class), eq("mock-admin-token"));
     }
 
     @Test

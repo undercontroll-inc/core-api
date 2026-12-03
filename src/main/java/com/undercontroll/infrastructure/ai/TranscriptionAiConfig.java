@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.ai;
 
-import com.undercontroll.domain.gateway.AudioTranscriptionGateway;
+import com.undercontroll.application.port.out.AudioTranscriptionGateway;
 import com.undercontroll.infrastructure.ai.config.AiFeatureSettings;
 import com.undercontroll.infrastructure.ai.config.AiProvider;
 import com.undercontroll.infrastructure.ai.config.ChatModelFactory;
@@ -12,7 +12,6 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import java.time.Duration;
 
 @Configuration

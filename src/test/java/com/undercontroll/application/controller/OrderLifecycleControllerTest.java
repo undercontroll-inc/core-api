@@ -17,27 +17,27 @@ import com.undercontroll.domain.exception.OrderBudgetEmptyException;
 import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
 import com.undercontroll.domain.exception.OrderNotFoundException;
 import com.undercontroll.domain.exception.OrderPhotoLimitException;
-import com.undercontroll.domain.gateway.TokenGateway;
+import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.domain.model.LabelReading;
 import com.undercontroll.domain.model.OrderStatusEvent;
-import com.undercontroll.domain.usecase.order.CompleteOrderPhotoUploadPort;
-import com.undercontroll.domain.usecase.order.RequestLabelUploadPort;
-import com.undercontroll.domain.usecase.order.RequestOrderPhotoUploadPort;
+import com.undercontroll.application.port.in.order.CompleteOrderPhotoUploadUseCase;
+import com.undercontroll.application.port.in.order.RequestLabelUploadUseCase;
+import com.undercontroll.application.port.in.order.RequestOrderPhotoUploadUseCase;
 import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
 import com.undercontroll.domain.storage.UploadTicket;
 import com.undercontroll.application.mapper.UploadDtoMapper;
 import com.undercontroll.infrastructure.handler.StorageExceptionHandler;
-import com.undercontroll.domain.usecase.order.CreateTrackingLinkPort;
-import com.undercontroll.domain.usecase.order.DecideOrderBudgetPort;
-import com.undercontroll.domain.usecase.order.DeleteOrderPhotoPort;
-import com.undercontroll.domain.usecase.order.ListOrderPhotosPort;
-import com.undercontroll.domain.usecase.order.LookupOrderByTokenPort;
-import com.undercontroll.domain.usecase.order.OrderOutput;
-import com.undercontroll.domain.usecase.order.OrderPhotoOutput;
-import com.undercontroll.domain.usecase.order.ReadApplianceLabelPort;
-import com.undercontroll.domain.usecase.order.SendOrderBudgetPort;
-import com.undercontroll.domain.usecase.order.TransitionOrderPort;
+import com.undercontroll.application.port.in.order.CreateTrackingLinkUseCase;
+import com.undercontroll.application.port.in.order.DecideOrderBudgetUseCase;
+import com.undercontroll.application.port.in.order.DeleteOrderPhotoUseCase;
+import com.undercontroll.application.port.in.order.ListOrderPhotosUseCase;
+import com.undercontroll.application.port.in.order.LookupOrderByTokenUseCase;
+import com.undercontroll.application.dto.order.OrderOutput;
+import com.undercontroll.application.dto.order.OrderPhotoOutput;
+import com.undercontroll.application.port.in.order.ReadApplianceLabelUseCase;
+import com.undercontroll.application.port.in.order.SendOrderBudgetUseCase;
+import com.undercontroll.application.port.in.order.TransitionOrderUseCase;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.infrastructure.handler.OrderExceptionHandler;
 import com.undercontroll.infrastructure.handler.TranscriptionExceptionHandler;
@@ -89,17 +89,17 @@ class OrderLifecycleControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @MockitoBean private TransitionOrderPort transitionOrderPort;
-    @MockitoBean private SendOrderBudgetPort sendOrderBudgetPort;
-    @MockitoBean private DecideOrderBudgetPort decideOrderBudgetPort;
-    @MockitoBean private CreateTrackingLinkPort createTrackingLinkPort;
-    @MockitoBean private LookupOrderByTokenPort lookupOrderByTokenPort;
-    @MockitoBean private ReadApplianceLabelPort readApplianceLabelPort;
-    @MockitoBean private RequestOrderPhotoUploadPort requestOrderPhotoUploadPort;
-    @MockitoBean private CompleteOrderPhotoUploadPort completeOrderPhotoUploadPort;
-    @MockitoBean private RequestLabelUploadPort requestLabelUploadPort;
-    @MockitoBean private ListOrderPhotosPort listOrderPhotosPort;
-    @MockitoBean private DeleteOrderPhotoPort deleteOrderPhotoPort;
+    @MockitoBean private TransitionOrderUseCase transitionOrderPort;
+    @MockitoBean private SendOrderBudgetUseCase sendOrderBudgetPort;
+    @MockitoBean private DecideOrderBudgetUseCase decideOrderBudgetPort;
+    @MockitoBean private CreateTrackingLinkUseCase createTrackingLinkPort;
+    @MockitoBean private LookupOrderByTokenUseCase lookupOrderByTokenPort;
+    @MockitoBean private ReadApplianceLabelUseCase readApplianceLabelPort;
+    @MockitoBean private RequestOrderPhotoUploadUseCase requestOrderPhotoUploadPort;
+    @MockitoBean private CompleteOrderPhotoUploadUseCase completeOrderPhotoUploadPort;
+    @MockitoBean private RequestLabelUploadUseCase requestLabelUploadPort;
+    @MockitoBean private ListOrderPhotosUseCase listOrderPhotosPort;
+    @MockitoBean private DeleteOrderPhotoUseCase deleteOrderPhotoPort;
     @MockitoBean private TokenGateway tokenGateway;
 
     private static OrderOutput output(OrderStatus status, OrderOutcome outcome) {
@@ -114,7 +114,7 @@ class OrderLifecycleControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("transition returns the order with history, photos and lifecycle fields")
     void transition() throws Exception {
-        when(transitionOrderPort.execute(new TransitionOrderPort.Input(1, OrderStatus.IN_REPAIR, null, "ok")))
+        when(transitionOrderPort.execute(new TransitionOrderUseCase.Input(1, OrderStatus.IN_REPAIR, null, "ok")))
                 .thenReturn(output(OrderStatus.IN_REPAIR, null));
 
         mockMvc.perform(post("/v1/api/orders/1/transitions").contentType(MediaType.APPLICATION_JSON)
@@ -159,9 +159,9 @@ class OrderLifecycleControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("budget send and tracking link return the WhatsApp text; lookup returns the id")
     void links() throws Exception {
-        when(sendOrderBudgetPort.execute(1)).thenReturn(new SendOrderBudgetPort.Output(
+        when(sendOrderBudgetPort.execute(1)).thenReturn(new SendOrderBudgetUseCase.Output(
                 "https://loja.example/p/7Hq2xLmP9vKa3TzR8dNw4c", "Olá, Maria! ...", output(OrderStatus.AWAITING_APPROVAL, null)));
-        when(createTrackingLinkPort.execute(1)).thenReturn(new CreateTrackingLinkPort.Output("https://loja.example/p/x", "Olá!"));
+        when(createTrackingLinkPort.execute(1)).thenReturn(new CreateTrackingLinkUseCase.Output("https://loja.example/p/x", "Olá!"));
         when(lookupOrderByTokenPort.execute("7Hq2xLmP9vKa3TzR8dNw4c")).thenReturn(1);
 
         mockMvc.perform(post("/v1/api/orders/1/budget/send"))
@@ -224,7 +224,7 @@ class OrderLifecycleControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("photos: upload ticket 201, limit 409, complete 201, invalid upload 400, list and delete")
     void photos() throws Exception {
-        when(requestOrderPhotoUploadPort.execute(new RequestOrderPhotoUploadPort.Input(1, OrderPhotoKind.DEVICE, "image/jpeg", 183442L)))
+        when(requestOrderPhotoUploadPort.execute(new RequestOrderPhotoUploadUseCase.Input(1, OrderPhotoKind.DEVICE, "image/jpeg", 183442L)))
                 .thenReturn(ticket("order-photos/1/a.jpg"))
                 .thenThrow(new OrderPhotoLimitException(6));
         when(completeOrderPhotoUploadPort.execute(1, UPLOAD))

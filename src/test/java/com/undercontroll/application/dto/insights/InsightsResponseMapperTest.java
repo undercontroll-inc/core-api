@@ -3,16 +3,14 @@ package com.undercontroll.application.dto.insights;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.domain.model.insight.InsightsPayload;
 import com.undercontroll.domain.model.insight.InsightReadState;
-import com.undercontroll.domain.usecase.insights.GetMarketInsightsPort;
+import com.undercontroll.application.port.in.insights.GetMarketInsightsUseCase;
 import com.undercontroll.infrastructure.mapper.InsightsPayloadCodec;
 import com.undercontroll.infrastructure.mapper.InsightsPayloadJsonMapperImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -54,7 +52,7 @@ class InsightsResponseMapperTest {
                 List.of("limitação")
         );
 
-        MarketInsightsResponse response = InsightsResponseMapper.from(new GetMarketInsightsPort.Output(
+        MarketInsightsResponse response = InsightsResponseMapper.from(new GetMarketInsightsUseCase.Output(
                 InsightReadState.STALE, "2026-09", Instant.parse("2026-10-01T03:00:00Z"), "2026-08",
                 Instant.parse("2026-09-01T04:00:00Z"), null, payload));
 
@@ -127,7 +125,7 @@ class InsightsResponseMapperTest {
     @Test
     @DisplayName("awaiting data has a state, no months and empty lists")
     void awaitingData() {
-        MarketInsightsResponse response = InsightsResponseMapper.from(GetMarketInsightsPort.Output.awaitingData());
+        MarketInsightsResponse response = InsightsResponseMapper.from(GetMarketInsightsUseCase.Output.awaitingData());
 
         assertEquals("AWAITING_DATA", response.state());
         assertNull(response.requestedBucketKey());
@@ -157,7 +155,7 @@ class InsightsResponseMapperTest {
         assertTrue(response.limitations().isEmpty());
     }
 
-    private static GetMarketInsightsPort.Output ready(InsightsPayload payload) {
-        return new GetMarketInsightsPort.Output(InsightReadState.READY, "2026-08", null, "2026-08", null, null, payload);
+    private static GetMarketInsightsUseCase.Output ready(InsightsPayload payload) {
+        return new GetMarketInsightsUseCase.Output(InsightReadState.READY, "2026-08", null, "2026-08", null, null, payload);
     }
 }

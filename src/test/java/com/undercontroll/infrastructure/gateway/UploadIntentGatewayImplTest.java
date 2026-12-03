@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.gateway.ObjectStorageGateway;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.storage.UploadIntent;
 import com.undercontroll.infrastructure.persistence.repository.StorageUploadJpaRepository;
@@ -13,13 +13,11 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.UUID;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;

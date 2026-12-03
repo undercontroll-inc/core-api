@@ -4,29 +4,28 @@ import com.undercontroll.application.controller.ChatApi;
 import com.undercontroll.application.dto.chat.ChatSuggestionsResponse;
 import com.undercontroll.application.dto.chat.SendChatMessageRequest;
 import com.undercontroll.application.dto.chat.SendChatMessageResponse;
-import com.undercontroll.domain.usecase.chat.GetChatSuggestionsPort;
-import com.undercontroll.domain.usecase.chat.SendChatMessagePort;
+import com.undercontroll.application.port.in.chat.GetChatSuggestionsUseCase;
+import com.undercontroll.application.port.in.chat.SendChatMessageUseCase;
 import com.undercontroll.application.controller.sse.AnaChatSseSupport;
 import com.undercontroll.domain.model.chat.AnaReply;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
-
 import java.util.Locale;
 
 @RestController
 @RequiredArgsConstructor
 public class ChatController implements ChatApi {
 
-    private final SendChatMessagePort sendChatMessagePort;
-    private final GetChatSuggestionsPort getChatSuggestionsPort;
+    private final SendChatMessageUseCase sendChatMessagePort;
+    private final GetChatSuggestionsUseCase getChatSuggestionsPort;
     private final AnaChatSseSupport anaChatSseSupport;
 
     @Override
     public ResponseEntity<SendChatMessageResponse> sendMessage(SendChatMessageRequest message) {
-        SendChatMessagePort.Output output = sendChatMessagePort.execute(
-                new SendChatMessagePort.Input(message.content(), message.conversationId()));
+        SendChatMessageUseCase.Output output = sendChatMessagePort.execute(
+                new SendChatMessageUseCase.Input(message.content(), message.conversationId()));
         AnaReply reply = output.reply();
         return ResponseEntity.ok(new SendChatMessageResponse(
                 output.conversationId(),

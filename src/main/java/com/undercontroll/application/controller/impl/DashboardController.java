@@ -1,6 +1,6 @@
 package com.undercontroll.application.controller.impl;
 
-import com.undercontroll.domain.usecase.order.GetOrdersByStatusPort;
+import com.undercontroll.application.port.in.order.GetOrdersByStatusUseCase;
 import com.undercontroll.application.controller.DashboardApi;
 import com.undercontroll.application.dto.dashboard.CustomerTypeResponse;
 import com.undercontroll.application.dto.dashboard.DashboardMetricsResponse;
@@ -14,30 +14,30 @@ import com.undercontroll.domain.model.dashboard.StatusFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
-import com.undercontroll.domain.usecase.dashboard.GetAverageRepairTimePort;
-import com.undercontroll.domain.usecase.dashboard.GetProfitMarginPort;
-import com.undercontroll.domain.usecase.dashboard.GetTotalRevenuePort;
-import com.undercontroll.domain.usecase.dashboard.GetOngoingOrdersPort;
-import com.undercontroll.domain.usecase.dashboard.GetTopAppliancesPort;
-import com.undercontroll.domain.usecase.dashboard.GetAverageOrderPricePort;
-import com.undercontroll.domain.usecase.dashboard.GetCustomerTypeEvolutionPort;
-import com.undercontroll.domain.usecase.dashboard.GetRevenueEvolutionPort;
-import com.undercontroll.domain.usecase.dashboard.GetTopComponentsPort;
+import com.undercontroll.application.port.in.dashboard.GetAverageRepairTimeUseCase;
+import com.undercontroll.application.port.in.dashboard.GetProfitMarginUseCase;
+import com.undercontroll.application.port.in.dashboard.GetTotalRevenueUseCase;
+import com.undercontroll.application.port.in.dashboard.GetOngoingOrdersUseCase;
+import com.undercontroll.application.port.in.dashboard.GetTopAppliancesUseCase;
+import com.undercontroll.application.port.in.dashboard.GetAverageOrderPriceUseCase;
+import com.undercontroll.application.port.in.dashboard.GetCustomerTypeEvolutionUseCase;
+import com.undercontroll.application.port.in.dashboard.GetRevenueEvolutionUseCase;
+import com.undercontroll.application.port.in.dashboard.GetTopComponentsUseCase;
 
 @RestController
 @RequiredArgsConstructor
 public class DashboardController implements DashboardApi {
 
-    private final GetTotalRevenuePort getTotalRevenuePort;
-    private final GetProfitMarginPort getProfitMarginPort;
-    private final GetAverageOrderPricePort getAverageOrderPricePort;
-    private final GetOngoingOrdersPort getOngoingOrdersPort;
-    private final GetAverageRepairTimePort getAverageRepairTimePort;
-    private final GetRevenueEvolutionPort getRevenueEvolutionPort;
-    private final GetCustomerTypeEvolutionPort getCustomerTypeEvolutionPort;
-    private final GetOrdersByStatusPort getOrdersByStatusPort;
-    private final GetTopAppliancesPort getTopAppliancesPort;
-    private final GetTopComponentsPort getTopComponentsPort;
+    private final GetTotalRevenueUseCase getTotalRevenuePort;
+    private final GetProfitMarginUseCase getProfitMarginPort;
+    private final GetAverageOrderPriceUseCase getAverageOrderPricePort;
+    private final GetOngoingOrdersUseCase getOngoingOrdersPort;
+    private final GetAverageRepairTimeUseCase getAverageRepairTimePort;
+    private final GetRevenueEvolutionUseCase getRevenueEvolutionPort;
+    private final GetCustomerTypeEvolutionUseCase getCustomerTypeEvolutionPort;
+    private final GetOrdersByStatusUseCase getOrdersByStatusPort;
+    private final GetTopAppliancesUseCase getTopAppliancesPort;
+    private final GetTopComponentsUseCase getTopComponentsPort;
     private final DashboardDtoMapper mapper;
 
     @Override

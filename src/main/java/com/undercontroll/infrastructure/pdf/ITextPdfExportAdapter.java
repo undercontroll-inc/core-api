@@ -6,7 +6,7 @@ import com.undercontroll.domain.model.ServiceOrderDocument;
 import com.undercontroll.application.exception.PdfGenerationException;
 import com.undercontroll.application.exception.TempFileException;
 import com.undercontroll.application.exception.TemplateLoadException;
-import com.undercontroll.domain.gateway.PdfExportGateway;
+import com.undercontroll.application.port.out.PdfExportGateway;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import java.io.ByteArrayOutputStream;

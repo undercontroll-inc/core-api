@@ -3,8 +3,8 @@ package com.undercontroll.application.controller.publicpage;
 import com.undercontroll.domain.model.order.ApprovalDecision;
 import com.undercontroll.domain.exception.TrackingNotFoundException;
 import com.undercontroll.domain.model.ShopProfile;
-import com.undercontroll.domain.usecase.order.DecidePublicOrderPort;
-import com.undercontroll.domain.usecase.order.GetPublicOrderPort;
+import com.undercontroll.application.port.in.order.DecidePublicOrderUseCase;
+import com.undercontroll.application.port.in.order.GetPublicOrderUseCase;
 import io.swagger.v3.oas.annotations.Hidden;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Value;
@@ -36,14 +36,14 @@ public class PublicOrderController {
             + "form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
     private static final Resource LOGO = new ClassPathResource("public-page/logo.png");
 
-    private final GetPublicOrderPort getPublicOrderPort;
-    private final DecidePublicOrderPort decidePublicOrderPort;
+    private final GetPublicOrderUseCase getPublicOrderPort;
+    private final DecidePublicOrderUseCase decidePublicOrderPort;
     private final ShopProfile shopProfile;
     private final String securityPolicy;
 
     public PublicOrderController(
-            GetPublicOrderPort getPublicOrderPort,
-            DecidePublicOrderPort decidePublicOrderPort,
+            GetPublicOrderUseCase getPublicOrderPort,
+            DecidePublicOrderUseCase decidePublicOrderPort,
             ShopProfile shopProfile,
             @Value("${undercontroll.storage.public-endpoint:}") String storagePublicEndpoint
     ) {

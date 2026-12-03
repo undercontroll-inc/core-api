@@ -15,22 +15,21 @@ import com.undercontroll.application.dto.storage.UploadRequest;
 import com.undercontroll.application.dto.storage.UploadTicketDto;
 import com.undercontroll.application.mapper.OrderDtoMapper;
 import com.undercontroll.application.mapper.UploadDtoMapper;
-import com.undercontroll.domain.usecase.order.CompleteOrderPhotoUploadPort;
-import com.undercontroll.domain.usecase.order.RequestLabelUploadPort;
-import com.undercontroll.domain.usecase.order.RequestOrderPhotoUploadPort;
-import com.undercontroll.domain.usecase.order.CreateTrackingLinkPort;
-import com.undercontroll.domain.usecase.order.DecideOrderBudgetPort;
-import com.undercontroll.domain.usecase.order.DeleteOrderPhotoPort;
-import com.undercontroll.domain.usecase.order.ListOrderPhotosPort;
-import com.undercontroll.domain.usecase.order.LookupOrderByTokenPort;
-import com.undercontroll.domain.usecase.order.ReadApplianceLabelPort;
-import com.undercontroll.domain.usecase.order.SendOrderBudgetPort;
-import com.undercontroll.domain.usecase.order.TransitionOrderPort;
+import com.undercontroll.application.port.in.order.CompleteOrderPhotoUploadUseCase;
+import com.undercontroll.application.port.in.order.RequestLabelUploadUseCase;
+import com.undercontroll.application.port.in.order.RequestOrderPhotoUploadUseCase;
+import com.undercontroll.application.port.in.order.CreateTrackingLinkUseCase;
+import com.undercontroll.application.port.in.order.DecideOrderBudgetUseCase;
+import com.undercontroll.application.port.in.order.DeleteOrderPhotoUseCase;
+import com.undercontroll.application.port.in.order.ListOrderPhotosUseCase;
+import com.undercontroll.application.port.in.order.LookupOrderByTokenUseCase;
+import com.undercontroll.application.port.in.order.ReadApplianceLabelUseCase;
+import com.undercontroll.application.port.in.order.SendOrderBudgetUseCase;
+import com.undercontroll.application.port.in.order.TransitionOrderUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
-
 import java.util.List;
 import java.util.UUID;
 
@@ -38,25 +37,25 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class OrderLifecycleController implements OrderLifecycleApi {
 
-    private final TransitionOrderPort transitionOrderPort;
-    private final SendOrderBudgetPort sendOrderBudgetPort;
-    private final DecideOrderBudgetPort decideOrderBudgetPort;
-    private final CreateTrackingLinkPort createTrackingLinkPort;
-    private final LookupOrderByTokenPort lookupOrderByTokenPort;
-    private final ReadApplianceLabelPort readApplianceLabelPort;
-    private final RequestOrderPhotoUploadPort requestOrderPhotoUploadPort;
-    private final CompleteOrderPhotoUploadPort completeOrderPhotoUploadPort;
-    private final RequestLabelUploadPort requestLabelUploadPort;
+    private final TransitionOrderUseCase transitionOrderPort;
+    private final SendOrderBudgetUseCase sendOrderBudgetPort;
+    private final DecideOrderBudgetUseCase decideOrderBudgetPort;
+    private final CreateTrackingLinkUseCase createTrackingLinkPort;
+    private final LookupOrderByTokenUseCase lookupOrderByTokenPort;
+    private final ReadApplianceLabelUseCase readApplianceLabelPort;
+    private final RequestOrderPhotoUploadUseCase requestOrderPhotoUploadPort;
+    private final CompleteOrderPhotoUploadUseCase completeOrderPhotoUploadPort;
+    private final RequestLabelUploadUseCase requestLabelUploadPort;
     private final UploadDtoMapper uploadMapper;
-    private final ListOrderPhotosPort listOrderPhotosPort;
-    private final DeleteOrderPhotoPort deleteOrderPhotoPort;
+    private final ListOrderPhotosUseCase listOrderPhotosPort;
+    private final DeleteOrderPhotoUseCase deleteOrderPhotoPort;
     private final OrderDtoMapper mapper;
 
     @Override
     public ResponseEntity<OrderEnrichedDto> transition(Integer orderId, TransitionOrderRequest request) {
         TransitionOrderRequest body = request == null ? new TransitionOrderRequest(null, null, null) : request;
         return ResponseEntity.ok(mapper.toDto(transitionOrderPort.execute(
-                new TransitionOrderPort.Input(orderId, body.to(), body.outcome(), body.note()))));
+                new TransitionOrderUseCase.Input(orderId, body.to(), body.outcome(), body.note()))));
     }
 
     @Override
@@ -68,7 +67,7 @@ public class OrderLifecycleController implements OrderLifecycleApi {
     public ResponseEntity<OrderEnrichedDto> decideBudget(Integer orderId, BudgetDecisionRequest request) {
         BudgetDecisionRequest body = request == null ? new BudgetDecisionRequest(null, null) : request;
         return ResponseEntity.ok(mapper.toDto(decideOrderBudgetPort.execute(
-                new DecideOrderBudgetPort.Input(orderId, body.decision(), body.note()))));
+                new DecideOrderBudgetUseCase.Input(orderId, body.decision(), body.note()))));
     }
 
     @Override
@@ -97,7 +96,7 @@ public class OrderLifecycleController implements OrderLifecycleApi {
     public ResponseEntity<UploadTicketDto> requestPhotoUpload(Integer orderId, PhotoUploadRequest request) {
         PhotoUploadRequest body = request == null ? new PhotoUploadRequest(null, null, null) : request;
         return ResponseEntity.status(HttpStatus.CREATED).body(uploadMapper.toDto(requestOrderPhotoUploadPort.execute(
-                new RequestOrderPhotoUploadPort.Input(orderId, body.kind(), body.contentType(), body.sizeBytes()))));
+                new RequestOrderPhotoUploadUseCase.Input(orderId, body.kind(), body.contentType(), body.sizeBytes()))));
     }
 
     @Override

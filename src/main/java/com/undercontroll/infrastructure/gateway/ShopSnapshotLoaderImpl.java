@@ -5,7 +5,7 @@ import com.undercontroll.domain.repository.AnnouncementRepository;
 import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.domain.repository.DemandRepository;
 import com.undercontroll.domain.repository.OrderRepository;
-import com.undercontroll.domain.gateway.ShopSnapshotLoader;
+import com.undercontroll.application.port.out.ShopSnapshotLoader;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.chat.ShopSnapshot;
 import com.undercontroll.domain.model.chat.ShopSnapshotFactory;

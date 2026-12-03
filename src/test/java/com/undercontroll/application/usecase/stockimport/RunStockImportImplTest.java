@@ -10,18 +10,16 @@ import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.model.stockimport.StockImportWarning;
 import com.undercontroll.domain.exception.InvalidNfeXmlException;
 import com.undercontroll.application.exception.InvoiceExtractionException;
-import com.undercontroll.domain.gateway.InvoiceExtractionGateway;
-import com.undercontroll.domain.gateway.NfeXmlGateway;
-import com.undercontroll.domain.gateway.ObjectStorageGateway;
+import com.undercontroll.application.port.out.InvoiceExtractionGateway;
+import com.undercontroll.application.port.out.NfeXmlGateway;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.stockimport.ComponentMatch;
 import com.undercontroll.domain.model.stockimport.InvoiceExtraction;
 import com.undercontroll.domain.model.stockimport.StockImport;
-import com.undercontroll.domain.stockimport.ComponentMatcher;
 import com.undercontroll.domain.support.Sleeper;
-import com.undercontroll.domain.usecase.stockimport.impl.RunStockImportImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -58,9 +56,9 @@ class RunStockImportImplTest {
     private ObjectProvider<InvoiceExtractionGateway> aiProvider;
     private NfeXmlGateway xml;
     private ObjectStorageGateway storage;
-    private ComponentMatcher matcher;
+    private MatchStockComponentService matcher;
     private Sleeper sleeper;
-    private RunStockImportImpl run;
+    private RunStockImportService run;
 
     @BeforeEach
     @SuppressWarnings("unchecked")
@@ -70,10 +68,10 @@ class RunStockImportImplTest {
         aiProvider = mock(ObjectProvider.class);
         when(aiProvider.getIfAvailable()).thenReturn(ai);
         xml = mock(NfeXmlGateway.class);
-        matcher = mock(ComponentMatcher.class);
+        matcher = mock(MatchStockComponentService.class);
         sleeper = mock(Sleeper.class);
         storage = mock(ObjectStorageGateway.class);
-        run = new RunStockImportImpl(gateway, aiProvider, xml, storage, matcher, sleeper, new Random(1),
+        run = new RunStockImportService(gateway, aiProvider, xml, storage, matcher, sleeper, new Random(1),
                 Clock.fixed(NOW, ZoneOffset.UTC), Duration.ofSeconds(90));
         when(gateway.findLegacyContent(1L)).thenReturn(Optional.of(new byte[]{1, 2, 3}));
         when(gateway.findConfirmedDuplicate(any(), any(), any())).thenReturn(Optional.empty());

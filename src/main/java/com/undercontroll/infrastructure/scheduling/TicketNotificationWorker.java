@@ -3,7 +3,7 @@ package com.undercontroll.infrastructure.scheduling;
 import com.undercontroll.infrastructure.gateway.DeliveryClaim;
 import io.micrometer.observation.Observation;
 import io.micrometer.observation.ObservationRegistry;
-import com.undercontroll.domain.gateway.TicketNotificationPort;
+import com.undercontroll.application.port.out.TicketNotificationPort;
 import com.undercontroll.domain.model.ticket.DeliveryState;
 import com.undercontroll.infrastructure.gateway.TicketDeliveryQueue;
 import io.micrometer.core.instrument.*;

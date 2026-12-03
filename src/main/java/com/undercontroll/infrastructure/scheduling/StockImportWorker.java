@@ -1,11 +1,11 @@
 package com.undercontroll.infrastructure.scheduling;
 
-import com.undercontroll.domain.gateway.StockImportDispatcher;
-import com.undercontroll.domain.gateway.ObjectStorageGateway;
+import com.undercontroll.application.port.out.StockImportDispatcher;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.usecase.stockimport.ProcessStockImportsPort;
+import com.undercontroll.application.port.in.stockimport.ProcessStockImportsUseCase;
 import com.undercontroll.infrastructure.logging.MdcKeys;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
@@ -27,7 +27,7 @@ public class StockImportWorker implements StockImportDispatcher {
 
     static final int PURGE_BATCH = 200;
 
-    private final ProcessStockImportsPort processStockImportsPort;
+    private final ProcessStockImportsUseCase processStockImportsPort;
     private final StockImportRepository stockImportGateway;
     private final ObjectStorageGateway storage;
     private final Executor executor;
@@ -37,7 +37,7 @@ public class StockImportWorker implements StockImportDispatcher {
     private final AtomicBoolean pending = new AtomicBoolean(false);
 
     public StockImportWorker(
-            ProcessStockImportsPort processStockImportsPort,
+            ProcessStockImportsUseCase processStockImportsPort,
             StockImportRepository stockImportGateway,
             ObjectStorageGateway storage,
             @Qualifier("taskExecutor") Executor executor,

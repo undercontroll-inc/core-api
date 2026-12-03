@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.ai;
 
 import com.undercontroll.application.exception.TranscriptionUnavailableException;
-import com.undercontroll.domain.gateway.AudioTranscriptionGateway;
+import com.undercontroll.application.port.out.AudioTranscriptionGateway;
 import com.undercontroll.domain.model.AudioClip;
 import com.undercontroll.domain.model.AudioFormat;
 import com.undercontroll.domain.support.Durations;

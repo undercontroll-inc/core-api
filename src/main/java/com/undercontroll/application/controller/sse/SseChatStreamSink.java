@@ -6,14 +6,13 @@ import com.undercontroll.application.dto.chat.ChatStreamErrorEvent;
 import com.undercontroll.application.dto.chat.ChatStreamPartialEvent;
 import com.undercontroll.application.dto.chat.ChatStreamStartEvent;
 import com.undercontroll.application.dto.chat.ChatStreamStatusEvent;
-import com.undercontroll.domain.gateway.ChatStreamSink;
+import com.undercontroll.application.port.in.chat.ChatStreamSink;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.config.ConfigurableBeanFactory;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
-
 import java.io.IOException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;

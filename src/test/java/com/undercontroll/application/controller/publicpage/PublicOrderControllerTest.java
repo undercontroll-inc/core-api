@@ -8,11 +8,11 @@ import com.undercontroll.application.mapper.UserDtoMapperImpl;
 import com.undercontroll.domain.model.order.ApprovalDecision;
 import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.exception.TrackingNotFoundException;
-import com.undercontroll.domain.gateway.TokenGateway;
+import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.domain.model.ShopProfile;
-import com.undercontroll.domain.usecase.order.DecidePublicOrderPort;
-import com.undercontroll.domain.usecase.order.GetPublicOrderPort;
-import com.undercontroll.domain.usecase.order.PublicOrderView;
+import com.undercontroll.application.port.in.order.DecidePublicOrderUseCase;
+import com.undercontroll.application.port.in.order.GetPublicOrderUseCase;
+import com.undercontroll.application.dto.order.PublicOrderView;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.infrastructure.handler.OrderExceptionHandler;
 import org.junit.jupiter.api.DisplayName;
@@ -71,10 +71,10 @@ class PublicOrderControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private GetPublicOrderPort getPublicOrderPort;
+    private GetPublicOrderUseCase getPublicOrderPort;
 
     @MockitoBean
-    private DecidePublicOrderPort decidePublicOrderPort;
+    private DecidePublicOrderUseCase decidePublicOrderPort;
 
     @MockitoBean
     private TokenGateway tokenGateway;

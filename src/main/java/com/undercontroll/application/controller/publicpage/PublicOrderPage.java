@@ -4,7 +4,7 @@ import com.undercontroll.domain.model.order.ApprovalDecision;
 import com.undercontroll.domain.model.order.OrderOutcome;
 import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.model.order.OrderMessages;
-import com.undercontroll.domain.usecase.order.PublicOrderView;
+import com.undercontroll.application.dto.order.PublicOrderView;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;

@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.auth;
 
 import com.undercontroll.domain.exception.InvalidTokenException;
 import com.undercontroll.domain.model.auth.UserType;
-import com.undercontroll.domain.gateway.RefreshTokenGateway;
+import com.undercontroll.application.port.out.RefreshTokenGateway;
 import com.undercontroll.infrastructure.persistence.entity.RefreshTokenJpaEntity;
 import com.undercontroll.infrastructure.persistence.repository.RefreshTokenJpaRepository;
 import lombok.RequiredArgsConstructor;

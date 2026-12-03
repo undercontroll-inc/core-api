@@ -2,9 +2,8 @@ package com.undercontroll.infrastructure.pdf;
 
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfReader;
-import com.undercontroll.domain.gateway.PdfInspectorGateway;
+import com.undercontroll.application.port.out.PdfInspectorGateway;
 import org.springframework.stereotype.Component;
-
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.OptionalInt;

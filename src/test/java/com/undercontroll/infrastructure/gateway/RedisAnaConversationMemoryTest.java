@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.gateway;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.application.exception.ConversationMemoryUnavailableException;
-import com.undercontroll.domain.gateway.AnaConversationMemory.ConversationLock;
+import com.undercontroll.application.port.out.AnaConversationMemory.ConversationLock;
 import com.undercontroll.domain.model.chat.ChatMessage;
 import com.undercontroll.domain.model.chat.ConversationKey;
 import org.junit.jupiter.api.BeforeEach;

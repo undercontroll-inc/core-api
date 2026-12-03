@@ -6,24 +6,29 @@ import com.undercontroll.application.dto.order.GetOrderByIdResponse;
 import com.undercontroll.application.dto.order.OrderEnrichedDto;
 import com.undercontroll.application.dto.order.UpdateOrderRequest;
 import com.undercontroll.application.mapper.OrderDtoMapper;
-import com.undercontroll.domain.usecase.order.*;
 import com.undercontroll.application.controller.OrderApi;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import com.undercontroll.domain.exception.OrderStatusPatchNotAllowedException;
 import org.springframework.web.bind.annotation.RestController;
+import com.undercontroll.application.port.in.order.DeleteOrderUseCase;
+import com.undercontroll.application.port.in.order.GetOrdersUseCase;
+import com.undercontroll.application.port.in.order.CreateOrderUseCase;
+import com.undercontroll.application.port.in.order.GetOrderByIdUseCase;
+import com.undercontroll.application.port.in.order.UpdateOrderUseCase;
+import com.undercontroll.application.port.in.order.ExportOrderUseCase;
 
 @RestController
 @RequiredArgsConstructor
 public class OrderController implements OrderApi {
 
-    private final CreateOrderPort createOrderPort;
-    private final UpdateOrderPort updateOrderPort;
-    private final GetOrdersPort getOrdersPort;
-    private final GetOrderByIdPort getOrderByIdPort;
-    private final DeleteOrderPort deleteOrderPort;
-    private final ExportOrderPort exportOrderPort;
+    private final CreateOrderUseCase createOrderPort;
+    private final UpdateOrderUseCase updateOrderPort;
+    private final GetOrdersUseCase getOrdersPort;
+    private final GetOrderByIdUseCase getOrderByIdPort;
+    private final DeleteOrderUseCase deleteOrderPort;
+    private final ExportOrderUseCase exportOrderPort;
     private final OrderDtoMapper mapper;
 
     @Override

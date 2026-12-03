@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.scheduling;
 
 import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.domain.model.insight.InsightJob;
-import com.undercontroll.domain.usecase.insights.EnqueueInsightJobPort;
+import com.undercontroll.application.port.in.insights.EnqueueInsightJobUseCase;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.cache.concurrent.ConcurrentMapCacheManager;
@@ -16,7 +16,7 @@ import static org.mockito.Mockito.when;
 
 class MarketSnapshotPollerTest {
 
-    private final EnqueueInsightJobPort enqueue = mock(EnqueueInsightJobPort.class);
+    private final EnqueueInsightJobUseCase enqueue = mock(EnqueueInsightJobUseCase.class);
     private final ConcurrentMapCacheManager caches = new ConcurrentMapCacheManager("marketAnalytics", "marketInsights");
     private final MarketSnapshotPoller poller = new MarketSnapshotPoller(enqueue, caches);
 
@@ -40,7 +40,7 @@ class MarketSnapshotPollerTest {
     @DisplayName("awaiting data or a failing poll leaves the caches alone")
     void nothingToDo() {
         cacheEntries();
-        when(enqueue.execute(false)).thenReturn(EnqueueInsightJobPort.Result.awaitingData());
+        when(enqueue.execute(false)).thenReturn(EnqueueInsightJobUseCase.Result.awaitingData());
         poller.poll();
         assertNotNull(caches.getCache("marketInsights").get("current"));
 
@@ -54,9 +54,9 @@ class MarketSnapshotPollerTest {
         caches.getCache("marketInsights").put("current", "cached");
     }
 
-    private static EnqueueInsightJobPort.Result enqueued(long snapshotId) {
+    private static EnqueueInsightJobUseCase.Result enqueued(long snapshotId) {
         Instant now = Instant.parse("2026-09-02T04:00:00Z");
-        return new EnqueueInsightJobPort.Result(EnqueueInsightJobPort.Result.Status.ENQUEUED,
+        return new EnqueueInsightJobUseCase.Result(EnqueueInsightJobUseCase.Result.Status.ENQUEUED,
                 new InsightJob(1L, snapshotId, "2026-08", "7", "h", "gemini", "m", InsightJobStatus.PENDING, 0,
                         null, null, now, null, now, now, null));
     }

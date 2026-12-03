@@ -1,6 +1,5 @@
 package com.undercontroll.application.controller.impl;
 
-import com.undercontroll.domain.usecase.demand.*;
 import com.undercontroll.application.controller.DemandApi;
 import com.undercontroll.application.dto.demand.CreateDemandRequest;
 import com.undercontroll.application.dto.demand.DemandDto;
@@ -8,17 +7,20 @@ import com.undercontroll.application.mapper.DemandDtoMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
-
 import java.util.List;
+import com.undercontroll.application.port.in.demand.DeleteAllDemandsByOrderUseCase;
+import com.undercontroll.application.port.in.demand.GetDemandsUseCase;
+import com.undercontroll.application.port.in.demand.DeleteDemandUseCase;
+import com.undercontroll.application.port.in.demand.CreateDemandUseCase;
 
 @RestController
 @RequiredArgsConstructor
 public class DemandController implements DemandApi {
 
-    private final CreateDemandPort createDemandPort;
-    private final GetDemandsPort getDemandsPort;
-    private final DeleteDemandPort deleteDemandPort;
-    private final DeleteAllDemandsByOrderPort deleteAllDemandsByOrderPort;
+    private final CreateDemandUseCase createDemandPort;
+    private final GetDemandsUseCase getDemandsPort;
+    private final DeleteDemandUseCase deleteDemandPort;
+    private final DeleteAllDemandsByOrderUseCase deleteAllDemandsByOrderPort;
     private final DemandDtoMapper mapper;
 
     @Override

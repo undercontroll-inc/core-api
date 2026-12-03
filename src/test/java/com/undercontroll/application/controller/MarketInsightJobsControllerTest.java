@@ -4,9 +4,9 @@ import com.undercontroll.application.controller.impl.MarketInsightJobsController
 import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.application.exception.InsightsDisabledException;
 import com.undercontroll.application.exception.MarketSnapshotAwaitingException;
-import com.undercontroll.domain.gateway.TokenGateway;
+import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.domain.model.insight.InsightJob;
-import com.undercontroll.domain.usecase.insights.RequestInsightJobPort;
+import com.undercontroll.application.port.in.insights.RequestInsightJobUseCase;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -36,7 +36,7 @@ class MarketInsightJobsControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private RequestInsightJobPort requestInsightJobPort;
+    private RequestInsightJobUseCase requestInsightJobPort;
 
     @MockitoBean
     private TokenGateway tokenGateway;

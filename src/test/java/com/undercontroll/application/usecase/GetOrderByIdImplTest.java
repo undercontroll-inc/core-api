@@ -1,19 +1,19 @@
 package com.undercontroll.application.usecase;
 
 import com.undercontroll.domain.model.order.OrderStatus;
-import com.undercontroll.domain.gateway.CurrentUserAdminPort;
-import com.undercontroll.domain.gateway.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserAdminPort;
+import com.undercontroll.application.port.out.CurrentUserIdPort;
 import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.repository.OrderPhotoRepository;
 import com.undercontroll.domain.repository.OrderStatusEventRepository;
-import com.undercontroll.domain.gateway.ObjectStorageGateway;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.domain.model.User;
-import com.undercontroll.domain.usecase.order.OrderOutput;
-import com.undercontroll.domain.usecase.order.impl.GetOrderByIdImpl;
-import com.undercontroll.domain.usecase.order.impl.OrderAccess;
-import com.undercontroll.domain.usecase.order.impl.OrderDetailsAssembler;
+import com.undercontroll.application.dto.order.OrderOutput;
+import com.undercontroll.application.usecase.order.GetOrderByIdService;
+import com.undercontroll.application.usecase.order.OrderAccess;
+import com.undercontroll.application.usecase.order.OrderDetailsAssembler;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -33,7 +33,7 @@ class GetOrderByIdImplTest {
     private CurrentUserIdPort currentUser;
     private OrderStatusEventRepository events;
     private OrderPhotoRepository photos;
-    private GetOrderByIdImpl getOrderByIdImpl;
+    private GetOrderByIdService getOrderByIdImpl;
     private Order order;
 
     @BeforeEach
@@ -46,7 +46,7 @@ class GetOrderByIdImplTest {
         ShopProfile shop = new ShopProfile("Loja", null, null, null, null, 90, ZoneId.of("America/Sao_Paulo"), "http://localhost");
         OrderAccess access = new OrderAccess(orderGateway, currentUser, admin);
         OrderDetailsAssembler assembler = new OrderDetailsAssembler(events, photos, mock(ObjectStorageGateway.class), shop);
-        getOrderByIdImpl = new GetOrderByIdImpl(access, assembler);
+        getOrderByIdImpl = new GetOrderByIdService(access, assembler);
         order = Order.builder()
                 .id(1)
                 .user(User.builder().id(7).name("Maria").build())

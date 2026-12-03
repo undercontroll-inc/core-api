@@ -1,7 +1,6 @@
 package com.undercontroll.application.controller.impl;
 
 import com.undercontroll.application.dto.component.ComponentDto;
-import com.undercontroll.domain.usecase.component.*;
 import com.undercontroll.application.controller.ComponentApi;
 import com.undercontroll.application.dto.component.RegisterComponentRequest;
 import com.undercontroll.application.dto.component.UpdateComponentRequest;
@@ -9,18 +8,22 @@ import com.undercontroll.application.mapper.ComponentPartDtoMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
-
 import java.util.List;
+import com.undercontroll.application.port.in.component.UpdateComponentUseCase;
+import com.undercontroll.application.port.in.component.DeleteComponentUseCase;
+import com.undercontroll.application.port.in.component.GetComponentByIdUseCase;
+import com.undercontroll.application.port.in.component.GetComponentsUseCase;
+import com.undercontroll.application.port.in.component.RegisterComponentUseCase;
 
 @RestController
 @RequiredArgsConstructor
 public class ComponentController implements ComponentApi {
 
-    private final RegisterComponentPort registerComponentPort;
-    private final GetComponentsPort getComponentsPort;
-    private final GetComponentByIdPort getComponentByIdPort;
-    private final UpdateComponentPort updateComponentPort;
-    private final DeleteComponentPort deleteComponentPort;
+    private final RegisterComponentUseCase registerComponentPort;
+    private final GetComponentsUseCase getComponentsPort;
+    private final GetComponentByIdUseCase getComponentByIdPort;
+    private final UpdateComponentUseCase updateComponentPort;
+    private final DeleteComponentUseCase deleteComponentPort;
     private final ComponentPartDtoMapper mapper;
 
     @Override

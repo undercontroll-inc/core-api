@@ -9,15 +9,15 @@ import com.undercontroll.application.dto.storage.UploadRequest;
 import com.undercontroll.application.dto.storage.UploadTicketDto;
 import com.undercontroll.application.mapper.StockImportDtoMapper;
 import com.undercontroll.application.mapper.UploadDtoMapper;
-import com.undercontroll.domain.usecase.stockimport.RequestStockImportUploadPort;
+import com.undercontroll.application.port.in.stockimport.RequestStockImportUploadUseCase;
 import com.undercontroll.domain.model.stockimport.StockImportStatus;
-import com.undercontroll.domain.usecase.stockimport.CancelStockImportPort;
-import com.undercontroll.domain.usecase.stockimport.ConfirmStockImportPort;
-import com.undercontroll.domain.usecase.stockimport.CreateStockImportPort;
-import com.undercontroll.domain.usecase.stockimport.GetStockImportPort;
-import com.undercontroll.domain.usecase.stockimport.ListStockImportsPort;
-import com.undercontroll.domain.usecase.stockimport.RetryStockImportPort;
-import com.undercontroll.domain.usecase.stockimport.UpdateStockImportPort;
+import com.undercontroll.application.port.in.stockimport.CancelStockImportUseCase;
+import com.undercontroll.application.port.in.stockimport.ConfirmStockImportUseCase;
+import com.undercontroll.application.port.in.stockimport.CreateStockImportUseCase;
+import com.undercontroll.application.port.in.stockimport.GetStockImportUseCase;
+import com.undercontroll.application.port.in.stockimport.ListStockImportsUseCase;
+import com.undercontroll.application.port.in.stockimport.RetryStockImportUseCase;
+import com.undercontroll.application.port.in.stockimport.UpdateStockImportUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,22 +28,22 @@ import java.util.List;
 @RequiredArgsConstructor
 public class StockImportController implements StockImportApi {
 
-    private final CreateStockImportPort createStockImportPort;
-    private final ListStockImportsPort listStockImportsPort;
-    private final GetStockImportPort getStockImportPort;
-    private final UpdateStockImportPort updateStockImportPort;
-    private final ConfirmStockImportPort confirmStockImportPort;
-    private final RetryStockImportPort retryStockImportPort;
-    private final CancelStockImportPort cancelStockImportPort;
+    private final CreateStockImportUseCase createStockImportPort;
+    private final ListStockImportsUseCase listStockImportsPort;
+    private final GetStockImportUseCase getStockImportPort;
+    private final UpdateStockImportUseCase updateStockImportPort;
+    private final ConfirmStockImportUseCase confirmStockImportPort;
+    private final RetryStockImportUseCase retryStockImportPort;
+    private final CancelStockImportUseCase cancelStockImportPort;
     private final StockImportDtoMapper mapper;
-    private final RequestStockImportUploadPort requestStockImportUploadPort;
+    private final RequestStockImportUploadUseCase requestStockImportUploadPort;
     private final UploadDtoMapper uploadMapper;
 
     @Override
     public ResponseEntity<UploadTicketDto> requestUpload(UploadRequest request) {
         UploadRequest body = request == null ? new UploadRequest(null, null, null) : request;
         return ResponseEntity.status(HttpStatus.CREATED).body(uploadMapper.toDto(requestStockImportUploadPort.execute(
-                new RequestStockImportUploadPort.Input(body.contentType(), body.sizeBytes(), body.fileName()))));
+                new RequestStockImportUploadUseCase.Input(body.contentType(), body.sizeBytes(), body.fileName()))));
     }
 
     @Override

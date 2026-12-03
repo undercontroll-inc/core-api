@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.gateway;
 
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.exception.ComponentNotFoundException;
-import com.undercontroll.domain.gateway.StockManagementGateway;
+import com.undercontroll.application.port.out.StockManagementGateway;
 import com.undercontroll.infrastructure.mapper.ComponentPartMapper;
 import com.undercontroll.infrastructure.persistence.entity.ComponentPartJpaEntity;
 import com.undercontroll.infrastructure.persistence.repository.ComponentJpaRepository;

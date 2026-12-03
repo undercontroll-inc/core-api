@@ -1,13 +1,11 @@
 package com.undercontroll.infrastructure.metrics;
 
-import com.undercontroll.domain.gateway.MetricName;
+import com.undercontroll.application.port.out.MetricName;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.util.Arrays;
-
 import static org.assertj.core.api.Assertions.assertThat;
 
 class MicrometerMetricsAdapterTest {

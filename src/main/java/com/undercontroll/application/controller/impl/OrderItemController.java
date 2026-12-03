@@ -1,6 +1,5 @@
 package com.undercontroll.application.controller.impl;
 
-import com.undercontroll.domain.usecase.order_item.*;
 import com.undercontroll.application.controller.OrderItemApi;
 import com.undercontroll.application.dto.orderitem.CreateOrderItemRequest;
 import com.undercontroll.application.dto.orderitem.OrderItemDto;
@@ -9,18 +8,22 @@ import com.undercontroll.application.mapper.OrderItemDtoMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
-
 import java.util.List;
+import com.undercontroll.application.port.in.orderitem.GetOrderItemByIdUseCase;
+import com.undercontroll.application.port.in.orderitem.GetOrderItemsUseCase;
+import com.undercontroll.application.port.in.orderitem.CreateOrderItemUseCase;
+import com.undercontroll.application.port.in.orderitem.UpdateOrderItemUseCase;
+import com.undercontroll.application.port.in.orderitem.DeleteOrderItemUseCase;
 
 @RestController
 @RequiredArgsConstructor
 public class OrderItemController implements OrderItemApi {
 
-    private final CreateOrderItemPort createOrderItemPort;
-    private final UpdateOrderItemPort updateOrderItemPort;
-    private final GetOrderItemsPort getOrderItemsPort;
-    private final GetOrderItemByIdPort getOrderItemByIdPort;
-    private final DeleteOrderItemPort deleteOrderItemPort;
+    private final CreateOrderItemUseCase createOrderItemPort;
+    private final UpdateOrderItemUseCase updateOrderItemPort;
+    private final GetOrderItemsUseCase getOrderItemsPort;
+    private final GetOrderItemByIdUseCase getOrderItemByIdPort;
+    private final DeleteOrderItemUseCase deleteOrderItemPort;
     private final OrderItemDtoMapper mapper;
 
     @Override

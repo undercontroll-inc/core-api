@@ -7,11 +7,11 @@ import com.undercontroll.domain.model.Ticket;
 import com.undercontroll.domain.model.ticket.CreateTicketResult;
 import com.undercontroll.domain.model.ticket.TicketReceipt;
 import com.undercontroll.domain.model.ticket.TicketStatus;
-import com.undercontroll.domain.usecase.ticket.CreateTicketUseCase;
-import com.undercontroll.domain.usecase.ticket.impl.CloseTicketUseCaseImpl;
-import com.undercontroll.domain.usecase.ticket.impl.GetTicketUseCaseImpl;
-import com.undercontroll.domain.usecase.ticket.impl.ListTicketsUseCaseImpl;
-import com.undercontroll.domain.usecase.ticket.impl.RetryTicketNotificationUseCaseImpl;
+import com.undercontroll.application.port.in.ticket.CreateTicketUseCase;
+import com.undercontroll.application.usecase.ticket.CloseTicketService;
+import com.undercontroll.application.usecase.ticket.GetTicketService;
+import com.undercontroll.application.usecase.ticket.ListTicketsService;
+import com.undercontroll.application.usecase.ticket.RetryTicketNotificationService;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.Test;
@@ -28,12 +28,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import com.undercontroll.application.controller.impl.TicketAdminController;
 import com.undercontroll.application.controller.impl.TicketController;
-import com.undercontroll.domain.gateway.TokenGateway;
-import com.undercontroll.domain.gateway.CurrentUserIdPort;
+import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.application.port.out.CurrentUserIdPort;
 import com.undercontroll.domain.repository.TicketRepository;
 
 @WebMvcTest({TicketController.class, TicketAdminController.class})
-@Import({SecurityConfig.class, ListTicketsUseCaseImpl.class, GetTicketUseCaseImpl.class, CloseTicketUseCaseImpl.class, RetryTicketNotificationUseCaseImpl.class, SimpleMeterRegistry.class})
+@Import({SecurityConfig.class, ListTicketsService.class, GetTicketService.class, CloseTicketService.class, RetryTicketNotificationService.class, SimpleMeterRegistry.class})
 class TicketHttpTest {
     @Autowired MockMvc mvc;
     @MockitoBean TokenGateway tokens;

@@ -2,13 +2,13 @@ package com.undercontroll.application.controller;
 
 import com.undercontroll.application.controller.impl.OrderItemController;
 import com.undercontroll.application.mapper.OrderItemDtoMapperImpl;
-import com.undercontroll.domain.gateway.TokenGateway;
-import com.undercontroll.domain.usecase.order_item.CreateOrderItemPort;
-import com.undercontroll.domain.usecase.order_item.DeleteOrderItemPort;
-import com.undercontroll.domain.usecase.order_item.GetOrderItemByIdPort;
-import com.undercontroll.domain.usecase.order_item.GetOrderItemsPort;
-import com.undercontroll.domain.usecase.order_item.OrderItemOutput;
-import com.undercontroll.domain.usecase.order_item.UpdateOrderItemPort;
+import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.application.port.in.orderitem.CreateOrderItemUseCase;
+import com.undercontroll.application.port.in.orderitem.DeleteOrderItemUseCase;
+import com.undercontroll.application.port.in.orderitem.GetOrderItemByIdUseCase;
+import com.undercontroll.application.port.in.orderitem.GetOrderItemsUseCase;
+import com.undercontroll.application.dto.orderitem.OrderItemOutput;
+import com.undercontroll.application.port.in.orderitem.UpdateOrderItemUseCase;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -19,10 +19,8 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
 import java.util.List;
 import java.util.Optional;
-
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -42,15 +40,15 @@ class OrderItemControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private CreateOrderItemPort createOrderItemPort;
+    private CreateOrderItemUseCase createOrderItemPort;
     @MockitoBean
-    private UpdateOrderItemPort updateOrderItemPort;
+    private UpdateOrderItemUseCase updateOrderItemPort;
     @MockitoBean
-    private GetOrderItemsPort getOrderItemsPort;
+    private GetOrderItemsUseCase getOrderItemsPort;
     @MockitoBean
-    private GetOrderItemByIdPort getOrderItemByIdPort;
+    private GetOrderItemByIdUseCase getOrderItemByIdPort;
     @MockitoBean
-    private DeleteOrderItemPort deleteOrderItemPort;
+    private DeleteOrderItemUseCase deleteOrderItemPort;
     @MockitoBean
     private TokenGateway tokenGateway;
 
@@ -58,7 +56,7 @@ class OrderItemControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("creates and updates items mapping the request bodies")
     void createAndUpdate() throws Exception {
-        when(createOrderItemPort.execute(1, new CreateOrderItemPort.Input("LG", "X1", "TV", null, "220V", "SN1", 80.0)))
+        when(createOrderItemPort.execute(1, new CreateOrderItemUseCase.Input("LG", "X1", "TV", null, "220V", "SN1", 80.0)))
                 .thenReturn(ITEM);
 
         mockMvc.perform(post("/v1/api/orders/1/items")
@@ -73,7 +71,7 @@ class OrderItemControllerTest {
                         .content("{\"labor\":90.0}"))
                 .andExpect(status().isOk());
 
-        verify(updateOrderItemPort).execute(1, 10, new UpdateOrderItemPort.Input(null, 90.0, null, null, null, null, null, null));
+        verify(updateOrderItemPort).execute(1, 10, new UpdateOrderItemUseCase.Input(null, 90.0, null, null, null, null, null, null));
     }
 
     @Test

@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.scheduling;
 
-import com.undercontroll.domain.gateway.ObjectStorageGateway;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.repository.UploadIntentRepository;
 import com.undercontroll.domain.storage.UploadIntent;
 import lombok.RequiredArgsConstructor;

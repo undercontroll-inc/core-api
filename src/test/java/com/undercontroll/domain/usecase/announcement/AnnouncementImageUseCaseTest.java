@@ -5,9 +5,9 @@ import com.undercontroll.domain.model.event.AnnouncementCreatedEvent;
 import com.undercontroll.domain.exception.AnnouncementNotFoundException;
 import com.undercontroll.domain.exception.InvalidAnnouncementException;
 import com.undercontroll.domain.repository.AnnouncementRepository;
-import com.undercontroll.domain.gateway.MetricsGateway;
-import com.undercontroll.domain.gateway.NotificationGateway;
-import com.undercontroll.domain.gateway.ObjectStorageGateway;
+import com.undercontroll.application.port.out.MetricsGateway;
+import com.undercontroll.application.port.out.NotificationGateway;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.model.Announcement;
@@ -15,11 +15,11 @@ import com.undercontroll.domain.model.PaginatedResult;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
 import java.time.Instant;
 import java.util.Map;
-import com.undercontroll.domain.usecase.announcement.impl.CreateAnnouncementImpl;
-import com.undercontroll.domain.usecase.announcement.impl.DeleteAnnouncementImpl;
-import com.undercontroll.domain.usecase.announcement.impl.GetAnnouncementsImpl;
-import com.undercontroll.domain.usecase.announcement.impl.GetLastAnnouncementImpl;
-import com.undercontroll.domain.usecase.announcement.impl.UpdateAnnouncementImpl;
+import com.undercontroll.application.usecase.announcement.CreateAnnouncementService;
+import com.undercontroll.application.usecase.announcement.DeleteAnnouncementService;
+import com.undercontroll.application.usecase.announcement.GetAnnouncementsService;
+import com.undercontroll.application.usecase.announcement.GetLastAnnouncementService;
+import com.undercontroll.application.usecase.announcement.UpdateAnnouncementService;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import java.time.LocalDateTime;
@@ -35,6 +35,11 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import com.undercontroll.application.port.in.announcement.UpdateAnnouncementUseCase;
+import com.undercontroll.application.port.in.announcement.CreateAnnouncementUseCase;
+import com.undercontroll.application.port.in.announcement.GetAnnouncementsUseCase;
+import com.undercontroll.application.dto.announcement.AnnouncementImageUpload;
+import com.undercontroll.application.dto.announcement.AnnouncementOutput;
 
 class AnnouncementImageUseCaseTest {
 
@@ -44,7 +49,7 @@ class AnnouncementImageUseCaseTest {
     @Test
     void shouldGenerateKeyAfterCreatingAnnouncementWithImage() {
         NotificationGateway notificationGateway = mock(NotificationGateway.class);
-        CreateAnnouncementImpl useCase = new CreateAnnouncementImpl(
+        CreateAnnouncementService useCase = new CreateAnnouncementService(
                 announcementGateway,
                 notificationGateway,
                 mock(MetricsGateway.class),
@@ -63,7 +68,7 @@ class AnnouncementImageUseCaseTest {
         when(storageGateway.presignUpload(eq(StorageArea.ANNOUNCEMENT_IMAGES), any(String.class), any(String.class), anyLong()))
                 .thenAnswer(invocation -> new PresignedUploadUrl("https://s3.example/upload", "PUT", Map.of("Content-Type", invocation.getArgument(2)), invocation.getArgument(1), Instant.now()));
 
-        CreateAnnouncementPort.Output output = useCase.execute(new CreateAnnouncementPort.Input(
+        CreateAnnouncementUseCase.Output output = useCase.execute(new CreateAnnouncementUseCase.Input(
                 "Title",
                 "Content",
                 new AnnouncementImageUpload("cover.png", "image/png", 1024L),
@@ -84,7 +89,7 @@ class AnnouncementImageUseCaseTest {
 
     @Test
     void shouldNotGenerateUploadUrlWhenCreatingAnnouncementWithoutImage() {
-        CreateAnnouncementImpl useCase = new CreateAnnouncementImpl(
+        CreateAnnouncementService useCase = new CreateAnnouncementService(
                 announcementGateway,
                 mock(NotificationGateway.class),
                 mock(MetricsGateway.class),
@@ -97,7 +102,7 @@ class AnnouncementImageUseCaseTest {
             return announcement;
         });
 
-        CreateAnnouncementPort.Output output = useCase.execute(new CreateAnnouncementPort.Input(
+        CreateAnnouncementUseCase.Output output = useCase.execute(new CreateAnnouncementUseCase.Input(
                 "Title",
                 "Content",
                 null,
@@ -110,7 +115,7 @@ class AnnouncementImageUseCaseTest {
 
     @Test
     void shouldGenerateReadUrlOnlyWhenAnnouncementHasKey() {
-        GetAnnouncementsImpl useCase = new GetAnnouncementsImpl(announcementGateway, storageGateway);
+        GetAnnouncementsService useCase = new GetAnnouncementsService(announcementGateway, storageGateway);
 
         Announcement withImage = Announcement.builder()
                 .id(1)
@@ -132,7 +137,7 @@ class AnnouncementImageUseCaseTest {
         when(storageGateway.presignRead(StorageArea.ANNOUNCEMENT_IMAGES, "announcements/1/cover.png"))
                 .thenReturn("https://s3.example/read");
 
-        GetAnnouncementsPort.Output output = useCase.execute(0, 10, null);
+        GetAnnouncementsUseCase.Output output = useCase.execute(0, 10, null);
 
         assertThat(output.announcements()).hasSize(2);
         assertThat(output.announcements().get(0).imageUrl()).isEqualTo("https://s3.example/read");
@@ -143,7 +148,7 @@ class AnnouncementImageUseCaseTest {
 
     @Test
     void shouldReturnLatestAnnouncementWithReadUrl() {
-        GetLastAnnouncementImpl useCase = new GetLastAnnouncementImpl(announcementGateway, storageGateway);
+        GetLastAnnouncementService useCase = new GetLastAnnouncementService(announcementGateway, storageGateway);
         when(announcementGateway.findLastAnnouncement()).thenReturn(Optional.of(Announcement.builder()
                 .id(4)
                 .title("Feriado")
@@ -160,7 +165,7 @@ class AnnouncementImageUseCaseTest {
 
     @Test
     void shouldClearKeyWhenRemovingAnnouncementImage() {
-        UpdateAnnouncementImpl useCase = new UpdateAnnouncementImpl(announcementGateway, storageGateway);
+        UpdateAnnouncementService useCase = new UpdateAnnouncementService(announcementGateway, storageGateway);
 
         Announcement announcement = Announcement.builder()
                 .id(3)
@@ -173,7 +178,7 @@ class AnnouncementImageUseCaseTest {
         when(announcementGateway.findById(3)).thenReturn(Optional.of(announcement));
         when(announcementGateway.save(any(Announcement.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        UpdateAnnouncementPort.Output output = useCase.execute(3, new UpdateAnnouncementPort.Input(
+        UpdateAnnouncementUseCase.Output output = useCase.execute(3, new UpdateAnnouncementUseCase.Input(
                 null,
                 null,
                 null,
@@ -190,7 +195,7 @@ class AnnouncementImageUseCaseTest {
 
     @Test
     void shouldReplaceImageAndFieldsOnUpdate() {
-        UpdateAnnouncementImpl useCase = new UpdateAnnouncementImpl(announcementGateway, storageGateway);
+        UpdateAnnouncementService useCase = new UpdateAnnouncementService(announcementGateway, storageGateway);
         Announcement announcement = Announcement.builder().id(5).title("Old").content("Old").type(AnnouncementType.UPDATES).build();
         when(announcementGateway.findById(5)).thenReturn(Optional.of(announcement));
         when(announcementGateway.save(any(Announcement.class))).thenAnswer(invocation -> invocation.getArgument(0));
@@ -198,7 +203,7 @@ class AnnouncementImageUseCaseTest {
                 .thenAnswer(invocation -> new PresignedUploadUrl("https://s3.example/put", "PUT", Map.of("Content-Type", invocation.getArgument(2)), invocation.getArgument(1), Instant.now()));
         when(storageGateway.presignRead(eq(StorageArea.ANNOUNCEMENT_IMAGES), any(String.class))).thenReturn("https://s3.example/get");
 
-        UpdateAnnouncementPort.Output output = useCase.execute(5, new UpdateAnnouncementPort.Input(
+        UpdateAnnouncementUseCase.Output output = useCase.execute(5, new UpdateAnnouncementUseCase.Input(
                 "New",
                 "Body",
                 new AnnouncementImageUpload("photo", "image/webp", 10L),
@@ -216,18 +221,18 @@ class AnnouncementImageUseCaseTest {
 
     @Test
     void shouldFailUpdateWhenAnnouncementDoesNotExist() {
-        UpdateAnnouncementImpl useCase = new UpdateAnnouncementImpl(announcementGateway, storageGateway);
+        UpdateAnnouncementService useCase = new UpdateAnnouncementService(announcementGateway, storageGateway);
         when(announcementGateway.findById(99)).thenReturn(Optional.empty());
-        UpdateAnnouncementPort.Input input = new UpdateAnnouncementPort.Input("t", null, null, null, null);
+        UpdateAnnouncementUseCase.Input input = new UpdateAnnouncementUseCase.Input("t", null, null, null, null);
 
         assertThatThrownBy(() -> useCase.execute(99, input)).isInstanceOf(AnnouncementNotFoundException.class);
     }
 
     @Test
     void shouldRejectUploadAndRemoveImageTogether() {
-        UpdateAnnouncementImpl useCase = new UpdateAnnouncementImpl(announcementGateway, storageGateway);
+        UpdateAnnouncementService useCase = new UpdateAnnouncementService(announcementGateway, storageGateway);
 
-        UpdateAnnouncementPort.Input request = new UpdateAnnouncementPort.Input(
+        UpdateAnnouncementUseCase.Input request = new UpdateAnnouncementUseCase.Input(
                 null,
                 null,
                 new AnnouncementImageUpload("cover.png", "image/png", 1024L),
@@ -239,7 +244,7 @@ class AnnouncementImageUseCaseTest {
 
     @Test
     void shouldDeleteExistingAnnouncementOrFail() {
-        DeleteAnnouncementImpl useCase = new DeleteAnnouncementImpl(announcementGateway);
+        DeleteAnnouncementService useCase = new DeleteAnnouncementService(announcementGateway);
         when(announcementGateway.findById(1)).thenReturn(Optional.of(Announcement.builder().id(1).build()));
         when(announcementGateway.findById(2)).thenReturn(Optional.empty());
 
@@ -251,17 +256,17 @@ class AnnouncementImageUseCaseTest {
 
     @Test
     void shouldRejectUnsupportedOrOversizedImagesBeforeSaving() {
-        CreateAnnouncementImpl useCase = new CreateAnnouncementImpl(
+        CreateAnnouncementService useCase = new CreateAnnouncementService(
                 announcementGateway,
                 mock(NotificationGateway.class),
                 mock(MetricsGateway.class),
                 storageGateway
         );
 
-        assertThatThrownBy(() -> useCase.execute(new CreateAnnouncementPort.Input("T", "C",
+        assertThatThrownBy(() -> useCase.execute(new CreateAnnouncementUseCase.Input("T", "C",
                 new AnnouncementImageUpload("a.gif", "image/gif", 10L), AnnouncementType.UPDATES), "t"))
                 .isInstanceOf(InvalidUploadException.class);
-        assertThatThrownBy(() -> useCase.execute(new CreateAnnouncementPort.Input("T", "C",
+        assertThatThrownBy(() -> useCase.execute(new CreateAnnouncementUseCase.Input("T", "C",
                 new AnnouncementImageUpload("a.png", "image/png", 6L * 1024 * 1024), AnnouncementType.UPDATES), "t"))
                 .isInstanceOf(InvalidUploadException.class);
         verify(announcementGateway, never()).save(any());

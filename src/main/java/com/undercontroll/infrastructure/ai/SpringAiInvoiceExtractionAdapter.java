@@ -4,7 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.application.exception.InvoiceExtractionException;
 import com.undercontroll.application.exception.LlmOutputException;
-import com.undercontroll.domain.gateway.InvoiceExtractionGateway;
+import com.undercontroll.application.port.out.InvoiceExtractionGateway;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.stockimport.InvoiceExtraction;
 import com.undercontroll.domain.model.stockimport.InvoiceFile;

@@ -8,27 +8,27 @@ import com.undercontroll.application.dto.user.UpdateUserRequest;
 import com.undercontroll.application.dto.user.UserDto;
 import com.undercontroll.application.mapper.UserDtoMapper;
 import com.undercontroll.domain.model.auth.UserType;
-import com.undercontroll.domain.usecase.auth.ResetPasswordPort;
+import com.undercontroll.application.port.in.auth.ResetPasswordUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
-import com.undercontroll.domain.usecase.user.GetUserPort;
-import com.undercontroll.domain.usecase.user.DeleteUserPort;
-import com.undercontroll.domain.usecase.user.GetUsersPort;
-import com.undercontroll.domain.usecase.user.CreateUserPort;
-import com.undercontroll.domain.usecase.user.UpdateUserPort;
+import com.undercontroll.application.port.in.user.GetUserUseCase;
+import com.undercontroll.application.port.in.user.DeleteUserUseCase;
+import com.undercontroll.application.port.in.user.GetUsersUseCase;
+import com.undercontroll.application.port.in.user.CreateUserUseCase;
+import com.undercontroll.application.port.in.user.UpdateUserUseCase;
 
 @RestController
 @RequiredArgsConstructor
 public class UserController implements UserApi {
 
-    private final CreateUserPort createUserPort;
-    private final UpdateUserPort updateUserPort;
-    private final GetUsersPort getUsersPort;
-    private final GetUserPort getUserPort;
-    private final DeleteUserPort deleteUserPort;
-    private final ResetPasswordPort resetPasswordPort;
+    private final CreateUserUseCase createUserPort;
+    private final UpdateUserUseCase updateUserPort;
+    private final GetUsersUseCase getUsersPort;
+    private final GetUserUseCase getUserPort;
+    private final DeleteUserUseCase deleteUserPort;
+    private final ResetPasswordUseCase resetPasswordPort;
     private final UserDtoMapper mapper;
 
     @Override

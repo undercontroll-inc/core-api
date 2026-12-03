@@ -5,13 +5,13 @@ import com.undercontroll.application.mapper.DashboardDtoMapperImpl;
 import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.model.dashboard.PeriodFilter;
 import com.undercontroll.domain.model.dashboard.StatusFilter;
-import com.undercontroll.domain.gateway.TokenGateway;
+import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.domain.model.dashboard.ApplianceCount;
 import com.undercontroll.domain.model.dashboard.ComponentUsage;
 import com.undercontroll.domain.model.dashboard.CustomerTypePoint;
 import com.undercontroll.domain.model.dashboard.RevenuePoint;
 import com.undercontroll.domain.model.dashboard.StatusCount;
-import com.undercontroll.domain.usecase.order.GetOrdersByStatusPort;
+import com.undercontroll.application.port.in.order.GetOrdersByStatusUseCase;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -27,15 +27,15 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import com.undercontroll.domain.usecase.dashboard.GetAverageRepairTimePort;
-import com.undercontroll.domain.usecase.dashboard.GetProfitMarginPort;
-import com.undercontroll.domain.usecase.dashboard.GetTotalRevenuePort;
-import com.undercontroll.domain.usecase.dashboard.GetOngoingOrdersPort;
-import com.undercontroll.domain.usecase.dashboard.GetTopAppliancesPort;
-import com.undercontroll.domain.usecase.dashboard.GetAverageOrderPricePort;
-import com.undercontroll.domain.usecase.dashboard.GetCustomerTypeEvolutionPort;
-import com.undercontroll.domain.usecase.dashboard.GetRevenueEvolutionPort;
-import com.undercontroll.domain.usecase.dashboard.GetTopComponentsPort;
+import com.undercontroll.application.port.in.dashboard.GetAverageRepairTimeUseCase;
+import com.undercontroll.application.port.in.dashboard.GetProfitMarginUseCase;
+import com.undercontroll.application.port.in.dashboard.GetTotalRevenueUseCase;
+import com.undercontroll.application.port.in.dashboard.GetOngoingOrdersUseCase;
+import com.undercontroll.application.port.in.dashboard.GetTopAppliancesUseCase;
+import com.undercontroll.application.port.in.dashboard.GetAverageOrderPriceUseCase;
+import com.undercontroll.application.port.in.dashboard.GetCustomerTypeEvolutionUseCase;
+import com.undercontroll.application.port.in.dashboard.GetRevenueEvolutionUseCase;
+import com.undercontroll.application.port.in.dashboard.GetTopComponentsUseCase;
 
 @WebMvcTest(DashboardController.class)
 @Import({SecurityConfig.class, DashboardDtoMapperImpl.class})
@@ -45,25 +45,25 @@ class DashboardControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private GetTotalRevenuePort getTotalRevenuePort;
+    private GetTotalRevenueUseCase getTotalRevenuePort;
     @MockitoBean
-    private GetProfitMarginPort getProfitMarginPort;
+    private GetProfitMarginUseCase getProfitMarginPort;
     @MockitoBean
-    private GetAverageOrderPricePort getAverageOrderPricePort;
+    private GetAverageOrderPriceUseCase getAverageOrderPricePort;
     @MockitoBean
-    private GetOngoingOrdersPort getOngoingOrdersPort;
+    private GetOngoingOrdersUseCase getOngoingOrdersPort;
     @MockitoBean
-    private GetAverageRepairTimePort getAverageRepairTimePort;
+    private GetAverageRepairTimeUseCase getAverageRepairTimePort;
     @MockitoBean
-    private GetRevenueEvolutionPort getRevenueEvolutionPort;
+    private GetRevenueEvolutionUseCase getRevenueEvolutionPort;
     @MockitoBean
-    private GetCustomerTypeEvolutionPort getCustomerTypeEvolutionPort;
+    private GetCustomerTypeEvolutionUseCase getCustomerTypeEvolutionPort;
     @MockitoBean
-    private GetOrdersByStatusPort getOrdersByStatusPort;
+    private GetOrdersByStatusUseCase getOrdersByStatusPort;
     @MockitoBean
-    private GetTopAppliancesPort getTopAppliancesPort;
+    private GetTopAppliancesUseCase getTopAppliancesPort;
     @MockitoBean
-    private GetTopComponentsPort getTopComponentsPort;
+    private GetTopComponentsUseCase getTopComponentsPort;
     @MockitoBean
     private TokenGateway tokenGateway;
 

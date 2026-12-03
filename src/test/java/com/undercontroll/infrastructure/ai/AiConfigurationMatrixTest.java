@@ -4,9 +4,9 @@ import com.undercontroll.infrastructure.metrics.AiMetrics;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import java.time.Clock;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.gateway.AnaChatGateway;
-import com.undercontroll.domain.gateway.AudioTranscriptionGateway;
-import com.undercontroll.domain.gateway.InsightsLlmGateway;
+import com.undercontroll.application.port.out.AnaChatGateway;
+import com.undercontroll.application.port.out.AudioTranscriptionGateway;
+import com.undercontroll.application.port.out.InsightsLlmGateway;
 import com.undercontroll.domain.model.insight.InsightGenerationSettings;
 import com.undercontroll.domain.model.insight.InsightJobSettings;
 import com.undercontroll.infrastructure.ai.config.AiFeatureSettings;
@@ -19,9 +19,7 @@ import org.springframework.boot.convert.ApplicationConversionService;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.web.client.RestClient;
-
 import java.time.Duration;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 

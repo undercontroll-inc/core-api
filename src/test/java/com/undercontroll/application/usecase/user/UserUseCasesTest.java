@@ -1,0 +1,112 @@
+package com.undercontroll.application.usecase.user;
+
+import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.domain.exception.InvalidUserException;
+import com.undercontroll.domain.exception.UserNotFoundException;
+import com.undercontroll.domain.repository.UserRepository;
+import com.undercontroll.domain.model.User;
+import com.undercontroll.application.port.in.user.UpdateUserUseCase;
+import com.undercontroll.application.dto.user.UserOutput;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import com.undercontroll.application.port.out.PasswordHashGateway;
+import java.util.List;
+import java.util.Optional;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class UserUseCasesTest {
+
+    @Mock
+    private UserRepository userGateway;
+
+    @Mock
+    private PasswordHashGateway passwordEncoder;
+
+    private static User user(int id, String name) {
+        return User.builder().id(id).name(name).email(name + "@x.com").password("hash").userType(UserType.CUSTOMER).build();
+    }
+
+    @Test
+    @DisplayName("get user maps to output without the password and validates the id")
+    void getUser() {
+        when(userGateway.findById(1)).thenReturn(Optional.of(user(1, "ana")));
+        when(userGateway.findById(2)).thenReturn(Optional.empty());
+        GetUserService useCase = new GetUserService(userGateway);
+
+        UserOutput output = useCase.execute(1).orElseThrow();
+
+        assertEquals("ana@x.com", output.email());
+        assertTrue(useCase.execute(2).isEmpty());
+        assertThrows(InvalidUserException.class, () -> useCase.execute(null));
+    }
+
+    @Test
+    @DisplayName("list users picks the query by type and email filter")
+    void getUsers() {
+        when(userGateway.findCustomersWithEmail(GetUsersService.LIST_LIMIT)).thenReturn(List.of(user(1, "ana")));
+        when(userGateway.findCustomers(GetUsersService.LIST_LIMIT)).thenReturn(List.of(user(1, "ana"), user(2, "bia")));
+        when(userGateway.findAll(GetUsersService.LIST_LIMIT)).thenReturn(List.of(user(1, "ana"), user(2, "bia"), user(3, "caio")));
+        GetUsersService useCase = new GetUsersService(userGateway);
+
+        assertEquals(1, useCase.execute(UserType.CUSTOMER, true).size());
+        assertEquals(2, useCase.execute(UserType.CUSTOMER, null).size());
+        assertEquals(3, useCase.execute(null, null).size());
+    }
+
+    @Test
+    @DisplayName("update overwrites only provided fields")
+    void update() {
+        User existing = user(1, "ana");
+        when(userGateway.findById(1)).thenReturn(Optional.of(existing));
+        when(passwordEncoder.encode("new")).thenReturn("encoded-new");
+
+        new UpdateUserService(userGateway, passwordEncoder).execute(1, new UpdateUserUseCase.Input(
+                "Ana", "Souza", "new", "Rua 2", "123", "1198", "avatar", "01000-000", true, false, false, UserType.ADMINISTRATOR
+        ));
+
+        assertEquals("Ana", existing.getName());
+        assertEquals("Souza", existing.getLastName());
+        assertEquals("Rua 2", existing.getAddress());
+        assertEquals("01000-000", existing.getCEP());
+        assertEquals("1198", existing.getPhone());
+        assertEquals("avatar", existing.getAvatarUrl());
+        assertEquals(UserType.ADMINISTRATOR, existing.getUserType());
+        assertEquals(true, existing.getAlreadyRecurrent());
+        assertEquals("encoded-new", existing.getPassword());
+        verify(userGateway).save(existing);
+    }
+
+    @Test
+    @DisplayName("update keeps the stored hash when the password is blank")
+    void updateKeepsPasswordWhenBlank() {
+        User existing = user(1, "ana");
+        when(userGateway.findById(1)).thenReturn(Optional.of(existing));
+
+        new UpdateUserService(userGateway, passwordEncoder).execute(1, new UpdateUserUseCase.Input(
+                null, null, " ", null, null, null, null, null, null, null, null, null
+        ));
+
+        assertEquals("hash", existing.getPassword());
+        verifyNoInteractions(passwordEncoder);
+    }
+
+    @Test
+    @DisplayName("update and delete fail for unknown users")
+    void unknownUser() {
+        when(userGateway.findById(9)).thenReturn(Optional.empty());
+        UpdateUserUseCase.Input input = new UpdateUserUseCase.Input(null, null, null, null, null, null, null, null, null, null, null, null);
+
+        assertThrows(UserNotFoundException.class, () -> new UpdateUserService(userGateway, passwordEncoder).execute(9, input));
+        assertThrows(UserNotFoundException.class, () -> new DeleteUserService(userGateway).execute(9));
+        assertThrows(InvalidUserException.class, () -> new DeleteUserService(userGateway).execute(null));
+    }
+}

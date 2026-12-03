@@ -1,23 +1,23 @@
 package com.undercontroll.application.usecase;
 
-import com.undercontroll.domain.usecase.demand.DemandOutput;
-import com.undercontroll.domain.usecase.order.CreateOrderPort;
-import com.undercontroll.domain.usecase.order.OrderOutput;
-import com.undercontroll.domain.usecase.order.OrderPartInput;
+import com.undercontroll.application.dto.demand.DemandOutput;
+import com.undercontroll.application.port.in.order.CreateOrderUseCase;
+import com.undercontroll.application.dto.order.OrderOutput;
+import com.undercontroll.application.dto.order.OrderPartInput;
 import com.undercontroll.domain.model.ShopProfile;
-import com.undercontroll.domain.usecase.order.impl.CreateOrderImpl;
-import com.undercontroll.domain.usecase.order.impl.OrderDetailsAssembler;
+import com.undercontroll.application.usecase.order.CreateOrderService;
+import com.undercontroll.application.usecase.order.OrderDetailsAssembler;
 import com.undercontroll.domain.exception.InsufficientComponentException;
-import com.undercontroll.domain.gateway.CurrentUserAdminPort;
+import com.undercontroll.application.port.out.CurrentUserAdminPort;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.model.order.OrderStatus;
-import com.undercontroll.domain.usecase.demand.CreateDemandPort;
-import com.undercontroll.domain.gateway.MetricName;
-import com.undercontroll.domain.gateway.MetricsGateway;
+import com.undercontroll.application.port.in.demand.CreateDemandUseCase;
+import com.undercontroll.application.port.out.MetricName;
+import com.undercontroll.application.port.out.MetricsGateway;
 import com.undercontroll.domain.repository.OrderRepository;
-import com.undercontroll.domain.gateway.StockManagementGateway;
+import com.undercontroll.application.port.out.StockManagementGateway;
 import com.undercontroll.domain.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -49,7 +49,7 @@ class CreateOrderImplTest {
     private StockManagementGateway stockManagementGateway;
 
     @Mock
-    private CreateDemandPort createDemandPort;
+    private CreateDemandUseCase createDemandPort;
 
     @Mock
     private MetricsGateway metricsGateway;
@@ -64,7 +64,7 @@ class CreateOrderImplTest {
     private OrderDetailsAssembler orderDetailsAssembler;
 
     @InjectMocks
-    private CreateOrderImpl createOrderImpl;
+    private CreateOrderService createOrderImpl;
 
     private ComponentPart component;
     private User user;
@@ -97,18 +97,18 @@ class CreateOrderImplTest {
         when(orderGateway.findById(1)).thenReturn(Optional.of(savedOrder));
     }
 
-    private static CreateOrderPort.Appliance appliance() {
-        return new CreateOrderPort.Appliance("TV", "Brand", "Model", "220V", "SN123", 50.0);
+    private static CreateOrderUseCase.Appliance appliance() {
+        return new CreateOrderUseCase.Appliance("TV", "Brand", "Model", "220V", "SN123", 50.0);
     }
 
-    private static CreateOrderPort.Input createRequest(
-            List<CreateOrderPort.Appliance> appliances,
+    private static CreateOrderUseCase.Input createRequest(
+            List<CreateOrderUseCase.Appliance> appliances,
             List<OrderPartInput> parts,
             Double discount,
             String customerDescription,
             String technicalDescription
     ) {
-        return new CreateOrderPort.Input(
+        return new CreateOrderUseCase.Input(
                 1, appliances, parts, discount,
                 "20/11/2025", "25/11/2025", customerDescription, technicalDescription,
                 "PENDING", true, false, "NF123"
@@ -124,7 +124,7 @@ class CreateOrderImplTest {
         doNothing().when(stockManagementGateway).validateStockAvailability(any(ComponentPart.class), anyInt());
         when(userGateway.findById(1)).thenReturn(Optional.of(user));
         when(orderGateway.save(any(Order.class))).thenReturn(savedOrder);
-        when(createDemandPort.execute(anyInt(), any(CreateDemandPort.Input.class)))
+        when(createDemandPort.execute(anyInt(), any(CreateDemandUseCase.Input.class)))
                 .thenReturn(new DemandOutput(1, 1, 1, 10L));
         doNothing().when(stockManagementGateway).decreaseStock(anyInt(), anyInt());
         doNothing().when(metricsGateway).increment(MetricName.ORDER_CREATED);
@@ -143,7 +143,7 @@ class CreateOrderImplTest {
         verify(stockManagementGateway, times(1)).validateStockAvailability(any(ComponentPart.class), eq(10));
         verify(userGateway, times(1)).findById(1);
         verify(orderGateway, times(1)).save(any(Order.class));
-        verify(createDemandPort, times(1)).execute(anyInt(), any(CreateDemandPort.Input.class));
+        verify(createDemandPort, times(1)).execute(anyInt(), any(CreateDemandUseCase.Input.class));
         verify(stockManagementGateway, times(1)).decreaseStock(1, 10);
         verify(metricsGateway, times(1)).increment(MetricName.ORDER_CREATED);
     }
@@ -174,7 +174,7 @@ class CreateOrderImplTest {
         doNothing().when(stockManagementGateway).validateStockAvailability(any(ComponentPart.class), anyInt());
         when(userGateway.findById(1)).thenReturn(Optional.of(user));
         when(orderGateway.save(any(Order.class))).thenReturn(savedOrder);
-        when(createDemandPort.execute(anyInt(), any(CreateDemandPort.Input.class)))
+        when(createDemandPort.execute(anyInt(), any(CreateDemandUseCase.Input.class)))
                 .thenReturn(new DemandOutput(1, 1, 1, 4L));
         doNothing().when(stockManagementGateway).decreaseStock(anyInt(), anyInt());
         doNothing().when(metricsGateway).increment(MetricName.ORDER_CREATED);

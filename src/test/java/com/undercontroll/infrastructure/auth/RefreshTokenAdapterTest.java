@@ -4,7 +4,7 @@ import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.exception.InvalidTokenException;
 import com.undercontroll.infrastructure.persistence.entity.RefreshTokenJpaEntity;
 import com.undercontroll.infrastructure.persistence.repository.RefreshTokenJpaRepository;
-import com.undercontroll.domain.gateway.RefreshTokenGateway.RefreshTokenData;
+import com.undercontroll.application.port.out.RefreshTokenGateway.RefreshTokenData;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

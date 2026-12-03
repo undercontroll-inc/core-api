@@ -6,8 +6,8 @@ import com.undercontroll.application.dto.auth.AuthUserResponse;
 import com.undercontroll.application.dto.auth.RefreshTokenRequest;
 import com.undercontroll.application.dto.auth.RefreshTokenResponse;
 import com.undercontroll.application.mapper.AuthDtoMapper;
-import com.undercontroll.domain.usecase.auth.AuthUserPort;
-import com.undercontroll.domain.usecase.auth.RefreshTokenPort;
+import com.undercontroll.application.port.in.auth.AuthUserUseCase;
+import com.undercontroll.application.port.in.auth.RefreshTokenUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,8 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class AuthController implements AuthApi {
 
-    private final AuthUserPort authUserPort;
-    private final RefreshTokenPort refreshTokenPort;
+    private final AuthUserUseCase authUserPort;
+    private final RefreshTokenUseCase refreshTokenPort;
     private final AuthDtoMapper mapper;
 
     @Override

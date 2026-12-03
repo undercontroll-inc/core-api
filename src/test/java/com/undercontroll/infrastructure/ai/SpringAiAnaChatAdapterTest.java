@@ -8,7 +8,7 @@ import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import java.util.Set;
 import java.util.stream.Collectors;
 import com.undercontroll.application.exception.AnaUnavailableException;
-import com.undercontroll.domain.gateway.ChatStreamSink;
+import com.undercontroll.application.port.in.chat.ChatStreamSink;
 import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
 import com.undercontroll.domain.support.Deadline;

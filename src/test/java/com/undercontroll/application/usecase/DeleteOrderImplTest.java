@@ -1,6 +1,6 @@
 package com.undercontroll.application.usecase;
 
-import com.undercontroll.domain.usecase.order.impl.DeleteOrderImpl;
+import com.undercontroll.application.usecase.order.DeleteOrderService;
 import com.undercontroll.domain.exception.InvalidDeleteOrderException;
 import com.undercontroll.domain.exception.OrderNotFoundException;
 import com.undercontroll.domain.model.order.Order;
@@ -24,7 +24,7 @@ class DeleteOrderImplTest {
     private OrderRepository orderGateway;
 
     @InjectMocks
-    private DeleteOrderImpl deleteOrderImpl;
+    private DeleteOrderService deleteOrderImpl;
 
     private Order order;
 

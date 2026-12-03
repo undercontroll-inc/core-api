@@ -1,13 +1,12 @@
 package com.undercontroll.infrastructure.metrics;
 
-import com.undercontroll.domain.gateway.MetricName;
-import com.undercontroll.domain.gateway.MetricsGateway;
+import com.undercontroll.application.port.out.MetricName;
+import com.undercontroll.application.port.out.MetricsGateway;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
-
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;

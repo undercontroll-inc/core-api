@@ -13,7 +13,6 @@ import com.undercontroll.domain.model.stockimport.NewComponentSpec;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.model.stockimport.StockImportItem;
 import com.undercontroll.domain.model.stockimport.StockImportReview;
-import com.undercontroll.domain.usecase.stockimport.impl.ConfirmStockImportImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -42,14 +41,14 @@ class ConfirmStockImportImplTest {
     private StockImportRepository gateway;
     private ComponentPartRepository components;
     private ComponentAliasRepository aliases;
-    private ConfirmStockImportImpl confirm;
+    private ConfirmStockImportService confirm;
 
     @BeforeEach
     void setUp() {
         gateway = mock(StockImportRepository.class);
         components = mock(ComponentPartRepository.class);
         aliases = mock(ComponentAliasRepository.class);
-        confirm = new ConfirmStockImportImpl(gateway, components, aliases, Clock.fixed(NOW, ZoneOffset.UTC));
+        confirm = new ConfirmStockImportService(gateway, components, aliases, Clock.fixed(NOW, ZoneOffset.UTC));
         when(gateway.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
     }
 

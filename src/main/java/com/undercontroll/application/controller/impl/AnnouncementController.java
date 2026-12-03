@@ -9,11 +9,11 @@ import com.undercontroll.application.dto.announcement.UpdateAnnouncementRequest;
 import com.undercontroll.application.dto.announcement.UpdateAnnouncementResponse;
 import com.undercontroll.application.mapper.AnnouncementDtoMapper;
 import com.undercontroll.domain.model.announcement.AnnouncementType;
-import com.undercontroll.domain.usecase.announcement.CreateAnnouncementPort;
-import com.undercontroll.domain.usecase.announcement.DeleteAnnouncementPort;
-import com.undercontroll.domain.usecase.announcement.GetAnnouncementsPort;
-import com.undercontroll.domain.usecase.announcement.GetLastAnnouncementPort;
-import com.undercontroll.domain.usecase.announcement.UpdateAnnouncementPort;
+import com.undercontroll.application.port.in.announcement.CreateAnnouncementUseCase;
+import com.undercontroll.application.port.in.announcement.DeleteAnnouncementUseCase;
+import com.undercontroll.application.port.in.announcement.GetAnnouncementsUseCase;
+import com.undercontroll.application.port.in.announcement.GetLastAnnouncementUseCase;
+import com.undercontroll.application.port.in.announcement.UpdateAnnouncementUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
@@ -22,11 +22,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class AnnouncementController implements AnnouncementApi {
 
-    private final CreateAnnouncementPort createAnnouncement;
-    private final GetAnnouncementsPort getAnnouncements;
-    private final UpdateAnnouncementPort updateAnnouncement;
-    private final DeleteAnnouncementPort deleteAnnouncement;
-    private final GetLastAnnouncementPort getLastAnnouncement;
+    private final CreateAnnouncementUseCase createAnnouncement;
+    private final GetAnnouncementsUseCase getAnnouncements;
+    private final UpdateAnnouncementUseCase updateAnnouncement;
+    private final DeleteAnnouncementUseCase deleteAnnouncement;
+    private final GetLastAnnouncementUseCase getLastAnnouncement;
     private final AnnouncementDtoMapper mapper;
 
     @Override

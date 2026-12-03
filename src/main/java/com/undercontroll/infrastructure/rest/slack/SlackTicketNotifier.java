@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.rest.slack;
 
-import com.undercontroll.domain.gateway.TicketNotificationPort;
+import com.undercontroll.application.port.out.TicketNotificationPort;
 import com.undercontroll.domain.model.Ticket;
 import com.undercontroll.domain.model.ticket.NotificationAttempt;
 import com.undercontroll.domain.model.ticket.NotificationOutcome;

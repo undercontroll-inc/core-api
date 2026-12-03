@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.ai;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.gateway.InsightDraftCodec;
+import com.undercontroll.application.port.out.InsightDraftCodec;
 import com.undercontroll.domain.model.insight.InsightDraft;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

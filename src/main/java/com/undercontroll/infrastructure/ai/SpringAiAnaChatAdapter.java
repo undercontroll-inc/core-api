@@ -1,8 +1,8 @@
 package com.undercontroll.infrastructure.ai;
 
 import com.undercontroll.application.exception.AnaUnavailableException;
-import com.undercontroll.domain.gateway.AnaChatGateway;
-import com.undercontroll.domain.gateway.ChatStreamSink;
+import com.undercontroll.application.port.out.AnaChatGateway;
+import com.undercontroll.application.port.in.chat.ChatStreamSink;
 import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
 import com.undercontroll.domain.model.chat.ChatMessage;

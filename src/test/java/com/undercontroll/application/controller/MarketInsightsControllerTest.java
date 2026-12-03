@@ -1,9 +1,9 @@
 package com.undercontroll.application.controller;
 
 import com.undercontroll.application.controller.impl.MarketInsightsController;
-import com.undercontroll.domain.usecase.insights.GetMarketInsightsPort;
+import com.undercontroll.application.port.in.insights.GetMarketInsightsUseCase;
 import com.undercontroll.infrastructure.config.SecurityConfig;
-import com.undercontroll.domain.gateway.TokenGateway;
+import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.application.exception.InsightPayloadUnreadableException;
 import com.undercontroll.application.exception.MarketDataUnavailableException;
 import org.junit.jupiter.api.DisplayName;
@@ -29,7 +29,7 @@ class MarketInsightsControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private GetMarketInsightsPort getMarketInsightsPort;
+    private GetMarketInsightsUseCase getMarketInsightsPort;
 
     @MockitoBean
     private TokenGateway tokenGateway;
@@ -38,7 +38,7 @@ class MarketInsightsControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("GET /v1/api/insights returns 200 AWAITING_DATA with empty lists before the first snapshot")
     void emptyInsights() throws Exception {
-        when(getMarketInsightsPort.execute()).thenReturn(GetMarketInsightsPort.Output.awaitingData());
+        when(getMarketInsightsPort.execute()).thenReturn(GetMarketInsightsUseCase.Output.awaitingData());
 
         mockMvc.perform(get("/v1/api/insights"))
                 .andExpect(status().isOk())

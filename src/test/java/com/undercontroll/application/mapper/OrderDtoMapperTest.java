@@ -9,15 +9,15 @@ import com.undercontroll.application.dto.orderitem.OrderItemCreateOrderRequest;
 import com.undercontroll.application.dto.orderitem.UpdateOrderItemDto;
 import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.model.auth.UserType;
-import com.undercontroll.domain.usecase.component.ComponentOutput;
-import com.undercontroll.domain.usecase.order.CreateOrderPort;
-import com.undercontroll.domain.usecase.order.GetOrdersPort;
-import com.undercontroll.domain.usecase.order.OrderOutput;
-import com.undercontroll.domain.usecase.order.OrderPartOutput;
-import com.undercontroll.domain.usecase.order.OrderPartInput;
-import com.undercontroll.domain.usecase.order.UpdateOrderPort;
-import com.undercontroll.domain.usecase.order_item.OrderItemOutput;
-import com.undercontroll.domain.usecase.user.UserOutput;
+import com.undercontroll.application.dto.component.ComponentOutput;
+import com.undercontroll.application.port.in.order.CreateOrderUseCase;
+import com.undercontroll.application.port.in.order.GetOrdersUseCase;
+import com.undercontroll.application.dto.order.OrderOutput;
+import com.undercontroll.application.dto.order.OrderPartOutput;
+import com.undercontroll.application.dto.order.OrderPartInput;
+import com.undercontroll.application.port.in.order.UpdateOrderUseCase;
+import com.undercontroll.application.dto.orderitem.OrderItemOutput;
+import com.undercontroll.application.dto.user.UserOutput;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -77,7 +77,7 @@ class OrderDtoMapperTest {
     @Test
     @DisplayName("maps paginated orders")
     void toResponse() {
-        GetAllOrdersResponse response = mapper.toResponse(new GetOrdersPort.Output(List.of(order()), 1L, 1, 0, 10));
+        GetAllOrdersResponse response = mapper.toResponse(new GetOrdersUseCase.Output(List.of(order()), 1L, 1, 0, 10));
 
         assertEquals(1, response.data().size());
         assertEquals(1L, response.totalElements());
@@ -87,13 +87,13 @@ class OrderDtoMapperTest {
     @Test
     @DisplayName("maps create and update requests to port inputs")
     void toInput() {
-        CreateOrderPort.Input create = mapper.toInput(new CreateOrderRequest(
+        CreateOrderUseCase.Input create = mapper.toInput(new CreateOrderRequest(
                 1,
                 List.of(new OrderItemCreateOrderRequest("TV", "LG", "X1", "220V", "SN1", 50.0)),
                 List.of(new PartDto(5, 2)),
                 0.0, "10/01/2026", null, "Não gela", "Compressor", "PENDING", true, false, "NF-1"
         ));
-        UpdateOrderPort.Input update = mapper.toInput(new UpdateOrderRequest(
+        UpdateOrderUseCase.Input update = mapper.toInput(new UpdateOrderRequest(
                 null,
                 List.of(new UpdateOrderItemDto(9, "TV", "LG", "X1", "220V", "SN1", 70.0)),
                 List.of(new PartDto(5, 0)),
@@ -101,10 +101,10 @@ class OrderDtoMapperTest {
                 "Trocado"
         ));
 
-        assertEquals(new CreateOrderPort.Appliance("TV", "LG", "X1", "220V", "SN1", 50.0), create.appliances().get(0));
+        assertEquals(new CreateOrderUseCase.Appliance("TV", "LG", "X1", "220V", "SN1", 50.0), create.appliances().get(0));
         assertEquals(new OrderPartInput(5, 2), create.parts().get(0));
         assertEquals("NF-1", create.nf());
-        assertEquals(new UpdateOrderPort.Appliance(9, "TV", "LG", "X1", "220V", "SN1", 70.0), update.appliances().get(0));
+        assertEquals(new UpdateOrderUseCase.Appliance(9, "TV", "LG", "X1", "220V", "SN1", 70.0), update.appliances().get(0));
         assertEquals("Trocado", update.technicalDescription());
     }
 }

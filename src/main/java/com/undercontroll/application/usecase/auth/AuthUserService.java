@@ -1,0 +1,66 @@
+package com.undercontroll.application.usecase.auth;
+
+import com.undercontroll.domain.exception.InvalidAuthException;
+import com.undercontroll.domain.repository.UserRepository;
+import com.undercontroll.domain.model.User;
+import com.undercontroll.application.port.in.auth.AuthUserUseCase;
+import com.undercontroll.application.dto.user.UserOutput;
+import com.undercontroll.application.port.out.GoogleAuthGateway;
+import com.undercontroll.application.port.out.MetricName;
+import com.undercontroll.application.port.out.MetricsGateway;
+import com.undercontroll.application.port.out.RefreshTokenGateway;
+import com.undercontroll.application.port.out.TokenGateway;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import com.undercontroll.application.port.out.PasswordHashGateway;
+import org.springframework.stereotype.Service;
+import java.util.Optional;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class AuthUserService implements AuthUserUseCase {
+
+    private final UserRepository userGateway;
+    private final PasswordHashGateway passwordEncoder;
+    private final TokenGateway tokenGateway;
+    private final RefreshTokenGateway refreshTokenGateway;
+    private final MetricsGateway metricsGateway;
+    private final GoogleAuthGateway googleAuthGateway;
+
+    @Override
+    public Output execute(Input request) {
+        Optional<User> userFound = userGateway.findByEmail(request.email());
+        if (userFound.isEmpty()) {
+            return fail();
+        }
+
+        User user = userFound.get();
+        if (request.provider() == null || !isAuthenticated(request, user)) {
+            return fail();
+        }
+
+        String accessToken = tokenGateway.generateToken(String.valueOf(user.getId()), user.getUserType());
+        String refreshToken = refreshTokenGateway.createRefreshToken(user.getId(), user.getEmail(), user.getUserType());
+        metricsGateway.increment(MetricName.LOGIN_SUCCESS);
+        log.info("Login succeeded userId={} provider={}", user.getId(), request.provider());
+        return new Output(accessToken, refreshToken, UserOutput.from(user));
+    }
+
+    private boolean isAuthenticated(Input request, User user) {
+        return switch (request.provider()) {
+            case PASSWORD -> request.password() != null
+                    && !request.password().isBlank()
+                    && passwordEncoder.matches(request.password(), user.getPassword());
+            case GOOGLE -> request.token() != null
+                    && !request.token().isBlank()
+                    && googleAuthGateway.verify(request.token(), request.email());
+        };
+    }
+
+    private Output fail() {
+        metricsGateway.increment(MetricName.LOGIN_FAILED);
+        log.warn("Login failed");
+        throw new InvalidAuthException("Email or password is invalid");
+    }
+}

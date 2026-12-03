@@ -1,13 +1,12 @@
 package com.undercontroll.infrastructure.metrics;
 
-import com.undercontroll.domain.gateway.InsightMetricsGateway;
+import com.undercontroll.application.port.out.InsightMetricsGateway;
 import com.undercontroll.infrastructure.ai.config.AiFeatureSettings;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.Gauge;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
 import org.springframework.stereotype.Component;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;

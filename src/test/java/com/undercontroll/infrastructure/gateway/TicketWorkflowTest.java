@@ -9,7 +9,7 @@ import com.undercontroll.domain.model.ticket.NotificationAttempt;
 import com.undercontroll.domain.model.ticket.NotificationOutcome;
 import com.undercontroll.domain.model.ticket.TicketOrigin;
 import com.undercontroll.domain.model.ticket.TicketStatus;
-import com.undercontroll.domain.usecase.ticket.impl.CreateTicketUseCaseImpl;
+import com.undercontroll.application.usecase.ticket.CreateTicketService;
 import com.undercontroll.infrastructure.config.ClockConfig;
 import com.undercontroll.infrastructure.mapper.TicketMapperImpl;
 import com.undercontroll.infrastructure.persistence.entity.UserJpaEntity;
@@ -57,7 +57,7 @@ class TicketWorkflowTest {
         var profile = User.builder().id(user.getId()).email("support-test@example.org").build();
         var userGateway = mock(UserRepository.class);
         when(userGateway.findById(user.getId())).thenReturn(Optional.of(profile));
-        var service = new CreateTicketUseCaseImpl(ticketGateway, userGateway, user::getId, Clock.systemUTC());
+        var service = new CreateTicketService(ticketGateway, userGateway, user::getId, Clock.systemUTC());
         var manual = new CreateTicketCommand("Cannot open order", "Orders", "Android", null, "1", null, null, UUID.randomUUID());
         var automatic = new CreateTicketCommand(null, null, "Android", null, "1",
                 "Authorization: Bearer hidden-secret\nerror: password=hidden-secret", TicketOrigin.AUTOMATIC, UUID.randomUUID());

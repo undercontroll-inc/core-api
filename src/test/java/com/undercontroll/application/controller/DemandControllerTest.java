@@ -2,12 +2,12 @@ package com.undercontroll.application.controller;
 
 import com.undercontroll.application.controller.impl.DemandController;
 import com.undercontroll.application.mapper.DemandDtoMapperImpl;
-import com.undercontroll.domain.gateway.TokenGateway;
-import com.undercontroll.domain.usecase.demand.CreateDemandPort;
-import com.undercontroll.domain.usecase.demand.DeleteAllDemandsByOrderPort;
-import com.undercontroll.domain.usecase.demand.DeleteDemandPort;
-import com.undercontroll.domain.usecase.demand.DemandOutput;
-import com.undercontroll.domain.usecase.demand.GetDemandsPort;
+import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.application.port.in.demand.CreateDemandUseCase;
+import com.undercontroll.application.port.in.demand.DeleteAllDemandsByOrderUseCase;
+import com.undercontroll.application.port.in.demand.DeleteDemandUseCase;
+import com.undercontroll.application.dto.demand.DemandOutput;
+import com.undercontroll.application.port.in.demand.GetDemandsUseCase;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -18,9 +18,7 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
 import java.util.List;
-
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -37,13 +35,13 @@ class DemandControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private CreateDemandPort createDemandPort;
+    private CreateDemandUseCase createDemandPort;
     @MockitoBean
-    private GetDemandsPort getDemandsPort;
+    private GetDemandsUseCase getDemandsPort;
     @MockitoBean
-    private DeleteDemandPort deleteDemandPort;
+    private DeleteDemandUseCase deleteDemandPort;
     @MockitoBean
-    private DeleteAllDemandsByOrderPort deleteAllDemandsByOrderPort;
+    private DeleteAllDemandsByOrderUseCase deleteAllDemandsByOrderPort;
     @MockitoBean
     private TokenGateway tokenGateway;
 
@@ -51,7 +49,7 @@ class DemandControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("creates a demand from the request body")
     void createDemand() throws Exception {
-        when(createDemandPort.execute(5, new CreateDemandPort.Input(10, 3L))).thenReturn(new DemandOutput(25, 10, 5, 3L));
+        when(createDemandPort.execute(5, new CreateDemandUseCase.Input(10, 3L))).thenReturn(new DemandOutput(25, 10, 5, 3L));
 
         mockMvc.perform(post("/v1/api/orders/5/demands")
                         .contentType(MediaType.APPLICATION_JSON)

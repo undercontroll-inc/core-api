@@ -9,7 +9,7 @@ import com.google.genai.types.Part;
 import com.google.genai.types.ThinkingConfig;
 import com.google.genai.types.ThinkingLevel;
 import com.undercontroll.application.exception.TranscriptionUnavailableException;
-import com.undercontroll.domain.gateway.AudioTranscriptionGateway;
+import com.undercontroll.application.port.out.AudioTranscriptionGateway;
 import com.undercontroll.domain.model.AudioClip;
 import com.undercontroll.domain.model.AudioFormat;
 import com.undercontroll.domain.support.Durations;

@@ -1,6 +1,6 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.domain.usecase.user.UserOutput;
+import com.undercontroll.application.dto.user.UserOutput;
 import com.undercontroll.application.mapper.AuthDtoMapperImpl;
 import com.undercontroll.application.mapper.UserDtoMapperImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -10,11 +10,11 @@ import com.undercontroll.application.dto.auth.RefreshTokenRequest;
 import com.undercontroll.domain.model.auth.AuthProvider;
 import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.exception.InvalidTokenException;
-import com.undercontroll.domain.usecase.auth.AuthUserPort;
-import com.undercontroll.domain.usecase.auth.RefreshTokenPort;
+import com.undercontroll.application.port.in.auth.AuthUserUseCase;
+import com.undercontroll.application.port.in.auth.RefreshTokenUseCase;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.infrastructure.handler.GlobalExceptionHandler;
-import com.undercontroll.domain.gateway.TokenGateway;
+import com.undercontroll.application.port.out.TokenGateway;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,10 +44,10 @@ class AuthControllerTest {
     private ObjectMapper objectMapper;
 
     @MockitoBean
-    private AuthUserPort authUserPort;
+    private AuthUserUseCase authUserPort;
 
     @MockitoBean
-    private RefreshTokenPort refreshTokenPort;
+    private RefreshTokenUseCase refreshTokenPort;
 
     @MockitoBean
     private TokenGateway tokenGateway;
@@ -62,8 +62,8 @@ class AuthControllerTest {
                 "Street 123", "12345678900", "12345-678", "11999999999",
                 null, false, false, true, UserType.CUSTOMER);
 
-        when(authUserPort.execute(any(AuthUserPort.Input.class)))
-                .thenReturn(new AuthUserPort.Output("jwt-token-here", "refresh-token-here", userDto));
+        when(authUserPort.execute(any(AuthUserUseCase.Input.class)))
+                .thenReturn(new AuthUserUseCase.Output("jwt-token-here", "refresh-token-here", userDto));
 
         mockMvc.perform(post("/v1/api/auth")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -73,7 +73,7 @@ class AuthControllerTest {
                 .andExpect(jsonPath("$.refreshToken").value("refresh-token-here"))
                 .andExpect(jsonPath("$.user.email").value("john@example.com"));
 
-        verify(authUserPort, times(1)).execute(any(AuthUserPort.Input.class));
+        verify(authUserPort, times(1)).execute(any(AuthUserUseCase.Input.class));
     }
 
     @Test
@@ -86,8 +86,8 @@ class AuthControllerTest {
                 "Street 123", "12345678900", "12345-678", "11999999999",
                 null, false, false, true, UserType.CUSTOMER);
 
-        when(authUserPort.execute(any(AuthUserPort.Input.class)))
-                .thenReturn(new AuthUserPort.Output("jwt-token-here", "refresh-token-here", userDto));
+        when(authUserPort.execute(any(AuthUserUseCase.Input.class)))
+                .thenReturn(new AuthUserUseCase.Output("jwt-token-here", "refresh-token-here", userDto));
 
         mockMvc.perform(post("/v1/api/auth")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -97,7 +97,7 @@ class AuthControllerTest {
                 .andExpect(jsonPath("$.refreshToken").value("refresh-token-here"))
                 .andExpect(jsonPath("$.user.email").value("john@example.com"));
 
-        verify(authUserPort, times(1)).execute(any(AuthUserPort.Input.class));
+        verify(authUserPort, times(1)).execute(any(AuthUserUseCase.Input.class));
     }
 
     @Test
@@ -106,7 +106,7 @@ class AuthControllerTest {
         RefreshTokenRequest request = new RefreshTokenRequest("old-refresh-token");
 
         when(refreshTokenPort.execute(anyString()))
-                .thenReturn(new RefreshTokenPort.Output("new-access-token", "new-refresh-token"));
+                .thenReturn(new RefreshTokenUseCase.Output("new-access-token", "new-refresh-token"));
 
         mockMvc.perform(post("/v1/api/auth/refresh")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -126,7 +126,7 @@ class AuthControllerTest {
         when(tokenGateway.validateToken(any()))
                 .thenThrow(new InvalidTokenException("Access token has expired", InvalidTokenException.TOKEN_EXPIRED));
         when(refreshTokenPort.execute(anyString()))
-                .thenReturn(new RefreshTokenPort.Output("new-access-token", "new-refresh-token"));
+                .thenReturn(new RefreshTokenUseCase.Output("new-access-token", "new-refresh-token"));
 
         mockMvc.perform(post("/v1/api/auth/refresh")
                         .header("Authorization", "Bearer expired-access-token")

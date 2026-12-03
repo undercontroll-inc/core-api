@@ -4,10 +4,10 @@ import com.undercontroll.application.controller.impl.TranscriptionController;
 import com.undercontroll.application.mapper.TranscriptionDtoMapper;
 import com.undercontroll.domain.exception.InvalidTranscriptionException;
 import com.undercontroll.application.exception.TranscriptionUnavailableException;
-import com.undercontroll.domain.usecase.transcription.TranscribeAudioPort;
+import com.undercontroll.application.port.in.transcription.TranscribeAudioUseCase;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.infrastructure.handler.TranscriptionExceptionHandler;
-import com.undercontroll.domain.gateway.TokenGateway;
+import com.undercontroll.application.port.out.TokenGateway;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,7 +40,7 @@ class TranscriptionControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private TranscribeAudioPort transcribeAudioPort;
+    private TranscribeAudioUseCase transcribeAudioPort;
 
     @MockitoBean
     private TokenGateway tokenGateway;

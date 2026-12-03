@@ -3,7 +3,7 @@ package com.undercontroll.infrastructure.ai;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.application.exception.LabelReadingUnavailableException;
-import com.undercontroll.domain.gateway.LabelExtractionGateway;
+import com.undercontroll.application.port.out.LabelExtractionGateway;
 import com.undercontroll.domain.model.LabelReading;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.stockimport.InvoiceFile;

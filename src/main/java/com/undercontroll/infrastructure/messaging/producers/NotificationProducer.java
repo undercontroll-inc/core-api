@@ -4,14 +4,13 @@ import com.undercontroll.domain.model.event.AnnouncementCreatedEvent;
 import com.undercontroll.domain.model.event.UserCreatedEvent;
 import com.undercontroll.domain.model.event.OrderBudgetDecidedEvent;
 import com.undercontroll.domain.model.event.OrderStatusChangedEvent;
-import com.undercontroll.domain.gateway.NotificationGateway;
+import com.undercontroll.application.port.out.NotificationGateway;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
-
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;

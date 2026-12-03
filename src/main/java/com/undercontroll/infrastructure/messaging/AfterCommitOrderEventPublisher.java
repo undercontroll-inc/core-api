@@ -2,8 +2,8 @@ package com.undercontroll.infrastructure.messaging;
 
 import com.undercontroll.domain.model.event.OrderBudgetDecidedEvent;
 import com.undercontroll.domain.model.event.OrderStatusChangedEvent;
-import com.undercontroll.domain.gateway.NotificationGateway;
-import com.undercontroll.domain.gateway.OrderEventPublisher;
+import com.undercontroll.application.port.out.NotificationGateway;
+import com.undercontroll.application.port.out.OrderEventPublisher;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;

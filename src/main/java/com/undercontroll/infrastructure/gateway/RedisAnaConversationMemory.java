@@ -3,7 +3,7 @@ package com.undercontroll.infrastructure.gateway;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.application.exception.ConversationMemoryUnavailableException;
-import com.undercontroll.domain.gateway.AnaConversationMemory;
+import com.undercontroll.application.port.out.AnaConversationMemory;
 import com.undercontroll.domain.model.chat.ChatMessage;
 import com.undercontroll.domain.model.chat.ConversationKey;
 import org.springframework.beans.factory.annotation.Value;

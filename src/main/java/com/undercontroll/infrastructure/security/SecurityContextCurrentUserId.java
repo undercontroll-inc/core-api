@@ -1,8 +1,8 @@
 package com.undercontroll.infrastructure.security;
 
 import com.undercontroll.domain.exception.InvalidAuthException;
-import com.undercontroll.domain.gateway.CurrentUserAdminPort;
-import com.undercontroll.domain.gateway.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserAdminPort;
+import com.undercontroll.application.port.out.CurrentUserIdPort;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;

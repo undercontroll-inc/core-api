@@ -2,9 +2,9 @@ package com.undercontroll.application.controller;
 
 import com.undercontroll.application.mapper.MarketAnalyticsDtoMapperImpl;
 import com.undercontroll.application.controller.impl.MarketAnalyticsController;
-import com.undercontroll.domain.usecase.analytics.GetMarketAnalyticsPort;
+import com.undercontroll.application.port.in.analytics.GetMarketAnalyticsUseCase;
 import com.undercontroll.infrastructure.config.SecurityConfig;
-import com.undercontroll.domain.gateway.TokenGateway;
+import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.application.exception.MarketDataUnavailableException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -30,7 +30,7 @@ class MarketAnalyticsControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private GetMarketAnalyticsPort getMarketAnalyticsPort;
+    private GetMarketAnalyticsUseCase getMarketAnalyticsPort;
 
     @MockitoBean
     private TokenGateway tokenGateway;
@@ -39,7 +39,7 @@ class MarketAnalyticsControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("GET /v1/api/analytics returns 200 with empty lists when there is no bucket")
     void emptyAnalytics() throws Exception {
-        when(getMarketAnalyticsPort.execute()).thenReturn(GetMarketAnalyticsPort.Output.empty());
+        when(getMarketAnalyticsPort.execute()).thenReturn(GetMarketAnalyticsUseCase.Output.empty());
 
         mockMvc.perform(get("/v1/api/analytics"))
                 .andExpect(status().isOk())
@@ -53,12 +53,12 @@ class MarketAnalyticsControllerTest {
     @DisplayName("GET /v1/api/analytics returns ranking highlights for the current bucket")
     void analyticsOk() throws Exception {
         when(getMarketAnalyticsPort.execute()).thenReturn(
-                new GetMarketAnalyticsPort.Output(
+                new GetMarketAnalyticsUseCase.Output(
                         "2026-08",
                         20L,
                         8L,
-                        List.of(new GetMarketAnalyticsPort.BrandHighlight("Mondial", "mondial", 2L, 1, 81.3)),
-                        List.of(new GetMarketAnalyticsPort.CategoryHighlight("MLB-MICROWAVES", "Micro-ondas", 5L, 77.1, 2L))
+                        List.of(new GetMarketAnalyticsUseCase.BrandHighlight("Mondial", "mondial", 2L, 1, 81.3)),
+                        List.of(new GetMarketAnalyticsUseCase.CategoryHighlight("MLB-MICROWAVES", "Micro-ondas", 5L, 77.1, 2L))
                 )
         );
 

@@ -2,8 +2,7 @@ package com.undercontroll.application.controller;
 
 import com.undercontroll.application.mapper.ComponentPartDtoMapperImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.gateway.TokenGateway;
-import com.undercontroll.domain.usecase.component.*;
+import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.application.dto.component.RegisterComponentRequest;
 import com.undercontroll.application.dto.component.UpdateComponentRequest;
@@ -18,15 +17,19 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
 import java.util.List;
 import java.util.Optional;
-
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import com.undercontroll.application.port.in.component.UpdateComponentUseCase;
+import com.undercontroll.application.port.in.component.DeleteComponentUseCase;
+import com.undercontroll.application.port.in.component.GetComponentByIdUseCase;
+import com.undercontroll.application.port.in.component.GetComponentsUseCase;
+import com.undercontroll.application.dto.component.ComponentOutput;
+import com.undercontroll.application.port.in.component.RegisterComponentUseCase;
 
 @Import({SecurityConfig.class, ComponentPartDtoMapperImpl.class})
 @AutoConfigureMockMvc
@@ -40,19 +43,19 @@ class ComponentControllerTest {
     private ObjectMapper objectMapper;
 
     @MockitoBean
-    private RegisterComponentPort registerComponentPort;
+    private RegisterComponentUseCase registerComponentPort;
 
     @MockitoBean
-    private GetComponentsPort getComponentsPort;
+    private GetComponentsUseCase getComponentsPort;
 
     @MockitoBean
-    private GetComponentByIdPort getComponentByIdPort;
+    private GetComponentByIdUseCase getComponentByIdPort;
 
     @MockitoBean
-    private UpdateComponentPort updateComponentPort;
+    private UpdateComponentUseCase updateComponentPort;
 
     @MockitoBean
-    private DeleteComponentPort deleteComponentPort;
+    private DeleteComponentUseCase deleteComponentPort;
 
     // Required because AuthContextFilter depends on TokenPort
     @MockitoBean
@@ -68,7 +71,7 @@ class ComponentControllerTest {
 
         ComponentOutput response = new ComponentOutput(1, "Resistor", "10k Ohm resistor", "Brand A", 1.50, 100L, "Supplier X", "Electronics");
 
-        when(registerComponentPort.execute(any(RegisterComponentPort.Input.class))).thenReturn(response);
+        when(registerComponentPort.execute(any(RegisterComponentUseCase.Input.class))).thenReturn(response);
 
         mockMvc.perform(post("/v1/api/components")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -78,7 +81,7 @@ class ComponentControllerTest {
                 .andExpect(jsonPath("$.price").value(1.50))
                 .andExpect(jsonPath("$.category").value("Electronics"));
 
-        verify(registerComponentPort, times(1)).execute(any(RegisterComponentPort.Input.class));
+        verify(registerComponentPort, times(1)).execute(any(RegisterComponentUseCase.Input.class));
     }
 
     @Test
@@ -94,7 +97,7 @@ class ComponentControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isForbidden());
 
-        verify(registerComponentPort, never()).execute(any(RegisterComponentPort.Input.class));
+        verify(registerComponentPort, never()).execute(any(RegisterComponentUseCase.Input.class));
     }
 
     @Test
@@ -200,7 +203,7 @@ class ComponentControllerTest {
                 1, "Resistor Updated", "20k Ohm resistor", "Brand A", 1.75, 100L, "Supplier X", "Electronics"
         );
 
-        when(updateComponentPort.execute(anyInt(), any(UpdateComponentPort.Input.class))).thenReturn(response);
+        when(updateComponentPort.execute(anyInt(), any(UpdateComponentUseCase.Input.class))).thenReturn(response);
 
         mockMvc.perform(put("/v1/api/components/1")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -209,7 +212,7 @@ class ComponentControllerTest {
                 .andExpect(jsonPath("$.item").value("Resistor Updated"))
                 .andExpect(jsonPath("$.price").value(1.75));
 
-        verify(updateComponentPort, times(1)).execute(anyInt(), any(UpdateComponentPort.Input.class));
+        verify(updateComponentPort, times(1)).execute(anyInt(), any(UpdateComponentUseCase.Input.class));
     }
 
     @Test
@@ -225,7 +228,7 @@ class ComponentControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isForbidden());
 
-        verify(updateComponentPort, never()).execute(anyInt(), any(UpdateComponentPort.Input.class));
+        verify(updateComponentPort, never()).execute(anyInt(), any(UpdateComponentUseCase.Input.class));
     }
 
     @Test

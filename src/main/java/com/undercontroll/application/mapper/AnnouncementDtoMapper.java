@@ -8,19 +8,19 @@ import com.undercontroll.application.dto.announcement.GetPaginatedAnnouncementRe
 import com.undercontroll.application.dto.announcement.UpdateAnnouncementRequest;
 import com.undercontroll.application.dto.announcement.UpdateAnnouncementResponse;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
-import com.undercontroll.domain.usecase.announcement.AnnouncementOutput;
-import com.undercontroll.domain.usecase.announcement.CreateAnnouncementPort;
-import com.undercontroll.domain.usecase.announcement.GetAnnouncementsPort;
-import com.undercontroll.domain.usecase.announcement.UpdateAnnouncementPort;
+import com.undercontroll.application.dto.announcement.AnnouncementOutput;
+import com.undercontroll.application.port.in.announcement.CreateAnnouncementUseCase;
+import com.undercontroll.application.port.in.announcement.GetAnnouncementsUseCase;
+import com.undercontroll.application.port.in.announcement.UpdateAnnouncementUseCase;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface AnnouncementDtoMapper {
 
-    CreateAnnouncementPort.Input toInput(CreateAnnouncementRequest request);
+    CreateAnnouncementUseCase.Input toInput(CreateAnnouncementRequest request);
 
-    UpdateAnnouncementPort.Input toInput(UpdateAnnouncementRequest request);
+    UpdateAnnouncementUseCase.Input toInput(UpdateAnnouncementRequest request);
 
     AnnouncementDto toDto(AnnouncementOutput output);
 
@@ -32,9 +32,9 @@ public interface AnnouncementDtoMapper {
                 upload.method(), upload.headers());
     }
 
-    CreateAnnouncementResponse toResponse(CreateAnnouncementPort.Output output);
+    CreateAnnouncementResponse toResponse(CreateAnnouncementUseCase.Output output);
 
-    UpdateAnnouncementResponse toResponse(UpdateAnnouncementPort.Output output);
+    UpdateAnnouncementResponse toResponse(UpdateAnnouncementUseCase.Output output);
 
-    GetPaginatedAnnouncementResponse toResponse(GetAnnouncementsPort.Output output);
+    GetPaginatedAnnouncementResponse toResponse(GetAnnouncementsUseCase.Output output);
 }

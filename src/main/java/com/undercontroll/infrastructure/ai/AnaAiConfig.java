@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.ai;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.gateway.AnaChatGateway;
+import com.undercontroll.application.port.out.AnaChatGateway;
 import com.undercontroll.infrastructure.ai.config.AiFeatureSettings;
 import com.undercontroll.infrastructure.ai.config.ChatModelFactory;
 import com.undercontroll.infrastructure.ai.config.ConditionalOnAiFeature;
@@ -15,7 +15,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.Resource;
 import org.springframework.web.client.RestClient;
-
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 

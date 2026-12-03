@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.storage;
 
 import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.application.exception.StorageUnavailableException;
-import com.undercontroll.domain.gateway.ObjectStorageGateway;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.storage.StorageBucket;

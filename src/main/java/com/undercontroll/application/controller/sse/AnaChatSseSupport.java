@@ -1,8 +1,8 @@
 package com.undercontroll.application.controller.sse;
 
 import com.undercontroll.application.dto.chat.SendChatMessageRequest;
-import com.undercontroll.domain.usecase.chat.AnaChatSession;
-import com.undercontroll.domain.usecase.chat.StreamChatMessagePort;
+import com.undercontroll.application.usecase.chat.AnaChatSession;
+import com.undercontroll.application.port.in.chat.StreamChatMessageUseCase;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpHeaders;
@@ -11,18 +11,17 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.concurrent.DelegatingSecurityContextRunnable;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
-
 import java.util.concurrent.Executor;
 
 @Component
 public class AnaChatSseSupport {
 
-    private final StreamChatMessagePort streamChatMessagePort;
+    private final StreamChatMessageUseCase streamChatMessagePort;
     private final ObjectProvider<SseChatStreamSink> sinks;
     private final Executor taskExecutor;
 
     public AnaChatSseSupport(
-            StreamChatMessagePort streamChatMessagePort,
+            StreamChatMessageUseCase streamChatMessagePort,
             ObjectProvider<SseChatStreamSink> sinks,
             @Qualifier("taskExecutor") Executor taskExecutor
     ) {

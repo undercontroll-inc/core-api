@@ -4,7 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import com.undercontroll.application.controller.TicketApi;
 import com.undercontroll.application.dto.ticket.CreateTicketRequest;
 import com.undercontroll.domain.model.ticket.TicketReceipt;
-import com.undercontroll.domain.usecase.ticket.CreateTicketUseCase;
+import com.undercontroll.application.port.in.ticket.CreateTicketUseCase;
 import io.micrometer.core.instrument.MeterRegistry;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

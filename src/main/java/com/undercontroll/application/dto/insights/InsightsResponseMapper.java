@@ -3,8 +3,7 @@ package com.undercontroll.application.dto.insights;
 import com.undercontroll.domain.model.insight.InsightMonthLabel;
 import com.undercontroll.domain.model.insight.InsightType;
 import com.undercontroll.domain.model.insight.InsightsPayload;
-import com.undercontroll.domain.usecase.insights.GetMarketInsightsPort;
-
+import com.undercontroll.application.port.in.insights.GetMarketInsightsUseCase;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -14,7 +13,7 @@ public final class InsightsResponseMapper {
     private InsightsResponseMapper() {
     }
 
-    public static MarketInsightsResponse from(GetMarketInsightsPort.Output output) {
+    public static MarketInsightsResponse from(GetMarketInsightsUseCase.Output output) {
         InsightsPayload payload = output.payload();
         InsightsPayload.CoberturaMatch cobertura = payload == null ? null : payload.coberturaMatch();
         MarketInsightsResponse.MatchCoverageResponse match = cobertura == null

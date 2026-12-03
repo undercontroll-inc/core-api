@@ -1,8 +1,8 @@
 package com.undercontroll.domain.usecase.storage;
 
 import com.undercontroll.domain.exception.InvalidUploadException;
-import com.undercontroll.domain.gateway.CurrentUserIdPort;
-import com.undercontroll.domain.gateway.ObjectStorageGateway;
+import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.repository.UploadIntentRepository;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
 import com.undercontroll.domain.storage.StorageArea;
@@ -32,6 +32,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import com.undercontroll.application.usecase.storage.StorageUploadService;
 
 class StorageUploadServiceTest {
 

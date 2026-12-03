@@ -1,12 +1,11 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.gateway.ConversationListVersion;
+import com.undercontroll.application.port.out.ConversationListVersion;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.data.redis.core.script.RedisScript;
 import org.springframework.stereotype.Component;
-
 import java.time.Duration;
 import java.util.List;
 

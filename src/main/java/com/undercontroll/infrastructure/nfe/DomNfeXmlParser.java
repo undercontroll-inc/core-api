@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.nfe;
 
 import com.undercontroll.domain.exception.InvalidNfeXmlException;
-import com.undercontroll.domain.gateway.NfeXmlGateway;
+import com.undercontroll.application.port.out.NfeXmlGateway;
 import com.undercontroll.domain.model.stockimport.InvoiceExtraction;
 import org.springframework.stereotype.Component;
 import org.w3c.dom.Document;
@@ -9,7 +9,6 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
-
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;

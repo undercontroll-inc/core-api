@@ -6,11 +6,11 @@ import com.undercontroll.application.dto.chat.ConversationPageDto;
 import com.undercontroll.application.dto.chat.ConversationSummaryDto;
 import com.undercontroll.application.dto.chat.RenameConversationRequest;
 import com.undercontroll.application.mapper.ChatConversationDtoMapper;
-import com.undercontroll.domain.usecase.chat.DeleteConversationPort;
-import com.undercontroll.domain.usecase.chat.GetConversationPort;
-import com.undercontroll.domain.usecase.chat.ListConversationMessagesPort;
-import com.undercontroll.domain.usecase.chat.ListConversationsPort;
-import com.undercontroll.domain.usecase.chat.RenameConversationPort;
+import com.undercontroll.application.port.in.chat.DeleteConversationUseCase;
+import com.undercontroll.application.port.in.chat.GetConversationUseCase;
+import com.undercontroll.application.port.in.chat.ListConversationMessagesUseCase;
+import com.undercontroll.application.port.in.chat.ListConversationsUseCase;
+import com.undercontroll.application.port.in.chat.RenameConversationUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
@@ -22,18 +22,18 @@ import org.springframework.web.context.request.WebRequest;
 @RequiredArgsConstructor
 public class ChatConversationController implements ChatConversationApi {
 
-    private final ListConversationsPort listConversationsPort;
-    private final GetConversationPort getConversationPort;
-    private final ListConversationMessagesPort listConversationMessagesPort;
-    private final RenameConversationPort renameConversationPort;
-    private final DeleteConversationPort deleteConversationPort;
+    private final ListConversationsUseCase listConversationsPort;
+    private final GetConversationUseCase getConversationPort;
+    private final ListConversationMessagesUseCase listConversationMessagesPort;
+    private final RenameConversationUseCase renameConversationPort;
+    private final DeleteConversationUseCase deleteConversationPort;
     private final ChatConversationDtoMapper mapper;
 
     @Override
     public ResponseEntity<ConversationPageDto> list(String cursor, Integer limit) {
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.noStore().cachePrivate())
-                .body(mapper.toDto(listConversationsPort.execute(new ListConversationsPort.Input(cursor, limit))));
+                .body(mapper.toDto(listConversationsPort.execute(new ListConversationsUseCase.Input(cursor, limit))));
     }
 
     @Override
@@ -48,8 +48,8 @@ public class ChatConversationController implements ChatConversationApi {
             Integer limit,
             WebRequest webRequest
     ) {
-        ListConversationMessagesPort.Output output = listConversationMessagesPort.execute(
-                new ListConversationMessagesPort.Input(conversationId, cursor, limit));
+        ListConversationMessagesUseCase.Output output = listConversationMessagesPort.execute(
+                new ListConversationMessagesUseCase.Input(conversationId, cursor, limit));
         String etag = "\"" + output.version() + "\"";
         CacheControl cacheControl = CacheControl.noCache().cachePrivate();
         if (webRequest.checkNotModified(etag)) {
@@ -65,7 +65,7 @@ public class ChatConversationController implements ChatConversationApi {
     public ResponseEntity<ConversationSummaryDto> rename(String conversationId, RenameConversationRequest request) {
         String title = request == null ? null : request.title();
         return ResponseEntity.ok(mapper.toDto(renameConversationPort.execute(
-                new RenameConversationPort.Input(conversationId, title))));
+                new RenameConversationUseCase.Input(conversationId, title))));
     }
 
     @Override

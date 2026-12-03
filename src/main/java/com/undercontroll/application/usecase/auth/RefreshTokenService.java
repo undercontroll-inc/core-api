@@ -1,0 +1,36 @@
+package com.undercontroll.application.usecase.auth;
+
+import com.undercontroll.application.port.in.auth.RefreshTokenUseCase;
+import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.application.port.out.RefreshTokenGateway;
+import com.undercontroll.application.port.out.RefreshTokenGateway.RefreshTokenData;
+import com.undercontroll.application.port.out.TokenGateway;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class RefreshTokenService implements RefreshTokenUseCase {
+
+    private final RefreshTokenGateway refreshTokenGateway;
+    private final TokenGateway tokenGateway;
+
+    @Override
+    @Transactional
+    public Output execute(String refreshToken) {
+        RefreshTokenData data = refreshTokenGateway.consumeRefreshToken(refreshToken);
+
+        UserType userType = UserType.valueOf(data.userRole());
+
+        String newRefreshToken = refreshTokenGateway.createRefreshToken(
+                data.userId(), data.userEmail(), userType
+        );
+
+        String newAccessToken = tokenGateway.generateToken(String.valueOf(data.userId()), userType);
+        log.info("Refresh token rotated userId={}", data.userId());
+        return new Output(newAccessToken, newRefreshToken);
+    }
+}
