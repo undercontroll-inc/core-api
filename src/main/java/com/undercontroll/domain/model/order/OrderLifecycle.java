@@ -6,7 +6,7 @@ import com.undercontroll.domain.enums.OrderOutcome;
 import com.undercontroll.domain.enums.OrderStatus;
 import com.undercontroll.domain.exception.InvalidOrderTransitionException;
 import com.undercontroll.domain.exception.OrderBudgetEmptyException;
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.OrderStatusEvent;
 
 import java.time.Instant;

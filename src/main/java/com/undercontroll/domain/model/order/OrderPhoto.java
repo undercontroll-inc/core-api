@@ -1,4 +1,4 @@
-package com.undercontroll.domain.model;
+package com.undercontroll.domain.model.order;
 
 import com.undercontroll.domain.enums.OrderPhotoKind;
 

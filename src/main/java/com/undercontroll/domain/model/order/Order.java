@@ -1,9 +1,11 @@
-package com.undercontroll.domain.model;
+package com.undercontroll.domain.model.order;
 
 import com.undercontroll.domain.enums.ApprovalDecision;
 import com.undercontroll.domain.enums.OrderActor;
 import com.undercontroll.domain.enums.OrderOutcome;
 import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.Demand;
+import com.undercontroll.domain.model.User;
 import lombok.*;
 
 import java.time.Instant;
