@@ -1,6 +1,6 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.MarketInsightJobsController;
+import com.undercontroll.presentation.rest.controller.MarketInsightJobsController;
 import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.application.exception.InsightsDisabledException;
 import com.undercontroll.application.exception.MarketSnapshotAwaitingException;

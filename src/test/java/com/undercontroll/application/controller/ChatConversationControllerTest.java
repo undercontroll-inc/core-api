@@ -1,11 +1,11 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.ChatConversationController;
+import com.undercontroll.presentation.rest.controller.ChatConversationController;
 import com.undercontroll.application.dto.chat.ListConversationMessagesCommand;
 import com.undercontroll.application.dto.chat.ListConversationMessagesResult;
 import com.undercontroll.application.dto.chat.ListConversationsCommand;
 import com.undercontroll.application.dto.chat.RenameConversationCommand;
-import com.undercontroll.application.mapper.ChatConversationDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.ChatConversationDtoMapperImpl;
 import com.undercontroll.application.port.in.chat.DeleteConversationUseCase;
 import com.undercontroll.application.port.in.chat.GetConversationUseCase;
 import com.undercontroll.application.port.in.chat.ListConversationMessagesUseCase;
@@ -22,7 +22,7 @@ import com.undercontroll.domain.model.chat.MessagePage;
 import com.undercontroll.domain.model.chat.StoredChatMessage;
 import com.undercontroll.domain.model.chat.TitleSource;
 import com.undercontroll.infrastructure.config.SecurityConfig;
-import com.undercontroll.infrastructure.handler.ChatExceptionHandler;
+import com.undercontroll.presentation.rest.handler.GlobalExceptionHandler;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -48,7 +48,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@Import({SecurityConfig.class, ChatExceptionHandler.class, ChatConversationDtoMapperImpl.class})
+@Import({SecurityConfig.class, GlobalExceptionHandler.class, ChatConversationDtoMapperImpl.class})
 @AutoConfigureMockMvc
 @WebMvcTest(ChatConversationController.class)
 class ChatConversationControllerTest {

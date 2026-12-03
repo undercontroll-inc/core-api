@@ -1,13 +1,13 @@
 package com.undercontroll.application.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.application.controller.impl.ComponentController;
+import com.undercontroll.presentation.rest.controller.ComponentController;
 import com.undercontroll.application.dto.component.ComponentOutput;
 import com.undercontroll.application.dto.component.RegisterComponentCommand;
-import com.undercontroll.application.dto.component.RegisterComponentRequest;
+import com.undercontroll.presentation.rest.request.component.RegisterComponentRequest;
 import com.undercontroll.application.dto.component.UpdateComponentCommand;
-import com.undercontroll.application.dto.component.UpdateComponentRequest;
-import com.undercontroll.application.mapper.ComponentPartDtoMapperImpl;
+import com.undercontroll.presentation.rest.request.component.UpdateComponentRequest;
+import com.undercontroll.presentation.rest.mapper.ComponentPartDtoMapperImpl;
 import com.undercontroll.application.port.in.component.DeleteComponentUseCase;
 import com.undercontroll.application.port.in.component.GetComponentByIdUseCase;
 import com.undercontroll.application.port.in.component.GetComponentsUseCase;

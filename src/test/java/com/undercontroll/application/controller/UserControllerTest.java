@@ -1,16 +1,16 @@
 package com.undercontroll.application.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.application.controller.impl.UserController;
+import com.undercontroll.presentation.rest.controller.UserController;
 import com.undercontroll.application.dto.auth.ResetPasswordCommand;
-import com.undercontroll.application.dto.auth.ResetPasswordRequest;
+import com.undercontroll.presentation.rest.request.auth.ResetPasswordRequest;
 import com.undercontroll.application.dto.user.CreateUserCommand;
-import com.undercontroll.application.dto.user.CreateUserRequest;
+import com.undercontroll.presentation.rest.request.user.CreateUserRequest;
 import com.undercontroll.application.dto.user.CreateUserResult;
 import com.undercontroll.application.dto.user.UpdateUserCommand;
-import com.undercontroll.application.dto.user.UpdateUserRequest;
+import com.undercontroll.presentation.rest.request.user.UpdateUserRequest;
 import com.undercontroll.application.dto.user.UserOutput;
-import com.undercontroll.application.mapper.UserDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.UserDtoMapperImpl;
 import com.undercontroll.application.port.in.auth.ResetPasswordUseCase;
 import com.undercontroll.application.port.in.user.CreateUserUseCase;
 import com.undercontroll.application.port.in.user.DeleteUserUseCase;

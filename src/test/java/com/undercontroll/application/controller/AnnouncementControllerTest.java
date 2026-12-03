@@ -1,17 +1,17 @@
 package com.undercontroll.application.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.application.controller.impl.AnnouncementController;
-import com.undercontroll.application.dto.announcement.AnnouncementImageUploadDto;
+import com.undercontroll.presentation.rest.controller.AnnouncementController;
+import com.undercontroll.presentation.rest.request.announcement.AnnouncementImageUploadDto;
 import com.undercontroll.application.dto.announcement.AnnouncementOutput;
 import com.undercontroll.application.dto.announcement.CreateAnnouncementCommand;
-import com.undercontroll.application.dto.announcement.CreateAnnouncementRequest;
+import com.undercontroll.presentation.rest.request.announcement.CreateAnnouncementRequest;
 import com.undercontroll.application.dto.announcement.CreateAnnouncementResult;
 import com.undercontroll.application.dto.announcement.GetAnnouncementsResult;
 import com.undercontroll.application.dto.announcement.UpdateAnnouncementCommand;
-import com.undercontroll.application.dto.announcement.UpdateAnnouncementRequest;
+import com.undercontroll.presentation.rest.request.announcement.UpdateAnnouncementRequest;
 import com.undercontroll.application.dto.announcement.UpdateAnnouncementResult;
-import com.undercontroll.application.mapper.AnnouncementDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.AnnouncementDtoMapperImpl;
 import com.undercontroll.application.port.in.announcement.CreateAnnouncementUseCase;
 import com.undercontroll.application.port.in.announcement.DeleteAnnouncementUseCase;
 import com.undercontroll.application.port.in.announcement.GetAnnouncementsUseCase;

@@ -1,6 +1,6 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.OrderLifecycleController;
+import com.undercontroll.presentation.rest.controller.OrderLifecycleController;
 import com.undercontroll.application.dto.order.CreateTrackingLinkResult;
 import com.undercontroll.application.dto.order.OrderOutput;
 import com.undercontroll.application.dto.order.OrderPhotoOutput;
@@ -8,11 +8,11 @@ import com.undercontroll.application.dto.order.RequestOrderPhotoUploadCommand;
 import com.undercontroll.application.dto.order.SendOrderBudgetResult;
 import com.undercontroll.application.dto.order.TransitionOrderCommand;
 import com.undercontroll.application.exception.LabelReadingUnavailableException;
-import com.undercontroll.application.mapper.ComponentPartDtoMapperImpl;
-import com.undercontroll.application.mapper.OrderDtoMapperImpl;
-import com.undercontroll.application.mapper.OrderItemDtoMapperImpl;
-import com.undercontroll.application.mapper.UploadDtoMapper;
-import com.undercontroll.application.mapper.UserDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.ComponentPartDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.OrderDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.OrderItemDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.UploadDtoMapper;
+import com.undercontroll.presentation.rest.mapper.UserDtoMapperImpl;
 import com.undercontroll.application.port.in.order.CompleteOrderPhotoUploadUseCase;
 import com.undercontroll.application.port.in.order.CreateTrackingLinkUseCase;
 import com.undercontroll.application.port.in.order.DecideOrderBudgetUseCase;
@@ -42,9 +42,7 @@ import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
 import com.undercontroll.domain.storage.UploadTicket;
 import com.undercontroll.infrastructure.config.SecurityConfig;
-import com.undercontroll.infrastructure.handler.OrderExceptionHandler;
-import com.undercontroll.infrastructure.handler.StorageExceptionHandler;
-import com.undercontroll.infrastructure.handler.TranscriptionExceptionHandler;
+import com.undercontroll.presentation.rest.handler.GlobalExceptionHandler;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -73,9 +71,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @Import({
         SecurityConfig.class,
-        OrderExceptionHandler.class,
-        TranscriptionExceptionHandler.class,
-        StorageExceptionHandler.class,
+        GlobalExceptionHandler.class,
         UploadDtoMapper.class,
         OrderDtoMapperImpl.class,
         UserDtoMapperImpl.class,

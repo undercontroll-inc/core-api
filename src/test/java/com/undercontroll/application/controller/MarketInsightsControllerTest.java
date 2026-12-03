@@ -1,6 +1,6 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.MarketInsightsController;
+import com.undercontroll.presentation.rest.controller.MarketInsightsController;
 import com.undercontroll.application.dto.insights.GetMarketInsightsResult;
 import com.undercontroll.application.exception.InsightPayloadUnreadableException;
 import com.undercontroll.application.exception.MarketDataUnavailableException;

@@ -1,11 +1,10 @@
 package com.undercontroll.infrastructure.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.application.dto.common.ExceptionHandlerResponse;
+import com.undercontroll.presentation.rest.response.common.ExceptionHandlerResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.MediaType;
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;

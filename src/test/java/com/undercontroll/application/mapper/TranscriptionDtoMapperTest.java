@@ -1,6 +1,6 @@
 package com.undercontroll.application.mapper;
 
-import com.undercontroll.application.dto.transcription.TranscribeAudioResponse;
+import com.undercontroll.presentation.rest.response.transcription.TranscribeAudioResponse;
 import com.undercontroll.application.exception.TranscriptionUnavailableException;
 import com.undercontroll.domain.model.AudioClip;
 import org.junit.jupiter.api.DisplayName;
@@ -14,6 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+import com.undercontroll.presentation.rest.mapper.TranscriptionDtoMapper;
 
 class TranscriptionDtoMapperTest {
 

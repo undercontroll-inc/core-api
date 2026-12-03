@@ -1,11 +1,11 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.MarketAnalyticsController;
+import com.undercontroll.presentation.rest.controller.MarketAnalyticsController;
 import com.undercontroll.application.dto.analytics.GetMarketAnalyticsBrandHighlight;
 import com.undercontroll.application.dto.analytics.GetMarketAnalyticsCategoryHighlight;
 import com.undercontroll.application.dto.analytics.GetMarketAnalyticsResult;
 import com.undercontroll.application.exception.MarketDataUnavailableException;
-import com.undercontroll.application.mapper.MarketAnalyticsDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.MarketAnalyticsDtoMapperImpl;
 import com.undercontroll.application.port.in.analytics.GetMarketAnalyticsUseCase;
 import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.infrastructure.config.SecurityConfig;

@@ -1,9 +1,9 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.DemandController;
+import com.undercontroll.presentation.rest.controller.DemandController;
 import com.undercontroll.application.dto.demand.CreateDemandCommand;
 import com.undercontroll.application.dto.demand.DemandOutput;
-import com.undercontroll.application.mapper.DemandDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.DemandDtoMapperImpl;
 import com.undercontroll.application.port.in.demand.CreateDemandUseCase;
 import com.undercontroll.application.port.in.demand.DeleteAllDemandsByOrderUseCase;
 import com.undercontroll.application.port.in.demand.DeleteDemandUseCase;

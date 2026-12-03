@@ -1,10 +1,10 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.StockImportController;
+import com.undercontroll.presentation.rest.controller.StockImportController;
 import com.undercontroll.application.dto.stockimport.RequestStockImportUploadCommand;
 import com.undercontroll.application.exception.StockImportUnavailableException;
-import com.undercontroll.application.mapper.StockImportDtoMapper;
-import com.undercontroll.application.mapper.UploadDtoMapper;
+import com.undercontroll.presentation.rest.mapper.StockImportDtoMapper;
+import com.undercontroll.presentation.rest.mapper.UploadDtoMapper;
 import com.undercontroll.application.port.in.stockimport.CancelStockImportUseCase;
 import com.undercontroll.application.port.in.stockimport.ConfirmStockImportUseCase;
 import com.undercontroll.application.port.in.stockimport.CreateStockImportUseCase;
@@ -32,9 +32,7 @@ import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
 import com.undercontroll.domain.storage.UploadTicket;
 import com.undercontroll.infrastructure.config.SecurityConfig;
-import com.undercontroll.infrastructure.handler.GlobalExceptionHandler;
-import com.undercontroll.infrastructure.handler.StockImportExceptionHandler;
-import com.undercontroll.infrastructure.handler.TranscriptionExceptionHandler;
+import com.undercontroll.presentation.rest.handler.GlobalExceptionHandler;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
@@ -68,8 +66,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @Import({
         SecurityConfig.class,
-        StockImportExceptionHandler.class,
-        TranscriptionExceptionHandler.class,
         GlobalExceptionHandler.class,
         StockImportDtoMapper.class,
         UploadDtoMapper.class

@@ -1,21 +1,29 @@
 package com.undercontroll.application.mapper;
 
+import com.undercontroll.presentation.rest.mapper.OrderDtoMapperImpl;
+
+import com.undercontroll.presentation.rest.mapper.UserDtoMapperImpl;
+
+import com.undercontroll.presentation.rest.mapper.ComponentPartDtoMapperImpl;
+
+import com.undercontroll.presentation.rest.mapper.OrderItemDtoMapperImpl;
+
 import com.undercontroll.application.dto.order.CreateOrderAppliance;
 import com.undercontroll.application.dto.order.CreateOrderCommand;
-import com.undercontroll.application.dto.order.CreateOrderRequest;
-import com.undercontroll.application.dto.order.GetAllOrdersResponse;
+import com.undercontroll.presentation.rest.request.order.CreateOrderRequest;
+import com.undercontroll.presentation.rest.response.order.GetAllOrdersResponse;
 import com.undercontroll.application.dto.order.GetOrdersResult;
-import com.undercontroll.application.dto.order.OrderEnrichedDto;
+import com.undercontroll.presentation.rest.response.order.OrderEnrichedDto;
 import com.undercontroll.application.dto.order.OrderOutput;
 import com.undercontroll.application.dto.order.OrderPartInput;
 import com.undercontroll.application.dto.order.OrderPartOutput;
-import com.undercontroll.application.dto.order.PartDto;
+import com.undercontroll.presentation.rest.request.order.PartDto;
 import com.undercontroll.application.dto.order.UpdateOrderAppliance;
 import com.undercontroll.application.dto.order.UpdateOrderCommand;
-import com.undercontroll.application.dto.order.UpdateOrderRequest;
-import com.undercontroll.application.dto.orderitem.OrderItemCreateOrderRequest;
+import com.undercontroll.presentation.rest.request.order.UpdateOrderRequest;
+import com.undercontroll.presentation.rest.request.orderitem.OrderItemCreateOrderRequest;
 import com.undercontroll.application.dto.orderitem.OrderItemOutput;
-import com.undercontroll.application.dto.orderitem.UpdateOrderItemDto;
+import com.undercontroll.presentation.rest.request.orderitem.UpdateOrderItemDto;
 import com.undercontroll.application.dto.user.UserOutput;
 import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.model.order.OrderStatus;
@@ -26,6 +34,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import com.undercontroll.presentation.rest.mapper.OrderDtoMapper;
 
 @SpringJUnitConfig(classes = {
         OrderDtoMapperImpl.class,

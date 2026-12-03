@@ -1,15 +1,15 @@
 package com.undercontroll.application.controller.publicpage;
 
-import com.undercontroll.application.controller.impl.PublicOrderRestController;
+import com.undercontroll.presentation.rest.controller.PublicOrderRestController;
 import com.undercontroll.application.dto.order.PublicOrderView;
 import com.undercontroll.application.dto.order.PublicOrderViewBudget;
 import com.undercontroll.application.dto.order.PublicOrderViewDevice;
 import com.undercontroll.application.dto.order.PublicOrderViewShop;
 import com.undercontroll.application.dto.order.PublicOrderViewTimelineEntry;
-import com.undercontroll.application.mapper.ComponentPartDtoMapperImpl;
-import com.undercontroll.application.mapper.OrderDtoMapperImpl;
-import com.undercontroll.application.mapper.OrderItemDtoMapperImpl;
-import com.undercontroll.application.mapper.UserDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.ComponentPartDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.OrderDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.OrderItemDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.UserDtoMapperImpl;
 import com.undercontroll.application.port.in.order.DecidePublicOrderUseCase;
 import com.undercontroll.application.port.in.order.GetPublicOrderUseCase;
 import com.undercontroll.application.port.out.TokenGateway;
@@ -17,7 +17,7 @@ import com.undercontroll.domain.exception.TrackingNotFoundException;
 import com.undercontroll.domain.model.order.ApprovalDecision;
 import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.infrastructure.config.SecurityConfig;
-import com.undercontroll.infrastructure.handler.OrderExceptionHandler;
+import com.undercontroll.presentation.rest.handler.GlobalExceptionHandler;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -44,10 +44,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import com.undercontroll.presentation.web.controller.PublicOrderController;
 
 @Import({
         SecurityConfig.class,
-        OrderExceptionHandler.class,
+        GlobalExceptionHandler.class,
         OrderDtoMapperImpl.class,
         UserDtoMapperImpl.class,
         OrderItemDtoMapperImpl.class,

@@ -1,7 +1,7 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.DashboardController;
-import com.undercontroll.application.mapper.DashboardDtoMapperImpl;
+import com.undercontroll.presentation.rest.controller.DashboardController;
+import com.undercontroll.presentation.rest.mapper.DashboardDtoMapperImpl;
 import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.model.dashboard.PeriodFilter;
 import com.undercontroll.domain.model.dashboard.StatusFilter;

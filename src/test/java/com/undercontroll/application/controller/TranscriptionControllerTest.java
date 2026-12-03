@@ -1,12 +1,12 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.TranscriptionController;
-import com.undercontroll.application.mapper.TranscriptionDtoMapper;
+import com.undercontroll.presentation.rest.controller.TranscriptionController;
+import com.undercontroll.presentation.rest.mapper.TranscriptionDtoMapper;
 import com.undercontroll.domain.exception.InvalidTranscriptionException;
 import com.undercontroll.application.exception.TranscriptionUnavailableException;
 import com.undercontroll.application.port.in.transcription.TranscribeAudioUseCase;
 import com.undercontroll.infrastructure.config.SecurityConfig;
-import com.undercontroll.infrastructure.handler.TranscriptionExceptionHandler;
+import com.undercontroll.presentation.rest.handler.GlobalExceptionHandler;
 import com.undercontroll.application.port.out.TokenGateway;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -29,7 +29,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @Import({
         SecurityConfig.class,
-        TranscriptionExceptionHandler.class,
+        GlobalExceptionHandler.class,
         TranscriptionDtoMapper.class
 })
 @AutoConfigureMockMvc

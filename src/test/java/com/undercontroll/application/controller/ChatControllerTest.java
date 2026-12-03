@@ -1,8 +1,8 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.ChatController;
-import com.undercontroll.application.controller.sse.AnaChatSseSupport;
-import com.undercontroll.application.controller.sse.SseChatStreamSink;
+import com.undercontroll.presentation.rest.controller.ChatController;
+import com.undercontroll.presentation.rest.sse.AnaChatSseSupport;
+import com.undercontroll.presentation.rest.sse.SseChatStreamSink;
 import com.undercontroll.application.dto.chat.SendChatMessageCommand;
 import com.undercontroll.application.dto.chat.SendChatMessageResult;
 import com.undercontroll.application.exception.AnaUnavailableException;
@@ -19,7 +19,7 @@ import com.undercontroll.domain.model.chat.ConversationKey;
 import com.undercontroll.domain.support.Deadline;
 import com.undercontroll.infrastructure.config.AsyncConfig;
 import com.undercontroll.infrastructure.config.SecurityConfig;
-import com.undercontroll.infrastructure.handler.ChatExceptionHandler;
+import com.undercontroll.presentation.rest.handler.GlobalExceptionHandler;
 import com.undercontroll.infrastructure.logging.MdcTaskDecorator;
 import java.time.Duration;
 import java.util.List;
@@ -54,7 +54,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @Import({
         SecurityConfig.class,
-        ChatExceptionHandler.class,
+        GlobalExceptionHandler.class,
         AnaChatSseSupport.class,
         SseChatStreamSink.class,
         AsyncConfig.class,

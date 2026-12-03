@@ -18,6 +18,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.undercontroll.presentation.rest.response.insights.MarketInsightsResponse;
+import com.undercontroll.presentation.rest.mapper.InsightsResponseMapper;
+import com.undercontroll.presentation.rest.response.insights.MatchCoverageResponse;
 
 class InsightsResponseMapperTest {
 

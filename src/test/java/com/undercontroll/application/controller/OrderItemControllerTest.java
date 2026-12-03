@@ -1,10 +1,10 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.OrderItemController;
+import com.undercontroll.presentation.rest.controller.OrderItemController;
 import com.undercontroll.application.dto.orderitem.CreateOrderItemCommand;
 import com.undercontroll.application.dto.orderitem.OrderItemOutput;
 import com.undercontroll.application.dto.orderitem.UpdateOrderItemCommand;
-import com.undercontroll.application.mapper.OrderItemDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.OrderItemDtoMapperImpl;
 import com.undercontroll.application.port.in.orderitem.CreateOrderItemUseCase;
 import com.undercontroll.application.port.in.orderitem.DeleteOrderItemUseCase;
 import com.undercontroll.application.port.in.orderitem.GetOrderItemByIdUseCase;
