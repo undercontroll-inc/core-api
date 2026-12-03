@@ -6,7 +6,7 @@ import com.undercontroll.domain.model.chat.AnaReplyState;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
 import com.undercontroll.domain.model.chat.ChatMessage;
 import com.undercontroll.domain.support.Deadline;
-import com.undercontroll.infrastructure.metrics.AiMetrics;
+import com.undercontroll.infrastructure.metrics.AiMetricsAdapter;
 import com.undercontroll.infrastructure.metrics.TestMetrics;
 import io.micrometer.core.instrument.Tag;
 import io.micrometer.core.instrument.Timer;
@@ -162,11 +162,11 @@ class SpringAiAnaChatAdapterTest {
         assertEquals("Tem 2.", completed.content());
         assertEquals(AnaReplyState.PARTIAL, partial.state());
         assertEquals("max_tokens", partial.reason());
-        Timer done = registry.find(AiMetrics.CALL).tags("outcome", "completed", "finish_reason", "stop").timer();
+        Timer done = registry.find(AiMetricsAdapter.CALL).tags("outcome", "completed", "finish_reason", "stop").timer();
         assertEquals(1, done.count());
         assertEquals(Set.of("feature", "provider", "model", "outcome", "finish_reason"),
                 done.getId().getTags().stream().map(Tag::getKey).collect(Collectors.toSet()));
-        assertEquals(1, registry.find(AiMetrics.CALL).tags("outcome", "partial", "finish_reason", "length").timer().count());
+        assertEquals(1, registry.find(AiMetricsAdapter.CALL).tags("outcome", "partial", "finish_reason", "length").timer().count());
     }
 
     @Test
@@ -177,8 +177,8 @@ class SpringAiAnaChatAdapterTest {
 
         assertThrows(AnaUnavailableException.class, () -> blank.reply(TURN));
         assertThrows(AnaUnavailableException.class, () -> failing.reply(TURN));
-        assertEquals(1, registry.find(AiMetrics.CALL).tag("outcome", "empty").timer().count());
-        assertEquals(1, registry.find(AiMetrics.CALL).tag("outcome", "unknown").timer().count());
+        assertEquals(1, registry.find(AiMetricsAdapter.CALL).tag("outcome", "empty").timer().count());
+        assertEquals(1, registry.find(AiMetricsAdapter.CALL).tag("outcome", "unknown").timer().count());
     }
 
     @Test

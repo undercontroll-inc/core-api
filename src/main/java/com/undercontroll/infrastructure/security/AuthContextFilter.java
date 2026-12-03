@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.security;
 
 import com.undercontroll.domain.exception.InvalidTokenException;
-import com.undercontroll.domain.model.AccessTokenClaims;
+import com.undercontroll.application.dto.auth.AccessTokenClaims;
 import com.undercontroll.infrastructure.logging.MdcKeys;
 import com.undercontroll.application.port.out.TokenGateway;
 import jakarta.servlet.FilterChain;

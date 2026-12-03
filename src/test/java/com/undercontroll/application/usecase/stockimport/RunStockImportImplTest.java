@@ -20,8 +20,8 @@ import com.undercontroll.domain.model.stockimport.StockImportStage;
 import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.model.stockimport.StockImportWarning;
 import com.undercontroll.domain.repository.StockImportRepository;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.support.Sleeper;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.application.port.out.Sleeper;
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
@@ -34,7 +34,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
-import org.springframework.beans.factory.ObjectProvider;
+import java.util.function.Supplier;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -55,7 +55,7 @@ class RunStockImportImplTest {
 
     private StockImportRepository gateway;
     private InvoiceExtractionGateway ai;
-    private ObjectProvider<InvoiceExtractionGateway> aiProvider;
+    private Supplier<InvoiceExtractionGateway> aiProvider;
     private NfeXmlGateway xml;
     private ObjectStorageGateway storage;
     private MatchStockComponentService matcher;
@@ -67,8 +67,8 @@ class RunStockImportImplTest {
     void setUp() {
         gateway = mock(StockImportRepository.class);
         ai = mock(InvoiceExtractionGateway.class);
-        aiProvider = mock(ObjectProvider.class);
-        when(aiProvider.getIfAvailable()).thenReturn(ai);
+        aiProvider = mock(Supplier.class);
+        when(aiProvider.get()).thenReturn(ai);
         xml = mock(NfeXmlGateway.class);
         matcher = mock(MatchStockComponentService.class);
         sleeper = mock(Sleeper.class);
@@ -196,7 +196,7 @@ class RunStockImportImplTest {
     @Test
     @DisplayName("AI disabled fails images with AI_UNAVAILABLE")
     void aiDisabled() {
-        when(aiProvider.getIfAvailable()).thenReturn(null);
+        when(aiProvider.get()).thenReturn(null);
 
         run.execute(leased(StockImportSourceType.IMAGE), OWNER);
 

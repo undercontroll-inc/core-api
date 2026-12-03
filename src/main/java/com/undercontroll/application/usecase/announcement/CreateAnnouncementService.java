@@ -10,10 +10,9 @@ import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.domain.model.event.AnnouncementCreatedEvent;
 import com.undercontroll.domain.repository.AnnouncementRepository;
-import com.undercontroll.domain.storage.PresignedUploadUrl;
+import com.undercontroll.application.dto.storage.PresignedUploadUrl;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 
 @Slf4j
@@ -27,7 +26,6 @@ public class CreateAnnouncementService implements CreateAnnouncementUseCase {
     private final ObjectStorageGateway storageGateway;
 
     @Override
-    @CacheEvict(value = {"announcements", "lastAnnouncement"}, allEntries = true)
     public CreateAnnouncementResult execute(CreateAnnouncementCommand input, String token) {
         if (input.imageUpload() != null) {
             AnnouncementImages.validate(input.imageUpload());

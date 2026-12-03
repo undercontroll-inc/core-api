@@ -1,8 +1,8 @@
 package com.undercontroll.application.port.out;
 
-import com.undercontroll.domain.storage.PresignedUploadUrl;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.StoredObject;
+import com.undercontroll.application.dto.storage.PresignedUploadUrl;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.application.dto.storage.StoredObject;
 import java.util.Optional;
 
 public interface ObjectStorageGateway {

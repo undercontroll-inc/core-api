@@ -1,27 +1,25 @@
 package com.undercontroll.application.usecase.chat;
 
-import com.undercontroll.application.port.out.AnaSuggestionStore;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
-import com.undercontroll.application.port.out.ShopSnapshotLoader;
-import com.undercontroll.domain.model.chat.GroundedQuestionGenerator;
+import com.undercontroll.application.port.out.SuggestionStoreGateway;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
+import com.undercontroll.application.port.in.chat.LoadShopSnapshotUseCase;
+import com.undercontroll.domain.service.chat.GroundedQuestionGenerator;
 import com.undercontroll.application.port.in.chat.GetChatSuggestionsUseCase;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
-@Service
 public class GetChatSuggestionsService implements GetChatSuggestionsUseCase {
 
-    private final AnaSuggestionStore anaSuggestionStore;
-    private final ShopSnapshotLoader shopSnapshotLoader;
-    private final CurrentUserIdPort currentUserIdPort;
+    private final SuggestionStoreGateway anaSuggestionStore;
+    private final LoadShopSnapshotUseCase shopSnapshotLoader;
+    private final CurrentUserIdGateway currentUserIdPort;
     private final int suggestionCount;
 
     public GetChatSuggestionsService(
-            AnaSuggestionStore anaSuggestionStore,
-            ShopSnapshotLoader shopSnapshotLoader,
-            CurrentUserIdPort currentUserIdPort,
-            @Value("${undercontroll.ai.ana.suggestion-count:4}") int suggestionCount
+            SuggestionStoreGateway anaSuggestionStore,
+            LoadShopSnapshotUseCase shopSnapshotLoader,
+            CurrentUserIdGateway currentUserIdPort,
+            int suggestionCount
     ) {
         this.anaSuggestionStore = anaSuggestionStore;
         this.shopSnapshotLoader = shopSnapshotLoader;

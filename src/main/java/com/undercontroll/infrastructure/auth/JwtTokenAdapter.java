@@ -6,7 +6,7 @@ import com.auth0.jwt.exceptions.JWTCreationException;
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.auth0.jwt.exceptions.TokenExpiredException;
 import com.auth0.jwt.interfaces.DecodedJWT;
-import com.undercontroll.domain.model.AccessTokenClaims;
+import com.undercontroll.application.dto.auth.AccessTokenClaims;
 import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.domain.exception.InvalidTokenException;

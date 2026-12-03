@@ -1,9 +1,9 @@
 package com.undercontroll.infrastructure.persistence.adapter;
 
 import com.undercontroll.domain.repository.UploadIntentRepository;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.UploadIntent;
-import com.undercontroll.domain.storage.UploadIntentStatus;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.domain.model.storage.UploadIntent;
+import com.undercontroll.domain.model.storage.UploadIntentStatus;
 import com.undercontroll.infrastructure.persistence.entity.StorageUploadJpaEntity;
 import com.undercontroll.infrastructure.persistence.repository.StorageUploadJpaRepository;
 import java.time.Instant;

@@ -5,12 +5,11 @@ import com.undercontroll.domain.repository.AnnouncementRepository;
 import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.domain.repository.DemandRepository;
 import com.undercontroll.domain.repository.OrderRepository;
-import com.undercontroll.application.port.out.ShopSnapshotLoader;
+import com.undercontroll.application.port.in.chat.LoadShopSnapshotUseCase;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.chat.ShopSnapshot;
-import com.undercontroll.domain.model.chat.ShopSnapshotFactory;
+import com.undercontroll.domain.service.chat.ShopSnapshotFactory;
 import lombok.RequiredArgsConstructor;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -19,7 +18,7 @@ import java.util.List;
 
 @Component
 @RequiredArgsConstructor
-public class LoadShopSnapshotService implements ShopSnapshotLoader {
+public class LoadShopSnapshotService implements LoadShopSnapshotUseCase {
 
     private final OrderRepository orderGateway;
     private final ComponentPartRepository componentGateway;
@@ -27,7 +26,6 @@ public class LoadShopSnapshotService implements ShopSnapshotLoader {
     private final AnnouncementRepository announcementGateway;
 
     @Override
-    @Cacheable(value = "anaShopSnapshot", key = "'current'")
     public ShopSnapshot load() {
         List<Order> orders = new ArrayList<>();
         orders.addAll(orderGateway.findOpenRepairs(ShopSnapshotFactory.OPEN_LIMIT));

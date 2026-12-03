@@ -5,7 +5,6 @@ import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.domain.exception.AnnouncementNotFoundException;
 import com.undercontroll.domain.repository.AnnouncementRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -15,7 +14,6 @@ public class DeleteAnnouncementService implements DeleteAnnouncementUseCase {
     private final AnnouncementRepository announcementGateway;
 
     @Override
-    @CacheEvict(value = {"announcements", "lastAnnouncement"}, allEntries = true)
     public void execute(Integer announcementId) {
         Announcement announcement = announcementGateway
                 .findById(announcementId)

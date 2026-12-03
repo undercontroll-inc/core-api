@@ -1,8 +1,8 @@
 package com.undercontroll.infrastructure.storage;
 
 import com.undercontroll.application.exception.StorageUnavailableException;
-import com.undercontroll.domain.storage.PresignedUploadUrl;
-import com.undercontroll.domain.storage.StorageArea;
+import com.undercontroll.application.dto.storage.PresignedUploadUrl;
+import com.undercontroll.domain.model.storage.StorageArea;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

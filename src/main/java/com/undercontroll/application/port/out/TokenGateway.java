@@ -1,7 +1,7 @@
 package com.undercontroll.application.port.out;
 
 import com.undercontroll.domain.model.auth.UserType;
-import com.undercontroll.domain.model.AccessTokenClaims;
+import com.undercontroll.application.dto.auth.AccessTokenClaims;
 
 public interface TokenGateway {
 

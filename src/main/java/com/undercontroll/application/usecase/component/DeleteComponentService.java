@@ -7,7 +7,6 @@ import com.undercontroll.domain.exception.InvalidDeleteComponentException;
 import com.undercontroll.domain.repository.ComponentPartRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,7 +19,6 @@ public class DeleteComponentService implements DeleteComponentUseCase {
 
     @Override
     @Transactional
-    @CacheEvict(value = {"components", "componentsByCategory", "componentsByName", "component"}, allEntries = true)
     public void execute(Integer componentId) {
         validateDelete(componentId);
 

@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.boot.test.context.TestConfiguration;
 
 @TestConfiguration
+@org.springframework.context.annotation.Import(com.undercontroll.infrastructure.config.UseCaseCacheConfiguration.class)
 @EnableCaching
 class ConversationReadQueryCacheTestConfig {
 

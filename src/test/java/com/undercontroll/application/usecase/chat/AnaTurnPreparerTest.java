@@ -4,11 +4,11 @@ import com.undercontroll.application.exception.AnaUnavailableException;
 import com.undercontroll.application.exception.ConversationBusyException;
 import com.undercontroll.application.exception.ConversationMemoryUnavailableException;
 import com.undercontroll.application.port.out.AnaChatGateway;
-import com.undercontroll.application.port.out.AnaConversationMemory;
-import com.undercontroll.application.port.out.ConversationListVersion;
+import com.undercontroll.application.port.out.ConversationMemoryGateway;
+import com.undercontroll.application.port.out.ConversationListVersionGateway;
 import com.undercontroll.application.port.out.ConversationLock;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
-import com.undercontroll.application.port.out.ShopSnapshotLoader;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
+import com.undercontroll.application.port.in.chat.LoadShopSnapshotUseCase;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.AnaReplyState;
@@ -39,7 +39,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.beans.factory.ObjectProvider;
+import java.util.function.Supplier;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -65,23 +65,23 @@ class AnaTurnPreparerTest {
             55L, 7, "kitchen", "Oi", TitleSource.AUTO, "Oi", 1, 1, NOW, NOW, NOW);
 
     @Mock
-    private ObjectProvider<AnaChatGateway> anaChatGateway;
+    private Supplier<AnaChatGateway> anaChatGateway;
     @Mock
     private AnaChatGateway gateway;
     @Mock
-    private CurrentUserIdPort currentUserIdPort;
+    private CurrentUserIdGateway currentUserIdPort;
     @Mock
-    private ShopSnapshotLoader shopSnapshotLoader;
+    private LoadShopSnapshotUseCase shopSnapshotLoader;
     @Mock
     private OrderRepository orderGateway;
     @Mock
-    private AnaConversationMemory memory;
+    private ConversationMemoryGateway memory;
     @Mock
     private ConversationLock lock;
     @Mock
     private ConversationRepository conversations;
     @Mock
-    private ConversationListVersion listVersion;
+    private ConversationListVersionGateway listVersion;
 
     private AnaTurnPreparer preparer;
 
@@ -222,7 +222,7 @@ class AnaTurnPreparerTest {
     @Test
     @DisplayName("missing Ana gateway is unavailable before touching memory")
     void missingGateway() {
-        when(anaChatGateway.getIfAvailable()).thenReturn(null);
+        when(anaChatGateway.get()).thenReturn(null);
 
         assertThrows(AnaUnavailableException.class, () -> preparer.prepare("Oi", "kitchen"));
         verify(memory, never()).tryLock(any(), any());
@@ -325,7 +325,7 @@ class AnaTurnPreparerTest {
     }
 
     private void ready() {
-        when(anaChatGateway.getIfAvailable()).thenReturn(gateway);
+        when(anaChatGateway.get()).thenReturn(gateway);
         when(currentUserIdPort.require()).thenReturn(7);
         lenient().when(shopSnapshotLoader.load()).thenReturn(ShopSnapshot.empty());
         lenient().when(conversations.appendUserMessage(any(), any(), any()))

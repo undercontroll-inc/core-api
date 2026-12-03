@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.storage;
 
-import com.undercontroll.domain.storage.StorageArea;
+import com.undercontroll.domain.model.storage.StorageArea;
 import java.time.Duration;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.DisplayName;

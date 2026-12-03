@@ -1,17 +1,17 @@
 package com.undercontroll.application.usecase.storage;
 
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.domain.model.stockimport.InvoiceFileType;
 import com.undercontroll.domain.repository.UploadIntentRepository;
-import com.undercontroll.domain.storage.PresignedUploadUrl;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.StorageKeys;
-import com.undercontroll.domain.storage.StoredObject;
-import com.undercontroll.domain.storage.UploadIntent;
-import com.undercontroll.domain.storage.UploadIntentStatus;
-import com.undercontroll.domain.storage.UploadTicket;
+import com.undercontroll.application.dto.storage.PresignedUploadUrl;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.domain.model.storage.StorageKeys;
+import com.undercontroll.application.dto.storage.StoredObject;
+import com.undercontroll.domain.model.storage.UploadIntent;
+import com.undercontroll.domain.model.storage.UploadIntentStatus;
+import com.undercontroll.application.dto.storage.UploadTicket;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Locale;
@@ -31,7 +31,7 @@ public class StorageUploadService {
 
     private final ObjectStorageGateway storage;
     private final UploadIntentRepository intents;
-    private final CurrentUserIdPort currentUserIdPort;
+    private final CurrentUserIdGateway currentUserIdPort;
     private final Clock clock;
 
     public UploadTicket request(StorageArea area, String contentType, Long sizeBytes, String originalName,

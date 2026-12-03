@@ -13,7 +13,7 @@ import com.undercontroll.application.dto.announcement.UpdateAnnouncementCommand;
 import com.undercontroll.presentation.rest.request.announcement.UpdateAnnouncementRequest;
 import com.undercontroll.presentation.rest.response.announcement.UpdateAnnouncementResponse;
 import com.undercontroll.application.dto.announcement.UpdateAnnouncementResult;
-import com.undercontroll.domain.storage.PresignedUploadUrl;
+import com.undercontroll.application.dto.storage.PresignedUploadUrl;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
 

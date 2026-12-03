@@ -2,7 +2,7 @@ package com.undercontroll.application.usecase.chat;
 
 import com.undercontroll.domain.exception.ConversationNotFoundException;
 import com.undercontroll.domain.repository.ConversationRepository;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.domain.model.chat.Conversation;
 import com.undercontroll.application.port.in.chat.GetConversationUseCase;
 import lombok.RequiredArgsConstructor;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class GetConversationService implements GetConversationUseCase {
 
-    private final CurrentUserIdPort currentUserIdPort;
+    private final CurrentUserIdGateway currentUserIdPort;
     private final ConversationRepository conversations;
 
     @Override

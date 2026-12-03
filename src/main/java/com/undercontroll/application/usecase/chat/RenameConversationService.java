@@ -2,12 +2,12 @@ package com.undercontroll.application.usecase.chat;
 
 import com.undercontroll.application.dto.chat.RenameConversationCommand;
 import com.undercontroll.application.port.in.chat.RenameConversationUseCase;
-import com.undercontroll.application.port.out.ConversationListVersion;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.ConversationListVersionGateway;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.domain.exception.ConversationNotFoundException;
 import com.undercontroll.domain.exception.InvalidChatHistoryRequestException;
 import com.undercontroll.domain.model.chat.Conversation;
-import com.undercontroll.domain.model.chat.ConversationTitles;
+import com.undercontroll.domain.service.chat.ConversationTitles;
 import com.undercontroll.domain.repository.ConversationRepository;
 import java.time.Clock;
 import lombok.RequiredArgsConstructor;
@@ -17,9 +17,9 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class RenameConversationService implements RenameConversationUseCase {
 
-    private final CurrentUserIdPort currentUserIdPort;
+    private final CurrentUserIdGateway currentUserIdPort;
     private final ConversationRepository conversations;
-    private final ConversationListVersion listVersion;
+    private final ConversationListVersionGateway listVersion;
     private final Clock clock;
 
     @Override

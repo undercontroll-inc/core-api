@@ -11,7 +11,6 @@ import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.repository.ComponentPartRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 
 @Slf4j
@@ -23,7 +22,6 @@ public class UpdateComponentService implements UpdateComponentUseCase {
     private final MetricsGateway metricsGateway;
 
     @Override
-    @CacheEvict(value = {"components", "componentsByCategory", "componentsByName", "component"}, allEntries = true)
     public ComponentOutput execute(Integer componentId, UpdateComponentCommand request) {
         validateUpdate(componentId);
 

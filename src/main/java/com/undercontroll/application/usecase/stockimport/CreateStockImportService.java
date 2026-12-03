@@ -4,24 +4,24 @@ import com.undercontroll.application.dto.stockimport.RequestStockImportUploadCom
 import com.undercontroll.application.exception.StockImportUnavailableException;
 import com.undercontroll.application.port.in.stockimport.CreateStockImportUseCase;
 import com.undercontroll.application.port.in.stockimport.RequestStockImportUploadUseCase;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.application.port.out.InvoiceExtractionGateway;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.application.port.out.PdfInspectorGateway;
-import com.undercontroll.application.port.out.StockImportDispatcher;
+import com.undercontroll.application.port.out.StockImportDispatchGateway;
 import com.undercontroll.application.usecase.storage.StorageUploadService;
 import com.undercontroll.domain.exception.InvalidStockImportException;
 import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.domain.model.stockimport.InvoiceFileType;
-import com.undercontroll.domain.model.stockimport.InvoiceUpload;
+import com.undercontroll.application.dto.stockimport.InvoiceUpload;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.model.stockimport.StockImportSourceType;
 import com.undercontroll.domain.model.stockimport.StockImportStage;
 import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.repository.StockImportRepository;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.UploadIntent;
-import com.undercontroll.domain.storage.UploadTicket;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.domain.model.storage.UploadIntent;
+import com.undercontroll.application.dto.storage.UploadTicket;
 import com.undercontroll.domain.support.Texts;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -33,7 +33,7 @@ import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.UUID;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.ObjectProvider;
+import java.util.function.Supplier;
 import org.springframework.stereotype.Service;
 
 @Slf4j
@@ -44,20 +44,20 @@ public class CreateStockImportService implements CreateStockImportUseCase, Reque
     static final int MAX_PDF_PAGES = 5;
 
     private final StockImportRepository stockImportGateway;
-    private final ObjectProvider<InvoiceExtractionGateway> invoiceExtractionGateway;
+    private final Supplier<InvoiceExtractionGateway> invoiceExtractionGateway;
     private final PdfInspectorGateway pdfInspectorGateway;
-    private final StockImportDispatcher stockImportDispatcher;
-    private final CurrentUserIdPort currentUserIdPort;
+    private final StockImportDispatchGateway stockImportDispatcher;
+    private final CurrentUserIdGateway currentUserIdPort;
     private final Clock clock;
     private final StorageUploadService uploads;
     private final ObjectStorageGateway storage;
 
     public CreateStockImportService(
             StockImportRepository stockImportGateway,
-            ObjectProvider<InvoiceExtractionGateway> invoiceExtractionGateway,
+            Supplier<InvoiceExtractionGateway> invoiceExtractionGateway,
             PdfInspectorGateway pdfInspectorGateway,
-            StockImportDispatcher stockImportDispatcher,
-            CurrentUserIdPort currentUserIdPort,
+            StockImportDispatchGateway stockImportDispatcher,
+            CurrentUserIdGateway currentUserIdPort,
             Clock clock,
             StorageUploadService uploads,
             ObjectStorageGateway storage
@@ -77,7 +77,7 @@ public class CreateStockImportService implements CreateStockImportUseCase, Reque
         boolean xml = InvoiceFileType.fromMimeType(input.contentType() == null ? null
                 : input.contentType().split(";", 2)[0].trim().toLowerCase(Locale.ROOT))
                 .map(type -> type == InvoiceFileType.XML).orElse(false);
-        if (!xml && invoiceExtractionGateway.getIfAvailable() == null) {
+        if (!xml && invoiceExtractionGateway.get() == null) {
             throw new StockImportUnavailableException();
         }
         try {
@@ -106,7 +106,7 @@ public class CreateStockImportService implements CreateStockImportUseCase, Reque
         }
         InvoiceUpload upload = new InvoiceUpload(content, intent.contentType(), intent.originalName());
         InvoiceFileType type = validate(upload);
-        if (type.sourceType() != StockImportSourceType.NFE_XML && invoiceExtractionGateway.getIfAvailable() == null) {
+        if (type.sourceType() != StockImportSourceType.NFE_XML && invoiceExtractionGateway.get() == null) {
             throw new StockImportUnavailableException();
         }
         Instant now = clock.instant();

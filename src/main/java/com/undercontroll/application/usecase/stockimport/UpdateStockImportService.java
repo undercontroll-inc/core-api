@@ -6,7 +6,7 @@ import com.undercontroll.domain.exception.StockImportNotFoundException;
 import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.model.stockimport.StockImportReview;
-import com.undercontroll.domain.stockimport.StockImportReviews;
+import com.undercontroll.domain.service.stockimport.StockImportReviews;
 import com.undercontroll.application.port.in.stockimport.UpdateStockImportUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

@@ -8,12 +8,12 @@ import com.undercontroll.application.port.out.InsightsLlmGateway;
 import com.undercontroll.domain.model.insight.InsightAttempt;
 import com.undercontroll.domain.model.insight.InsightAttemptStatus;
 import com.undercontroll.domain.model.insight.InsightDraft;
-import com.undercontroll.domain.model.insight.InsightDraftRequest;
-import com.undercontroll.domain.model.insight.InsightDraftValidator;
+import com.undercontroll.application.dto.insights.InsightDraftRequest;
+import com.undercontroll.domain.service.insight.InsightDraftValidator;
 import com.undercontroll.domain.model.insight.InsightGenerationInput;
-import com.undercontroll.domain.model.insight.InsightInputs;
+import com.undercontroll.domain.service.insight.InsightInputs;
 import com.undercontroll.domain.model.insight.InsightJob;
-import com.undercontroll.domain.model.insight.InsightNarrativeRenderer;
+import com.undercontroll.domain.service.insight.InsightNarrativeRenderer;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.insight.LlmFailureKind;
 import com.undercontroll.domain.model.insight.MarketInsightPublication;
@@ -46,7 +46,7 @@ final class InsightJobRun {
         if (snapshot.isEmpty() || snapshot.get().snapshotId() != job.snapshotId()) {
             return fail("SUPERSEDED", "Snapshot " + job.snapshotId() + " is no longer the published snapshot");
         }
-        InsightsLlmGateway llm = resources.insightsLlmGateway().getIfAvailable();
+        InsightsLlmGateway llm = resources.insightsLlmGateway().get();
         if (llm == null) {
             return fail(LlmFailureKind.CONFIG.name(), "Insights provider is disabled");
         }

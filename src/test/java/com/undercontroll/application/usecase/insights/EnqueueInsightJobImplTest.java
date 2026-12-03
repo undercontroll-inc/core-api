@@ -16,7 +16,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.ObjectProvider;
+import java.util.function.Supplier;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.mock;
@@ -30,7 +30,7 @@ class EnqueueInsightJobImplTest {
 
     private final MarketSnapshotRepository snapshots = mock(MarketSnapshotRepository.class);
     @SuppressWarnings("unchecked")
-    private final ObjectProvider<InsightsLlmGateway> llm = mock(ObjectProvider.class);
+    private final Supplier<InsightsLlmGateway> llm = mock(Supplier.class);
     private final InMemoryInsightJobGateway jobs = new InMemoryInsightJobGateway();
     private final InsightMetricsGateway metrics = mock(InsightMetricsGateway.class);
     private final EnqueueInsightJobService useCase = new EnqueueInsightJobService(snapshots, jobs, llm,
@@ -39,7 +39,7 @@ class EnqueueInsightJobImplTest {
 
     @BeforeEach
     void setUp() {
-        when(llm.getIfAvailable()).thenReturn(mock(InsightsLlmGateway.class));
+        when(llm.get()).thenReturn(mock(InsightsLlmGateway.class));
         when(snapshots.findPublished()).thenReturn(Optional.of(
                 new PublishedMarketSnapshot(10L, "run", "2026-08", "SUCCESS", NOW)));
     }
@@ -82,7 +82,7 @@ class EnqueueInsightJobImplTest {
         when(snapshots.findPublished()).thenReturn(Optional.empty());
         assertEquals(EnqueueInsightJobResult.awaitingData(), useCase.execute(true));
 
-        when(llm.getIfAvailable()).thenReturn(null);
+        when(llm.get()).thenReturn(null);
         EnqueueInsightJobResult disabled = useCase.execute(true);
         assertEquals(EnqueueInsightJobStatus.DISABLED, disabled.status());
         assertNull(disabled.job());

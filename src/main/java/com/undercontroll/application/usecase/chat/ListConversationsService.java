@@ -2,8 +2,8 @@ package com.undercontroll.application.usecase.chat;
 
 import com.undercontroll.application.dto.chat.ListConversationsCommand;
 import com.undercontroll.application.port.in.chat.ListConversationsUseCase;
-import com.undercontroll.application.port.out.ConversationListVersion;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.ConversationListVersionGateway;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.domain.model.chat.ChatCursor;
 import com.undercontroll.domain.model.chat.ConversationPage;
 import lombok.RequiredArgsConstructor;
@@ -15,8 +15,8 @@ public class ListConversationsService implements ListConversationsUseCase {
 
     static final int DEFAULT_LIMIT = 20;
 
-    private final CurrentUserIdPort currentUserIdPort;
-    private final ConversationListVersion listVersion;
+    private final CurrentUserIdGateway currentUserIdPort;
+    private final ConversationListVersionGateway listVersion;
     private final ConversationReadQuery readQuery;
 
     @Override

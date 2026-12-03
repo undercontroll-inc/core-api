@@ -7,7 +7,7 @@ import com.undercontroll.application.port.out.NfeXmlGateway;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.exception.InvalidNfeXmlException;
 import com.undercontroll.domain.exception.InvalidUploadException;
-import com.undercontroll.domain.model.insight.InsightRetryPolicy;
+import com.undercontroll.domain.service.insight.InsightRetryPolicy;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.stockimport.ComponentMatch;
 import com.undercontroll.domain.model.stockimport.ExtractedItem;
@@ -21,12 +21,12 @@ import com.undercontroll.domain.model.stockimport.StockImportSourceType;
 import com.undercontroll.domain.model.stockimport.StockImportStage;
 import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.repository.StockImportRepository;
-import com.undercontroll.domain.stockimport.StockImportKeys;
-import com.undercontroll.domain.stockimport.StockImportWarnings;
-import com.undercontroll.domain.storage.StorageArea;
+import com.undercontroll.domain.model.stockimport.StockImportKeys;
+import com.undercontroll.domain.service.stockimport.StockImportWarnings;
+import com.undercontroll.domain.model.storage.StorageArea;
 import com.undercontroll.domain.support.Deadline;
 import com.undercontroll.domain.support.Durations;
-import com.undercontroll.domain.support.Sleeper;
+import com.undercontroll.application.port.out.Sleeper;
 import com.undercontroll.domain.support.Texts;
 import java.math.BigDecimal;
 import java.time.Clock;
@@ -36,18 +36,16 @@ import java.util.List;
 import java.util.Optional;
 import java.util.random.RandomGenerator;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Value;
+import java.util.function.Supplier;
 import org.springframework.stereotype.Service;
 
 @Slf4j
-@Service
 public class RunStockImportService implements RunStockImportUseCase {
 
     static final int MAX_ATTEMPTS = 3;
 
     private final StockImportRepository stockImportGateway;
-    private final ObjectProvider<InvoiceExtractionGateway> invoiceExtractionGateway;
+    private final Supplier<InvoiceExtractionGateway> invoiceExtractionGateway;
     private final NfeXmlGateway nfeXmlGateway;
     private final ObjectStorageGateway storage;
     private final MatchStockComponentService componentMatcher;
@@ -59,14 +57,14 @@ public class RunStockImportService implements RunStockImportUseCase {
 
     public RunStockImportService(
             StockImportRepository stockImportGateway,
-            ObjectProvider<InvoiceExtractionGateway> invoiceExtractionGateway,
+            Supplier<InvoiceExtractionGateway> invoiceExtractionGateway,
             NfeXmlGateway nfeXmlGateway,
             ObjectStorageGateway storage,
             MatchStockComponentService componentMatcher,
             Sleeper sleeper,
             RandomGenerator random,
             Clock clock,
-            @Value("${undercontroll.ai.stock-import.job-deadline:90s}") Duration deadline
+            Duration deadline
     ) {
         this.stockImportGateway = stockImportGateway;
         this.invoiceExtractionGateway = invoiceExtractionGateway;
@@ -138,7 +136,7 @@ public class RunStockImportService implements RunStockImportUseCase {
                 throw new RunStockImportFailure(StockImportFailureReason.INVALID_XML, ex.getMessage());
             }
         }
-        InvoiceExtractionGateway gateway = invoiceExtractionGateway.getIfAvailable();
+        InvoiceExtractionGateway gateway = invoiceExtractionGateway.get();
         if (gateway == null) {
             throw new RunStockImportFailure(StockImportFailureReason.AI_UNAVAILABLE, "Invoice extraction is currently unavailable");
         }

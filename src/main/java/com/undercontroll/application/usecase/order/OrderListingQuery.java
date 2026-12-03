@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
 
 @Slf4j
@@ -22,7 +21,6 @@ public class OrderListingQuery {
     private final OrderRepository orderGateway;
     private final ShopProfile shopProfile;
 
-    @Cacheable(value = "orders", key = "#userId + '-' + #page + '-' + #size + '-' + #includeTechnical")
     public GetOrdersResult list(Integer userId, Integer page, Integer size, boolean includeTechnical) {
         if (userId != null) {
             log.debug("Fetching orders for userId: {}", userId);

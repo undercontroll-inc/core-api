@@ -1,8 +1,8 @@
 package com.undercontroll.application.usecase;
 
 import com.undercontroll.domain.model.order.OrderStatus;
-import com.undercontroll.application.port.out.CurrentUserAdminPort;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserAdminGateway;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.repository.OrderPhotoRepository;
 import com.undercontroll.domain.repository.OrderStatusEventRepository;
@@ -29,8 +29,8 @@ import static org.mockito.Mockito.when;
 class GetOrderByIdImplTest {
 
     private OrderRepository orderGateway;
-    private CurrentUserAdminPort admin;
-    private CurrentUserIdPort currentUser;
+    private CurrentUserAdminGateway admin;
+    private CurrentUserIdGateway currentUser;
     private OrderStatusEventRepository events;
     private OrderPhotoRepository photos;
     private GetOrderByIdService getOrderByIdImpl;
@@ -39,8 +39,8 @@ class GetOrderByIdImplTest {
     @BeforeEach
     void setUp() {
         orderGateway = mock(OrderRepository.class);
-        admin = mock(CurrentUserAdminPort.class);
-        currentUser = mock(CurrentUserIdPort.class);
+        admin = mock(CurrentUserAdminGateway.class);
+        currentUser = mock(CurrentUserIdGateway.class);
         events = mock(OrderStatusEventRepository.class);
         photos = mock(OrderPhotoRepository.class);
         ShopProfile shop = new ShopProfile("Loja", null, null, null, null, 90, ZoneId.of("America/Sao_Paulo"), "http://localhost");

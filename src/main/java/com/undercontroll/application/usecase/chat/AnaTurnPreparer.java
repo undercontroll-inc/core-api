@@ -4,19 +4,19 @@ import com.undercontroll.application.exception.AnaUnavailableException;
 import com.undercontroll.application.exception.ConversationBusyException;
 import com.undercontroll.application.exception.ConversationMemoryUnavailableException;
 import com.undercontroll.application.port.out.AnaChatGateway;
-import com.undercontroll.application.port.out.AnaConversationMemory;
-import com.undercontroll.application.port.out.ConversationListVersion;
+import com.undercontroll.application.port.out.ConversationMemoryGateway;
+import com.undercontroll.application.port.out.ConversationListVersionGateway;
 import com.undercontroll.application.port.out.ConversationLock;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
-import com.undercontroll.application.port.out.ShopSnapshotLoader;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
+import com.undercontroll.application.port.in.chat.LoadShopSnapshotUseCase;
 import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
-import com.undercontroll.domain.model.chat.AnaWebSearchNeed;
+import com.undercontroll.domain.service.chat.AnaWebSearchNeed;
 import com.undercontroll.domain.model.chat.AppendedMessage;
 import com.undercontroll.domain.model.chat.ChatMessage;
 import com.undercontroll.domain.model.chat.ChatMessageRole;
 import com.undercontroll.domain.model.chat.ConversationKey;
-import com.undercontroll.domain.model.chat.ShopBriefingWriter;
+import com.undercontroll.domain.service.chat.ShopBriefingWriter;
 import com.undercontroll.domain.model.chat.StoredChatMessage;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.repository.ConversationRepository;
@@ -28,38 +28,36 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Value;
+import java.util.function.Supplier;
 import org.springframework.stereotype.Component;
 
 @Slf4j
-@Component
-class AnaTurnPreparer {
+public class AnaTurnPreparer {
 
-    private final ObjectProvider<AnaChatGateway> anaChatGateway;
-    private final CurrentUserIdPort currentUserIdPort;
-    private final ShopSnapshotLoader shopSnapshotLoader;
+    private final Supplier<AnaChatGateway> anaChatGateway;
+    private final CurrentUserIdGateway currentUserIdPort;
+    private final LoadShopSnapshotUseCase shopSnapshotLoader;
     private final OrderRepository orderGateway;
-    private final AnaConversationMemory memory;
+    private final ConversationMemoryGateway memory;
     private final ConversationRepository conversations;
-    private final ConversationListVersion listVersion;
+    private final ConversationListVersionGateway listVersion;
     private final Clock clock;
     private final Duration lockTtl;
     private final Duration turnTimeout;
     private final int historyWindow;
 
-    AnaTurnPreparer(
-            ObjectProvider<AnaChatGateway> anaChatGateway,
-            CurrentUserIdPort currentUserIdPort,
-            ShopSnapshotLoader shopSnapshotLoader,
+    public AnaTurnPreparer(
+            Supplier<AnaChatGateway> anaChatGateway,
+            CurrentUserIdGateway currentUserIdPort,
+            LoadShopSnapshotUseCase shopSnapshotLoader,
             OrderRepository orderGateway,
-            AnaConversationMemory memory,
+            ConversationMemoryGateway memory,
             ConversationRepository conversations,
-            ConversationListVersion listVersion,
+            ConversationListVersionGateway listVersion,
             Clock clock,
-            @Value("${undercontroll.ai.ana.lock-ttl:90s}") Duration lockTtl,
-            @Value("${undercontroll.ai.ana.turn-timeout:60s}") Duration turnTimeout,
-            @Value("${undercontroll.ai.ana.memory-window:10}") int historyWindow
+            Duration lockTtl,
+            Duration turnTimeout,
+            int historyWindow
     ) {
         this.anaChatGateway = anaChatGateway;
         this.currentUserIdPort = currentUserIdPort;
@@ -75,7 +73,7 @@ class AnaTurnPreparer {
     }
 
     AnaChatGateway gateway() {
-        AnaChatGateway llm = anaChatGateway.getIfAvailable();
+        AnaChatGateway llm = anaChatGateway.get();
         if (llm == null) {
             throw new AnaUnavailableException();
         }

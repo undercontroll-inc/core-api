@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import com.undercontroll.domain.stockimport.StockImportKeys;
+import com.undercontroll.domain.model.stockimport.StockImportKeys;
 
 @Service
 @RequiredArgsConstructor

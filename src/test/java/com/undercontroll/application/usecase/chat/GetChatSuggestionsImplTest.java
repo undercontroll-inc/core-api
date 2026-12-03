@@ -1,11 +1,11 @@
 package com.undercontroll.application.usecase.chat;
 
-import com.undercontroll.application.port.out.ShopSnapshotLoader;
+import com.undercontroll.application.port.in.chat.LoadShopSnapshotUseCase;
 import com.undercontroll.domain.model.order.OrderStatus;
-import com.undercontroll.application.port.out.AnaSuggestionStore;
+import com.undercontroll.application.port.out.SuggestionStoreGateway;
 import com.undercontroll.domain.repository.AnnouncementRepository;
 import com.undercontroll.domain.repository.ComponentPartRepository;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.domain.repository.DemandRepository;
 import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.Announcement;
@@ -15,8 +15,8 @@ import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.model.chat.ShopSnapshot;
-import com.undercontroll.domain.model.chat.ShopSnapshotFactory;
-import com.undercontroll.domain.model.chat.GroundedQuestionGenerator;
+import com.undercontroll.domain.service.chat.ShopSnapshotFactory;
+import com.undercontroll.domain.service.chat.GroundedQuestionGenerator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -38,7 +38,7 @@ import static org.mockito.Mockito.when;
 class GetChatSuggestionsImplTest {
 
     @Mock
-    private AnaSuggestionStore anaSuggestionStore;
+    private SuggestionStoreGateway anaSuggestionStore;
 
     @Mock
     private OrderRepository orderGateway;
@@ -53,13 +53,13 @@ class GetChatSuggestionsImplTest {
     private AnnouncementRepository announcementGateway;
 
     @Mock
-    private CurrentUserIdPort currentUserIdPort;
+    private CurrentUserIdGateway currentUserIdPort;
 
     private GetChatSuggestionsService useCase;
 
     @BeforeEach
     void setUp() {
-        ShopSnapshotLoader loader = new LoadShopSnapshotService(
+        LoadShopSnapshotUseCase loader = new LoadShopSnapshotService(
                 orderGateway,
                 componentGateway,
                 demandGateway,

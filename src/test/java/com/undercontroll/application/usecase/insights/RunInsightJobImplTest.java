@@ -12,20 +12,20 @@ import com.undercontroll.domain.model.insight.InsightAttemptStatus;
 import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightDraft;
 import com.undercontroll.domain.model.insight.InsightDraftItem;
-import com.undercontroll.domain.model.insight.InsightDraftRequest;
+import com.undercontroll.application.dto.insights.InsightDraftRequest;
 import com.undercontroll.domain.model.insight.InsightGenerationSettings;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.model.insight.InsightJobSettings;
 import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.domain.model.insight.InsightMarketData;
-import com.undercontroll.domain.model.insight.InsightRetryPolicy;
+import com.undercontroll.domain.service.insight.InsightRetryPolicy;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.insight.LlmFailureKind;
 import com.undercontroll.domain.model.insight.MarketInsightPublication;
 import com.undercontroll.domain.model.market.PublishedMarketSnapshot;
 import com.undercontroll.domain.repository.MarketSnapshotRepository;
 import com.undercontroll.domain.repository.MarketViewRepository;
-import com.undercontroll.infrastructure.ai.JacksonInsightDraftCodec;
+import com.undercontroll.infrastructure.ai.JacksonInsightDraftCodecAdapter;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -37,7 +37,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
-import org.springframework.beans.factory.ObjectProvider;
+import java.util.function.Supplier;
 import org.springframework.dao.DataAccessResourceFailureException;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -68,7 +68,7 @@ class RunInsightJobImplTest {
     private final InsightMarketDataLoader loader = mock(InsightMarketDataLoader.class);
     private final InsightsLlmGateway llm = mock(InsightsLlmGateway.class);
     @SuppressWarnings("unchecked")
-    private final ObjectProvider<InsightsLlmGateway> llmProvider = mock(ObjectProvider.class);
+    private final Supplier<InsightsLlmGateway> llmProvider = mock(Supplier.class);
     private final InMemoryInsightJobGateway jobs = new InMemoryInsightJobGateway();
     private final InsightMetricsGateway metrics = mock(InsightMetricsGateway.class);
     private final List<Duration> sleeps = new ArrayList<>();
@@ -79,7 +79,7 @@ class RunInsightJobImplTest {
         when(snapshotGateway.findPublished()).thenReturn(Optional.of(
                 new PublishedMarketSnapshot(10L, "run", "2026-08", "SUCCESS", NOW)));
         when(loader.load("2026-08", 90)).thenReturn(InsightMarketFixtures.data());
-        when(llmProvider.getIfAvailable()).thenReturn(llm);
+        when(llmProvider.get()).thenReturn(llm);
         useCase = useCase(new InsightJobSettings(Duration.ofMinutes(5), Duration.ofMinutes(10), 3, Duration.ofMinutes(5)));
     }
 
@@ -259,7 +259,7 @@ class RunInsightJobImplTest {
     @Test
     @DisplayName("a disabled provider fails the job with a configuration error")
     void disabled() {
-        when(llmProvider.getIfAvailable()).thenReturn(null);
+        when(llmProvider.get()).thenReturn(null);
 
         assertEquals(RunInsightJobOutcome.FAILED, useCase.execute(leased(1), OWNER));
 
@@ -326,7 +326,7 @@ class RunInsightJobImplTest {
 
     private RunInsightJobService useCase(InsightJobSettings jobSettings) {
         return new RunInsightJobService(snapshotGateway, marketViewGateway, loader, jobs,
-                new JacksonInsightDraftCodec(new ObjectMapper()), llmProvider,
+                new JacksonInsightDraftCodecAdapter(new ObjectMapper()), llmProvider,
                 new InsightGenerationSettings("gemini", "m", "7", 3, 90, "hash"), jobSettings, new InsightContract(3),
                 InsightRetryPolicy.DEFAULT, Clock.fixed(NOW, ZoneOffset.UTC), sleeps::add, () -> Long.MIN_VALUE, metrics);
     }

@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class JacksonInsightDraftCodecTest {
 
-    private final JacksonInsightDraftCodec codec = new JacksonInsightDraftCodec(new ObjectMapper());
+    private final JacksonInsightDraftCodecAdapter codec = new JacksonInsightDraftCodecAdapter(new ObjectMapper());
 
     @Test
     @DisplayName("stores the draft in the same JSON shape the model returns")

@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DomNfeXmlParserTest {
 
-    private final DomNfeXmlParser parser = new DomNfeXmlParser();
+    private final DomNfeXmlGatewayAdapter parser = new DomNfeXmlGatewayAdapter();
 
     @Test
     @DisplayName("parses supplier, header, items and access key from an NF-e 4.00 nfeProc")

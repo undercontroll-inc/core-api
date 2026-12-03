@@ -2,8 +2,8 @@ package com.undercontroll.application.usecase.insights;
 
 import com.undercontroll.domain.repository.MarketViewRepository;
 import com.undercontroll.domain.repository.OrderRepository;
-import com.undercontroll.domain.model.market.RepairCatalogFactory;
-import com.undercontroll.domain.model.market.RepairCatalogMatcher;
+import com.undercontroll.domain.service.market.RepairCatalogFactory;
+import com.undercontroll.domain.service.market.RepairCatalogMatcher;
 import com.undercontroll.domain.model.market.MarketCategorySummary;
 import com.undercontroll.domain.model.market.RepairCatalogItem;
 import lombok.RequiredArgsConstructor;

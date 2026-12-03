@@ -19,7 +19,7 @@ import com.undercontroll.application.port.in.user.GetUsersUseCase;
 import com.undercontroll.application.port.in.user.UpdateUserUseCase;
 import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.domain.exception.InvalidTokenException;
-import com.undercontroll.domain.model.AccessTokenClaims;
+import com.undercontroll.application.dto.auth.AccessTokenClaims;
 import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import java.util.List;

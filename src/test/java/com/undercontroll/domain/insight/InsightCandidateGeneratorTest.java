@@ -1,22 +1,26 @@
 package com.undercontroll.domain.insight;
 
-import com.undercontroll.domain.model.insight.*;
 import com.undercontroll.domain.model.market.MarketRisingProduct;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.IntStream;
-
 import static com.undercontroll.domain.insight.InsightMarketFixtures.BUCKET;
 import static com.undercontroll.domain.insight.InsightMarketFixtures.data;
 import static com.undercontroll.domain.insight.InsightMarketFixtures.rising;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.undercontroll.domain.model.insight.InsightMarketData;
+import com.undercontroll.domain.model.insight.InsightMetric;
+import com.undercontroll.domain.service.insight.InsightCandidateGenerator;
+import com.undercontroll.domain.model.insight.InsightType;
+import com.undercontroll.domain.model.insight.MetricUnit;
+import com.undercontroll.domain.model.insight.InsightCandidate;
+import com.undercontroll.domain.model.insight.RepairRelation;
 
 class InsightCandidateGeneratorTest {
 

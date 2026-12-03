@@ -8,7 +8,6 @@ import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.repository.UserRepository;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -19,7 +18,6 @@ public class UpdateUserService implements UpdateUserUseCase {
     private final PasswordHashGateway passwordEncoder;
 
     @Override
-    @CacheEvict(value = {"users", "customers", "user"}, allEntries = true)
     public void execute(Integer userId, UpdateUserCommand request) {
         Optional<User> user = userGateway.findById(userId);
 

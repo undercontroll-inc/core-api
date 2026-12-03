@@ -17,7 +17,7 @@ import java.time.Instant;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.ObjectProvider;
+import java.util.function.Supplier;
 import org.springframework.stereotype.Service;
 
 @Slf4j
@@ -27,14 +27,14 @@ public class EnqueueInsightJobService implements EnqueueInsightJobUseCase {
 
     private final MarketSnapshotRepository marketSnapshotGateway;
     private final InsightJobRepository insightJobGateway;
-    private final ObjectProvider<InsightsLlmGateway> insightsLlmGateway;
+    private final Supplier<InsightsLlmGateway> insightsLlmGateway;
     private final InsightGenerationSettings settings;
     private final Clock clock;
     private final InsightMetricsGateway metrics;
 
     @Override
     public EnqueueInsightJobResult execute(boolean requeueFailed) {
-        if (insightsLlmGateway.getIfAvailable() == null) {
+        if (insightsLlmGateway.get() == null) {
             return EnqueueInsightJobResult.disabled();
         }
         Optional<PublishedMarketSnapshot> published = marketSnapshotGateway.findPublished();

@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.cache;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.application.port.out.AnaSuggestionStore;
+import com.undercontroll.application.port.out.SuggestionStoreGateway;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -13,7 +13,7 @@ import java.util.Optional;
 
 @Slf4j
 @Component
-public class RedisAnaSuggestionStoreAdapter implements AnaSuggestionStore {
+public class RedisAnaSuggestionStoreAdapter implements SuggestionStoreGateway {
 
     static final String KEY_PREFIX = "ana:suggestions:";
 

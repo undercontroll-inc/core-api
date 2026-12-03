@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.persistence.adapter;
 
 import com.undercontroll.application.exception.MarketDataUnavailableException;
 import com.undercontroll.domain.repository.MarketViewRepository;
-import com.undercontroll.domain.model.market.MarketEvidence;
+import com.undercontroll.domain.service.market.MarketEvidence;
 import com.undercontroll.domain.model.market.MarketBrandSummary;
 import com.undercontroll.domain.model.market.MarketCategorySummary;
 import com.undercontroll.domain.model.market.MarketPriceMovement;

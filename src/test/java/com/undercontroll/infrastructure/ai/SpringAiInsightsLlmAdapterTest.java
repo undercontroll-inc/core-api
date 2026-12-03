@@ -9,7 +9,7 @@ import com.undercontroll.domain.model.insight.InsightCandidate;
 import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightDraft;
 import com.undercontroll.domain.model.insight.InsightDraftItem;
-import com.undercontroll.domain.model.insight.InsightDraftRequest;
+import com.undercontroll.application.dto.insights.InsightDraftRequest;
 import com.undercontroll.domain.model.insight.InsightGenerationInput;
 import com.undercontroll.domain.model.insight.InsightGenerationSettings;
 import com.undercontroll.domain.model.insight.InsightMetric;
@@ -19,7 +19,7 @@ import com.undercontroll.domain.model.insight.LlmFailureKind;
 import com.undercontroll.domain.model.insight.MetricUnit;
 import com.undercontroll.domain.model.insight.RepairRelation;
 import com.undercontroll.domain.model.market.MatchCoverage;
-import com.undercontroll.infrastructure.metrics.AiMetrics;
+import com.undercontroll.infrastructure.metrics.AiMetricsAdapter;
 import com.undercontroll.infrastructure.metrics.TestMetrics;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import java.time.Duration;
@@ -114,7 +114,7 @@ class SpringAiInsightsLlmAdapterTest {
         InsightDraft draft = adapter(geminiDefaults).draft(InsightDraftRequest.first(INPUT, CONTRACT));
 
         assertEquals(List.of(new InsightDraftItem("ALERTA_PRECO:MLB-MICROWAVES", "t", "a")), draft.insights());
-        assertEquals(1, registry.find(AiMetrics.CALL).tags("feature", "insights", "outcome", "success", "finish_reason", "stop")
+        assertEquals(1, registry.find(AiMetricsAdapter.CALL).tags("feature", "insights", "outcome", "success", "finish_reason", "stop")
                 .timer().count());
     }
 
@@ -135,7 +135,7 @@ class SpringAiInsightsLlmAdapterTest {
         InsightLlmException malformed = assertThrows(InsightLlmException.class, () -> adapter.draft(request));
         assertEquals(LlmFailureKind.INVALID_OUTPUT, malformed.failure().kind());
         assertTrue(malformed.getCause() instanceof JsonProcessingException);
-        assertEquals(1, registry.find(AiMetrics.CALL).tags("outcome", "invalid_output", "finish_reason", "max_tokens")
+        assertEquals(1, registry.find(AiMetricsAdapter.CALL).tags("outcome", "invalid_output", "finish_reason", "max_tokens")
                 .timer().count());
     }
 
@@ -152,7 +152,7 @@ class SpringAiInsightsLlmAdapterTest {
                 () -> adapter(geminiDefaults).draft(InsightDraftRequest.first(INPUT, CONTRACT)));
 
         assertEquals(new LlmFailure(LlmFailureKind.RATE_LIMITED, 429, Duration.ofSeconds(12)), error.failure());
-        assertEquals(1, registry.find(AiMetrics.CALL).tag("outcome", "rate_limited").timer().count());
+        assertEquals(1, registry.find(AiMetricsAdapter.CALL).tag("outcome", "rate_limited").timer().count());
     }
 
     @Test

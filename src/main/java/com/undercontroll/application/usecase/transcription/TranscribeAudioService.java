@@ -9,25 +9,23 @@ import com.undercontroll.domain.model.AudioFormatDetector;
 import com.undercontroll.domain.support.Durations;
 import com.undercontroll.application.port.in.transcription.TranscribeAudioUseCase;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Value;
+import java.util.function.Supplier;
 import org.springframework.stereotype.Service;
 import java.time.Duration;
 import java.util.Locale;
 import java.util.Optional;
 
 @Slf4j
-@Service
 public class TranscribeAudioService implements TranscribeAudioUseCase {
 
     static final long MAX_BYTES = 8L * 1024 * 1024;
 
-    private final ObjectProvider<AudioTranscriptionGateway> audioTranscriptionGateway;
+    private final Supplier<AudioTranscriptionGateway> audioTranscriptionGateway;
     private final Duration maxDuration;
 
     public TranscribeAudioService(
-            ObjectProvider<AudioTranscriptionGateway> audioTranscriptionGateway,
-            @Value("${undercontroll.ai.transcription.max-duration:180s}") Duration maxDuration
+            Supplier<AudioTranscriptionGateway> audioTranscriptionGateway,
+            Duration maxDuration
     ) {
         this.audioTranscriptionGateway = audioTranscriptionGateway;
         this.maxDuration = maxDuration;
@@ -38,7 +36,7 @@ public class TranscribeAudioService implements TranscribeAudioUseCase {
         AudioClip clip = validate(audio);
         long started = System.nanoTime();
         log.info("Transcription requested format={} byteSize={}", clip.format(), clip.size());
-        AudioTranscriptionGateway gateway = audioTranscriptionGateway.getIfAvailable();
+        AudioTranscriptionGateway gateway = audioTranscriptionGateway.get();
         if (gateway == null) {
             log.warn("Transcription gateway is not available");
             throw new TranscriptionUnavailableException();

@@ -1,6 +1,7 @@
 package com.undercontroll.infrastructure.config;
 
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.undercontroll.infrastructure.cache.CacheTypeResolverBuilder;
+import com.undercontroll.infrastructure.cache.CompatibleCacheSerializer;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
@@ -36,13 +37,8 @@ public class RedisConfig implements CachingConfigurer {
         mapper.registerModule(new JavaTimeModule());
         mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
 
-        mapper.activateDefaultTyping(
-                mapper.getPolymorphicTypeValidator(),
-                ObjectMapper.DefaultTyping.EVERYTHING,
-                JsonTypeInfo.As.PROPERTY
-        );
-
-        return new GenericJackson2JsonRedisSerializer(mapper);
+        mapper.setDefaultTyping(new CacheTypeResolverBuilder(mapper.getPolymorphicTypeValidator()));
+        return new CompatibleCacheSerializer(mapper);
     }
 
     @Bean

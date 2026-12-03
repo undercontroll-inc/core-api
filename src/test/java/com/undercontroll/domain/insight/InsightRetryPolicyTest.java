@@ -1,6 +1,6 @@
 package com.undercontroll.domain.insight;
 
-import com.undercontroll.domain.model.insight.InsightRetryPolicy;
+import com.undercontroll.domain.service.insight.InsightRetryPolicy;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.insight.LlmFailureKind;
 import java.time.Duration;

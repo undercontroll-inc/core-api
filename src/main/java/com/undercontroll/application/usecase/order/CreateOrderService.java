@@ -6,7 +6,7 @@ import com.undercontroll.application.dto.order.OrderOutput;
 import com.undercontroll.application.dto.order.OrderPartInput;
 import com.undercontroll.application.port.in.demand.CreateDemandUseCase;
 import com.undercontroll.application.port.in.order.CreateOrderUseCase;
-import com.undercontroll.application.port.out.CurrentUserAdminPort;
+import com.undercontroll.application.port.out.CurrentUserAdminGateway;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
 import com.undercontroll.application.port.out.StockManagementGateway;
@@ -26,7 +26,6 @@ import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,13 +39,12 @@ public class CreateOrderService implements CreateOrderUseCase {
     private final StockManagementGateway stockManagementGateway;
     private final CreateDemandUseCase createDemandPort;
     private final MetricsGateway metricsGateway;
-    private final CurrentUserAdminPort currentUserAdminPort;
+    private final CurrentUserAdminGateway currentUserAdminPort;
     private final ShopProfile shopProfile;
     private final OrderDetailsAssembler orderDetailsAssembler;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    @CacheEvict(value = {"orders", "ordersByUser", "order", "orderParts", "dashboardMetrics"}, allEntries = true)
     public OrderOutput execute(CreateOrderCommand request) {
         long startTime = System.currentTimeMillis();
         log.info("Creating new order for user {}", request.userId());

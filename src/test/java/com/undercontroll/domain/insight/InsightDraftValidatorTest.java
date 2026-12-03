@@ -3,7 +3,7 @@ package com.undercontroll.domain.insight;
 import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightDraft;
 import com.undercontroll.domain.model.insight.InsightDraftItem;
-import com.undercontroll.domain.model.insight.InsightDraftValidator;
+import com.undercontroll.domain.service.insight.InsightDraftValidator;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;

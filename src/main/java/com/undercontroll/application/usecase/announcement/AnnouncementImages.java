@@ -4,9 +4,9 @@ import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.domain.model.stockimport.InvoiceFileType;
-import com.undercontroll.domain.storage.PresignedUploadUrl;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.StorageKeys;
+import com.undercontroll.application.dto.storage.PresignedUploadUrl;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.domain.model.storage.StorageKeys;
 import java.util.Locale;
 import com.undercontroll.application.dto.announcement.AnnouncementImageUpload;
 

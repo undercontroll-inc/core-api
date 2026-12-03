@@ -25,7 +25,7 @@ import com.undercontroll.domain.model.order.TrackingTokens;
 import com.undercontroll.domain.repository.OrderPhotoRepository;
 import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.repository.OrderStatusEventRepository;
-import com.undercontroll.domain.storage.StorageArea;
+import com.undercontroll.domain.model.storage.StorageArea;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -33,11 +33,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Slf4j
-@Service
 public class PublicOrderService implements GetPublicOrderUseCase, DecidePublicOrderUseCase {
 
     private final OrderRepository orderGateway;
@@ -57,7 +55,7 @@ public class PublicOrderService implements GetPublicOrderUseCase, DecidePublicOr
             OrderLifecycleService lifecycle,
             ShopProfile shop,
             Clock clock,
-            @Value("${undercontroll.public.link-ttl-after-delivery:60d}") Duration linkTtlAfterDelivery
+            Duration linkTtlAfterDelivery
     ) {
         this.orderGateway = orderGateway;
         this.statusEvents = statusEvents;

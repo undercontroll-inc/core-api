@@ -12,7 +12,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.beans.factory.ObjectProvider;
+import java.util.function.Supplier;
 import java.io.IOException;
 import java.io.InputStream;
 import java.time.Duration;
@@ -28,7 +28,7 @@ import static org.mockito.Mockito.when;
 class TranscribeAudioImplTest {
 
     @Mock
-    private ObjectProvider<AudioTranscriptionGateway> audioTranscriptionGateway;
+    private Supplier<AudioTranscriptionGateway> audioTranscriptionGateway;
 
     @Mock
     private AudioTranscriptionGateway gateway;
@@ -111,7 +111,7 @@ class TranscribeAudioImplTest {
     @Test
     @DisplayName("returns 503 when no transcription gateway is configured")
     void unavailableWithoutGateway() throws IOException {
-        when(audioTranscriptionGateway.getIfAvailable()).thenReturn(null);
+        when(audioTranscriptionGateway.get()).thenReturn(null);
         AudioClip clip = new AudioClip(fixture("note.mp3"), "audio/mpeg", "note.mp3");
 
         assertThatThrownBy(() -> useCase.execute(clip)).isInstanceOf(TranscriptionUnavailableException.class);
@@ -139,7 +139,7 @@ class TranscribeAudioImplTest {
     }
 
     private void ready(Set<AudioFormat> formats) {
-        when(audioTranscriptionGateway.getIfAvailable()).thenReturn(gateway);
+        when(audioTranscriptionGateway.get()).thenReturn(gateway);
         when(gateway.supportedFormats()).thenReturn(formats);
     }
 

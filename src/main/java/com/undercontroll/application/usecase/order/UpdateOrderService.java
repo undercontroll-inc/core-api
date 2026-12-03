@@ -22,7 +22,6 @@ import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,7 +39,6 @@ public class UpdateOrderService implements UpdateOrderUseCase {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    @CacheEvict(value = {"orders", "ordersByUser", "order", "orderParts", "dashboardMetrics"}, allEntries = true)
     public OrderOutput execute(Integer orderId, UpdateOrderCommand request) {
         try {
             log.info("Updating order {}", orderId);

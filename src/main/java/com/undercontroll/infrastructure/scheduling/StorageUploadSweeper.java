@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.scheduling;
 
 import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.repository.UploadIntentRepository;
-import com.undercontroll.domain.storage.UploadIntent;
+import com.undercontroll.domain.model.storage.UploadIntent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;

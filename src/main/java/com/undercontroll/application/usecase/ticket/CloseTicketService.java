@@ -1,6 +1,6 @@
 package com.undercontroll.application.usecase.ticket;
 
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.domain.repository.TicketRepository;
 import com.undercontroll.domain.model.ticket.TicketDetail;
 import com.undercontroll.application.port.in.ticket.CloseTicketUseCase;
@@ -14,7 +14,7 @@ import java.util.UUID;
 public class CloseTicketService implements CloseTicketUseCase {
 
     private final TicketRepository ticketGateway;
-    private final CurrentUserIdPort currentUserIdPort;
+    private final CurrentUserIdGateway currentUserIdPort;
     private final Clock clock;
 
     @Override

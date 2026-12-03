@@ -1,8 +1,8 @@
 package com.undercontroll.application.usecase.order;
 
 import com.undercontroll.domain.exception.OrderNotFoundException;
-import com.undercontroll.application.port.out.CurrentUserAdminPort;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserAdminGateway;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.order.Order;
 import lombok.RequiredArgsConstructor;
@@ -14,8 +14,8 @@ import java.util.Optional;
 public class OrderAccess {
 
     private final OrderRepository orderGateway;
-    private final CurrentUserIdPort currentUserIdPort;
-    private final CurrentUserAdminPort currentUserAdminPort;
+    private final CurrentUserIdGateway currentUserIdPort;
+    private final CurrentUserAdminGateway currentUserAdminPort;
 
     public boolean administrator() {
         return currentUserAdminPort.isAdministrator();

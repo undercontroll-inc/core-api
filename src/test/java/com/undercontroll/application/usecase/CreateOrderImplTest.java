@@ -7,7 +7,7 @@ import com.undercontroll.application.dto.order.CreateOrderCommand;
 import com.undercontroll.application.dto.order.OrderOutput;
 import com.undercontroll.application.dto.order.OrderPartInput;
 import com.undercontroll.application.port.in.demand.CreateDemandUseCase;
-import com.undercontroll.application.port.out.CurrentUserAdminPort;
+import com.undercontroll.application.port.out.CurrentUserAdminGateway;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
 import com.undercontroll.application.port.out.StockManagementGateway;
@@ -57,7 +57,7 @@ class CreateOrderImplTest {
     private MetricsGateway metricsGateway;
 
     @Mock
-    private CurrentUserAdminPort currentUserAdminPort;
+    private CurrentUserAdminGateway currentUserAdminPort;
 
     @Mock
     private ShopProfile shopProfile;

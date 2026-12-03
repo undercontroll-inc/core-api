@@ -3,7 +3,7 @@ package com.undercontroll.infrastructure.persistence.adapter;
 import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.domain.model.Ticket;
 import com.undercontroll.domain.model.User;
-import com.undercontroll.domain.model.ticket.CreateTicketCommand;
+import com.undercontroll.application.dto.ticket.CreateTicketCommand;
 import com.undercontroll.domain.model.ticket.DeliveryState;
 import com.undercontroll.domain.model.ticket.NotificationAttempt;
 import com.undercontroll.domain.model.ticket.NotificationOutcome;

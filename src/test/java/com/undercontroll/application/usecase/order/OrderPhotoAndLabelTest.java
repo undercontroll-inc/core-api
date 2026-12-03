@@ -16,10 +16,10 @@ import com.undercontroll.domain.model.order.OrderPhoto;
 import com.undercontroll.domain.model.order.OrderPhotoKind;
 import com.undercontroll.domain.repository.OrderPhotoRepository;
 import com.undercontroll.domain.repository.UploadIntentRepository;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.UploadIntent;
-import com.undercontroll.domain.storage.UploadIntentStatus;
-import com.undercontroll.domain.storage.UploadTicket;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.domain.model.storage.UploadIntent;
+import com.undercontroll.domain.model.storage.UploadIntentStatus;
+import com.undercontroll.application.dto.storage.UploadTicket;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -28,7 +28,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.ObjectProvider;
+import java.util.function.Supplier;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -53,7 +53,7 @@ class OrderPhotoAndLabelTest {
     private UploadIntentRepository intents;
     private StorageUploadService uploads;
     private ObjectStorageGateway storage;
-    private OrderPhotoUseCases useCases;
+    private OrderPhotoService useCases;
 
     @BeforeEach
     void setUp() {
@@ -63,7 +63,7 @@ class OrderPhotoAndLabelTest {
         uploads = mock(StorageUploadService.class);
         storage = mock(ObjectStorageGateway.class);
         OrderDetailsAssembler assembler = new OrderDetailsAssembler(null, photos, storage, null);
-        useCases = new OrderPhotoUseCases(access, photos, intents, uploads, storage, assembler, Clock.fixed(NOW, ZoneOffset.UTC));
+        useCases = new OrderPhotoService(access, photos, intents, uploads, storage, assembler, Clock.fixed(NOW, ZoneOffset.UTC));
         when(access.require(1)).thenReturn(Order.builder().id(1).build());
         when(photos.save(any())).thenAnswer(invocation -> {
             OrderPhoto photo = invocation.getArgument(0);
@@ -126,8 +126,8 @@ class OrderPhotoAndLabelTest {
     @DisplayName("label reading reads the uploaded object, normalizes voltage and maps failures")
     @SuppressWarnings("unchecked")
     void labelReading() {
-        ObjectProvider<LabelExtractionGateway> provider = mock(ObjectProvider.class);
-        when(provider.getIfAvailable()).thenReturn(image -> new LabelReading(true, " liquidificador ", "Arno", "LN50", "SN1", "110 v", 1.4));
+        Supplier<LabelExtractionGateway> provider = mock(Supplier.class);
+        when(provider.get()).thenReturn(image -> new LabelReading(true, " liquidificador ", "Arno", "LN50", "SN1", "110 v", 1.4));
         ReadApplianceLabelService reader = new ReadApplianceLabelService(provider, uploads, storage);
         UploadIntent scan = new UploadIntent(UPLOAD, StorageArea.LABEL_SCANS, "label-scans/7/a.png", 7, null, null, null,
                 "image/png", 6, UploadIntentStatus.COMPLETED, NOW, NOW, NOW);
@@ -139,21 +139,21 @@ class OrderPhotoAndLabelTest {
         assertEquals("127V", reading.voltage());
         assertEquals(1.0, reading.confidence());
 
-        when(provider.getIfAvailable()).thenReturn(image -> new LabelReading(false, "x", "y", "z", "w", "220V", 0.2));
+        when(provider.get()).thenReturn(image -> new LabelReading(false, "x", "y", "z", "w", "220V", 0.2));
         LabelReading notLabel = reader.execute(UPLOAD);
         assertFalse(notLabel.isLabel());
         assertNull(notLabel.brand());
 
-        when(provider.getIfAvailable()).thenReturn(image -> {
+        when(provider.get()).thenReturn(image -> {
             throw new IllegalStateException("timeout");
         });
         assertThrows(LabelReadingUnavailableException.class, () -> reader.execute(UPLOAD));
 
-        when(provider.getIfAvailable()).thenReturn(image -> new LabelReading(true, null, null, null, null, null, 0.5));
+        when(provider.get()).thenReturn(image -> new LabelReading(true, null, null, null, null, null, 0.5));
         when(uploads.complete(UPLOAD, StorageArea.LABEL_SCANS, null)).thenThrow(new InvalidUploadException("Upload não encontrado"));
         assertThrows(InvalidLabelReadingException.class, () -> reader.execute(UPLOAD));
 
-        when(provider.getIfAvailable()).thenReturn(null);
+        when(provider.get()).thenReturn(null);
         assertThrows(LabelReadingUnavailableException.class, () -> reader.execute(UPLOAD));
         assertThrows(LabelReadingUnavailableException.class, () -> reader.execute("image/png", 10L));
         verify(uploads, never()).request(eq(StorageArea.LABEL_SCANS), any(), any(), any(), any(), any());

@@ -8,7 +8,7 @@ import com.google.genai.types.GenerateContentResponse;
 import com.undercontroll.application.exception.TranscriptionUnavailableException;
 import com.undercontroll.domain.model.AudioClip;
 import com.undercontroll.domain.model.AudioFormat;
-import com.undercontroll.infrastructure.ai.config.AiFeatureSettings;
+import com.undercontroll.infrastructure.config.ai.AiFeatureSettings;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

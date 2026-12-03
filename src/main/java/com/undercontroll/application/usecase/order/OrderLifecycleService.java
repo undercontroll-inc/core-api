@@ -8,7 +8,7 @@ import com.undercontroll.domain.model.event.OrderBudgetDecidedEvent;
 import com.undercontroll.domain.model.event.OrderStatusChangedEvent;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
-import com.undercontroll.application.port.out.OrderEventPublisher;
+import com.undercontroll.application.port.out.OrderEventPublisherGateway;
 import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.repository.OrderStatusEventRepository;
 import com.undercontroll.domain.model.order.Order;
@@ -17,7 +17,6 @@ import com.undercontroll.domain.model.order.OrderLifecycle;
 import com.undercontroll.domain.model.order.TrackingTokens;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
@@ -31,12 +30,11 @@ public class OrderLifecycleService {
 
     private final OrderRepository orderGateway;
     private final OrderStatusEventRepository statusEvents;
-    private final OrderEventPublisher eventPublisher;
+    private final OrderEventPublisherGateway eventPublisher;
     private final MetricsGateway metricsGateway;
     private final Clock clock;
 
     @Transactional
-    @CacheEvict(value = {"orders", "ordersByUser", "order", "dashboardMetrics"}, allEntries = true)
     public Order transition(Integer orderId, OrderStatus to, OrderOutcome outcome, OrderActor actor, String note) {
         Order order = load(orderId);
         Instant now = clock.instant();
@@ -48,7 +46,6 @@ public class OrderLifecycleService {
     }
 
     @Transactional
-    @CacheEvict(value = {"orders", "ordersByUser", "order", "dashboardMetrics"}, allEntries = true)
     public Order decide(Integer orderId, ApprovalDecision decision, OrderActor actor, String note) {
         Order order = load(orderId);
         Instant now = clock.instant();

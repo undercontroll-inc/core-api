@@ -1,7 +1,7 @@
 package com.undercontroll.application.dto.announcement;
 
 import com.undercontroll.domain.model.announcement.AnnouncementType;
-import com.undercontroll.domain.storage.PresignedUploadUrl;
+import com.undercontroll.application.dto.storage.PresignedUploadUrl;
 import java.time.LocalDateTime;
 
 public record CreateAnnouncementResult(

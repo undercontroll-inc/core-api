@@ -7,7 +7,6 @@ import com.undercontroll.domain.model.chat.ConversationPage;
 import com.undercontroll.domain.model.chat.MessagePage;
 import com.undercontroll.domain.model.chat.StoredChatMessage;
 import lombok.RequiredArgsConstructor;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -22,11 +21,6 @@ public class ConversationReadQuery {
 
     private final ConversationRepository conversations;
 
-    @Cacheable(
-            value = CONVERSATION_PAGES,
-            key = "#userId + ':v' + #version + ':' + (#cursor == null ? '' : #cursor) + ':' + #limit",
-            condition = "#version >= 0"
-    )
     public ConversationPage conversations(Integer userId, long version, String cursor, int limit) {
         List<Conversation> found = conversations.list(userId, ChatCursor.parseConversations(cursor), limit + 1);
         boolean more = found.size() > limit;
@@ -34,10 +28,6 @@ public class ConversationReadQuery {
         return new ConversationPage(items, more ? ChatCursor.conversations(items.getLast()) : null);
     }
 
-    @Cacheable(
-            value = MESSAGE_PAGES,
-            key = "#conversationPk + ':' + (#beforeSeq == null ? 'latest:' + #lastSeq : #beforeSeq) + ':' + #limit"
-    )
     public MessagePage messages(Long conversationPk, int lastSeq, Integer beforeSeq, int limit) {
         List<StoredChatMessage> newestFirst = conversations.messagesBefore(conversationPk, beforeSeq, limit + 1);
         boolean more = newestFirst.size() > limit;

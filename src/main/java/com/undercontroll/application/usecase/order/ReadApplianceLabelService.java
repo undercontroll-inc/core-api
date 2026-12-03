@@ -8,14 +8,14 @@ import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.model.LabelReading;
 import com.undercontroll.domain.model.stockimport.InvoiceFile;
 import com.undercontroll.domain.model.stockimport.InvoiceFileType;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.UploadIntent;
-import com.undercontroll.domain.storage.UploadTicket;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.domain.model.storage.UploadIntent;
+import com.undercontroll.application.dto.storage.UploadTicket;
 import com.undercontroll.application.port.in.order.ReadApplianceLabelUseCase;
 import com.undercontroll.application.port.in.order.RequestLabelUploadUseCase;
 import com.undercontroll.application.usecase.storage.StorageUploadService;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.ObjectProvider;
+import java.util.function.Supplier;
 import org.springframework.stereotype.Service;
 import java.util.Locale;
 import java.util.UUID;
@@ -24,12 +24,12 @@ import java.util.UUID;
 @Service
 public class ReadApplianceLabelService implements ReadApplianceLabelUseCase, RequestLabelUploadUseCase {
 
-    private final ObjectProvider<LabelExtractionGateway> gateway;
+    private final Supplier<LabelExtractionGateway> gateway;
     private final StorageUploadService uploads;
     private final ObjectStorageGateway storage;
 
     public ReadApplianceLabelService(
-            ObjectProvider<LabelExtractionGateway> gateway,
+            Supplier<LabelExtractionGateway> gateway,
             StorageUploadService uploads,
             ObjectStorageGateway storage
     ) {
@@ -40,7 +40,7 @@ public class ReadApplianceLabelService implements ReadApplianceLabelUseCase, Req
 
     @Override
     public UploadTicket execute(String contentType, Long sizeBytes) {
-        if (gateway.getIfAvailable() == null) {
+        if (gateway.get() == null) {
             throw new LabelReadingUnavailableException();
         }
         try {
@@ -52,7 +52,7 @@ public class ReadApplianceLabelService implements ReadApplianceLabelUseCase, Req
 
     @Override
     public LabelReading execute(UUID uploadId) {
-        LabelExtractionGateway extractor = gateway.getIfAvailable();
+        LabelExtractionGateway extractor = gateway.get();
         if (extractor == null) {
             throw new LabelReadingUnavailableException();
         }

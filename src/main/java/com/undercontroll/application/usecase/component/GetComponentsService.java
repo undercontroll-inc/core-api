@@ -5,7 +5,6 @@ import com.undercontroll.application.dto.component.ComponentOutput;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.repository.ComponentPartRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -18,7 +17,6 @@ public class GetComponentsService implements GetComponentsUseCase {
     private final ComponentPartRepository componentGateway;
 
     @Override
-    @Cacheable(value = "components", key = "#category + '-' + #name")
     public List<ComponentOutput> execute(String category, String name) {
         List<ComponentPart> components;
 

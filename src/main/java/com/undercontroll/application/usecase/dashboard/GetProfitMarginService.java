@@ -6,7 +6,6 @@ import com.undercontroll.application.dto.dashboard.DashboardDateFilter;
 import com.undercontroll.application.port.in.dashboard.GetProfitMarginUseCase;
 import com.undercontroll.domain.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 
@@ -17,7 +16,6 @@ public class GetProfitMarginService implements GetProfitMarginUseCase {
     private final OrderRepository orderGateway;
 
     @Override
-    @Cacheable(value = "dashboardMetrics", key = "#period.toString() + '-' + #status.toString() + '-profitMargin'", unless = "#result == null")
     public Double execute(PeriodFilter period, StatusFilter status) {
         LocalDate startDate = DashboardDateFilter.from(period);
         var statuses = status.getStatuses().stream().map(Enum::name).toList();

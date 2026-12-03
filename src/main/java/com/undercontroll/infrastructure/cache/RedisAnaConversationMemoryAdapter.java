@@ -3,7 +3,7 @@ package com.undercontroll.infrastructure.cache;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.application.exception.ConversationMemoryUnavailableException;
-import com.undercontroll.application.port.out.AnaConversationMemory;
+import com.undercontroll.application.port.out.ConversationMemoryGateway;
 import com.undercontroll.application.port.out.ConversationLock;
 import com.undercontroll.domain.model.chat.ChatMessage;
 import com.undercontroll.domain.model.chat.ConversationKey;
@@ -19,7 +19,7 @@ import org.springframework.data.redis.core.script.RedisScript;
 import org.springframework.stereotype.Component;
 
 @Component
-public class RedisAnaConversationMemoryAdapter implements AnaConversationMemory {
+public class RedisAnaConversationMemoryAdapter implements ConversationMemoryGateway {
 
     static final String MEMORY_PREFIX = "ana:memory:";
     static final String LOCK_PREFIX = "ana:lock:";

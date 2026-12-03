@@ -9,6 +9,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.undercontroll.domain.service.chat.ShopSnapshotFactory;
+import com.undercontroll.domain.service.chat.GroundedQuestionGenerator;
 
 class GroundedQuestionGeneratorTest {
 

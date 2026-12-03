@@ -1,7 +1,7 @@
 package com.undercontroll.domain.repository;
 
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.UploadIntent;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.domain.model.storage.UploadIntent;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;

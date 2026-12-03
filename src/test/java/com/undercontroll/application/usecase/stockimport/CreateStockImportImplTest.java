@@ -2,11 +2,11 @@ package com.undercontroll.application.usecase.stockimport;
 
 import com.undercontroll.application.dto.stockimport.RequestStockImportUploadCommand;
 import com.undercontroll.application.exception.StockImportUnavailableException;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.application.port.out.InvoiceExtractionGateway;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.application.port.out.PdfInspectorGateway;
-import com.undercontroll.application.port.out.StockImportDispatcher;
+import com.undercontroll.application.port.out.StockImportDispatchGateway;
 import com.undercontroll.application.usecase.storage.StorageUploadService;
 import com.undercontroll.domain.exception.InvalidStockImportException;
 import com.undercontroll.domain.exception.InvalidUploadException;
@@ -15,10 +15,10 @@ import com.undercontroll.domain.model.stockimport.StockImportSourceType;
 import com.undercontroll.domain.model.stockimport.StockImportStage;
 import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.repository.StockImportRepository;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.UploadIntent;
-import com.undercontroll.domain.storage.UploadIntentStatus;
-import com.undercontroll.domain.storage.UploadTicket;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.domain.model.storage.UploadIntent;
+import com.undercontroll.domain.model.storage.UploadIntentStatus;
+import com.undercontroll.application.dto.storage.UploadTicket;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Instant;
@@ -30,7 +30,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
-import org.springframework.beans.factory.ObjectProvider;
+import java.util.function.Supplier;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -51,9 +51,9 @@ class CreateStockImportImplTest {
     private static final byte[] XML = "﻿  <nfeProc/>".getBytes(StandardCharsets.UTF_8);
 
     private StockImportRepository gateway;
-    private ObjectProvider<InvoiceExtractionGateway> ai;
+    private Supplier<InvoiceExtractionGateway> ai;
     private PdfInspectorGateway pdf;
-    private StockImportDispatcher dispatcher;
+    private StockImportDispatchGateway dispatcher;
     private StorageUploadService uploads;
     private ObjectStorageGateway storage;
     private CreateStockImportService create;
@@ -62,13 +62,13 @@ class CreateStockImportImplTest {
     @SuppressWarnings("unchecked")
     void setUp() {
         gateway = mock(StockImportRepository.class);
-        ai = mock(ObjectProvider.class);
-        when(ai.getIfAvailable()).thenReturn(mock(InvoiceExtractionGateway.class));
+        ai = mock(Supplier.class);
+        when(ai.get()).thenReturn(mock(InvoiceExtractionGateway.class));
         pdf = mock(PdfInspectorGateway.class);
-        dispatcher = mock(StockImportDispatcher.class);
+        dispatcher = mock(StockImportDispatchGateway.class);
         uploads = mock(StorageUploadService.class);
         storage = mock(ObjectStorageGateway.class);
-        CurrentUserIdPort user = () -> 12;
+        CurrentUserIdGateway user = () -> 12;
         create = new CreateStockImportService(gateway, ai, pdf, dispatcher, user, Clock.fixed(NOW, ZoneOffset.UTC), uploads, storage);
         when(gateway.create(any())).thenAnswer(invocation -> ((StockImport) invocation.getArgument(0)).toBuilder().id(1L).build());
         when(gateway.findByStorageKey(any())).thenReturn(Optional.empty());
@@ -118,12 +118,12 @@ class CreateStockImportImplTest {
         UploadTicket ticket = mock(UploadTicket.class);
         when(uploads.request(StorageArea.STOCK_IMPORTS, "text/xml", 10L, "nfe.xml", null, null)).thenReturn(ticket);
         when(uploads.request(StorageArea.STOCK_IMPORTS, "image/heic", 10L, "a.heic", null, null)).thenThrow(new InvalidUploadException("Tipo"));
-        when(ai.getIfAvailable()).thenReturn(null);
+        when(ai.get()).thenReturn(null);
 
         assertSame(ticket, create.execute(new RequestStockImportUploadCommand("text/xml", 10L, "nfe.xml")));
         assertThrows(StockImportUnavailableException.class,
                 () -> create.execute(new RequestStockImportUploadCommand("image/jpeg", 10L, "a.jpg")));
-        when(ai.getIfAvailable()).thenReturn(mock(InvoiceExtractionGateway.class));
+        when(ai.get()).thenReturn(mock(InvoiceExtractionGateway.class));
         assertThrows(InvalidStockImportException.class,
                 () -> create.execute(new RequestStockImportUploadCommand("image/heic", 10L, "a.heic")));
     }

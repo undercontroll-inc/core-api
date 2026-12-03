@@ -19,7 +19,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.ObjectProvider;
+import java.util.function.Supplier;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -39,14 +39,14 @@ class GetMarketInsightsImplTest {
     private final InsightPublicationRepository publications = mock(InsightPublicationRepository.class);
     private final InsightJobRepository jobs = mock(InsightJobRepository.class);
     @SuppressWarnings("unchecked")
-    private final ObjectProvider<InsightsLlmGateway> llm = mock(ObjectProvider.class);
+    private final Supplier<InsightsLlmGateway> llm = mock(Supplier.class);
     private final GetMarketInsightsService useCase = new GetMarketInsightsService(snapshots, publications, jobs, llm);
 
     @BeforeEach
     void setUp() {
         when(snapshots.findPublished()).thenReturn(Optional.of(
                 new PublishedMarketSnapshot(11L, "run", "2026-09", "SUCCESS", PUBLISHED)));
-        when(llm.getIfAvailable()).thenReturn(mock(InsightsLlmGateway.class));
+        when(llm.get()).thenReturn(mock(InsightsLlmGateway.class));
     }
 
     @Test
@@ -114,7 +114,7 @@ class GetMarketInsightsImplTest {
     @Test
     @DisplayName("with insights disabled an older publication is STALE and no publication is FAILED")
     void disabled() {
-        when(llm.getIfAvailable()).thenReturn(null);
+        when(llm.get()).thenReturn(null);
         when(jobs.findLatestForSnapshot(11L)).thenReturn(Optional.empty());
         when(publications.findLatest()).thenReturn(Optional.of(publication(10L, "2026-08")));
 

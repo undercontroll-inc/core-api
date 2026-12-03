@@ -1,10 +1,10 @@
 package com.undercontroll.application.usecase.chat;
 
 import com.undercontroll.application.exception.ConversationMemoryUnavailableException;
-import com.undercontroll.application.port.out.AnaConversationMemory;
+import com.undercontroll.application.port.out.ConversationMemoryGateway;
 import com.undercontroll.domain.repository.ConversationRepository;
-import com.undercontroll.application.port.out.ConversationListVersion;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.ConversationListVersionGateway;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.domain.model.chat.ConversationKey;
 import com.undercontroll.application.port.in.chat.DeleteConversationUseCase;
 import lombok.RequiredArgsConstructor;
@@ -17,10 +17,10 @@ import java.time.Clock;
 @RequiredArgsConstructor
 public class DeleteConversationService implements DeleteConversationUseCase {
 
-    private final CurrentUserIdPort currentUserIdPort;
+    private final CurrentUserIdGateway currentUserIdPort;
     private final ConversationRepository conversations;
-    private final ConversationListVersion listVersion;
-    private final AnaConversationMemory memory;
+    private final ConversationListVersionGateway listVersion;
+    private final ConversationMemoryGateway memory;
     private final Clock clock;
 
     @Override

@@ -1,6 +1,6 @@
 package com.undercontroll.presentation.rest.request.ticket;
 
-import com.undercontroll.domain.model.ticket.CreateTicketCommand;
+import com.undercontroll.application.dto.ticket.CreateTicketCommand;
 import com.undercontroll.domain.model.ticket.TicketOrigin;
 import jakarta.validation.constraints.Size;
 import java.util.UUID;

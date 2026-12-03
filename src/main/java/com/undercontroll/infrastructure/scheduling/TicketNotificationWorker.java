@@ -3,7 +3,7 @@ package com.undercontroll.infrastructure.scheduling;
 import com.undercontroll.infrastructure.persistence.adapter.DeliveryClaim;
 import io.micrometer.observation.Observation;
 import io.micrometer.observation.ObservationRegistry;
-import com.undercontroll.application.port.out.TicketNotificationPort;
+import com.undercontroll.application.port.out.TicketNotificationGateway;
 import com.undercontroll.domain.model.ticket.DeliveryState;
 import com.undercontroll.infrastructure.persistence.adapter.TicketDeliveryQueue;
 import io.micrometer.core.instrument.*;
@@ -16,13 +16,13 @@ import java.util.concurrent.atomic.AtomicLong;
 @Component
 public class TicketNotificationWorker {
     private final TicketDeliveryQueue deliveryQueue;
-    private final TicketNotificationPort ticketNotificationPort;
+    private final TicketNotificationGateway ticketNotificationPort;
     private final MeterRegistry meterRegistry;
     private final ObservationRegistry observationRegistry;
     private final AtomicLong pending;
     private final AtomicLong oldest;
 
-    public TicketNotificationWorker(TicketDeliveryQueue deliveryQueue, TicketNotificationPort ticketNotificationPort, MeterRegistry meterRegistry,
+    public TicketNotificationWorker(TicketDeliveryQueue deliveryQueue, TicketNotificationGateway ticketNotificationPort, MeterRegistry meterRegistry,
             ObservationRegistry observationRegistry) {
         this.observationRegistry = observationRegistry;
         this.deliveryQueue = deliveryQueue;

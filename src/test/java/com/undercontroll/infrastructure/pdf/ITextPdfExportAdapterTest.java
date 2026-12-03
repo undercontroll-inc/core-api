@@ -1,8 +1,8 @@
 package com.undercontroll.infrastructure.pdf;
 
-import com.undercontroll.domain.model.ServiceOrderDocument;
-import com.undercontroll.domain.model.ServiceOrderPartInfo;
-import com.undercontroll.domain.model.ServiceOrderProductInfo;
+import com.undercontroll.application.dto.order.ServiceOrderDocument;
+import com.undercontroll.application.dto.order.ServiceOrderPartInfo;
+import com.undercontroll.application.dto.order.ServiceOrderProductInfo;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;

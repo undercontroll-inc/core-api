@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.cache;
 
-import com.undercontroll.application.port.out.ConversationListVersion;
+import com.undercontroll.application.port.out.ConversationListVersionGateway;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
@@ -11,7 +11,7 @@ import java.util.List;
 
 @Slf4j
 @Component
-public class RedisConversationListVersionAdapter implements ConversationListVersion {
+public class RedisConversationListVersionAdapter implements ConversationListVersionGateway {
 
     static final String PREFIX = "ana:chats:ver:";
     static final Duration TTL = Duration.ofDays(1);

@@ -29,7 +29,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.undercontroll.presentation.rest.controller.TicketAdminController;
 import com.undercontroll.presentation.rest.controller.TicketController;
 import com.undercontroll.application.port.out.TokenGateway;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.domain.repository.TicketRepository;
 
 @WebMvcTest({TicketController.class, TicketAdminController.class})
@@ -39,7 +39,7 @@ class TicketHttpTest {
     @MockitoBean TokenGateway tokens;
     @MockitoBean TicketRepository ticketGateway;
     @MockitoBean CreateTicketUseCase create;
-    @MockitoBean CurrentUserIdPort currentUser;
+    @MockitoBean CurrentUserIdGateway currentUser;
     @MockitoBean Clock clock;
 
     @Test

@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.client.slack;
 
-import com.undercontroll.application.port.out.TicketNotificationPort;
+import com.undercontroll.application.port.out.TicketNotificationGateway;
 import com.undercontroll.domain.model.Ticket;
 import com.undercontroll.domain.model.ticket.NotificationAttempt;
 import com.undercontroll.domain.model.ticket.NotificationOutcome;
@@ -13,7 +13,7 @@ import java.net.http.*;
 import java.time.Duration;
 
 @Component
-public class SlackTicketNotificationGatewayAdapter implements TicketNotificationPort {
+public class SlackTicketNotificationGatewayAdapter implements TicketNotificationGateway {
 
     private final RestHttpClient restHttpClient;
     private final String webhook;

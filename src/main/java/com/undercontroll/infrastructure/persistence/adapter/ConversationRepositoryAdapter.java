@@ -7,7 +7,7 @@ import com.undercontroll.domain.model.chat.ChatMessageRole;
 import com.undercontroll.domain.model.chat.Conversation;
 import com.undercontroll.domain.model.chat.ConversationKey;
 import com.undercontroll.domain.model.chat.ConversationPosition;
-import com.undercontroll.domain.model.chat.ConversationTitles;
+import com.undercontroll.domain.service.chat.ConversationTitles;
 import com.undercontroll.domain.model.chat.StoredChatMessage;
 import com.undercontroll.domain.model.chat.TitleSource;
 import com.undercontroll.domain.repository.ConversationRepository;

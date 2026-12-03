@@ -8,7 +8,7 @@ import com.undercontroll.application.port.out.InsightsLlmGateway;
 import com.undercontroll.domain.model.insight.InsightCandidate;
 import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightDraft;
-import com.undercontroll.domain.model.insight.InsightDraftRequest;
+import com.undercontroll.application.dto.insights.InsightDraftRequest;
 import com.undercontroll.domain.model.insight.InsightGenerationInput;
 import com.undercontroll.domain.model.insight.InsightGenerationSettings;
 import com.undercontroll.domain.model.insight.InsightMonthLabel;

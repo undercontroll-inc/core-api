@@ -1,6 +1,6 @@
 package com.undercontroll.application.port.out;
 
-import com.undercontroll.domain.model.ServiceOrderDocument;
+import com.undercontroll.application.dto.order.ServiceOrderDocument;
 
 public interface PdfExportGateway {
 

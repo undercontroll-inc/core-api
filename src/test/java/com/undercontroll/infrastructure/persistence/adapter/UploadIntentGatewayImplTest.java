@@ -1,9 +1,9 @@
 package com.undercontroll.infrastructure.persistence.adapter;
 
 import com.undercontroll.application.port.out.ObjectStorageGateway;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.UploadIntent;
-import com.undercontroll.domain.storage.UploadIntentStatus;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.domain.model.storage.UploadIntent;
+import com.undercontroll.domain.model.storage.UploadIntentStatus;
 import com.undercontroll.infrastructure.persistence.repository.StorageUploadJpaRepository;
 import com.undercontroll.infrastructure.scheduling.StorageUploadSweeper;
 import java.time.Clock;

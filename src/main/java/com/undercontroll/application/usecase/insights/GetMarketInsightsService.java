@@ -12,8 +12,7 @@ import com.undercontroll.domain.repository.InsightPublicationRepository;
 import com.undercontroll.domain.repository.MarketSnapshotRepository;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.cache.annotation.Cacheable;
+import java.util.function.Supplier;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -25,14 +24,9 @@ public class GetMarketInsightsService implements GetMarketInsightsUseCase {
     private final MarketSnapshotRepository marketSnapshotGateway;
     private final InsightPublicationRepository insightPublicationGateway;
     private final InsightJobRepository insightJobGateway;
-    private final ObjectProvider<InsightsLlmGateway> insightsLlmGateway;
+    private final Supplier<InsightsLlmGateway> insightsLlmGateway;
 
     @Override
-    @Cacheable(
-            value = "marketInsights",
-            key = "'current'",
-            unless = "#result.state() != T(com.undercontroll.domain.model.insight.InsightReadState).READY"
-    )
     public GetMarketInsightsResult execute() {
         Optional<PublishedMarketSnapshot> published = marketSnapshotGateway.findPublished();
         if (published.isEmpty()) {
@@ -50,7 +44,7 @@ public class GetMarketInsightsService implements GetMarketInsightsUseCase {
         if (job.isPresent()) {
             return output(InsightReadState.FAILED, snapshot, latest, reason(job.get().lastError()));
         }
-        if (insightsLlmGateway.getIfAvailable() != null) {
+        if (insightsLlmGateway.get() != null) {
             return output(InsightReadState.GENERATING, snapshot, latest, null);
         }
         return latest.isPresent()

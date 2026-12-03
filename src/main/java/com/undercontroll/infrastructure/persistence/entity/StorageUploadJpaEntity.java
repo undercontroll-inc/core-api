@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.persistence.entity;
 
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.UploadIntentStatus;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.domain.model.storage.UploadIntentStatus;
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;

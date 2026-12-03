@@ -12,12 +12,12 @@ import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
 import com.undercontroll.domain.exception.TrackingNotFoundException;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
-import com.undercontroll.application.port.out.OrderEventPublisher;
+import com.undercontroll.application.port.out.OrderEventPublisherGateway;
 import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.repository.OrderPhotoRepository;
 import com.undercontroll.domain.repository.OrderStatusEventRepository;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
-import com.undercontroll.domain.storage.StorageArea;
+import com.undercontroll.domain.model.storage.StorageArea;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.order.OrderPhoto;
@@ -59,7 +59,7 @@ class OrderLifecycleServiceTest {
 
     private OrderRepository orders;
     private OrderStatusEventRepository events;
-    private OrderEventPublisher publisher;
+    private OrderEventPublisherGateway publisher;
     private MetricsGateway metrics;
     private OrderPhotoRepository photos;
     private ObjectStorageGateway storage;
@@ -70,7 +70,7 @@ class OrderLifecycleServiceTest {
     void setUp() {
         orders = mock(OrderRepository.class);
         events = mock(OrderStatusEventRepository.class);
-        publisher = mock(OrderEventPublisher.class);
+        publisher = mock(OrderEventPublisherGateway.class);
         metrics = mock(MetricsGateway.class);
         photos = mock(OrderPhotoRepository.class);
         storage = mock(ObjectStorageGateway.class);

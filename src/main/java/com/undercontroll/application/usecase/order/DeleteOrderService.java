@@ -7,7 +7,6 @@ import com.undercontroll.domain.exception.InvalidDeleteOrderException;
 import com.undercontroll.domain.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 
 @Slf4j
@@ -18,7 +17,6 @@ public class DeleteOrderService implements DeleteOrderUseCase {
     private final OrderRepository orderGateway;
 
     @Override
-    @CacheEvict(value = {"orders", "ordersByUser", "order", "orderParts", "dashboardMetrics"}, allEntries = true)
     public void execute(Integer orderId) {
         log.info("Deleting order with id {}", orderId);
         validateDeleteOrder(orderId);

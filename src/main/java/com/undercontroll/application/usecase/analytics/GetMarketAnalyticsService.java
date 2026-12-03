@@ -7,7 +7,6 @@ import com.undercontroll.application.port.in.analytics.GetMarketAnalyticsUseCase
 import com.undercontroll.domain.repository.MarketViewRepository;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -19,7 +18,6 @@ public class GetMarketAnalyticsService implements GetMarketAnalyticsUseCase {
     private final MarketViewRepository marketViewGateway;
 
     @Override
-    @Cacheable(value = "marketAnalytics", key = "'current'", unless = "#result.bucketKey() == null")
     public GetMarketAnalyticsResult execute() {
         return marketViewGateway.findCurrentBucketKey()
                 .map(this::build)

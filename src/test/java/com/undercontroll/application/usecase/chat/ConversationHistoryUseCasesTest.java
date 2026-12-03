@@ -5,9 +5,9 @@ import com.undercontroll.application.dto.chat.ListConversationMessagesResult;
 import com.undercontroll.application.dto.chat.ListConversationsCommand;
 import com.undercontroll.application.dto.chat.RenameConversationCommand;
 import com.undercontroll.application.exception.ConversationMemoryUnavailableException;
-import com.undercontroll.application.port.out.AnaConversationMemory;
-import com.undercontroll.application.port.out.ConversationListVersion;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.ConversationMemoryGateway;
+import com.undercontroll.application.port.out.ConversationListVersionGateway;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.domain.exception.ConversationNotFoundException;
 import com.undercontroll.domain.exception.InvalidChatHistoryRequestException;
 import com.undercontroll.domain.model.chat.ChatCursor;
@@ -43,18 +43,18 @@ class ConversationHistoryUseCasesTest {
     private static final Conversation CONVERSATION = new Conversation(
             9L, 7, "kitchen", "Oi", TitleSource.AUTO, "Oi", 4, 4, NOW, NOW, NOW);
 
-    private final CurrentUserIdPort user = () -> 7;
+    private final CurrentUserIdGateway user = () -> 7;
     private ConversationRepository conversations;
-    private ConversationListVersion listVersion;
+    private ConversationListVersionGateway listVersion;
     private ConversationReadQuery readQuery;
-    private AnaConversationMemory memory;
+    private ConversationMemoryGateway memory;
 
     @BeforeEach
     void setUp() {
         conversations = mock(ConversationRepository.class);
-        listVersion = mock(ConversationListVersion.class);
+        listVersion = mock(ConversationListVersionGateway.class);
         readQuery = mock(ConversationReadQuery.class);
-        memory = mock(AnaConversationMemory.class);
+        memory = mock(ConversationMemoryGateway.class);
     }
 
     @Test

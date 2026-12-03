@@ -10,7 +10,7 @@ import com.undercontroll.domain.model.insight.LlmFailureKind;
 import com.undercontroll.domain.model.stockimport.InvoiceExtraction;
 import com.undercontroll.domain.model.stockimport.InvoiceFile;
 import com.undercontroll.domain.support.Durations;
-import com.undercontroll.infrastructure.ai.config.AiFeatureSettings;
+import com.undercontroll.infrastructure.config.ai.AiFeatureSettings;
 import com.undercontroll.infrastructure.metrics.FeatureMetrics;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;

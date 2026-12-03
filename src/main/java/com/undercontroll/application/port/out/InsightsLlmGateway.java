@@ -1,7 +1,7 @@
 package com.undercontroll.application.port.out;
 
 import com.undercontroll.domain.model.insight.InsightDraft;
-import com.undercontroll.domain.model.insight.InsightDraftRequest;
+import com.undercontroll.application.dto.insights.InsightDraftRequest;
 
 public interface InsightsLlmGateway {
 

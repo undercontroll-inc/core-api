@@ -2,8 +2,8 @@ package com.undercontroll.application.usecase.order;
 
 import com.undercontroll.application.dto.order.GetOrdersResult;
 import com.undercontroll.application.port.in.order.GetOrdersUseCase;
-import com.undercontroll.application.port.out.CurrentUserAdminPort;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserAdminGateway;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.domain.exception.UnauthorizedOrderOperationException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -13,8 +13,8 @@ import org.springframework.stereotype.Service;
 public class GetOrdersService implements GetOrdersUseCase {
 
     private final OrderListingQuery orderListingQuery;
-    private final CurrentUserAdminPort currentUserAdminPort;
-    private final CurrentUserIdPort currentUserIdPort;
+    private final CurrentUserAdminGateway currentUserAdminPort;
+    private final CurrentUserIdGateway currentUserIdPort;
 
     @Override
     public GetOrdersResult execute(Integer userId, Integer page, Integer size) {

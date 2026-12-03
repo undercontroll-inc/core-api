@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.storage;
 
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
-import com.undercontroll.domain.storage.StorageArea;
+import com.undercontroll.domain.model.storage.StorageArea;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;

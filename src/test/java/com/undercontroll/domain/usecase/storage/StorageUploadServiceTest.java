@@ -1,16 +1,16 @@
 package com.undercontroll.domain.usecase.storage;
 
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.application.usecase.storage.StorageUploadService;
 import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.domain.repository.UploadIntentRepository;
-import com.undercontroll.domain.storage.PresignedUploadUrl;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.StoredObject;
-import com.undercontroll.domain.storage.UploadIntent;
-import com.undercontroll.domain.storage.UploadIntentStatus;
-import com.undercontroll.domain.storage.UploadTicket;
+import com.undercontroll.application.dto.storage.PresignedUploadUrl;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.application.dto.storage.StoredObject;
+import com.undercontroll.domain.model.storage.UploadIntent;
+import com.undercontroll.domain.model.storage.UploadIntentStatus;
+import com.undercontroll.application.dto.storage.UploadTicket;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -48,7 +48,7 @@ class StorageUploadServiceTest {
     void setUp() {
         storage = mock(ObjectStorageGateway.class);
         intents = mock(UploadIntentRepository.class);
-        CurrentUserIdPort user = () -> 7;
+        CurrentUserIdGateway user = () -> 7;
         service = new StorageUploadService(storage, intents, user, Clock.fixed(NOW, ZoneOffset.UTC));
         when(storage.presignUpload(any(), anyString(), anyString(), anyLong())).thenAnswer(invocation -> new PresignedUploadUrl(
                 "http://minio/x", "PUT", Map.of("Content-Type", invocation.getArgument(2)), invocation.getArgument(1), NOW.plusSeconds(300)));

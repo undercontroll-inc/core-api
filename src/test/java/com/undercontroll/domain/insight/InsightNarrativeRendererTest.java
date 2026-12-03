@@ -1,6 +1,5 @@
 package com.undercontroll.domain.insight;
 
-import com.undercontroll.domain.model.insight.*;
 import com.undercontroll.domain.model.insight.CoberturaMatch;
 import com.undercontroll.domain.model.insight.Evidencia;
 import com.undercontroll.domain.model.insight.InsightDraftItem;
@@ -17,6 +16,12 @@ import static com.undercontroll.domain.insight.InsightCandidates.RISING;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import com.undercontroll.domain.service.insight.InsightNarrativeRenderer;
+import com.undercontroll.domain.model.insight.InsightGenerationInput;
+import com.undercontroll.domain.model.insight.InsightsPayload;
+import com.undercontroll.domain.model.insight.InsightMetric;
+import com.undercontroll.domain.model.insight.InsightDraft;
+import com.undercontroll.domain.model.insight.MetricUnit;
 
 class InsightNarrativeRendererTest {
 

@@ -4,7 +4,7 @@ import com.undercontroll.domain.model.announcement.AnnouncementType;
 import com.undercontroll.domain.model.event.AnnouncementCreatedEvent;
 import com.undercontroll.domain.model.event.UserCreatedEvent;
 import com.undercontroll.domain.model.Announcement;
-import com.undercontroll.infrastructure.messaging.producers.NotificationProducer;
+import com.undercontroll.infrastructure.messaging.producers.NotificationGatewayAdapter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -25,7 +25,7 @@ import static org.mockito.Mockito.verify;
 class NotificationProducerTest {
 
     private final RabbitTemplate rabbitTemplate = mock(RabbitTemplate.class);
-    private final NotificationProducer producer = new NotificationProducer(rabbitTemplate);
+    private final NotificationGatewayAdapter producer = new NotificationGatewayAdapter(rabbitTemplate);
 
     @BeforeEach
     void setUp() {

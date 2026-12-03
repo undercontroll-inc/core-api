@@ -19,9 +19,9 @@ import com.undercontroll.application.port.in.announcement.GetLastAnnouncementUse
 import com.undercontroll.application.port.in.announcement.UpdateAnnouncementUseCase;
 import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.domain.exception.InvalidAnnouncementException;
-import com.undercontroll.domain.model.AccessTokenClaims;
+import com.undercontroll.application.dto.auth.AccessTokenClaims;
 import com.undercontroll.domain.model.announcement.AnnouncementType;
-import com.undercontroll.domain.storage.PresignedUploadUrl;
+import com.undercontroll.application.dto.storage.PresignedUploadUrl;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import java.time.Instant;
 import java.time.LocalDateTime;

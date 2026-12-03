@@ -3,7 +3,7 @@ package com.undercontroll.application.usecase.order;
 import com.undercontroll.domain.repository.OrderPhotoRepository;
 import com.undercontroll.domain.repository.OrderStatusEventRepository;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
-import com.undercontroll.domain.storage.StorageArea;
+import com.undercontroll.domain.model.storage.StorageArea;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.order.OrderPhoto;
 import com.undercontroll.domain.model.ShopProfile;

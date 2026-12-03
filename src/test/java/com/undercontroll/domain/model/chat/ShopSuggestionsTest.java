@@ -13,6 +13,10 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.undercontroll.domain.service.chat.ShopSnapshotFactory;
+import com.undercontroll.domain.service.chat.ShopBriefingWriter;
+import com.undercontroll.domain.service.chat.GroundedQuestionGenerator;
+import com.undercontroll.domain.service.chat.QuestionSimilarity;
 
 class ShopSuggestionsTest {
 

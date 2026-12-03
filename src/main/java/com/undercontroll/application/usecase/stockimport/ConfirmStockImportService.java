@@ -17,8 +17,8 @@ import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.repository.ComponentAliasRepository;
 import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.domain.repository.StockImportRepository;
-import com.undercontroll.domain.stockimport.StockImportKeys;
-import com.undercontroll.domain.stockimport.StockImportReviews;
+import com.undercontroll.domain.model.stockimport.StockImportKeys;
+import com.undercontroll.domain.service.stockimport.StockImportReviews;
 import com.undercontroll.domain.support.Texts;
 import java.time.Clock;
 import java.time.Instant;
@@ -27,7 +27,6 @@ import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,7 +42,6 @@ public class ConfirmStockImportService implements ConfirmStockImportUseCase {
 
     @Override
     @Transactional
-    @CacheEvict(value = {"components", "componentsByCategory", "componentsByName", "component"}, allEntries = true)
     public StockImport execute(Long importId, StockImportReview review) {
         StockImport current = stockImportGateway.findByIdForUpdate(importId)
                 .orElseThrow(() -> new StockImportNotFoundException(importId));

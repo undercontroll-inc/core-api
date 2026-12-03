@@ -2,8 +2,8 @@ package com.undercontroll.application.usecase;
 
 import com.undercontroll.application.dto.order.GetOrdersResult;
 import com.undercontroll.application.dto.order.OrderOutput;
-import com.undercontroll.application.port.out.CurrentUserAdminPort;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserAdminGateway;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.application.usecase.order.GetOrdersService;
 import com.undercontroll.application.usecase.order.OrderListingQuery;
 import com.undercontroll.domain.exception.UnauthorizedOrderOperationException;
@@ -35,10 +35,10 @@ class GetOrdersImplTest {
     private OrderRepository orderGateway;
 
     @Mock
-    private CurrentUserAdminPort currentUserAdminPort;
+    private CurrentUserAdminGateway currentUserAdminPort;
 
     @Mock
-    private CurrentUserIdPort currentUserIdPort;
+    private CurrentUserIdGateway currentUserIdPort;
 
     private GetOrdersService getOrdersImpl;
 

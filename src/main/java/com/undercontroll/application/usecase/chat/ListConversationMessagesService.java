@@ -3,7 +3,7 @@ package com.undercontroll.application.usecase.chat;
 import com.undercontroll.application.dto.chat.ListConversationMessagesCommand;
 import com.undercontroll.application.dto.chat.ListConversationMessagesResult;
 import com.undercontroll.application.port.in.chat.ListConversationMessagesUseCase;
-import com.undercontroll.application.port.out.CurrentUserIdPort;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.domain.exception.ConversationNotFoundException;
 import com.undercontroll.domain.model.chat.ChatCursor;
 import com.undercontroll.domain.model.chat.Conversation;
@@ -19,7 +19,7 @@ public class ListConversationMessagesService implements ListConversationMessages
 
     static final int DEFAULT_LIMIT = 50;
 
-    private final CurrentUserIdPort currentUserIdPort;
+    private final CurrentUserIdGateway currentUserIdPort;
     private final ConversationRepository conversations;
     private final ConversationReadQuery readQuery;
 
