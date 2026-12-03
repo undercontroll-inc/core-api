@@ -1,4 +1,4 @@
-package com.undercontroll.domain.insight;
+package com.undercontroll.domain.model.insight;
 
 import com.undercontroll.domain.model.insight.InsightGenerationInput;
 import com.undercontroll.domain.model.insight.InsightInputs;
