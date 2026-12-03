@@ -47,8 +47,9 @@ services:
       retries: 5
 
   minio:
-    image: bitnamilegacy/minio:2025.7.23
+    image: minio/minio:latest
     container_name: undercontroll-test-minio
+    command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: minioadmin
       MINIO_ROOT_PASSWORD: minioadmin
@@ -57,15 +58,15 @@ services:
       - "9000:9000"
       - "9001:9001"
     volumes:
-      - minio_data:/bitnami/minio/data
+      - minio_data:/data
     healthcheck:
-      test: ["CMD", "curl", "-fs", "http://localhost:9000/minio/health/live"]
+      test: ["CMD", "mc", "ready", "local"]
       interval: 5s
       timeout: 3s
       retries: 10
 
   minio-init:
-    image: bitnamilegacy/minio-client:2025.7.21
+    image: minio/mc:latest
     container_name: undercontroll-test-minio-init
     depends_on:
       minio:
