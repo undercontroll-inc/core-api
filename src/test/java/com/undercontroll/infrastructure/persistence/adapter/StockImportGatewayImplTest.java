@@ -1,5 +1,7 @@
 package com.undercontroll.infrastructure.persistence.adapter;
 
+import com.undercontroll.application.usecase.transaction.StockImportTransactions;
+
 import com.undercontroll.domain.model.stockimport.StockImportFailureReason;
 import com.undercontroll.domain.model.stockimport.StockImportItemAction;
 import com.undercontroll.domain.model.stockimport.StockImportItemWarning;
@@ -39,14 +41,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @DataJpaTest(showSql = false)
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 @ImportAutoConfiguration(JacksonAutoConfiguration.class)
-@Import({StockImportRepositoryAdapter.class, StockImportMapper.class})
+@Import({StockImportRepositoryAdapter.class, StockImportTransactions.class, StockImportMapper.class})
 class StockImportGatewayImplTest {
 
     private static final Instant NOW = Instant.parse("2026-11-06T12:00:00Z");
     private static final Instant LEASE = NOW.plus(Duration.ofMinutes(3));
 
     @Autowired
-    private StockImportRepositoryAdapter gateway;
+    private StockImportTransactions gateway;
 
     @Autowired
     private StockImportJpaRepository imports;

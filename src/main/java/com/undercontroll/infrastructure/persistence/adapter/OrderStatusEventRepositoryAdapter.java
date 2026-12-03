@@ -7,7 +7,6 @@ import com.undercontroll.infrastructure.persistence.repository.OrderPhotoJpaRepo
 import com.undercontroll.infrastructure.persistence.repository.OrderStatusEventJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Repository
@@ -17,7 +16,6 @@ public class OrderStatusEventRepositoryAdapter implements OrderStatusEventReposi
     private final OrderStatusEventJpaRepository events;
 
     @Override
-    @Transactional
     public OrderStatusEvent save(OrderStatusEvent event) {
         return toDomain(events.save(OrderStatusEventJpaEntity.builder()
                 .orderId(event.orderId())
@@ -31,7 +29,6 @@ public class OrderStatusEventRepositoryAdapter implements OrderStatusEventReposi
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<OrderStatusEvent> findByOrderId(Integer orderId) {
         return events.findByOrderIdOrderByCreatedAtAscIdAsc(orderId).stream().map(OrderStatusEventRepositoryAdapter::toDomain).toList();
     }

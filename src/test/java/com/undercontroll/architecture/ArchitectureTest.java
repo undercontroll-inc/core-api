@@ -40,6 +40,15 @@ class ArchitectureTest {
     }
 
     @Test
+    void transactionsBelongToApplication() {
+        classes().that().areAnnotatedWith(org.springframework.transaction.annotation.Transactional.class)
+                .should().resideInAPackage(BASE + "application..").check(PRODUCTION);
+        com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods().that()
+                .areAnnotatedWith(org.springframework.transaction.annotation.Transactional.class)
+                .should().beDeclaredInClassesThat().resideInAPackage(BASE + "application..").check(PRODUCTION);
+    }
+
+    @Test
     void portsAndImplementationsDeclareTheirRole() {
         for (JavaClass type : PRODUCTION) {
             String pkg = type.getPackageName();

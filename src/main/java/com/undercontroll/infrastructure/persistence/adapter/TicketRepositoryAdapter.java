@@ -21,16 +21,15 @@ import com.undercontroll.infrastructure.persistence.repository.UserJpaRepository
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.*;
 import com.undercontroll.infrastructure.persistence.entity.TicketJpaEntity;
-import com.undercontroll.infrastructure.persistence.entity.TicketDeliveryJpaEntity;
+import com.undercontroll.domain.model.ticket.TicketDelivery;
+import com.undercontroll.infrastructure.persistence.mapper.TicketDeliveryMapper;
 
 @Component
 @RequiredArgsConstructor
-@Transactional
 public class TicketRepositoryAdapter implements TicketRepository {
 
     private final UserJpaRepository userRepository;
@@ -54,7 +53,7 @@ public class TicketRepositoryAdapter implements TicketRepository {
         }
         var entity = ticketMapper.toEntity(ticket);
         ticketRepository.save(entity);
-        deliveryRepository.save(new TicketDeliveryJpaEntity(entity.getId(), entity.getOpenedAt()));
+        deliveryRepository.save(TicketDeliveryMapper.toEntity(TicketDelivery.pending(entity.getId(), entity.getOpenedAt())));
         return result(entity, true);
     }
 
@@ -92,10 +91,7 @@ public class TicketRepositoryAdapter implements TicketRepository {
         var delivery = deliveryRepository.findByIdForUpdate(id)
                 .orElseThrow(this::notFound);
 
-        if (delivery.getState() != DeliveryState.FAILED) {
-            throw new DeliveryStateConflictException("Only failed notifications can be requeued");
-        }
-        delivery.reset(clock.instant());
+        TicketDeliveryMapper.update(delivery, TicketDeliveryMapper.toDomain(delivery).retry(clock.instant()));
     }
 
     private TicketNotFoundException notFound() {

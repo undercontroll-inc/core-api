@@ -1,4 +1,4 @@
-package com.undercontroll.infrastructure.persistence.adapter;
+package com.undercontroll.domain.model.ticket;
 
 import com.undercontroll.domain.model.Ticket;
 import java.util.UUID;

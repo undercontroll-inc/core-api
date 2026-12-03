@@ -1,5 +1,7 @@
 package com.undercontroll.infrastructure.persistence.adapter;
 
+import com.undercontroll.application.usecase.transaction.ConversationTransactions;
+
 import com.undercontroll.domain.exception.ConversationNotFoundException;
 import com.undercontroll.domain.model.chat.AnaReplyState;
 import com.undercontroll.domain.model.chat.AppendedMessage;
@@ -37,13 +39,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DataJpaTest(showSql = false)
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
-@Import({ConversationRepositoryAdapter.class, ChatMapperImpl.class})
+@Import({ConversationRepositoryAdapter.class, ConversationTransactions.class, com.undercontroll.application.usecase.transaction.ConversationAppendTransactions.class, ChatMapperImpl.class})
 class ConversationGatewayImplTest {
 
     private static final Instant NOW = Instant.parse("2026-11-07T12:00:00Z");
 
     @Autowired
-    private ConversationRepositoryAdapter gateway;
+    private ConversationTransactions gateway;
 
     @Autowired
     private ChatConversationJpaRepository conversations;

@@ -13,7 +13,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
 @Component
@@ -28,7 +27,6 @@ public class RefreshTokenRepositoryAdapter implements RefreshTokenGateway {
     private long refreshTokenExpirationDays;
 
     @Override
-    @Transactional
     public String createRefreshToken(Integer userId, String userEmail, UserType userType) {
         byte[] randomBytes = new byte[64];
         SECURE_RANDOM.nextBytes(randomBytes);
@@ -48,7 +46,6 @@ public class RefreshTokenRepositoryAdapter implements RefreshTokenGateway {
     }
 
     @Override
-    @Transactional
     public RefreshTokenData consumeRefreshToken(String token) {
         RefreshTokenJpaEntity entity = refreshTokenRepository.findByToken(token)
                 .orElseThrow(() -> {
@@ -90,7 +87,6 @@ public class RefreshTokenRepositoryAdapter implements RefreshTokenGateway {
     }
 
     @Override
-    @Transactional
     public void revokeAllUserTokens(Integer userId) {
         refreshTokenRepository.revokeAllByUserId(userId);
     }

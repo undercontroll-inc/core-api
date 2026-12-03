@@ -1,5 +1,11 @@
 package com.undercontroll.infrastructure.persistence.adapter;
 
+import com.undercontroll.application.usecase.transaction.OrderStatusEventTransactions;
+
+import com.undercontroll.application.usecase.transaction.OrderTransactions;
+
+import com.undercontroll.application.usecase.transaction.OrderPhotoTransactions;
+
 import com.undercontroll.domain.model.order.OrderActor;
 import com.undercontroll.domain.model.order.OrderPhotoKind;
 import com.undercontroll.domain.model.order.OrderStatus;
@@ -32,9 +38,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @DataJpaTest(showSql = false)
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 @Import({
-        OrderRepositoryAdapter.class,
-        OrderStatusEventRepositoryAdapter.class,
-        OrderPhotoRepositoryAdapter.class,
+        OrderRepositoryAdapter.class, OrderTransactions.class,
+        OrderStatusEventRepositoryAdapter.class, OrderStatusEventTransactions.class,
+        OrderPhotoRepositoryAdapter.class, OrderPhotoTransactions.class,
         OrderMapperImpl.class,
         OrderItemMapperImpl.class,
         DemandMapperImpl.class,
@@ -46,13 +52,13 @@ class OrderLifecyclePersistenceTest {
     private static final Instant NOW = Instant.parse("2026-11-07T12:00:00Z");
 
     @Autowired
-    private OrderRepositoryAdapter orders;
+    private OrderTransactions orders;
 
     @Autowired
-    private OrderStatusEventRepositoryAdapter events;
+    private OrderStatusEventTransactions events;
 
     @Autowired
-    private OrderPhotoRepositoryAdapter photos;
+    private OrderPhotoTransactions photos;
 
     @Autowired
     private OrderJpaRepository orderRepository;

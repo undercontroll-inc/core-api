@@ -13,7 +13,6 @@ import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @RequiredArgsConstructor
@@ -22,7 +21,6 @@ public class UploadIntentRepositoryAdapter implements UploadIntentRepository {
     private final StorageUploadJpaRepository uploads;
 
     @Override
-    @Transactional
     public UploadIntent save(UploadIntent intent) {
         return toDomain(uploads.save(StorageUploadJpaEntity.builder()
                 .id(intent.id())
@@ -42,31 +40,26 @@ public class UploadIntentRepositoryAdapter implements UploadIntentRepository {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<UploadIntent> findById(UUID id) {
         return uploads.findById(id).map(UploadIntentRepositoryAdapter::toDomain);
     }
 
     @Override
-    @Transactional
     public boolean markCompleted(UUID id, Instant now) {
         return uploads.transition(id, UploadIntentStatus.COMPLETED, now, UploadIntentStatus.PENDING) == 1;
     }
 
     @Override
-    @Transactional
     public void markRejected(UUID id, Instant now) {
         uploads.transition(id, UploadIntentStatus.REJECTED, now, UploadIntentStatus.PENDING);
     }
 
     @Override
-    @Transactional(readOnly = true)
     public long countPending(StorageArea area, String reference, Instant now) {
         return uploads.countPending(area, reference, now, UploadIntentStatus.PENDING);
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<UploadIntent> findExpiredPending(Instant before, int limit) {
         return uploads.findExpired(UploadIntentStatus.PENDING, before, PageRequest.of(0, limit)).stream()
                 .map(UploadIntentRepositoryAdapter::toDomain)
@@ -74,7 +67,6 @@ public class UploadIntentRepositoryAdapter implements UploadIntentRepository {
     }
 
     @Override
-    @Transactional
     public void delete(UUID id) {
         uploads.deleteById(id);
     }

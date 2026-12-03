@@ -1,5 +1,9 @@
 package com.undercontroll.infrastructure.persistence.adapter;
 
+import com.undercontroll.application.usecase.transaction.TicketTransactions;
+
+import com.undercontroll.application.usecase.transaction.TicketDeliveryTransactions;
+
 import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.domain.model.Ticket;
 import com.undercontroll.domain.model.User;
@@ -36,10 +40,10 @@ import static org.mockito.Mockito.*;
 @DataJpaTest(showSql = false)
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
-@Import({TicketRepositoryAdapter.class, TicketDeliveryQueue.class, TicketMapperImpl.class, ClockConfig.class})
+@Import({TicketRepositoryAdapter.class, TicketTransactions.class, TicketDeliveryRepositoryAdapter.class, TicketDeliveryTransactions.class, TicketMapperImpl.class, ClockConfig.class})
 class TicketWorkflowTest {
-    @Autowired TicketRepositoryAdapter ticketGateway;
-    @Autowired TicketDeliveryQueue deliveryQueue;
+    @Autowired TicketTransactions ticketGateway;
+    @Autowired TicketDeliveryTransactions deliveryQueue;
     @Autowired UserJpaRepository userRepository;
     @Autowired JdbcTemplate jdbc;
 

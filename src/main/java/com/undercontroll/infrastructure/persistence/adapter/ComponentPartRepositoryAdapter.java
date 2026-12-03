@@ -9,20 +9,17 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
 public class ComponentPartRepositoryAdapter implements ComponentPartRepository {
 
     private final ComponentJpaRepository componentJpaRepository;
     private final ComponentPartMapper componentPartMapper;
 
     @Override
-    @Transactional
     public ComponentPart save(ComponentPart component) {
         ComponentPartJpaEntity jpaEntity = componentPartMapper.toEntityWithId(component);
         ComponentPartJpaEntity savedEntity = componentJpaRepository.save(jpaEntity);
@@ -35,7 +32,6 @@ public class ComponentPartRepositoryAdapter implements ComponentPartRepository {
     }
 
     @Override
-    @Transactional
     public Optional<ComponentPart> addStock(Integer id, long quantity, Double price) {
         return componentJpaRepository.findByIdForUpdate(id).map(entity -> {
             long current = entity.getQuantity() == null ? 0L : entity.getQuantity();
@@ -48,7 +44,6 @@ public class ComponentPartRepositoryAdapter implements ComponentPartRepository {
     }
 
     @Override
-    @Transactional
     public void deleteById(Integer id) {
         componentJpaRepository.deleteById(id);
     }

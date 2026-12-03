@@ -19,7 +19,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -39,25 +38,21 @@ public class InsightJobRepositoryAdapter implements InsightJobRepository, Insigh
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<InsightJob> findById(long jobId) {
         return jobs.findById(jobId).map(mapper::toDomain);
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<InsightJob> findLatestForSnapshot(long snapshotId) {
         return jobs.findFirstBySnapshotIdOrderByCreatedAtDescIdDesc(snapshotId).map(mapper::toDomain);
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Long> findRunnable(Instant now, int limit) {
         return jobs.findRunnableIds(InsightJobStatus.PENDING, InsightJobStatus.RUNNING, now, PageRequest.of(0, limit));
     }
 
     @Override
-    @Transactional
     public Optional<InsightJob> tryAcquire(long jobId, String owner, Instant now, Instant leaseUntil) {
         int updated = jobs.acquire(jobId, owner, now, leaseUntil, InsightJobStatus.PENDING, InsightJobStatus.RUNNING);
         if (updated == 0) {
@@ -67,39 +62,33 @@ public class InsightJobRepositoryAdapter implements InsightJobRepository, Insigh
     }
 
     @Override
-    @Transactional
     public boolean reschedule(long jobId, String owner, Instant nextRunAt, String error, Instant now) {
         return jobs.release(jobId, owner, InsightJobStatus.PENDING, nextRunAt, error, now, null,
                 InsightJobStatus.RUNNING) == 1;
     }
 
     @Override
-    @Transactional
     public boolean fail(long jobId, String owner, String error, Instant now) {
         return jobs.release(jobId, owner, InsightJobStatus.FAILED, now, error, now, now,
                 InsightJobStatus.RUNNING) == 1;
     }
 
     @Override
-    @Transactional
     public boolean requeue(long jobId, Instant now) {
         return jobs.requeue(jobId, now, InsightJobStatus.PENDING, InsightJobStatus.FAILED) == 1;
     }
 
     @Override
-    @Transactional
     public InsightAttempt saveAttempt(InsightAttempt attempt) {
         return mapper.toDomain(attempts.save(mapper.toEntity(attempt)));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<InsightAttempt> findLatestAttempt(long jobId) {
         return attempts.findFirstByJobIdOrderByAttemptNumberDesc(jobId).map(mapper::toDomain);
     }
 
     @Override
-    @Transactional
     public MarketInsightPublication publish(MarketInsightPublication publication, String owner, Instant now) {
         int released = jobs.release(publication.jobId(), owner, InsightJobStatus.SUCCESS, now, null, now, now,
                 InsightJobStatus.RUNNING);
@@ -114,7 +103,6 @@ public class InsightJobRepositoryAdapter implements InsightJobRepository, Insigh
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<MarketInsightPublication> findLatest() {
         return publications.findFirstByOrderByPublishedAtDescIdDesc().map(mapper::toDomain);
     }

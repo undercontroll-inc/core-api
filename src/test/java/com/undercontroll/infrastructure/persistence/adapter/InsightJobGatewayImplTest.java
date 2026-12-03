@@ -1,5 +1,7 @@
 package com.undercontroll.infrastructure.persistence.adapter;
 
+import com.undercontroll.application.usecase.transaction.InsightJobTransactions;
+
 import com.undercontroll.application.exception.InsightLeaseLostException;
 import com.undercontroll.domain.model.insight.CoberturaMatch;
 import com.undercontroll.domain.model.insight.InsightAttempt;
@@ -39,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 @ImportAutoConfiguration(JacksonAutoConfiguration.class)
 @Import({
-        InsightJobRepositoryAdapter.class,
+        InsightJobRepositoryAdapter.class, InsightJobTransactions.class,
         InsightJobMapperImpl.class,
         InsightsPayloadCodec.class,
         InsightsPayloadJsonMapperImpl.class
@@ -50,7 +52,7 @@ class InsightJobGatewayImplTest {
     private static final Instant LEASE = NOW.plus(Duration.ofMinutes(5));
 
     @Autowired
-    private InsightJobRepositoryAdapter gateway;
+    private InsightJobTransactions gateway;
 
     @Autowired
     private InsightJobJpaRepository jobs;

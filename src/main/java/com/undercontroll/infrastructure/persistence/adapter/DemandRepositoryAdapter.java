@@ -11,13 +11,11 @@ import com.undercontroll.infrastructure.persistence.repository.DemandJpaReposito
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
 public class DemandRepositoryAdapter implements DemandRepository {
 
     private final DemandJpaRepository demandRepository;
@@ -25,7 +23,6 @@ public class DemandRepositoryAdapter implements DemandRepository {
     private final OrderMapper orderMapper;
 
     @Override
-    @Transactional
     public Demand save(Demand demand) {
         DemandJpaEntity jpaEntity = demandMapper.toEntityWithId(demand);
         DemandJpaEntity savedEntity = demandRepository.save(jpaEntity);
@@ -33,13 +30,11 @@ public class DemandRepositoryAdapter implements DemandRepository {
     }
 
     @Override
-    @Transactional
     public void deleteById(Integer id) {
         demandRepository.deleteById(id);
     }
 
     @Override
-    @Transactional
     public void deleteByOrder(Order order) {
         OrderJpaEntity orderJpaEntity = orderMapper.toEntityWithId(order);
         demandRepository.deleteByOrder(orderJpaEntity);

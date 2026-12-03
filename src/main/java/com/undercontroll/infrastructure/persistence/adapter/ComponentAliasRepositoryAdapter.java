@@ -5,7 +5,6 @@ import com.undercontroll.infrastructure.persistence.entity.ComponentSupplierAlia
 import com.undercontroll.infrastructure.persistence.repository.ComponentSupplierAliasJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.util.Optional;
 
@@ -16,14 +15,12 @@ public class ComponentAliasRepositoryAdapter implements ComponentAliasRepository
     private final ComponentSupplierAliasJpaRepository aliases;
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<Integer> find(String supplierKey, String productKey) {
         return aliases.findBySupplierKeyAndProductKey(supplierKey, productKey)
                 .map(ComponentSupplierAliasJpaEntity::getComponentId);
     }
 
     @Override
-    @Transactional
     public void upsert(String supplierKey, String productKey, Integer componentId, Instant now) {
         ComponentSupplierAliasJpaEntity alias = aliases.findBySupplierKeyAndProductKey(supplierKey, productKey)
                 .orElseGet(() -> ComponentSupplierAliasJpaEntity.builder()

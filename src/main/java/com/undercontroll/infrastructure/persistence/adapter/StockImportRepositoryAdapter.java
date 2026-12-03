@@ -15,7 +15,6 @@ import com.undercontroll.infrastructure.persistence.repository.StockImportJpaRep
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -37,7 +36,6 @@ public class StockImportRepositoryAdapter implements StockImportRepository {
     private final StockImportMapper mapper;
 
     @Override
-    @Transactional
     public StockImport create(StockImport stockImport) {
         StockImportJpaEntity entity = new StockImportJpaEntity();
         mapper.applyHeader(stockImport, entity);
@@ -46,25 +44,21 @@ public class StockImportRepositoryAdapter implements StockImportRepository {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<StockImport> findByStorageKey(String storageKey) {
         return imports.findByStorageKey(storageKey).map(entity -> mapper.toDomain(entity, true));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<StockImport> findById(Long importId) {
         return imports.findById(importId).map(entity -> mapper.toDomain(entity, true));
     }
 
     @Override
-    @Transactional
     public Optional<StockImport> findByIdForUpdate(Long importId) {
         return imports.findByIdForUpdate(importId).map(entity -> mapper.toDomain(entity, true));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<StockImport> findRecent(StockImportStatus status, int limit) {
         PageRequest page = PageRequest.of(0, limit);
         List<StockImportJpaEntity> found = status == null
@@ -74,7 +68,6 @@ public class StockImportRepositoryAdapter implements StockImportRepository {
     }
 
     @Override
-    @Transactional
     public StockImport save(StockImport stockImport) {
         StockImportJpaEntity entity = imports.findById(stockImport.id())
                 .orElseThrow(() -> new IllegalStateException("Stock import " + stockImport.id() + " not found"));
@@ -84,19 +77,16 @@ public class StockImportRepositoryAdapter implements StockImportRepository {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<byte[]> findLegacyContent(Long importId) {
         return files.findById(importId).map(StockImportFileJpaEntity::getContent);
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Long> findRunnable(Instant now, int limit) {
         return imports.findRunnableIds(StockImportStatus.PROCESSING, now, PageRequest.of(0, limit));
     }
 
     @Override
-    @Transactional
     public Optional<StockImport> tryAcquire(Long importId, String owner, Instant now, Instant leaseUntil) {
         if (imports.acquire(importId, owner, now, leaseUntil, StockImportStatus.PROCESSING) == 0) {
             return Optional.empty();
@@ -105,13 +95,11 @@ public class StockImportRepositoryAdapter implements StockImportRepository {
     }
 
     @Override
-    @Transactional
     public void updateStage(Long importId, String owner, StockImportStage stage, Instant now) {
         imports.updateStage(importId, owner, stage, now, StockImportStatus.PROCESSING);
     }
 
     @Override
-    @Transactional
     public boolean complete(StockImport extracted, String owner, Instant now) {
         Optional<StockImportJpaEntity> locked = imports.findByIdForUpdate(extracted.id());
         if (locked.isEmpty()) {
@@ -132,7 +120,6 @@ public class StockImportRepositoryAdapter implements StockImportRepository {
     }
 
     @Override
-    @Transactional
     public boolean fail(Long importId, String owner, StockImportFailureReason reason, String message, Instant now) {
         String clipped = message == null ? null : String.format(MAX_MESSAGE, message);
         return imports.fail(importId, owner, reason, clipped, now, StockImportStatus.FAILED,
@@ -140,34 +127,29 @@ public class StockImportRepositoryAdapter implements StockImportRepository {
     }
 
     @Override
-    @Transactional
     public boolean requeue(Long importId, Instant now) {
         return imports.requeue(importId, now, StockImportStatus.PROCESSING, StockImportStage.RECEIVED,
                 StockImportStatus.FAILED) == 1;
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<Long> findConfirmedDuplicate(Long importId, String accessKey, String fileSha256) {
         return imports.findConfirmedDuplicates(importId, accessKey, fileSha256, StockImportStatus.CONFIRMED,
                 PageRequest.of(0, 1)).stream().findFirst();
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<StockImport> findStoredFilesToPurge(Instant finishedBefore, int limit) {
         return imports.findStoredFilesToPurge(List.of(StockImportStatus.CONFIRMED, StockImportStatus.CANCELED),
                 finishedBefore, PageRequest.of(0, limit)).stream().map(entity -> mapper.toDomain(entity, false)).toList();
     }
 
     @Override
-    @Transactional
     public void markFilePurged(Long importId, Instant now) {
         imports.markFilePurged(importId, now);
     }
 
     @Override
-    @Transactional
     public int purgeLegacyFiles(Instant finishedBefore) {
         return files.purge(List.of(StockImportStatus.CONFIRMED, StockImportStatus.CANCELED), finishedBefore);
     }

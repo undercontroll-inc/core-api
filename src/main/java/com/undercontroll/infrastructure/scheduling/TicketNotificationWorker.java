@@ -1,11 +1,11 @@
 package com.undercontroll.infrastructure.scheduling;
 
-import com.undercontroll.infrastructure.persistence.adapter.DeliveryClaim;
+import com.undercontroll.domain.model.ticket.DeliveryClaim;
 import io.micrometer.observation.Observation;
 import io.micrometer.observation.ObservationRegistry;
 import com.undercontroll.application.port.out.TicketNotificationGateway;
 import com.undercontroll.domain.model.ticket.DeliveryState;
-import com.undercontroll.infrastructure.persistence.adapter.TicketDeliveryQueue;
+import com.undercontroll.domain.repository.TicketDeliveryRepository;
 import io.micrometer.core.instrument.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -15,14 +15,14 @@ import java.util.concurrent.atomic.AtomicLong;
 @Slf4j
 @Component
 public class TicketNotificationWorker {
-    private final TicketDeliveryQueue deliveryQueue;
+    private final TicketDeliveryRepository deliveryQueue;
     private final TicketNotificationGateway ticketNotificationPort;
     private final MeterRegistry meterRegistry;
     private final ObservationRegistry observationRegistry;
     private final AtomicLong pending;
     private final AtomicLong oldest;
 
-    public TicketNotificationWorker(TicketDeliveryQueue deliveryQueue, TicketNotificationGateway ticketNotificationPort, MeterRegistry meterRegistry,
+    public TicketNotificationWorker(TicketDeliveryRepository deliveryQueue, TicketNotificationGateway ticketNotificationPort, MeterRegistry meterRegistry,
             ObservationRegistry observationRegistry) {
         this.observationRegistry = observationRegistry;
         this.deliveryQueue = deliveryQueue;

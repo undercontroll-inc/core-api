@@ -1,5 +1,7 @@
 package com.undercontroll.infrastructure.persistence.adapter;
 
+import com.undercontroll.application.usecase.transaction.UploadIntentTransactions;
+
 import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.model.storage.StorageArea;
 import com.undercontroll.domain.model.storage.UploadIntent;
@@ -27,13 +29,13 @@ import static org.mockito.Mockito.verify;
 
 @DataJpaTest(showSql = false)
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
-@Import(UploadIntentRepositoryAdapter.class)
+@Import({UploadIntentRepositoryAdapter.class, UploadIntentTransactions.class})
 class UploadIntentGatewayImplTest {
 
     private static final Instant NOW = Instant.parse("2026-11-08T12:00:00Z");
 
     @Autowired
-    private UploadIntentRepositoryAdapter gateway;
+    private UploadIntentTransactions gateway;
 
     @Autowired
     private StorageUploadJpaRepository repository;

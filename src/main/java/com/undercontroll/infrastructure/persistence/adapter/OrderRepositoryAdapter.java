@@ -23,7 +23,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -32,7 +31,6 @@ import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
 public class OrderRepositoryAdapter implements OrderRepository {
 
     private final OrderJpaRepository orderJpaRepository;
@@ -41,7 +39,6 @@ public class OrderRepositoryAdapter implements OrderRepository {
     private final DemandMapper demandMapper;
 
     @Override
-    @Transactional
     public Order save(Order order) {
         OrderJpaEntity jpaEntity = orderMapper.toEntityWithId(order);
         try {
@@ -63,7 +60,6 @@ public class OrderRepositoryAdapter implements OrderRepository {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<Order> findByTrackingToken(String token) {
         return orderJpaRepository.findByTrackingToken(token).map(orderMapper::toDomainWithoutDemands);
     }
