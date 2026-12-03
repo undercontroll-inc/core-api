@@ -1,12 +1,11 @@
 package com.undercontroll.application.dto.stockimport;
 
-import com.undercontroll.domain.enums.StockImportFailureReason;
-import com.undercontroll.domain.enums.StockImportSourceType;
-import com.undercontroll.domain.enums.StockImportStage;
-import com.undercontroll.domain.enums.StockImportStatus;
-import com.undercontroll.domain.enums.StockImportWarning;
+import com.undercontroll.domain.model.stockimport.StockImportFailureReason;
+import com.undercontroll.domain.model.stockimport.StockImportSourceType;
+import com.undercontroll.domain.model.stockimport.StockImportStage;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
+import com.undercontroll.domain.model.stockimport.StockImportWarning;
 import io.swagger.v3.oas.annotations.media.Schema;
-
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.OffsetDateTime;

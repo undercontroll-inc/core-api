@@ -1,6 +1,6 @@
 package com.undercontroll.domain.usecase.chat.impl;
 
-import com.undercontroll.domain.gateway.ConversationGateway;
+import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.domain.model.chat.ChatCursor;
 import com.undercontroll.domain.model.chat.Conversation;
 import com.undercontroll.domain.model.chat.ConversationPage;
@@ -9,7 +9,6 @@ import com.undercontroll.domain.model.chat.StoredChatMessage;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -21,7 +20,7 @@ public class ConversationReadQuery {
     public static final String CONVERSATION_PAGES = "chatConversationPages";
     public static final String MESSAGE_PAGES = "chatMessagePages";
 
-    private final ConversationGateway conversations;
+    private final ConversationRepository conversations;
 
     @Cacheable(
             value = CONVERSATION_PAGES,

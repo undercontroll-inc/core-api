@@ -1,8 +1,8 @@
 package com.undercontroll.domain.exception;
 
-import com.undercontroll.domain.enums.StockImportStatus;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
 
-public class StockImportInvalidStateException extends RuntimeException {
+public class StockImportInvalidStateException extends BusinessException {
 
     public static final String CODE = "STOCK_IMPORT_INVALID_STATE";
 

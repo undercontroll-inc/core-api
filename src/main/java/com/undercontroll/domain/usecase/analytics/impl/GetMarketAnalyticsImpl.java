@@ -1,11 +1,10 @@
 package com.undercontroll.domain.usecase.analytics.impl;
 
-import com.undercontroll.domain.gateway.MarketViewGateway;
+import com.undercontroll.domain.repository.MarketViewRepository;
 import com.undercontroll.domain.usecase.analytics.GetMarketAnalyticsPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service
@@ -14,7 +13,7 @@ public class GetMarketAnalyticsImpl implements GetMarketAnalyticsPort {
 
     private static final int TOP_N = 5;
 
-    private final MarketViewGateway marketViewGateway;
+    private final MarketViewRepository marketViewGateway;
 
     @Override
     @Cacheable(value = "marketAnalytics", key = "'current'", unless = "#result.bucketKey() == null")

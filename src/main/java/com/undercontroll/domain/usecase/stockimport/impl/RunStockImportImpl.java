@@ -1,18 +1,18 @@
 package com.undercontroll.domain.usecase.stockimport.impl;
 
-import com.undercontroll.domain.enums.StockImportFailureReason;
-import com.undercontroll.domain.enums.StockImportItemAction;
-import com.undercontroll.domain.enums.StockImportSourceType;
-import com.undercontroll.domain.enums.StockImportStage;
-import com.undercontroll.domain.enums.StockImportStatus;
+import com.undercontroll.domain.model.stockimport.StockImportFailureReason;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
+import com.undercontroll.domain.model.stockimport.StockImportSourceType;
+import com.undercontroll.domain.model.stockimport.StockImportStage;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.exception.InvalidNfeXmlException;
-import com.undercontroll.domain.exception.InvoiceExtractionException;
+import com.undercontroll.application.exception.InvoiceExtractionException;
 import com.undercontroll.domain.gateway.InvoiceExtractionGateway;
 import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.domain.gateway.NfeXmlGateway;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
 import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.gateway.StockImportGateway;
+import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.insight.InsightRetryPolicy;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.stockimport.ComponentMatch;
@@ -32,7 +32,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
@@ -47,7 +46,7 @@ public class RunStockImportImpl implements RunStockImportPort {
 
     static final int MAX_ATTEMPTS = 3;
 
-    private final StockImportGateway stockImportGateway;
+    private final StockImportRepository stockImportGateway;
     private final ObjectProvider<InvoiceExtractionGateway> invoiceExtractionGateway;
     private final NfeXmlGateway nfeXmlGateway;
     private final ObjectStorageGateway storage;
@@ -59,7 +58,7 @@ public class RunStockImportImpl implements RunStockImportPort {
     private final InsightRetryPolicy retryPolicy = InsightRetryPolicy.DEFAULT;
 
     public RunStockImportImpl(
-            StockImportGateway stockImportGateway,
+            StockImportRepository stockImportGateway,
             ObjectProvider<InvoiceExtractionGateway> invoiceExtractionGateway,
             NfeXmlGateway nfeXmlGateway,
             ObjectStorageGateway storage,

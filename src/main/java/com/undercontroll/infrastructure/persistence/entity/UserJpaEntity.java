@@ -1,11 +1,10 @@
 package com.undercontroll.infrastructure.persistence.entity;
 
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.UserType;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.validator.constraints.Length;
-
 import java.time.LocalDateTime;
 
 @ToString

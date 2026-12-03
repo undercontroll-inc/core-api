@@ -1,9 +1,8 @@
 package com.undercontroll.domain.usecase.order;
 
-import com.undercontroll.domain.enums.ApprovalDecision;
-import com.undercontroll.domain.enums.OrderOutcome;
-import com.undercontroll.domain.enums.OrderStatus;
-
+import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderStatus;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;

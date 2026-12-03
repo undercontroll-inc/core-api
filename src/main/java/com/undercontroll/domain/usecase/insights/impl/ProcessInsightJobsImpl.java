@@ -1,13 +1,12 @@
 package com.undercontroll.domain.usecase.insights.impl;
 
-import com.undercontroll.domain.gateway.InsightJobGateway;
+import com.undercontroll.domain.repository.InsightJobRepository;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.model.insight.InsightJobSettings;
 import com.undercontroll.domain.usecase.insights.ProcessInsightJobsPort;
 import com.undercontroll.domain.usecase.insights.RunInsightJobPort;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Optional;
@@ -19,14 +18,14 @@ public class ProcessInsightJobsImpl implements ProcessInsightJobsPort {
 
     static final int BATCH_SIZE = 5;
 
-    private final InsightJobGateway insightJobGateway;
+    private final InsightJobRepository insightJobGateway;
     private final RunInsightJobPort runInsightJobPort;
     private final InsightJobSettings jobSettings;
     private final Clock clock;
     private final String owner = "insights-" + UUID.randomUUID();
 
     public ProcessInsightJobsImpl(
-            InsightJobGateway insightJobGateway,
+            InsightJobRepository insightJobGateway,
             RunInsightJobPort runInsightJobPort,
             InsightJobSettings jobSettings,
             Clock clock

@@ -32,13 +32,7 @@ public final class MarketSlug {
     }
 
     public static String productKey(String brand, String model) {
-        String brandSlug = slugify(brand);
-        String modelSlug = slugify(model);
-        if (brandSlug == null || modelSlug == null) {
-            return null;
-        }
-        String key = brandSlug + ":" + modelSlug;
-        return key.length() > MAX_PRODUCT_KEY_LENGTH ? key.substring(0, MAX_PRODUCT_KEY_LENGTH) : key;
+        return ProductKey.of(brand, model).map(ProductKey::value).orElse(null);
     }
 
     private static String stripEdgeDashes(String slug) {

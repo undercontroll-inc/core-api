@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.order.impl;
 
-import com.undercontroll.domain.gateway.OrderPhotoGateway;
-import com.undercontroll.domain.gateway.OrderStatusEventGateway;
+import com.undercontroll.domain.repository.OrderPhotoRepository;
+import com.undercontroll.domain.repository.OrderStatusEventRepository;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.model.order.Order;
@@ -11,15 +11,14 @@ import com.undercontroll.domain.usecase.order.OrderOutput;
 import com.undercontroll.domain.usecase.order.OrderPhotoOutput;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-
 import java.util.List;
 
 @Component
 @RequiredArgsConstructor
 public class OrderDetailsAssembler {
 
-    private final OrderStatusEventGateway statusEvents;
-    private final OrderPhotoGateway photos;
+    private final OrderStatusEventRepository statusEvents;
+    private final OrderPhotoRepository photos;
     private final ObjectStorageGateway storage;
     private final ShopProfile shopProfile;
 

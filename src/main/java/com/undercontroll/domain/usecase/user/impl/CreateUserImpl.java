@@ -1,21 +1,20 @@
 package com.undercontroll.domain.usecase.user.impl;
 
 import com.undercontroll.domain.usecase.user.CreateUserPort;
-import com.undercontroll.domain.enums.PasswordEventType;
+import com.undercontroll.domain.model.auth.PasswordEventType;
 import com.undercontroll.domain.usecase.auth.CreatePasswordEventPort;
 import com.undercontroll.domain.gateway.NotificationGateway;
 import com.undercontroll.domain.model.event.UserCreatedEvent;
 import com.undercontroll.domain.model.User;
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.exception.InvalidUserException;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.domain.gateway.MetricName;
 import com.undercontroll.domain.gateway.MetricsGateway;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import java.util.Optional;
 
 @Slf4j
@@ -23,7 +22,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class CreateUserImpl implements CreateUserPort {
 
-    private final UserGateway userGateway;
+    private final UserRepository userGateway;
     private final CreatePasswordEventPort createPasswordEventPort;
     private final PasswordEncoder passwordEncoder;
     private final MetricsGateway metricsGateway;

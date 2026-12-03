@@ -1,6 +1,6 @@
 package com.undercontroll.domain.exception;
 
-public class InvalidOrderPhotoException extends RuntimeException {
+public class InvalidOrderPhotoException extends BusinessException {
 
     public static final String CODE = "ORDER_PHOTO_INVALID";
 

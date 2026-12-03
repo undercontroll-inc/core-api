@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.ai;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.exception.LabelReadingUnavailableException;
+import com.undercontroll.application.exception.LabelReadingUnavailableException;
 import com.undercontroll.domain.gateway.LabelExtractionGateway;
 import com.undercontroll.domain.model.LabelReading;
 import com.undercontroll.domain.model.insight.LlmFailure;
@@ -18,7 +18,6 @@ import org.springframework.ai.model.tool.StructuredOutputChatOptions;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.util.MimeType;
-
 import java.nio.charset.StandardCharsets;
 
 @Slf4j

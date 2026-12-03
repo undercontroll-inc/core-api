@@ -1,25 +1,24 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.enums.AnnouncementType;
+import com.undercontroll.domain.model.announcement.AnnouncementType;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.domain.model.PaginatedResult;
-import com.undercontroll.domain.gateway.AnnouncementGateway;
+import com.undercontroll.domain.repository.AnnouncementRepository;
 import com.undercontroll.infrastructure.mapper.AnnouncementMapper;
 import com.undercontroll.infrastructure.persistence.entity.AnnouncementJpaEntity;
-import com.undercontroll.infrastructure.persistence.repository.AnnouncementRepository;
+import com.undercontroll.infrastructure.persistence.repository.AnnouncementJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
-
 import java.util.List;
 import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-public class AnnouncementGatewayImpl implements AnnouncementGateway {
+public class AnnouncementGatewayImpl implements AnnouncementRepository {
 
-    private final AnnouncementRepository announcementRepository;
+    private final AnnouncementJpaRepository announcementRepository;
     private final AnnouncementMapper announcementMapper;
 
     @Override

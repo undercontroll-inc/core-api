@@ -1,8 +1,8 @@
 package com.undercontroll.domain.usecase.order.impl;
 
-import com.undercontroll.domain.enums.OrderActor;
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.model.order.OrderActor;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.domain.model.order.OrderMessages;
@@ -16,7 +16,7 @@ public class SendOrderBudgetImpl implements SendOrderBudgetPort {
 
     private final OrderLifecycleService lifecycle;
     private final OrderDetailsAssembler assembler;
-    private final OrderGateway orderGateway;
+    private final OrderRepository orderGateway;
     private final ShopProfile shopProfile;
 
     @Override

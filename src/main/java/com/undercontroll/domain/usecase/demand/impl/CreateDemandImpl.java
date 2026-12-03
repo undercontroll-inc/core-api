@@ -6,11 +6,11 @@ import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Demand;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.exception.InvalidDemandException;
-import com.undercontroll.domain.gateway.ComponentGateway;
-import com.undercontroll.domain.gateway.DemandGateway;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.DemandRepository;
 import com.undercontroll.domain.gateway.MetricName;
 import com.undercontroll.domain.gateway.MetricsGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -20,9 +20,9 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class CreateDemandImpl implements CreateDemandPort {
 
-    private final DemandGateway demandGateway;
-    private final ComponentGateway componentGateway;
-    private final OrderGateway orderGateway;
+    private final DemandRepository demandGateway;
+    private final ComponentPartRepository componentGateway;
+    private final OrderRepository orderGateway;
     private final MetricsGateway metricsGateway;
 
     @Override

@@ -1,8 +1,8 @@
 package com.undercontroll.infrastructure.ai;
 
 import com.google.genai.errors.ApiException;
-import com.undercontroll.domain.exception.InsightLlmException;
-import com.undercontroll.domain.exception.LlmOutputException;
+import com.undercontroll.application.exception.InsightLlmException;
+import com.undercontroll.application.exception.LlmOutputException;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import org.springframework.ai.retry.NonTransientAiException;
 import org.springframework.ai.retry.TransientAiException;
@@ -10,7 +10,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
-
 import java.io.IOException;
 import java.net.SocketTimeoutException;
 import java.net.http.HttpTimeoutException;

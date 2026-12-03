@@ -7,12 +7,12 @@ import com.undercontroll.domain.exception.InvalidUserException;
 import com.undercontroll.domain.usecase.auth.CreatePasswordEventPort;
 import com.undercontroll.domain.usecase.user.CreateUserPort;
 import com.undercontroll.domain.usecase.user.impl.CreateUserImpl;
-import com.undercontroll.domain.enums.PasswordEventType;
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.PasswordEventType;
+import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.model.event.UserCreatedEvent;
 import com.undercontroll.domain.model.PasswordEvent;
 import com.undercontroll.domain.model.User;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -20,10 +20,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
 import java.time.LocalDateTime;
 import java.util.Optional;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -33,7 +31,7 @@ import static org.mockito.Mockito.*;
 class CreateUserImplTest {
 
     @Mock
-    private UserGateway userGateway;
+    private UserRepository userGateway;
 
     @Mock
     private CreatePasswordEventPort createPasswordEventPort;

@@ -1,10 +1,10 @@
 package com.undercontroll.application.usecase;
 
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.exception.UnauthorizedOrderOperation;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.exception.UnauthorizedOrderOperationException;
 import com.undercontroll.domain.gateway.CurrentUserAdminPort;
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.PaginatedResult;
 import com.undercontroll.domain.usecase.order.GetOrdersPort;
@@ -19,11 +19,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -34,7 +32,7 @@ class GetOrdersImplTest {
     private static final Integer DEFAULT_SIZE = 10;
 
     @Mock
-    private OrderGateway orderGateway;
+    private OrderRepository orderGateway;
 
     @Mock
     private CurrentUserAdminPort currentUserAdminPort;
@@ -123,7 +121,7 @@ class GetOrdersImplTest {
     void customerCannotListAll() {
         when(currentUserAdminPort.isAdministrator()).thenReturn(false);
 
-        assertThrows(UnauthorizedOrderOperation.class, () -> getOrdersImpl.execute(null, DEFAULT_PAGE, DEFAULT_SIZE));
+        assertThrows(UnauthorizedOrderOperationException.class, () -> getOrdersImpl.execute(null, DEFAULT_PAGE, DEFAULT_SIZE));
 
         verifyNoInteractions(orderGateway);
     }
@@ -134,7 +132,7 @@ class GetOrdersImplTest {
         when(currentUserAdminPort.isAdministrator()).thenReturn(false);
         when(currentUserIdPort.require()).thenReturn(1);
 
-        assertThrows(UnauthorizedOrderOperation.class, () -> getOrdersImpl.execute(2, DEFAULT_PAGE, DEFAULT_SIZE));
+        assertThrows(UnauthorizedOrderOperationException.class, () -> getOrdersImpl.execute(2, DEFAULT_PAGE, DEFAULT_SIZE));
 
         verifyNoInteractions(orderGateway);
     }

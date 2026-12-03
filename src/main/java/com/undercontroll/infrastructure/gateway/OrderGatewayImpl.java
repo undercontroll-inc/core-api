@@ -1,10 +1,10 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.PaginatedResult;
 import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.Demand;
 import com.undercontroll.domain.model.dashboard.ApplianceCount;
 import com.undercontroll.domain.model.dashboard.ComponentUsage;
@@ -15,7 +15,7 @@ import com.undercontroll.domain.model.market.RepairCatalogRow;
 import com.undercontroll.infrastructure.mapper.DemandMapper;
 import com.undercontroll.infrastructure.mapper.OrderMapper;
 import com.undercontroll.infrastructure.persistence.entity.OrderJpaEntity;
-import com.undercontroll.infrastructure.persistence.repository.DemandRepository;
+import com.undercontroll.infrastructure.persistence.repository.DemandJpaRepository;
 import com.undercontroll.infrastructure.persistence.repository.OrderJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -24,7 +24,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -34,10 +33,10 @@ import java.util.Optional;
 @Repository
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class OrderGatewayImpl implements OrderGateway {
+public class OrderGatewayImpl implements OrderRepository {
 
     private final OrderJpaRepository orderJpaRepository;
-    private final DemandRepository demandRepository;
+    private final DemandJpaRepository demandRepository;
     private final OrderMapper orderMapper;
     private final DemandMapper demandMapper;
 

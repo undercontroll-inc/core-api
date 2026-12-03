@@ -4,7 +4,7 @@ import com.undercontroll.domain.usecase.order.DeleteOrderPort;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.exception.OrderNotFoundException;
 import com.undercontroll.domain.exception.InvalidDeleteOrderException;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
@@ -15,7 +15,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class DeleteOrderImpl implements DeleteOrderPort {
 
-    private final OrderGateway orderGateway;
+    private final OrderRepository orderGateway;
 
     @Override
     @CacheEvict(value = {"orders", "ordersByUser", "order", "orderParts", "dashboardMetrics"}, allEntries = true)

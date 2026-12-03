@@ -1,14 +1,14 @@
 package com.undercontroll.domain.usecase.insights.impl;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.enums.InsightAttemptStatus;
-import com.undercontroll.domain.enums.InsightJobStatus;
-import com.undercontroll.domain.exception.InsightLlmException;
-import com.undercontroll.domain.exception.MarketDataUnavailableException;
+import com.undercontroll.domain.model.insight.InsightAttemptStatus;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
+import com.undercontroll.application.exception.InsightLlmException;
+import com.undercontroll.application.exception.MarketDataUnavailableException;
 import com.undercontroll.domain.gateway.InsightMetricsGateway;
 import com.undercontroll.domain.gateway.InsightsLlmGateway;
-import com.undercontroll.domain.gateway.MarketSnapshotGateway;
-import com.undercontroll.domain.gateway.MarketViewGateway;
+import com.undercontroll.domain.repository.MarketSnapshotRepository;
+import com.undercontroll.domain.repository.MarketViewRepository;
 import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightMarketDataLoader;
 import com.undercontroll.domain.insight.InsightMarketFixtures;
@@ -31,7 +31,6 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.dao.DataAccessResourceFailureException;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -39,7 +38,6 @@ import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -64,8 +62,8 @@ class RunInsightJobImplTest {
             "Os preços de {{categoria}} subiram 10,9% no mês, um sinal claro para revisar o orçamento da oficina.",
             "Revisar o preço da mão de obra.")));
 
-    private final MarketSnapshotGateway snapshotGateway = mock(MarketSnapshotGateway.class);
-    private final MarketViewGateway marketViewGateway = mock(MarketViewGateway.class);
+    private final MarketSnapshotRepository snapshotGateway = mock(MarketSnapshotRepository.class);
+    private final MarketViewRepository marketViewGateway = mock(MarketViewRepository.class);
     private final InsightMarketDataLoader loader = mock(InsightMarketDataLoader.class);
     private final InsightsLlmGateway llm = mock(InsightsLlmGateway.class);
     @SuppressWarnings("unchecked")

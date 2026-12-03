@@ -1,12 +1,11 @@
 package com.undercontroll.domain.usecase.stockimport.impl;
 
-import com.undercontroll.domain.gateway.StockImportGateway;
+import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.usecase.stockimport.ProcessStockImportsPort;
 import com.undercontroll.domain.usecase.stockimport.RunStockImportPort;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -18,14 +17,14 @@ public class ProcessStockImportsImpl implements ProcessStockImportsPort {
 
     static final int BATCH_SIZE = 3;
 
-    private final StockImportGateway stockImportGateway;
+    private final StockImportRepository stockImportGateway;
     private final RunStockImportPort runStockImportPort;
     private final Duration leaseDuration;
     private final Clock clock;
     private final String owner = "stock-import-" + UUID.randomUUID();
 
     public ProcessStockImportsImpl(
-            StockImportGateway stockImportGateway,
+            StockImportRepository stockImportGateway,
             RunStockImportPort runStockImportPort,
             @Value("${undercontroll.ai.stock-import.lease-duration:3m}") Duration leaseDuration,
             Clock clock

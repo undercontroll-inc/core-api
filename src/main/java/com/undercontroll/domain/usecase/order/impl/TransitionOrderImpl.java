@@ -1,8 +1,8 @@
 package com.undercontroll.domain.usecase.order.impl;
 
-import com.undercontroll.domain.enums.OrderActor;
+import com.undercontroll.domain.model.order.OrderActor;
 import com.undercontroll.domain.exception.InvalidOrderTransitionException;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.usecase.order.OrderOutput;
 import com.undercontroll.domain.usecase.order.TransitionOrderPort;
@@ -15,7 +15,7 @@ public class TransitionOrderImpl implements TransitionOrderPort {
 
     private final OrderLifecycleService lifecycle;
     private final OrderDetailsAssembler assembler;
-    private final OrderGateway orderGateway;
+    private final OrderRepository orderGateway;
 
     @Override
     public OrderOutput execute(Input input) {

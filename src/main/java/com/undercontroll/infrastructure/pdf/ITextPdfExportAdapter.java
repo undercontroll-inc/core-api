@@ -3,13 +3,12 @@ package com.undercontroll.infrastructure.pdf;
 import com.itextpdf.html2pdf.ConverterProperties;
 import com.itextpdf.html2pdf.HtmlConverter;
 import com.undercontroll.domain.model.ServiceOrderDocument;
-import com.undercontroll.domain.exception.PdfGenerationException;
-import com.undercontroll.domain.exception.TempFileException;
-import com.undercontroll.domain.exception.TemplateLoadException;
+import com.undercontroll.application.exception.PdfGenerationException;
+import com.undercontroll.application.exception.TempFileException;
+import com.undercontroll.application.exception.TemplateLoadException;
 import com.undercontroll.domain.gateway.PdfExportGateway;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;

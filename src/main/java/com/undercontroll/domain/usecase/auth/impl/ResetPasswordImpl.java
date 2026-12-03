@@ -2,7 +2,7 @@ package com.undercontroll.domain.usecase.auth.impl;
 
 import com.undercontroll.domain.exception.InvalidPasswordResetException;
 import com.undercontroll.domain.usecase.auth.ResetPasswordPort;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class ResetPasswordImpl implements ResetPasswordPort {
 
-    private final UserGateway userGateway;
+    private final UserRepository userGateway;
 
     @Override
     public void execute(Integer userId, Input request, String token) {

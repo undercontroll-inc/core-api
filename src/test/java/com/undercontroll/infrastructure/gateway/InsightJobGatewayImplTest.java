@@ -1,8 +1,8 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.enums.InsightAttemptStatus;
-import com.undercontroll.domain.enums.InsightJobStatus;
-import com.undercontroll.domain.exception.InsightLeaseLostException;
+import com.undercontroll.domain.model.insight.InsightAttemptStatus;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
+import com.undercontroll.application.exception.InsightLeaseLostException;
 import com.undercontroll.domain.model.insight.InsightAttempt;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.model.insight.InsightsPayload;
@@ -24,11 +24,9 @@ import org.junit.jupiter.api.AfterEach;
 import com.undercontroll.infrastructure.persistence.repository.InsightAttemptJpaRepository;
 import com.undercontroll.infrastructure.persistence.repository.InsightJobJpaRepository;
 import com.undercontroll.infrastructure.persistence.repository.MarketInsightPublicationJpaRepository;
-
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;

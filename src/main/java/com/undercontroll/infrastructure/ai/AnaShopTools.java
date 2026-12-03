@@ -1,10 +1,10 @@
 package com.undercontroll.infrastructure.ai;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.gateway.AnnouncementGateway;
-import com.undercontroll.domain.gateway.ComponentGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.repository.AnnouncementRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Demand;
@@ -18,7 +18,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
-
 import java.util.List;
 import java.util.Locale;
 
@@ -29,9 +28,9 @@ public class AnaShopTools {
 
     public static final int LIMIT = 15;
 
-    private final OrderGateway orderGateway;
-    private final ComponentGateway componentGateway;
-    private final AnnouncementGateway announcementGateway;
+    private final OrderRepository orderGateway;
+    private final ComponentPartRepository componentGateway;
+    private final AnnouncementRepository announcementGateway;
 
     @Tool(name = "get_order", description = """
             Detalhe de um conserto/pedido pelo id, com itens, peças pedidas, total e loja.

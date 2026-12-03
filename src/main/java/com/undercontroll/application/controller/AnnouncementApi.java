@@ -7,7 +7,7 @@ import com.undercontroll.application.dto.announcement.CreateAnnouncementResponse
 import com.undercontroll.application.dto.announcement.GetPaginatedAnnouncementResponse;
 import com.undercontroll.application.dto.announcement.UpdateAnnouncementRequest;
 import com.undercontroll.application.dto.announcement.UpdateAnnouncementResponse;
-import com.undercontroll.domain.enums.AnnouncementType;
+import com.undercontroll.domain.model.announcement.AnnouncementType;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;

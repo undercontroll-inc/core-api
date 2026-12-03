@@ -2,7 +2,6 @@ package com.undercontroll.domain.usecase.ticket.impl;
 
 import com.undercontroll.domain.exception.InvalidTicketException;
 import com.undercontroll.domain.exception.UserNotFoundException;
-import com.undercontroll.domain.gateway.*;
 import com.undercontroll.domain.model.Ticket;
 import com.undercontroll.domain.model.ticket.CreateTicketCommand;
 import com.undercontroll.domain.model.ticket.CreateTicketResult;
@@ -15,13 +14,16 @@ import org.springframework.stereotype.Service;
 import java.time.Clock;
 import java.time.temporal.ChronoUnit;
 import java.util.UUID;
+import com.undercontroll.domain.gateway.CurrentUserIdPort;
+import com.undercontroll.domain.repository.TicketRepository;
+import com.undercontroll.domain.repository.UserRepository;
 
 @Service
 @RequiredArgsConstructor
 public class CreateTicketUseCaseImpl implements CreateTicketUseCase {
 
-    private final TicketGateway ticketGateway;
-    private final UserGateway userGateway;
+    private final TicketRepository ticketGateway;
+    private final UserRepository userGateway;
     private final CurrentUserIdPort currentUserIdPort;
     private final Clock clock;
 

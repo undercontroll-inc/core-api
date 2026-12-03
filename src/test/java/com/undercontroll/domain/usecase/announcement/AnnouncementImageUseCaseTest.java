@@ -1,10 +1,10 @@
 package com.undercontroll.domain.usecase.announcement;
 
-import com.undercontroll.domain.enums.AnnouncementType;
+import com.undercontroll.domain.model.announcement.AnnouncementType;
 import com.undercontroll.domain.model.event.AnnouncementCreatedEvent;
 import com.undercontroll.domain.exception.AnnouncementNotFoundException;
 import com.undercontroll.domain.exception.InvalidAnnouncementException;
-import com.undercontroll.domain.gateway.AnnouncementGateway;
+import com.undercontroll.domain.repository.AnnouncementRepository;
 import com.undercontroll.domain.gateway.MetricsGateway;
 import com.undercontroll.domain.gateway.NotificationGateway;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
@@ -22,11 +22,9 @@ import com.undercontroll.domain.usecase.announcement.impl.GetLastAnnouncementImp
 import com.undercontroll.domain.usecase.announcement.impl.UpdateAnnouncementImpl;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -40,7 +38,7 @@ import static org.mockito.Mockito.when;
 
 class AnnouncementImageUseCaseTest {
 
-    private final AnnouncementGateway announcementGateway = mock(AnnouncementGateway.class);
+    private final AnnouncementRepository announcementGateway = mock(AnnouncementRepository.class);
     private final ObjectStorageGateway storageGateway = mock(ObjectStorageGateway.class);
 
     @Test

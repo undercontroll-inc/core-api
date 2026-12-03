@@ -1,15 +1,15 @@
 package com.undercontroll.domain.usecase.stockimport.impl;
 
-import com.undercontroll.domain.enums.StockImportSourceType;
-import com.undercontroll.domain.enums.StockImportStage;
-import com.undercontroll.domain.enums.StockImportStatus;
+import com.undercontroll.domain.model.stockimport.StockImportSourceType;
+import com.undercontroll.domain.model.stockimport.StockImportStage;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.exception.InvalidStockImportException;
-import com.undercontroll.domain.exception.StockImportUnavailableException;
+import com.undercontroll.application.exception.StockImportUnavailableException;
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
 import com.undercontroll.domain.gateway.InvoiceExtractionGateway;
 import com.undercontroll.domain.gateway.PdfInspectorGateway;
 import com.undercontroll.domain.gateway.StockImportDispatcher;
-import com.undercontroll.domain.gateway.StockImportGateway;
+import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.stockimport.InvoiceFileType;
 import com.undercontroll.domain.model.stockimport.InvoiceUpload;
 import com.undercontroll.domain.model.stockimport.StockImport;
@@ -25,7 +25,6 @@ import com.undercontroll.domain.usecase.storage.StorageUploadService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
-
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Clock;
@@ -43,7 +42,7 @@ public class CreateStockImportImpl implements CreateStockImportPort, RequestStoc
     public static final long MAX_BYTES = 10L * 1024 * 1024;
     static final int MAX_PDF_PAGES = 5;
 
-    private final StockImportGateway stockImportGateway;
+    private final StockImportRepository stockImportGateway;
     private final ObjectProvider<InvoiceExtractionGateway> invoiceExtractionGateway;
     private final PdfInspectorGateway pdfInspectorGateway;
     private final StockImportDispatcher stockImportDispatcher;
@@ -53,7 +52,7 @@ public class CreateStockImportImpl implements CreateStockImportPort, RequestStoc
     private final ObjectStorageGateway storage;
 
     public CreateStockImportImpl(
-            StockImportGateway stockImportGateway,
+            StockImportRepository stockImportGateway,
             ObjectProvider<InvoiceExtractionGateway> invoiceExtractionGateway,
             PdfInspectorGateway pdfInspectorGateway,
             StockImportDispatcher stockImportDispatcher,

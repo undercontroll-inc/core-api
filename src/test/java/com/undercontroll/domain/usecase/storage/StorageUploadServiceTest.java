@@ -3,7 +3,7 @@ package com.undercontroll.domain.usecase.storage;
 import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
-import com.undercontroll.domain.gateway.UploadIntentGateway;
+import com.undercontroll.domain.repository.UploadIntentRepository;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.storage.StoredObject;
@@ -13,14 +13,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
-
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -41,13 +39,13 @@ class StorageUploadServiceTest {
     private static final byte[] JPEG = {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF, 0, 0, 0};
 
     private ObjectStorageGateway storage;
-    private UploadIntentGateway intents;
+    private UploadIntentRepository intents;
     private StorageUploadService service;
 
     @BeforeEach
     void setUp() {
         storage = mock(ObjectStorageGateway.class);
-        intents = mock(UploadIntentGateway.class);
+        intents = mock(UploadIntentRepository.class);
         CurrentUserIdPort user = () -> 7;
         service = new StorageUploadService(storage, intents, user, Clock.fixed(NOW, ZoneOffset.UTC));
         when(storage.presignUpload(any(), anyString(), anyString(), anyLong())).thenAnswer(invocation -> new PresignedUploadUrl(

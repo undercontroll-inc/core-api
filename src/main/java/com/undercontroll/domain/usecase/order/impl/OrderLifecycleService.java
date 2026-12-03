@@ -1,16 +1,16 @@
 package com.undercontroll.domain.usecase.order.impl;
 
-import com.undercontroll.domain.enums.ApprovalDecision;
-import com.undercontroll.domain.enums.OrderActor;
-import com.undercontroll.domain.enums.OrderOutcome;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.domain.model.order.OrderActor;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.model.event.OrderBudgetDecidedEvent;
 import com.undercontroll.domain.model.event.OrderStatusChangedEvent;
 import com.undercontroll.domain.gateway.MetricName;
 import com.undercontroll.domain.gateway.MetricsGateway;
 import com.undercontroll.domain.gateway.OrderEventPublisher;
-import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.gateway.OrderStatusEventGateway;
+import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.repository.OrderStatusEventRepository;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.OrderStatusEvent;
 import com.undercontroll.domain.model.order.OrderLifecycle;
@@ -20,7 +20,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Optional;
@@ -30,8 +29,8 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class OrderLifecycleService {
 
-    private final OrderGateway orderGateway;
-    private final OrderStatusEventGateway statusEvents;
+    private final OrderRepository orderGateway;
+    private final OrderStatusEventRepository statusEvents;
     private final OrderEventPublisher eventPublisher;
     private final MetricsGateway metricsGateway;
     private final Clock clock;

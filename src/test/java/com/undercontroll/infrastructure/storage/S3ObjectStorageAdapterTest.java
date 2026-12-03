@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.storage;
 
-import com.undercontroll.domain.exception.StorageUnavailableException;
+import com.undercontroll.application.exception.StorageUnavailableException;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
 import com.undercontroll.domain.storage.StorageArea;
 import org.junit.jupiter.api.AfterEach;
@@ -17,7 +17,6 @@ import software.amazon.awssdk.services.s3.model.NoSuchKeyException;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.S3Exception;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
-
 import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
@@ -25,7 +24,6 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.Optional;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;

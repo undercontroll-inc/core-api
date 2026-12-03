@@ -1,14 +1,12 @@
 package com.undercontroll.infrastructure.scheduling;
 
-import com.undercontroll.domain.enums.InsightJobStatus;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.usecase.insights.EnqueueInsightJobPort;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.cache.concurrent.ConcurrentMapCacheManager;
-
 import java.time.Instant;
-
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;

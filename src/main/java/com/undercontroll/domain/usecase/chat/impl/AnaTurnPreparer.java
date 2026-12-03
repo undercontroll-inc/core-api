@@ -1,15 +1,15 @@
 package com.undercontroll.domain.usecase.chat.impl;
 
-import com.undercontroll.domain.exception.AnaUnavailableException;
-import com.undercontroll.domain.exception.ConversationBusyException;
-import com.undercontroll.domain.exception.ConversationMemoryUnavailableException;
+import com.undercontroll.application.exception.AnaUnavailableException;
+import com.undercontroll.application.exception.ConversationBusyException;
+import com.undercontroll.application.exception.ConversationMemoryUnavailableException;
 import com.undercontroll.domain.gateway.AnaChatGateway;
 import com.undercontroll.domain.gateway.AnaConversationMemory;
 import com.undercontroll.domain.gateway.AnaConversationMemory.ConversationLock;
-import com.undercontroll.domain.gateway.ConversationGateway;
+import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.domain.gateway.ConversationListVersion;
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.gateway.ShopSnapshotLoader;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.chat.AnaReply;
@@ -26,7 +26,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -40,9 +39,9 @@ class AnaTurnPreparer {
     private final ObjectProvider<AnaChatGateway> anaChatGateway;
     private final CurrentUserIdPort currentUserIdPort;
     private final ShopSnapshotLoader shopSnapshotLoader;
-    private final OrderGateway orderGateway;
+    private final OrderRepository orderGateway;
     private final AnaConversationMemory memory;
-    private final ConversationGateway conversations;
+    private final ConversationRepository conversations;
     private final ConversationListVersion listVersion;
     private final Clock clock;
     private final Duration lockTtl;
@@ -53,9 +52,9 @@ class AnaTurnPreparer {
             ObjectProvider<AnaChatGateway> anaChatGateway,
             CurrentUserIdPort currentUserIdPort,
             ShopSnapshotLoader shopSnapshotLoader,
-            OrderGateway orderGateway,
+            OrderRepository orderGateway,
             AnaConversationMemory memory,
-            ConversationGateway conversations,
+            ConversationRepository conversations,
             ConversationListVersion listVersion,
             Clock clock,
             @Value("${undercontroll.ai.ana.lock-ttl:90s}") Duration lockTtl,

@@ -1,8 +1,7 @@
 package com.undercontroll.application.dto.stockimport;
 
-import com.undercontroll.domain.enums.StockImportItemAction;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
 import io.swagger.v3.oas.annotations.media.Schema;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;

@@ -7,18 +7,18 @@ import com.undercontroll.domain.usecase.order.OrderPartInput;
 import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.domain.usecase.order.impl.CreateOrderImpl;
 import com.undercontroll.domain.usecase.order.impl.OrderDetailsAssembler;
-import com.undercontroll.domain.exception.InsuficientComponentException;
+import com.undercontroll.domain.exception.InsufficientComponentException;
 import com.undercontroll.domain.gateway.CurrentUserAdminPort;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.User;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.usecase.demand.CreateDemandPort;
 import com.undercontroll.domain.gateway.MetricName;
 import com.undercontroll.domain.gateway.MetricsGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.gateway.StockManagementGateway;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -27,10 +27,8 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
@@ -42,10 +40,10 @@ import static org.mockito.Mockito.*;
 class CreateOrderImplTest {
 
     @Mock
-    private OrderGateway orderGateway;
+    private OrderRepository orderGateway;
 
     @Mock
-    private UserGateway userGateway;
+    private UserRepository userGateway;
 
     @Mock
     private StockManagementGateway stockManagementGateway;
@@ -156,10 +154,10 @@ class CreateOrderImplTest {
         OrderPartInput part = new OrderPartInput(1, 200);
 
         when(stockManagementGateway.findComponentById(1)).thenReturn(Optional.of(component));
-        doThrow(new InsuficientComponentException("Insufficient stock"))
+        doThrow(new InsufficientComponentException("Insufficient stock"))
                 .when(stockManagementGateway).validateStockAvailability(any(ComponentPart.class), eq(200));
 
-        assertThrows(InsuficientComponentException.class, () -> createOrderImpl.execute(
+        assertThrows(InsufficientComponentException.class, () -> createOrderImpl.execute(
                 createRequest(List.of(), List.of(part), 0.0, "Não gela", null)
         ));
 

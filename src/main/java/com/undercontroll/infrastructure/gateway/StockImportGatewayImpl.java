@@ -1,9 +1,9 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.enums.StockImportFailureReason;
-import com.undercontroll.domain.enums.StockImportStage;
-import com.undercontroll.domain.enums.StockImportStatus;
-import com.undercontroll.domain.gateway.StockImportGateway;
+import com.undercontroll.domain.model.stockimport.StockImportFailureReason;
+import com.undercontroll.domain.model.stockimport.StockImportStage;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
+import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.model.stockimport.StockImportItem;
 import com.undercontroll.infrastructure.mapper.StockImportPersistenceMapper;
@@ -16,7 +16,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -29,7 +28,7 @@ import java.util.stream.Collectors;
 
 @Repository
 @RequiredArgsConstructor
-public class StockImportGatewayImpl implements StockImportGateway {
+public class StockImportGatewayImpl implements StockImportRepository {
 
     private static final String MAX_MESSAGE = "%.500s";
 

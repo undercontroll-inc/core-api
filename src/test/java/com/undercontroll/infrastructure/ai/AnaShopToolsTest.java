@@ -1,10 +1,10 @@
 package com.undercontroll.infrastructure.ai;
 
-import com.undercontroll.domain.enums.AnnouncementType;
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.gateway.AnnouncementGateway;
-import com.undercontroll.domain.gateway.ComponentGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.model.announcement.AnnouncementType;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.repository.AnnouncementRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Demand;
@@ -20,12 +20,10 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.ai.support.ToolCallbacks;
 import org.springframework.ai.tool.ToolCallback;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.IntStream;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -42,13 +40,13 @@ import static org.mockito.Mockito.when;
 class AnaShopToolsTest {
 
     @Mock
-    private OrderGateway orderGateway;
+    private OrderRepository orderGateway;
 
     @Mock
-    private ComponentGateway componentGateway;
+    private ComponentPartRepository componentGateway;
 
     @Mock
-    private AnnouncementGateway announcementGateway;
+    private AnnouncementRepository announcementGateway;
 
     @InjectMocks
     private AnaShopTools tools;

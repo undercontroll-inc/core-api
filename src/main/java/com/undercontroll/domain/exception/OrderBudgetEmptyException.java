@@ -1,6 +1,6 @@
 package com.undercontroll.domain.exception;
 
-public class OrderBudgetEmptyException extends RuntimeException {
+public class OrderBudgetEmptyException extends BusinessException {
 
     public static final String CODE = "ORDER_BUDGET_EMPTY";
 

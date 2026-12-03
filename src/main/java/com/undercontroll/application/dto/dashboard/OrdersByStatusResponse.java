@@ -1,7 +1,6 @@
 package com.undercontroll.application.dto.dashboard;
 
-import com.undercontroll.domain.enums.OrderStatus;
-
+import com.undercontroll.domain.model.order.OrderStatus;
 import java.util.List;
 
 public record OrdersByStatusResponse(

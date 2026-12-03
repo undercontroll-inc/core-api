@@ -1,6 +1,6 @@
 package com.undercontroll.domain.usecase.order.impl;
 
-import com.undercontroll.domain.exception.UnauthorizedOrderOperation;
+import com.undercontroll.domain.exception.UnauthorizedOrderOperationException;
 import com.undercontroll.domain.gateway.CurrentUserAdminPort;
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
 import com.undercontroll.domain.usecase.order.GetOrdersPort;
@@ -26,7 +26,7 @@ public class GetOrdersImpl implements GetOrdersPort {
 
     private void requireOwnOrders(Integer userId) {
         if (userId == null || !userId.equals(currentUserIdPort.require())) {
-            throw new UnauthorizedOrderOperation("Customers can only list their own orders");
+            throw new UnauthorizedOrderOperationException("Customers can only list their own orders");
         }
     }
 }

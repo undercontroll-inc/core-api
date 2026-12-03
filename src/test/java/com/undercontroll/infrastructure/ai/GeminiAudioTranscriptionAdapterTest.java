@@ -5,7 +5,7 @@ import com.google.genai.Models;
 import com.google.genai.types.Content;
 import com.google.genai.types.GenerateContentConfig;
 import com.google.genai.types.GenerateContentResponse;
-import com.undercontroll.domain.exception.TranscriptionUnavailableException;
+import com.undercontroll.application.exception.TranscriptionUnavailableException;
 import com.undercontroll.domain.model.AudioClip;
 import com.undercontroll.domain.model.AudioFormat;
 import com.undercontroll.infrastructure.ai.config.AiFeatureSettings;
@@ -14,10 +14,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.time.Duration;
 import java.util.EnumSet;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;

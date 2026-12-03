@@ -1,14 +1,13 @@
 package com.undercontroll.infrastructure.gateway;
 
 import com.undercontroll.domain.model.PasswordEvent;
-import com.undercontroll.domain.enums.PasswordEventStatus;
-import com.undercontroll.domain.enums.PasswordEventType;
+import com.undercontroll.domain.model.auth.PasswordEventStatus;
+import com.undercontroll.domain.model.auth.PasswordEventType;
 import com.undercontroll.infrastructure.mapper.PasswordEventMapper;
 import com.undercontroll.infrastructure.persistence.entity.PasswordEventJpaEntity;
-import com.undercontroll.infrastructure.persistence.repository.PasswordEventRepository;
+import com.undercontroll.infrastructure.persistence.repository.PasswordEventJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -16,9 +15,9 @@ import java.util.UUID;
 
 @Repository
 @RequiredArgsConstructor
-public class PasswordEventGatewayImpl implements com.undercontroll.domain.gateway.PasswordEventGateway {
+public class PasswordEventGatewayImpl implements com.undercontroll.domain.repository.PasswordEventRepository {
 
-    private final PasswordEventRepository passwordEventRepository;
+    private final PasswordEventJpaRepository passwordEventRepository;
     private final PasswordEventMapper passwordEventMapper;
 
     @Override

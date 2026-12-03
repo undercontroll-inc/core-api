@@ -1,13 +1,13 @@
 package com.undercontroll.domain.usecase.chat.impl;
 
 import com.undercontroll.domain.gateway.ShopSnapshotLoader;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.gateway.AnaSuggestionStore;
-import com.undercontroll.domain.gateway.AnnouncementGateway;
-import com.undercontroll.domain.gateway.ComponentGateway;
+import com.undercontroll.domain.repository.AnnouncementRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
-import com.undercontroll.domain.gateway.DemandGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.DemandRepository;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Demand;
@@ -24,11 +24,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -44,16 +42,16 @@ class GetChatSuggestionsImplTest {
     private AnaSuggestionStore anaSuggestionStore;
 
     @Mock
-    private OrderGateway orderGateway;
+    private OrderRepository orderGateway;
 
     @Mock
-    private ComponentGateway componentGateway;
+    private ComponentPartRepository componentGateway;
 
     @Mock
-    private DemandGateway demandGateway;
+    private DemandRepository demandGateway;
 
     @Mock
-    private AnnouncementGateway announcementGateway;
+    private AnnouncementRepository announcementGateway;
 
     @Mock
     private CurrentUserIdPort currentUserIdPort;

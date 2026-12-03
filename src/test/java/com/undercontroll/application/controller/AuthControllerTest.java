@@ -7,8 +7,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.application.controller.impl.AuthController;
 import com.undercontroll.application.dto.auth.AuthUserRequest;
 import com.undercontroll.application.dto.auth.RefreshTokenRequest;
-import com.undercontroll.domain.enums.AuthProvider;
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.AuthProvider;
+import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.exception.InvalidTokenException;
 import com.undercontroll.domain.usecase.auth.AuthUserPort;
 import com.undercontroll.domain.usecase.auth.RefreshTokenPort;
@@ -23,7 +23,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.times;

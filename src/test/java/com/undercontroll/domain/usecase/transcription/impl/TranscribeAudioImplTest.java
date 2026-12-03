@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.transcription.impl;
 
 import com.undercontroll.domain.exception.InvalidTranscriptionException;
-import com.undercontroll.domain.exception.TranscriptionUnavailableException;
+import com.undercontroll.application.exception.TranscriptionUnavailableException;
 import com.undercontroll.domain.gateway.AudioTranscriptionGateway;
 import com.undercontroll.domain.model.AudioClip;
 import com.undercontroll.domain.model.AudioFormat;
@@ -13,13 +13,11 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.ObjectProvider;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.time.Duration;
 import java.util.EnumSet;
 import java.util.Set;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;

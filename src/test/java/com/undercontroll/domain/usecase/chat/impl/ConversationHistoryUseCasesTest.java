@@ -1,10 +1,10 @@
 package com.undercontroll.domain.usecase.chat.impl;
 
-import com.undercontroll.domain.exception.ConversationMemoryUnavailableException;
+import com.undercontroll.application.exception.ConversationMemoryUnavailableException;
 import com.undercontroll.domain.exception.ConversationNotFoundException;
 import com.undercontroll.domain.exception.InvalidChatHistoryRequestException;
 import com.undercontroll.domain.gateway.AnaConversationMemory;
-import com.undercontroll.domain.gateway.ConversationGateway;
+import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.domain.gateway.ConversationListVersion;
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
 import com.undercontroll.domain.model.chat.ChatCursor;
@@ -18,14 +18,12 @@ import com.undercontroll.domain.usecase.chat.RenameConversationPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -45,14 +43,14 @@ class ConversationHistoryUseCasesTest {
             9L, 7, "kitchen", "Oi", Conversation.TitleSource.AUTO, "Oi", 4, 4, NOW, NOW, NOW);
 
     private final CurrentUserIdPort user = () -> 7;
-    private ConversationGateway conversations;
+    private ConversationRepository conversations;
     private ConversationListVersion listVersion;
     private ConversationReadQuery readQuery;
     private AnaConversationMemory memory;
 
     @BeforeEach
     void setUp() {
-        conversations = mock(ConversationGateway.class);
+        conversations = mock(ConversationRepository.class);
         listVersion = mock(ConversationListVersion.class);
         readQuery = mock(ConversationReadQuery.class);
         memory = mock(AnaConversationMemory.class);

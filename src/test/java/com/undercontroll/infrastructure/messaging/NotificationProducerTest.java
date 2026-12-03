@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.messaging;
 
-import com.undercontroll.domain.enums.AnnouncementType;
+import com.undercontroll.domain.model.announcement.AnnouncementType;
 import com.undercontroll.domain.model.event.AnnouncementCreatedEvent;
 import com.undercontroll.domain.model.event.UserCreatedEvent;
 import com.undercontroll.domain.model.Announcement;
@@ -11,10 +11,8 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.test.util.ReflectionTestUtils;
-
 import java.time.LocalDateTime;
 import java.util.Map;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;

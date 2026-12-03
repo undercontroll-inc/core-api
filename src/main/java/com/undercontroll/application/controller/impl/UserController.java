@@ -7,14 +7,17 @@ import com.undercontroll.application.dto.user.CreateUserResponse;
 import com.undercontroll.application.dto.user.UpdateUserRequest;
 import com.undercontroll.application.dto.user.UserDto;
 import com.undercontroll.application.mapper.UserDtoMapper;
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.usecase.auth.ResetPasswordPort;
-import com.undercontroll.domain.usecase.user.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
-
 import java.util.List;
+import com.undercontroll.domain.usecase.user.GetUserPort;
+import com.undercontroll.domain.usecase.user.DeleteUserPort;
+import com.undercontroll.domain.usecase.user.GetUsersPort;
+import com.undercontroll.domain.usecase.user.CreateUserPort;
+import com.undercontroll.domain.usecase.user.UpdateUserPort;
 
 @RestController
 @RequiredArgsConstructor

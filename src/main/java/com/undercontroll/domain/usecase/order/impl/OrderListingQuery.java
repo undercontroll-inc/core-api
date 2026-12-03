@@ -1,6 +1,6 @@
 package com.undercontroll.domain.usecase.order.impl;
 
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.domain.model.PaginatedResult;
@@ -10,7 +10,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -20,7 +19,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class OrderListingQuery {
 
-    private final OrderGateway orderGateway;
+    private final OrderRepository orderGateway;
     private final ShopProfile shopProfile;
 
     @Cacheable(value = "orders", key = "#userId + '-' + #page + '-' + #size + '-' + #includeTechnical")

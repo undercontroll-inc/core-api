@@ -1,8 +1,8 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.enums.OrderActor;
-import com.undercontroll.domain.enums.OrderPhotoKind;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.OrderActor;
+import com.undercontroll.domain.model.order.OrderPhotoKind;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.order.OrderPhoto;
@@ -23,10 +23,8 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Instant;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;

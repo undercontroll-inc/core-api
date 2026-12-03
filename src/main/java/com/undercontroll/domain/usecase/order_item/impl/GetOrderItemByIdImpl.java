@@ -3,19 +3,18 @@ package com.undercontroll.domain.usecase.order_item.impl;
 import com.undercontroll.domain.usecase.order_item.GetOrderItemByIdPort;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.usecase.order_item.OrderItemOutput;
-import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.gateway.OrderItemGateway;
+import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.repository.OrderItemRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class GetOrderItemByIdImpl implements GetOrderItemByIdPort {
 
-    private final OrderItemGateway orderItemGateway;
-    private final OrderGateway orderGateway;
+    private final OrderItemRepository orderItemGateway;
+    private final OrderRepository orderGateway;
 
     @Override
     public Optional<OrderItemOutput> execute(Integer orderId, Integer orderItemId) {

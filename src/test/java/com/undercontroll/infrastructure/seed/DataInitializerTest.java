@@ -1,9 +1,9 @@
 package com.undercontroll.infrastructure.seed;
 
-import com.undercontroll.domain.gateway.AnnouncementGateway;
-import com.undercontroll.domain.gateway.ComponentGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.repository.AnnouncementRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.User;
@@ -15,9 +15,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
 import java.util.Optional;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.atLeastOnce;
@@ -31,13 +29,13 @@ import static org.mockito.Mockito.when;
 class DataInitializerTest {
 
     @Mock
-    private UserGateway userGateway;
+    private UserRepository userGateway;
     @Mock
-    private ComponentGateway componentGateway;
+    private ComponentPartRepository componentGateway;
     @Mock
-    private AnnouncementGateway announcementGateway;
+    private AnnouncementRepository announcementGateway;
     @Mock
-    private OrderGateway orderGateway;
+    private OrderRepository orderGateway;
     @Mock
     private PasswordEncoder encoder;
 

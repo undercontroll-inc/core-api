@@ -1,13 +1,12 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.model.dashboard.ApplianceCount;
 import com.undercontroll.domain.model.dashboard.ComponentUsage;
 import com.undercontroll.domain.model.dashboard.CustomerTypePoint;
 import com.undercontroll.domain.model.dashboard.RevenuePoint;
 import com.undercontroll.domain.model.dashboard.StatusCount;
 import com.undercontroll.domain.model.market.RepairCatalogRow;
-
 import java.sql.Date;
 import java.time.LocalDate;
 

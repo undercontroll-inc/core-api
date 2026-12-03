@@ -4,7 +4,7 @@ import com.undercontroll.domain.usecase.component.DeleteComponentPort;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.exception.ComponentNotFoundException;
 import com.undercontroll.domain.exception.InvalidDeleteComponentException;
-import com.undercontroll.domain.gateway.ComponentGateway;
+import com.undercontroll.domain.repository.ComponentPartRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
@@ -16,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class DeleteComponentImpl implements DeleteComponentPort {
 
-    private final ComponentGateway componentGateway;
+    private final ComponentPartRepository componentGateway;
 
     @Override
     @Transactional

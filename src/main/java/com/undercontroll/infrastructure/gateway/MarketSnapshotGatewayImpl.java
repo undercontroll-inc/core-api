@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.exception.MarketDataUnavailableException;
-import com.undercontroll.domain.gateway.MarketSnapshotGateway;
+import com.undercontroll.application.exception.MarketDataUnavailableException;
+import com.undercontroll.domain.repository.MarketSnapshotRepository;
 import com.undercontroll.domain.model.market.PublishedMarketSnapshot;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -9,7 +9,6 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
-
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -17,7 +16,7 @@ import java.util.Optional;
 @Slf4j
 @Repository
 @RequiredArgsConstructor
-public class MarketSnapshotGatewayImpl implements MarketSnapshotGateway {
+public class MarketSnapshotGatewayImpl implements MarketSnapshotRepository {
 
     static final String PUBLISHED_SNAPSHOT = """
             SELECT snapshot_id, run_id, bucket_key, status, published_at

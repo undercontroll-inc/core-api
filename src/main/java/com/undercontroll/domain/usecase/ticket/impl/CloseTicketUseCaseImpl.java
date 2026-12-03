@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.ticket.impl;
 
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
-import com.undercontroll.domain.gateway.TicketGateway;
+import com.undercontroll.domain.repository.TicketRepository;
 import com.undercontroll.domain.model.ticket.TicketDetail;
 import com.undercontroll.domain.usecase.ticket.CloseTicketUseCase;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +13,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class CloseTicketUseCaseImpl implements CloseTicketUseCase {
 
-    private final TicketGateway ticketGateway;
+    private final TicketRepository ticketGateway;
     private final CurrentUserIdPort currentUserIdPort;
     private final Clock clock;
 

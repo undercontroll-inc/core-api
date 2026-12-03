@@ -1,6 +1,6 @@
 package com.undercontroll.domain.usecase.chat.impl;
 
-import com.undercontroll.domain.gateway.ConversationGateway;
+import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.ChatCursor;
 import com.undercontroll.domain.model.chat.ChatMessage;
@@ -21,10 +21,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
-
 import java.time.Instant;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.any;
@@ -51,13 +49,13 @@ class ConversationReadQueryCacheTest {
         }
 
         @Bean
-        ConversationReadQuery conversationReadQuery(ConversationGateway conversations) {
+        ConversationReadQuery conversationReadQuery(ConversationRepository conversations) {
             return new ConversationReadQuery(conversations);
         }
     }
 
     @MockitoBean
-    private ConversationGateway conversations;
+    private ConversationRepository conversations;
 
     @Autowired
     private ConversationReadQuery query;

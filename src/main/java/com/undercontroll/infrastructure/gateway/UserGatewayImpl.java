@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.gateway;
 
 import com.undercontroll.domain.model.User;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.infrastructure.mapper.UserMapper;
 import com.undercontroll.infrastructure.persistence.entity.UserJpaEntity;
 import com.undercontroll.infrastructure.persistence.repository.UserJpaRepository;
@@ -9,13 +9,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
-
 import java.util.List;
 import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-public class UserGatewayImpl implements UserGateway {
+public class UserGatewayImpl implements UserRepository {
 
     private final UserJpaRepository userJpaRepository;
     private final UserMapper userMapper;

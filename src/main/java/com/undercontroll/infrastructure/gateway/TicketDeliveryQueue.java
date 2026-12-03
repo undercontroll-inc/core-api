@@ -3,8 +3,7 @@ package com.undercontroll.infrastructure.gateway;
 import com.undercontroll.domain.model.ticket.DeliveryState;
 import com.undercontroll.domain.model.ticket.NotificationAttempt;
 import com.undercontroll.infrastructure.mapper.TicketMapper;
-import com.undercontroll.infrastructure.persistence.entity.*;
-import com.undercontroll.infrastructure.persistence.repository.TicketDeliveryRepository;
+import com.undercontroll.infrastructure.persistence.repository.TicketDeliveryJpaRepository;
 import com.undercontroll.infrastructure.persistence.repository.TicketJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -16,7 +15,7 @@ import java.util.*;
 @RequiredArgsConstructor
 @Transactional
 public class TicketDeliveryQueue {
-    private final TicketDeliveryRepository deliveryRepository;
+    private final TicketDeliveryJpaRepository deliveryRepository;
     private final TicketJpaRepository ticketRepository;
     private final TicketMapper ticketMapper;
     private final Clock clock;

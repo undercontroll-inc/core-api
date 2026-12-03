@@ -1,11 +1,10 @@
 package com.undercontroll.infrastructure.scheduling;
 
-import com.undercontroll.domain.gateway.ConversationGateway;
+import com.undercontroll.domain.repository.ConversationRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-
 import java.time.Clock;
 import java.time.Duration;
 
@@ -13,12 +12,12 @@ import java.time.Duration;
 @Component
 public class ChatHistoryPurgeJob {
 
-    private final ConversationGateway conversations;
+    private final ConversationRepository conversations;
     private final Clock clock;
     private final Duration retention;
 
     public ChatHistoryPurgeJob(
-            ConversationGateway conversations,
+            ConversationRepository conversations,
             Clock clock,
             @Value("${undercontroll.ai.ana.deleted-retention:30d}") Duration retention
     ) {

@@ -3,8 +3,8 @@ package com.undercontroll.infrastructure.ai;
 import com.google.genai.errors.ClientException;
 import com.google.genai.errors.GenAiIOException;
 import com.google.genai.errors.ServerException;
-import com.undercontroll.domain.exception.InsightLlmException;
-import com.undercontroll.domain.exception.LlmOutputException;
+import com.undercontroll.application.exception.InsightLlmException;
+import com.undercontroll.application.exception.LlmOutputException;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.insight.LlmFailure.Kind;
 import org.junit.jupiter.api.DisplayName;
@@ -17,7 +17,6 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
-
 import java.io.IOException;
 import java.net.SocketTimeoutException;
 import java.time.Clock;
@@ -25,7 +24,6 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.concurrent.TimeoutException;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;

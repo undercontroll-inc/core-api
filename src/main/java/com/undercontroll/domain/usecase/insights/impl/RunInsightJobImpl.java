@@ -1,15 +1,15 @@
 package com.undercontroll.domain.usecase.insights.impl;
 
-import com.undercontroll.domain.enums.InsightAttemptStatus;
-import com.undercontroll.domain.exception.InsightLeaseLostException;
-import com.undercontroll.domain.exception.InsightLlmException;
-import com.undercontroll.domain.exception.MarketDataUnavailableException;
+import com.undercontroll.domain.model.insight.InsightAttemptStatus;
+import com.undercontroll.application.exception.InsightLeaseLostException;
+import com.undercontroll.application.exception.InsightLlmException;
+import com.undercontroll.application.exception.MarketDataUnavailableException;
 import com.undercontroll.domain.gateway.InsightDraftCodec;
-import com.undercontroll.domain.gateway.InsightJobGateway;
+import com.undercontroll.domain.repository.InsightJobRepository;
 import com.undercontroll.domain.gateway.InsightMetricsGateway;
 import com.undercontroll.domain.gateway.InsightsLlmGateway;
-import com.undercontroll.domain.gateway.MarketSnapshotGateway;
-import com.undercontroll.domain.gateway.MarketViewGateway;
+import com.undercontroll.domain.repository.MarketSnapshotRepository;
+import com.undercontroll.domain.repository.MarketViewRepository;
 import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightDraftValidator;
 import com.undercontroll.domain.model.insight.InsightInputs;
@@ -34,7 +34,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -48,10 +47,10 @@ public class RunInsightJobImpl implements RunInsightJobPort {
 
     static final int MAX_ERROR_LENGTH = 1000;
 
-    private final MarketSnapshotGateway marketSnapshotGateway;
-    private final MarketViewGateway marketViewGateway;
+    private final MarketSnapshotRepository marketSnapshotGateway;
+    private final MarketViewRepository marketViewGateway;
     private final InsightMarketDataLoader insightMarketDataLoader;
-    private final InsightJobGateway insightJobGateway;
+    private final InsightJobRepository insightJobGateway;
     private final InsightDraftCodec insightDraftCodec;
     private final ObjectProvider<InsightsLlmGateway> insightsLlmGateway;
     private final InsightGenerationSettings generationSettings;
@@ -64,10 +63,10 @@ public class RunInsightJobImpl implements RunInsightJobPort {
     private final InsightMetricsGateway metrics;
 
     public RunInsightJobImpl(
-            MarketSnapshotGateway marketSnapshotGateway,
-            MarketViewGateway marketViewGateway,
+            MarketSnapshotRepository marketSnapshotGateway,
+            MarketViewRepository marketViewGateway,
             InsightMarketDataLoader insightMarketDataLoader,
-            InsightJobGateway insightJobGateway,
+            InsightJobRepository insightJobGateway,
             InsightDraftCodec insightDraftCodec,
             ObjectProvider<InsightsLlmGateway> insightsLlmGateway,
             InsightGenerationSettings generationSettings,

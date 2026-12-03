@@ -3,11 +3,10 @@ package com.undercontroll.domain.usecase.component.impl;
 import com.undercontroll.domain.usecase.component.GetComponentsPort;
 import com.undercontroll.domain.usecase.component.ComponentOutput;
 import com.undercontroll.domain.model.ComponentPart;
-import com.undercontroll.domain.gateway.ComponentGateway;
+import com.undercontroll.domain.repository.ComponentPartRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service
@@ -16,7 +15,7 @@ public class GetComponentsImpl implements GetComponentsPort {
 
     static final int LIST_LIMIT = 500;
 
-    private final ComponentGateway componentGateway;
+    private final ComponentPartRepository componentGateway;
 
     @Override
     @Cacheable(value = "components", key = "#category + '-' + #name")

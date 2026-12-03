@@ -1,9 +1,9 @@
 package com.undercontroll.domain.usecase.user.impl;
 
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.exception.InvalidUserException;
 import com.undercontroll.domain.exception.UserNotFoundException;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.usecase.user.UpdateUserPort;
 import com.undercontroll.domain.usecase.user.UserOutput;
@@ -13,10 +13,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -28,7 +26,7 @@ import static org.mockito.Mockito.when;
 class UserUseCasesTest {
 
     @Mock
-    private UserGateway userGateway;
+    private UserRepository userGateway;
 
     @Mock
     private PasswordEncoder passwordEncoder;

@@ -3,19 +3,18 @@ package com.undercontroll.domain.usecase.user.impl;
 import com.undercontroll.domain.usecase.user.UpdateUserPort;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.exception.UserNotFoundException;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class UpdateUserImpl implements UpdateUserPort {
 
-    private final UserGateway userGateway;
+    private final UserRepository userGateway;
     private final PasswordEncoder passwordEncoder;
 
     @Override

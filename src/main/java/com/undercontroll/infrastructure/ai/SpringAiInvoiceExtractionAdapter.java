@@ -2,8 +2,8 @@ package com.undercontroll.infrastructure.ai;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.exception.InvoiceExtractionException;
-import com.undercontroll.domain.exception.LlmOutputException;
+import com.undercontroll.application.exception.InvoiceExtractionException;
+import com.undercontroll.application.exception.LlmOutputException;
 import com.undercontroll.domain.gateway.InvoiceExtractionGateway;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.stockimport.InvoiceExtraction;
@@ -19,7 +19,6 @@ import org.springframework.ai.model.tool.StructuredOutputChatOptions;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.util.MimeType;
-
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Set;

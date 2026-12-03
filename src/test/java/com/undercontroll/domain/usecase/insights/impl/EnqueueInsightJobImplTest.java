@@ -1,9 +1,9 @@
 package com.undercontroll.domain.usecase.insights.impl;
 
-import com.undercontroll.domain.enums.InsightJobStatus;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.domain.gateway.InsightMetricsGateway;
 import com.undercontroll.domain.gateway.InsightsLlmGateway;
-import com.undercontroll.domain.gateway.MarketSnapshotGateway;
+import com.undercontroll.domain.repository.MarketSnapshotRepository;
 import com.undercontroll.domain.model.insight.InsightGenerationSettings;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.model.market.PublishedMarketSnapshot;
@@ -12,12 +12,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.ObjectProvider;
-
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.mock;
@@ -29,7 +27,7 @@ class EnqueueInsightJobImplTest {
 
     private static final Instant NOW = Instant.parse("2026-09-02T04:00:00Z");
 
-    private final MarketSnapshotGateway snapshots = mock(MarketSnapshotGateway.class);
+    private final MarketSnapshotRepository snapshots = mock(MarketSnapshotRepository.class);
     @SuppressWarnings("unchecked")
     private final ObjectProvider<InsightsLlmGateway> llm = mock(ObjectProvider.class);
     private final InMemoryInsightJobGateway jobs = new InMemoryInsightJobGateway();

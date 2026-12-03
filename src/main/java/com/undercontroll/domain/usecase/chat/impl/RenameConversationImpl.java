@@ -2,7 +2,7 @@ package com.undercontroll.domain.usecase.chat.impl;
 
 import com.undercontroll.domain.exception.ConversationNotFoundException;
 import com.undercontroll.domain.exception.InvalidChatHistoryRequestException;
-import com.undercontroll.domain.gateway.ConversationGateway;
+import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.domain.gateway.ConversationListVersion;
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
 import com.undercontroll.domain.model.chat.Conversation;
@@ -10,7 +10,6 @@ import com.undercontroll.domain.model.chat.ConversationTitles;
 import com.undercontroll.domain.usecase.chat.RenameConversationPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.time.Clock;
 
 @Service
@@ -18,7 +17,7 @@ import java.time.Clock;
 public class RenameConversationImpl implements RenameConversationPort {
 
     private final CurrentUserIdPort currentUserIdPort;
-    private final ConversationGateway conversations;
+    private final ConversationRepository conversations;
     private final ConversationListVersion listVersion;
     private final Clock clock;
 

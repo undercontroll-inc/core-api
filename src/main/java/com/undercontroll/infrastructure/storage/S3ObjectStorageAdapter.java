@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.storage;
 
 import com.undercontroll.domain.exception.InvalidUploadException;
-import com.undercontroll.domain.exception.StorageUnavailableException;
+import com.undercontroll.application.exception.StorageUnavailableException;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
 import com.undercontroll.domain.storage.StorageArea;
@@ -23,7 +23,6 @@ import software.amazon.awssdk.services.s3.model.S3Exception;
 import software.amazon.awssdk.services.s3.model.ServerSideEncryption;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.s3.presigner.model.PresignedPutObjectRequest;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.util.LinkedHashMap;

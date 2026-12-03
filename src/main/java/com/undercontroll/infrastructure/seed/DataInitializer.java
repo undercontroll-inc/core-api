@@ -1,27 +1,26 @@
 package com.undercontroll.infrastructure.seed;
 
-import com.undercontroll.domain.gateway.AnnouncementGateway;
-import com.undercontroll.domain.gateway.ComponentGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.repository.AnnouncementRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.Demand;
-import com.undercontroll.domain.enums.AnnouncementType;
-import com.undercontroll.domain.enums.UserType;
-import com.undercontroll.domain.enums.ApprovalDecision;
-import com.undercontroll.domain.enums.OrderOutcome;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.announcement.AnnouncementType;
+import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderStatus;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.time.LocalDateTime;
@@ -35,18 +34,18 @@ public class DataInitializer {
 
     static final String ADMIN_EMAIL = "admin@undercontroll.com";
 
-    private final UserGateway userGateway;
-    private final ComponentGateway componentGateway;
-    private final AnnouncementGateway announcementGateway;
-    private final OrderGateway orderGateway;
+    private final UserRepository userGateway;
+    private final ComponentPartRepository componentGateway;
+    private final AnnouncementRepository announcementGateway;
+    private final OrderRepository orderGateway;
     private final PasswordEncoder encoder;
     private final String seedPassword;
 
     public DataInitializer(
-            UserGateway userGateway,
-            ComponentGateway componentGateway,
-            AnnouncementGateway announcementGateway,
-            OrderGateway orderGateway,
+            UserRepository userGateway,
+            ComponentPartRepository componentGateway,
+            AnnouncementRepository announcementGateway,
+            OrderRepository orderGateway,
             PasswordEncoder encoder,
             @Value("${undercontroll.seed.password:}") String seedPassword
     ) {

@@ -1,17 +1,17 @@
 package com.undercontroll.application.usecase.stockimport;
 
-import com.undercontroll.domain.enums.StockImportSourceType;
-import com.undercontroll.domain.enums.StockImportStage;
-import com.undercontroll.domain.enums.StockImportStatus;
+import com.undercontroll.domain.model.stockimport.StockImportSourceType;
+import com.undercontroll.domain.model.stockimport.StockImportStage;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.exception.InvalidStockImportException;
 import com.undercontroll.domain.exception.InvalidUploadException;
-import com.undercontroll.domain.exception.StockImportUnavailableException;
+import com.undercontroll.application.exception.StockImportUnavailableException;
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
 import com.undercontroll.domain.gateway.InvoiceExtractionGateway;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
 import com.undercontroll.domain.gateway.PdfInspectorGateway;
 import com.undercontroll.domain.gateway.StockImportDispatcher;
-import com.undercontroll.domain.gateway.StockImportGateway;
+import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.storage.UploadIntent;
@@ -24,7 +24,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.ObjectProvider;
-
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Instant;
@@ -32,7 +31,6 @@ import java.time.ZoneOffset;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.UUID;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -52,7 +50,7 @@ class CreateStockImportImplTest {
     private static final byte[] PDF = "%PDF-1.7\n...".getBytes(StandardCharsets.ISO_8859_1);
     private static final byte[] XML = "﻿  <nfeProc/>".getBytes(StandardCharsets.UTF_8);
 
-    private StockImportGateway gateway;
+    private StockImportRepository gateway;
     private ObjectProvider<InvoiceExtractionGateway> ai;
     private PdfInspectorGateway pdf;
     private StockImportDispatcher dispatcher;
@@ -63,7 +61,7 @@ class CreateStockImportImplTest {
     @BeforeEach
     @SuppressWarnings("unchecked")
     void setUp() {
-        gateway = mock(StockImportGateway.class);
+        gateway = mock(StockImportRepository.class);
         ai = mock(ObjectProvider.class);
         when(ai.getIfAvailable()).thenReturn(mock(InvoiceExtractionGateway.class));
         pdf = mock(PdfInspectorGateway.class);

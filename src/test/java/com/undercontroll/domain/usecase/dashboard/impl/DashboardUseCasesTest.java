@@ -1,9 +1,9 @@
 package com.undercontroll.domain.usecase.dashboard.impl;
 
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.enums.PeriodFilter;
-import com.undercontroll.domain.enums.StatusFilter;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.model.dashboard.PeriodFilter;
+import com.undercontroll.domain.model.dashboard.StatusFilter;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.dashboard.ApplianceCount;
 import com.undercontroll.domain.model.dashboard.ComponentUsage;
 import com.undercontroll.domain.model.dashboard.CustomerTypePoint;
@@ -15,10 +15,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.time.LocalDate;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -32,7 +30,7 @@ class DashboardUseCasesTest {
     private static final List<String> ONGOING = List.of("RECEIVED", "AWAITING_APPROVAL", "IN_REPAIR");
 
     @Mock
-    private OrderGateway orderGateway;
+    private OrderRepository orderGateway;
 
     @Test
     @DisplayName("scalar metrics query the gateway with the status filter names")

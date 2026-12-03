@@ -1,7 +1,7 @@
 package com.undercontroll.application.dto.order;
 
-import com.undercontroll.domain.enums.OrderOutcome;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderStatus;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record TransitionOrderRequest(

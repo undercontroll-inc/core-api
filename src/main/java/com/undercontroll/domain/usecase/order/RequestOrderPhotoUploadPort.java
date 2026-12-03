@@ -1,6 +1,6 @@
 package com.undercontroll.domain.usecase.order;
 
-import com.undercontroll.domain.enums.OrderPhotoKind;
+import com.undercontroll.domain.model.order.OrderPhotoKind;
 import com.undercontroll.domain.storage.UploadTicket;
 
 public interface RequestOrderPhotoUploadPort {

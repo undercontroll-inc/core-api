@@ -8,7 +8,7 @@ import com.undercontroll.application.dto.announcement.GetPaginatedAnnouncementRe
 import com.undercontroll.application.dto.announcement.UpdateAnnouncementRequest;
 import com.undercontroll.application.dto.announcement.UpdateAnnouncementResponse;
 import com.undercontroll.application.mapper.AnnouncementDtoMapper;
-import com.undercontroll.domain.enums.AnnouncementType;
+import com.undercontroll.domain.model.announcement.AnnouncementType;
 import com.undercontroll.domain.usecase.announcement.CreateAnnouncementPort;
 import com.undercontroll.domain.usecase.announcement.DeleteAnnouncementPort;
 import com.undercontroll.domain.usecase.announcement.GetAnnouncementsPort;

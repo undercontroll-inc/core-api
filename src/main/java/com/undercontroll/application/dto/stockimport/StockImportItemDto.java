@@ -1,10 +1,9 @@
 package com.undercontroll.application.dto.stockimport;
 
-import com.undercontroll.domain.enums.StockImportItemAction;
-import com.undercontroll.domain.enums.StockImportItemWarning;
-import com.undercontroll.domain.enums.StockImportMatchType;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
+import com.undercontroll.domain.model.stockimport.StockImportItemWarning;
+import com.undercontroll.domain.model.stockimport.StockImportMatchType;
 import io.swagger.v3.oas.annotations.media.Schema;
-
 import java.math.BigDecimal;
 import java.util.List;
 

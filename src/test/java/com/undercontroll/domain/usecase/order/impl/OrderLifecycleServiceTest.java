@@ -1,10 +1,10 @@
 package com.undercontroll.domain.usecase.order.impl;
 
-import com.undercontroll.domain.enums.ApprovalDecision;
-import com.undercontroll.domain.enums.OrderActor;
-import com.undercontroll.domain.enums.OrderOutcome;
-import com.undercontroll.domain.enums.OrderPhotoKind;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.domain.model.order.OrderActor;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderPhotoKind;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.model.event.OrderBudgetDecidedEvent;
 import com.undercontroll.domain.model.event.OrderStatusChangedEvent;
 import com.undercontroll.domain.exception.InvalidOrderTransitionException;
@@ -13,9 +13,9 @@ import com.undercontroll.domain.exception.TrackingNotFoundException;
 import com.undercontroll.domain.gateway.MetricName;
 import com.undercontroll.domain.gateway.MetricsGateway;
 import com.undercontroll.domain.gateway.OrderEventPublisher;
-import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.gateway.OrderPhotoGateway;
-import com.undercontroll.domain.gateway.OrderStatusEventGateway;
+import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.repository.OrderPhotoRepository;
+import com.undercontroll.domain.repository.OrderStatusEventRepository;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.model.order.Order;
@@ -30,7 +30,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -39,7 +38,6 @@ import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -59,22 +57,22 @@ class OrderLifecycleServiceTest {
     private static final ShopProfile SHOP = new ShopProfile("Pelluci", "(11) 4000-1234", "5511999990000", "Rua A, 10",
             "Seg a sex, 9h às 18h", 90, ZoneId.of("America/Sao_Paulo"), "https://loja.example");
 
-    private OrderGateway orders;
-    private OrderStatusEventGateway events;
+    private OrderRepository orders;
+    private OrderStatusEventRepository events;
     private OrderEventPublisher publisher;
     private MetricsGateway metrics;
-    private OrderPhotoGateway photos;
+    private OrderPhotoRepository photos;
     private ObjectStorageGateway storage;
     private OrderLifecycleService service;
     private PublicOrderService publicService;
 
     @BeforeEach
     void setUp() {
-        orders = mock(OrderGateway.class);
-        events = mock(OrderStatusEventGateway.class);
+        orders = mock(OrderRepository.class);
+        events = mock(OrderStatusEventRepository.class);
         publisher = mock(OrderEventPublisher.class);
         metrics = mock(MetricsGateway.class);
-        photos = mock(OrderPhotoGateway.class);
+        photos = mock(OrderPhotoRepository.class);
         storage = mock(ObjectStorageGateway.class);
         Clock clock = Clock.fixed(NOW, ZoneOffset.UTC);
         service = new OrderLifecycleService(orders, events, publisher, metrics, clock);

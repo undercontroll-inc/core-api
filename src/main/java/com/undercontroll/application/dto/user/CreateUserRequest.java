@@ -1,6 +1,6 @@
 package com.undercontroll.application.dto.user;
 
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.UserType;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 @Schema(description = "Request to create a new user")

@@ -1,18 +1,17 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.gateway.ComponentAliasGateway;
+import com.undercontroll.domain.repository.ComponentAliasRepository;
 import com.undercontroll.infrastructure.persistence.entity.ComponentSupplierAliasJpaEntity;
 import com.undercontroll.infrastructure.persistence.repository.ComponentSupplierAliasJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Instant;
 import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-public class ComponentAliasGatewayImpl implements ComponentAliasGateway {
+public class ComponentAliasGatewayImpl implements ComponentAliasRepository {
 
     private final ComponentSupplierAliasJpaRepository aliases;
 

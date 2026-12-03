@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.handler;
 
 import com.undercontroll.application.dto.common.ExceptionHandlerResponse;
-import com.undercontroll.domain.exception.MailSendingException;
+import com.undercontroll.application.exception.MailSendingException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

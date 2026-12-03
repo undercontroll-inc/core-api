@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.announcement.impl;
 
 import com.undercontroll.domain.model.event.AnnouncementCreatedEvent;
-import com.undercontroll.domain.gateway.AnnouncementGateway;
+import com.undercontroll.domain.repository.AnnouncementRepository;
 import com.undercontroll.domain.gateway.MetricName;
 import com.undercontroll.domain.gateway.MetricsGateway;
 import com.undercontroll.domain.gateway.NotificationGateway;
@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class CreateAnnouncementImpl implements CreateAnnouncementPort {
 
-    private final AnnouncementGateway announcementGateway;
+    private final AnnouncementRepository announcementGateway;
     private final NotificationGateway notificationGateway;
     private final MetricsGateway metricsGateway;
     private final ObjectStorageGateway storageGateway;

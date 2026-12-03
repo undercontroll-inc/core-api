@@ -1,9 +1,8 @@
 package com.undercontroll.domain.model.event;
 
-import com.undercontroll.domain.enums.OrderActor;
-import com.undercontroll.domain.enums.OrderOutcome;
-import com.undercontroll.domain.enums.OrderStatus;
-
+import com.undercontroll.domain.model.order.OrderActor;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderStatus;
 import java.time.Instant;
 
 public record OrderStatusChangedEvent(

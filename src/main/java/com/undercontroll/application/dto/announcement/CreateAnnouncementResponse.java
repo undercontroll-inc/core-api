@@ -1,8 +1,7 @@
 package com.undercontroll.application.dto.announcement;
 
-import com.undercontroll.domain.enums.AnnouncementType;
+import com.undercontroll.domain.model.announcement.AnnouncementType;
 import io.swagger.v3.oas.annotations.media.Schema;
-
 import java.time.LocalDateTime;
 
 public record CreateAnnouncementResponse(

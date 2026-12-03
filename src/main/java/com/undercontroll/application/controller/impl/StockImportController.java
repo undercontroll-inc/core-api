@@ -10,7 +10,7 @@ import com.undercontroll.application.dto.storage.UploadTicketDto;
 import com.undercontroll.application.mapper.StockImportDtoMapper;
 import com.undercontroll.application.mapper.UploadDtoMapper;
 import com.undercontroll.domain.usecase.stockimport.RequestStockImportUploadPort;
-import com.undercontroll.domain.enums.StockImportStatus;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.usecase.stockimport.CancelStockImportPort;
 import com.undercontroll.domain.usecase.stockimport.ConfirmStockImportPort;
 import com.undercontroll.domain.usecase.stockimport.CreateStockImportPort;
@@ -22,7 +22,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
-
 import java.util.List;
 
 @RestController

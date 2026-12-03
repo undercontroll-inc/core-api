@@ -1,7 +1,6 @@
 package com.undercontroll.domain.usecase.dashboard;
 
-import com.undercontroll.domain.enums.PeriodFilter;
-
+import com.undercontroll.domain.model.dashboard.PeriodFilter;
 import java.time.LocalDate;
 
 public final class DashboardDateFilter {

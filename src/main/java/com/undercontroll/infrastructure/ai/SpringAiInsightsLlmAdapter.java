@@ -2,8 +2,8 @@ package com.undercontroll.infrastructure.ai;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.exception.InsightLlmException;
-import com.undercontroll.domain.exception.LlmOutputException;
+import com.undercontroll.application.exception.InsightLlmException;
+import com.undercontroll.application.exception.LlmOutputException;
 import com.undercontroll.domain.gateway.InsightsLlmGateway;
 import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightCandidate;
@@ -21,7 +21,6 @@ import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.model.tool.StructuredOutputChatOptions;
 import org.springframework.core.io.Resource;
-
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;

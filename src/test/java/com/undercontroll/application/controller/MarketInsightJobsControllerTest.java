@@ -1,9 +1,9 @@
 package com.undercontroll.application.controller;
 
 import com.undercontroll.application.controller.impl.MarketInsightJobsController;
-import com.undercontroll.domain.enums.InsightJobStatus;
-import com.undercontroll.domain.exception.InsightsDisabledException;
-import com.undercontroll.domain.exception.MarketSnapshotAwaitingException;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
+import com.undercontroll.application.exception.InsightsDisabledException;
+import com.undercontroll.application.exception.MarketSnapshotAwaitingException;
 import com.undercontroll.domain.gateway.TokenGateway;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.usecase.insights.RequestInsightJobPort;
@@ -17,9 +17,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
 import java.time.Instant;
-
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;

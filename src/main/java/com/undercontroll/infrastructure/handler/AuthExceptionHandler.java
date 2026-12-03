@@ -3,7 +3,7 @@ package com.undercontroll.infrastructure.handler;
 import com.undercontroll.application.dto.common.ExceptionHandlerResponse;
 import com.undercontroll.domain.exception.InvalidAuthException;
 import com.undercontroll.domain.exception.InvalidTokenException;
-import com.undercontroll.domain.exception.TokenGenerationException;
+import com.undercontroll.application.exception.TokenGenerationException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

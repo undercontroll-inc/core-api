@@ -4,7 +4,7 @@ import com.undercontroll.domain.usecase.component.RegisterComponentPort;
 import com.undercontroll.domain.usecase.component.ComponentOutput;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.exception.InvalidComponentCreationException;
-import com.undercontroll.domain.gateway.ComponentGateway;
+import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.domain.gateway.MetricName;
 import com.undercontroll.domain.gateway.MetricsGateway;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +17,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class RegisterComponentImpl implements RegisterComponentPort {
 
-    private final ComponentGateway componentGateway;
+    private final ComponentPartRepository componentGateway;
     private final MetricsGateway metricsGateway;
 
     @Override

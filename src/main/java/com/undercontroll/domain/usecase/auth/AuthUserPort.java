@@ -1,6 +1,6 @@
 package com.undercontroll.domain.usecase.auth;
 
-import com.undercontroll.domain.enums.AuthProvider;
+import com.undercontroll.domain.model.auth.AuthProvider;
 import com.undercontroll.domain.usecase.user.UserOutput;
 
 public interface AuthUserPort {

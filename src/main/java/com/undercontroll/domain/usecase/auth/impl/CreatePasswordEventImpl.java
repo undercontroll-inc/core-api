@@ -2,14 +2,13 @@ package com.undercontroll.domain.usecase.auth.impl;
 
 import com.undercontroll.domain.usecase.auth.CreatePasswordEventPort;
 import com.undercontroll.domain.model.PasswordEvent;
-import com.undercontroll.domain.enums.PasswordEventStatus;
-import com.undercontroll.domain.enums.PasswordEventType;
+import com.undercontroll.domain.model.auth.PasswordEventStatus;
+import com.undercontroll.domain.model.auth.PasswordEventType;
 import com.undercontroll.domain.exception.InvalidPasswordResetException;
-import com.undercontroll.domain.gateway.PasswordEventGateway;
+import com.undercontroll.domain.repository.PasswordEventRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.UUID;
@@ -19,7 +18,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class CreatePasswordEventImpl implements CreatePasswordEventPort {
 
-    private final PasswordEventGateway passwordEventGateway;
+    private final PasswordEventRepository passwordEventGateway;
 
     @Override
     public PasswordEvent execute(Input request) {

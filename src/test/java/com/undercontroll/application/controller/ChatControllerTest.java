@@ -1,8 +1,8 @@
 package com.undercontroll.application.controller;
 
 import com.undercontroll.application.controller.impl.ChatController;
-import com.undercontroll.domain.exception.AnaUnavailableException;
-import com.undercontroll.domain.exception.ConversationBusyException;
+import com.undercontroll.application.exception.AnaUnavailableException;
+import com.undercontroll.application.exception.ConversationBusyException;
 import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
 import com.undercontroll.domain.support.Deadline;
@@ -31,10 +31,8 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-
 import java.time.Duration;
 import java.util.List;
-
 import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;

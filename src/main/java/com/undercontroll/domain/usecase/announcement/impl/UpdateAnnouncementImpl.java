@@ -2,7 +2,7 @@ package com.undercontroll.domain.usecase.announcement.impl;
 
 import com.undercontroll.domain.exception.AnnouncementNotFoundException;
 import com.undercontroll.domain.exception.InvalidAnnouncementException;
-import com.undercontroll.domain.gateway.AnnouncementGateway;
+import com.undercontroll.domain.repository.AnnouncementRepository;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
@@ -17,7 +17,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class UpdateAnnouncementImpl implements UpdateAnnouncementPort {
 
-    private final AnnouncementGateway announcementGateway;
+    private final AnnouncementRepository announcementGateway;
     private final ObjectStorageGateway storageGateway;
 
     @Override

@@ -1,6 +1,6 @@
 package com.undercontroll.domain.usecase.insights.impl;
 
-import com.undercontroll.domain.enums.InsightJobStatus;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.model.insight.InsightJobSettings;
 import com.undercontroll.domain.model.insight.NewInsightJob;
@@ -8,12 +8,10 @@ import com.undercontroll.domain.usecase.insights.RunInsightJobPort;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;

@@ -1,6 +1,6 @@
 package com.undercontroll.application.dto.user;
 
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.UserType;
 
 public record UserDto(
         Integer id,

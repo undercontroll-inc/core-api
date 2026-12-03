@@ -7,15 +7,14 @@ import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.auth0.jwt.exceptions.TokenExpiredException;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.undercontroll.domain.model.AccessTokenClaims;
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.gateway.TokenGateway;
 import com.undercontroll.domain.exception.InvalidTokenException;
-import com.undercontroll.domain.exception.TokenGenerationException;
+import com.undercontroll.application.exception.TokenGenerationException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-
 import java.time.Instant;
 
 @Slf4j

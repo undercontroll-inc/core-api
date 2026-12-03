@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.enums.InsightJobStatus;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.model.insight.NewInsightJob;
 import com.undercontroll.infrastructure.mapper.InsightJobPersistenceMapper;
@@ -11,10 +11,8 @@ import com.undercontroll.infrastructure.persistence.repository.MarketInsightPubl
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.dao.DataIntegrityViolationException;
-
 import java.time.Instant;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;

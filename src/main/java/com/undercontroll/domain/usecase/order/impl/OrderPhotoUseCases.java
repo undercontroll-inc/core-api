@@ -1,12 +1,12 @@
 package com.undercontroll.domain.usecase.order.impl;
 
-import com.undercontroll.domain.enums.OrderPhotoKind;
+import com.undercontroll.domain.model.order.OrderPhotoKind;
 import com.undercontroll.domain.exception.InvalidOrderPhotoException;
 import com.undercontroll.domain.exception.OrderPhotoLimitException;
 import com.undercontroll.domain.exception.OrderPhotoNotFoundException;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
-import com.undercontroll.domain.gateway.OrderPhotoGateway;
-import com.undercontroll.domain.gateway.UploadIntentGateway;
+import com.undercontroll.domain.repository.OrderPhotoRepository;
+import com.undercontroll.domain.repository.UploadIntentRepository;
 import com.undercontroll.domain.model.order.OrderPhoto;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.storage.UploadIntent;
@@ -20,7 +20,6 @@ import com.undercontroll.domain.usecase.storage.StorageUploadService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-
 import java.time.Clock;
 import java.util.List;
 import java.util.UUID;
@@ -34,8 +33,8 @@ public class OrderPhotoUseCases implements RequestOrderPhotoUploadPort, Complete
     public static final int MAX_PHOTOS = 6;
 
     private final OrderAccess orderAccess;
-    private final OrderPhotoGateway photos;
-    private final UploadIntentGateway intents;
+    private final OrderPhotoRepository photos;
+    private final UploadIntentRepository intents;
     private final StorageUploadService uploads;
     private final ObjectStorageGateway storage;
     private final OrderDetailsAssembler assembler;

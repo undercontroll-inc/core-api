@@ -1,8 +1,7 @@
 package com.undercontroll.domain.usecase.announcement;
 
-import com.undercontroll.domain.enums.AnnouncementType;
+import com.undercontroll.domain.model.announcement.AnnouncementType;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
-
 import java.time.LocalDateTime;
 
 public interface UpdateAnnouncementPort {

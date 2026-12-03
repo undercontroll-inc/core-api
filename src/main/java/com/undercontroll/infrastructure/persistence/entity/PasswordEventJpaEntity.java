@@ -1,11 +1,10 @@
 package com.undercontroll.infrastructure.persistence.entity;
 
-import com.undercontroll.domain.enums.PasswordEventStatus;
-import com.undercontroll.domain.enums.PasswordEventType;
+import com.undercontroll.domain.model.auth.PasswordEventStatus;
+import com.undercontroll.domain.model.auth.PasswordEventType;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
-
 import java.time.LocalDateTime;
 import java.util.UUID;
 

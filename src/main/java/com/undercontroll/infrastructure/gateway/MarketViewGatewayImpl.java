@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.exception.MarketDataUnavailableException;
-import com.undercontroll.domain.gateway.MarketViewGateway;
+import com.undercontroll.application.exception.MarketDataUnavailableException;
+import com.undercontroll.domain.repository.MarketViewRepository;
 import com.undercontroll.domain.model.market.MarketEvidence;
 import com.undercontroll.domain.model.market.MarketBrandSummary;
 import com.undercontroll.domain.model.market.MarketCategorySummary;
@@ -16,7 +16,6 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
-
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -25,7 +24,7 @@ import java.util.function.Supplier;
 @Slf4j
 @Repository
 @RequiredArgsConstructor
-public class MarketViewGatewayImpl implements MarketViewGateway {
+public class MarketViewGatewayImpl implements MarketViewRepository {
 
     private static final RowMapper<MarketBrandSummary> BRAND = new DataClassRowMapper<>(MarketBrandSummary.class);
     private static final RowMapper<MarketCategorySummary> CATEGORY = new DataClassRowMapper<>(MarketCategorySummary.class);

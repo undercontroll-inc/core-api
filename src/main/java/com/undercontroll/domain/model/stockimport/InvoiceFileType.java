@@ -1,7 +1,5 @@
 package com.undercontroll.domain.model.stockimport;
 
-import com.undercontroll.domain.enums.StockImportSourceType;
-
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Locale;

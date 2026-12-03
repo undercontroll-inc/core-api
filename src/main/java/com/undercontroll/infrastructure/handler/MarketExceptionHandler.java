@@ -1,10 +1,10 @@
 package com.undercontroll.infrastructure.handler;
 
 import com.undercontroll.application.dto.common.ExceptionHandlerResponse;
-import com.undercontroll.domain.exception.InsightPayloadUnreadableException;
-import com.undercontroll.domain.exception.InsightsDisabledException;
-import com.undercontroll.domain.exception.MarketDataUnavailableException;
-import com.undercontroll.domain.exception.MarketSnapshotAwaitingException;
+import com.undercontroll.application.exception.InsightPayloadUnreadableException;
+import com.undercontroll.application.exception.InsightsDisabledException;
+import com.undercontroll.application.exception.MarketDataUnavailableException;
+import com.undercontroll.application.exception.MarketSnapshotAwaitingException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

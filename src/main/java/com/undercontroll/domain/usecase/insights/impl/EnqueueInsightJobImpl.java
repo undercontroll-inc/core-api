@@ -1,10 +1,10 @@
 package com.undercontroll.domain.usecase.insights.impl;
 
-import com.undercontroll.domain.enums.InsightJobStatus;
-import com.undercontroll.domain.gateway.InsightJobGateway;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
+import com.undercontroll.domain.repository.InsightJobRepository;
 import com.undercontroll.domain.gateway.InsightMetricsGateway;
 import com.undercontroll.domain.gateway.InsightsLlmGateway;
-import com.undercontroll.domain.gateway.MarketSnapshotGateway;
+import com.undercontroll.domain.repository.MarketSnapshotRepository;
 import com.undercontroll.domain.model.insight.InsightGenerationSettings;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.model.insight.NewInsightJob;
@@ -14,7 +14,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
-
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Optional;
@@ -24,8 +23,8 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class EnqueueInsightJobImpl implements EnqueueInsightJobPort {
 
-    private final MarketSnapshotGateway marketSnapshotGateway;
-    private final InsightJobGateway insightJobGateway;
+    private final MarketSnapshotRepository marketSnapshotGateway;
+    private final InsightJobRepository insightJobGateway;
     private final ObjectProvider<InsightsLlmGateway> insightsLlmGateway;
     private final InsightGenerationSettings settings;
     private final Clock clock;

@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.auth.impl;
 
 import com.undercontroll.domain.usecase.auth.RefreshTokenPort;
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.gateway.RefreshTokenGateway;
 import com.undercontroll.domain.gateway.RefreshTokenGateway.RefreshTokenData;
 import com.undercontroll.domain.gateway.TokenGateway;

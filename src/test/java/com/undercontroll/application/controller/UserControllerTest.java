@@ -7,10 +7,9 @@ import com.undercontroll.application.dto.user.CreateUserRequest;
 import com.undercontroll.application.dto.auth.ResetPasswordRequest;
 import com.undercontroll.application.dto.user.UpdateUserRequest;
 import com.undercontroll.domain.usecase.auth.ResetPasswordPort;
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.exception.InvalidTokenException;
 import com.undercontroll.domain.gateway.TokenGateway;
-import com.undercontroll.domain.usecase.user.*;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.application.controller.impl.UserController;
 import org.junit.jupiter.api.DisplayName;
@@ -21,15 +20,19 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
 import java.util.List;
 import java.util.Optional;
-
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import com.undercontroll.domain.usecase.user.UserOutput;
+import com.undercontroll.domain.usecase.user.GetUserPort;
+import com.undercontroll.domain.usecase.user.DeleteUserPort;
+import com.undercontroll.domain.usecase.user.GetUsersPort;
+import com.undercontroll.domain.usecase.user.CreateUserPort;
+import com.undercontroll.domain.usecase.user.UpdateUserPort;
 
 @WebMvcTest(UserController.class)
 @Import({SecurityConfig.class, UserDtoMapperImpl.class})

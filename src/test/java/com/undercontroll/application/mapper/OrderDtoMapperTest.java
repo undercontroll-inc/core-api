@@ -7,8 +7,8 @@ import com.undercontroll.application.dto.order.PartDto;
 import com.undercontroll.application.dto.order.UpdateOrderRequest;
 import com.undercontroll.application.dto.orderitem.OrderItemCreateOrderRequest;
 import com.undercontroll.application.dto.orderitem.UpdateOrderItemDto;
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.usecase.component.ComponentOutput;
 import com.undercontroll.domain.usecase.order.CreateOrderPort;
 import com.undercontroll.domain.usecase.order.GetOrdersPort;
@@ -22,9 +22,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
-
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 

@@ -8,7 +8,7 @@ import com.google.genai.types.GenerateContentResponse;
 import com.google.genai.types.Part;
 import com.google.genai.types.ThinkingConfig;
 import com.google.genai.types.ThinkingLevel;
-import com.undercontroll.domain.exception.TranscriptionUnavailableException;
+import com.undercontroll.application.exception.TranscriptionUnavailableException;
 import com.undercontroll.domain.gateway.AudioTranscriptionGateway;
 import com.undercontroll.domain.model.AudioClip;
 import com.undercontroll.domain.model.AudioFormat;
@@ -19,7 +19,6 @@ import com.undercontroll.infrastructure.ai.config.ModelCapabilities;
 import com.undercontroll.infrastructure.ai.config.ThinkingPolicy;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.util.StringUtils;
-
 import java.util.EnumSet;
 import java.util.Set;
 

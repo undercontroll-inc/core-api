@@ -1,16 +1,16 @@
 package com.undercontroll.domain.usecase.order.impl;
 
-import com.undercontroll.domain.enums.ApprovalDecision;
-import com.undercontroll.domain.enums.OrderActor;
-import com.undercontroll.domain.enums.OrderOutcome;
-import com.undercontroll.domain.enums.OrderPhotoKind;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.domain.model.order.OrderActor;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderPhotoKind;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.exception.InvalidOrderTransitionException;
 import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
 import com.undercontroll.domain.exception.TrackingNotFoundException;
-import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.gateway.OrderPhotoGateway;
-import com.undercontroll.domain.gateway.OrderStatusEventGateway;
+import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.repository.OrderPhotoRepository;
+import com.undercontroll.domain.repository.OrderStatusEventRepository;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.model.order.Order;
@@ -25,7 +25,6 @@ import com.undercontroll.domain.usecase.order.PublicOrderView;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -37,9 +36,9 @@ import java.util.List;
 @Service
 public class PublicOrderService implements GetPublicOrderPort, DecidePublicOrderPort {
 
-    private final OrderGateway orderGateway;
-    private final OrderStatusEventGateway statusEvents;
-    private final OrderPhotoGateway photos;
+    private final OrderRepository orderGateway;
+    private final OrderStatusEventRepository statusEvents;
+    private final OrderPhotoRepository photos;
     private final ObjectStorageGateway storage;
     private final OrderLifecycleService lifecycle;
     private final ShopProfile shop;
@@ -47,9 +46,9 @@ public class PublicOrderService implements GetPublicOrderPort, DecidePublicOrder
     private final Duration linkTtlAfterDelivery;
 
     public PublicOrderService(
-            OrderGateway orderGateway,
-            OrderStatusEventGateway statusEvents,
-            OrderPhotoGateway photos,
+            OrderRepository orderGateway,
+            OrderStatusEventRepository statusEvents,
+            OrderPhotoRepository photos,
             ObjectStorageGateway storage,
             OrderLifecycleService lifecycle,
             ShopProfile shop,

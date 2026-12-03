@@ -1,10 +1,10 @@
 package com.undercontroll.domain.usecase.auth.impl;
 
-import com.undercontroll.domain.enums.PasswordEventStatus;
-import com.undercontroll.domain.enums.PasswordEventType;
+import com.undercontroll.domain.model.auth.PasswordEventStatus;
+import com.undercontroll.domain.model.auth.PasswordEventType;
 import com.undercontroll.domain.exception.InvalidPasswordResetException;
-import com.undercontroll.domain.gateway.PasswordEventGateway;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.repository.PasswordEventRepository;
+import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.domain.model.PasswordEvent;
 import com.undercontroll.domain.usecase.auth.CreatePasswordEventPort;
 import com.undercontroll.domain.usecase.auth.ResetPasswordPort;
@@ -14,10 +14,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -30,10 +28,10 @@ import static org.mockito.Mockito.when;
 class PasswordUseCasesTest {
 
     @Mock
-    private PasswordEventGateway passwordEventGateway;
+    private PasswordEventRepository passwordEventGateway;
 
     @Mock
-    private UserGateway userGateway;
+    private UserRepository userGateway;
 
     @Test
     @DisplayName("create event stores the phone as the generated value")

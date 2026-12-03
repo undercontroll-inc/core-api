@@ -6,14 +6,13 @@ import com.undercontroll.application.dto.user.CreateUserRequest;
 import com.undercontroll.application.dto.user.CreateUserResponse;
 import com.undercontroll.application.dto.user.UpdateUserRequest;
 import com.undercontroll.application.dto.user.UserDto;
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.UserType;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @Tag(name = "Users", description = "User management APIs")

@@ -1,6 +1,6 @@
 package com.undercontroll.domain.exception;
 
-public class InvalidChatHistoryRequestException extends RuntimeException {
+public class InvalidChatHistoryRequestException extends BusinessException {
 
     private final String field;
 

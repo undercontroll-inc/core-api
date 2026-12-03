@@ -1,14 +1,14 @@
 package com.undercontroll.domain.usecase.auth.impl;
 
-import com.undercontroll.domain.enums.AuthProvider;
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.AuthProvider;
+import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.exception.InvalidAuthException;
 import com.undercontroll.domain.gateway.GoogleAuthGateway;
 import com.undercontroll.domain.gateway.MetricName;
 import com.undercontroll.domain.gateway.MetricsGateway;
 import com.undercontroll.domain.gateway.RefreshTokenGateway;
 import com.undercontroll.domain.gateway.TokenGateway;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.usecase.auth.AuthUserPort;
 import org.junit.jupiter.api.DisplayName;
@@ -18,9 +18,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.never;
@@ -31,7 +29,7 @@ import static org.mockito.Mockito.when;
 class AuthUserImplTest {
 
     @Mock
-    private UserGateway userGateway;
+    private UserRepository userGateway;
     @Mock
     private PasswordEncoder passwordEncoder;
     @Mock

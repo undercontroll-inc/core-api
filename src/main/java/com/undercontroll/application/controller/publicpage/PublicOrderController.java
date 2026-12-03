@@ -1,6 +1,6 @@
 package com.undercontroll.application.controller.publicpage;
 
-import com.undercontroll.domain.enums.ApprovalDecision;
+import com.undercontroll.domain.model.order.ApprovalDecision;
 import com.undercontroll.domain.exception.TrackingNotFoundException;
 import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.domain.usecase.order.DecidePublicOrderPort;
@@ -24,7 +24,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
-
 import java.net.URI;
 import java.time.Duration;
 

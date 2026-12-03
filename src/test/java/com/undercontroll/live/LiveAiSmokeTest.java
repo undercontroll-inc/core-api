@@ -1,7 +1,7 @@
 package com.undercontroll.live;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.exception.TranscriptionUnavailableException;
+import com.undercontroll.application.exception.TranscriptionUnavailableException;
 import com.undercontroll.domain.model.insight.InsightContract;
 import com.undercontroll.domain.model.insight.InsightDraftValidator;
 import com.undercontroll.domain.model.insight.InsightInputs;
@@ -33,14 +33,12 @@ import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.openai.OpenAiAudioTranscriptionModel;
 import org.springframework.beans.factory.support.StaticListableBeanFactory;
 import org.springframework.core.io.ClassPathResource;
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;

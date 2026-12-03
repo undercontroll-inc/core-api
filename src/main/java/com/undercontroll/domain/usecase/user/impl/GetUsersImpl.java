@@ -2,12 +2,11 @@ package com.undercontroll.domain.usecase.user.impl;
 
 import com.undercontroll.domain.usecase.user.GetUsersPort;
 import com.undercontroll.domain.usecase.user.UserOutput;
-import com.undercontroll.domain.enums.UserType;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.domain.model.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service
@@ -16,7 +15,7 @@ public class GetUsersImpl implements GetUsersPort {
 
     static final int LIST_LIMIT = 500;
 
-    private final UserGateway userGateway;
+    private final UserRepository userGateway;
 
     @Override
     public List<UserOutput> execute(UserType type, Boolean hasEmail) {

@@ -6,7 +6,7 @@ import com.undercontroll.domain.model.event.TicketClosedEvent;
 import com.undercontroll.domain.exception.DeliveryStateConflictException;
 import com.undercontroll.domain.exception.TicketNotFoundException;
 import com.undercontroll.domain.exception.UserNotFoundException;
-import com.undercontroll.domain.gateway.TicketGateway;
+import com.undercontroll.domain.repository.TicketRepository;
 import com.undercontroll.domain.model.Ticket;
 import com.undercontroll.domain.model.ticket.CreateTicketResult;
 import com.undercontroll.domain.model.ticket.DeliveryState;
@@ -15,8 +15,7 @@ import com.undercontroll.domain.model.ticket.TicketReceipt;
 import com.undercontroll.domain.model.ticket.TicketStatus;
 import com.undercontroll.domain.model.ticket.TicketSummary;
 import com.undercontroll.infrastructure.mapper.TicketMapper;
-import com.undercontroll.infrastructure.persistence.entity.*;
-import com.undercontroll.infrastructure.persistence.repository.TicketDeliveryRepository;
+import com.undercontroll.infrastructure.persistence.repository.TicketDeliveryJpaRepository;
 import com.undercontroll.infrastructure.persistence.repository.TicketJpaRepository;
 import com.undercontroll.infrastructure.persistence.repository.UserJpaRepository;
 import lombok.RequiredArgsConstructor;
@@ -26,14 +25,16 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.*;
+import com.undercontroll.infrastructure.persistence.entity.TicketJpaEntity;
+import com.undercontroll.infrastructure.persistence.entity.TicketDelivery;
 
 @Component
 @RequiredArgsConstructor
 @Transactional
-public class TicketGatewayImpl implements TicketGateway {
+public class TicketGatewayImpl implements TicketRepository {
 
     private final UserJpaRepository userRepository;
-    private final TicketDeliveryRepository deliveryRepository;
+    private final TicketDeliveryJpaRepository deliveryRepository;
     private final TicketJpaRepository ticketRepository;
     private final TicketMapper ticketMapper;
     private final Clock clock;

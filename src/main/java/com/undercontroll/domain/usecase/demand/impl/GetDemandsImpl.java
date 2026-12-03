@@ -5,19 +5,18 @@ import com.undercontroll.domain.usecase.demand.GetDemandsPort;
 import com.undercontroll.domain.model.Demand;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.exception.InvalidDemandException;
-import com.undercontroll.domain.gateway.DemandGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.DemandRepository;
+import com.undercontroll.domain.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class GetDemandsImpl implements GetDemandsPort {
 
-    private final DemandGateway demandGateway;
-    private final OrderGateway orderGateway;
+    private final DemandRepository demandGateway;
+    private final OrderRepository orderGateway;
 
     @Override
     public List<DemandOutput> execute(Integer orderId, Integer componentId) {

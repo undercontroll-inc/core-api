@@ -5,8 +5,8 @@ import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.exception.OrderNotFoundException;
 import com.undercontroll.domain.exception.InvalidUpdateOrderException;
-import com.undercontroll.domain.gateway.DemandGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.DemandRepository;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.usecase.demand.CreateDemandPort;
 import com.undercontroll.domain.usecase.order.OrderPartInput;
 import com.undercontroll.domain.usecase.order.OrderOutput;
@@ -19,7 +19,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Optional;
 
@@ -28,10 +27,10 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class UpdateOrderImpl implements UpdateOrderPort {
 
-    private final OrderGateway orderGateway;
+    private final OrderRepository orderGateway;
     private final MetricsGateway metricsGateway;
     private final UpdateOrderItemPort updateOrderItemPort;
-    private final DemandGateway demandGateway;
+    private final DemandRepository demandGateway;
     private final CreateDemandPort createDemandPort;
     private final OrderDetailsAssembler orderDetailsAssembler;
 

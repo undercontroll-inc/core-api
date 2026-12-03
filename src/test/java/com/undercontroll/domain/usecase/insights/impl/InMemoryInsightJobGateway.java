@@ -1,13 +1,12 @@
 package com.undercontroll.domain.usecase.insights.impl;
 
-import com.undercontroll.domain.enums.InsightJobStatus;
-import com.undercontroll.domain.exception.InsightLeaseLostException;
-import com.undercontroll.domain.gateway.InsightJobGateway;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
+import com.undercontroll.application.exception.InsightLeaseLostException;
+import com.undercontroll.domain.repository.InsightJobRepository;
 import com.undercontroll.domain.model.insight.InsightAttempt;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.model.insight.MarketInsightPublication;
 import com.undercontroll.domain.model.insight.NewInsightJob;
-
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -16,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-class InMemoryInsightJobGateway implements InsightJobGateway {
+class InMemoryInsightJobGateway implements InsightJobRepository {
 
     final Map<Long, InsightJob> jobs = new LinkedHashMap<>();
     final Map<Long, InsightAttempt> attempts = new LinkedHashMap<>();

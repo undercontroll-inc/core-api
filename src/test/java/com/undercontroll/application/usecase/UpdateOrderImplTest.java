@@ -1,6 +1,6 @@
 package com.undercontroll.application.usecase;
 
-import com.undercontroll.domain.gateway.DemandGateway;
+import com.undercontroll.domain.repository.DemandRepository;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Demand;
 import com.undercontroll.domain.usecase.demand.CreateDemandPort;
@@ -14,10 +14,10 @@ import com.undercontroll.domain.usecase.order.OrderOutput;
 import com.undercontroll.domain.exception.InvalidUpdateOrderException;
 import com.undercontroll.domain.exception.OrderNotFoundException;
 import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.gateway.MetricName;
 import com.undercontroll.domain.gateway.MetricsGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.OrderRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -25,10 +25,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -38,7 +36,7 @@ import static org.mockito.Mockito.*;
 class UpdateOrderImplTest {
 
     @Mock
-    private OrderGateway orderGateway;
+    private OrderRepository orderGateway;
 
     @Mock
     private MetricsGateway metricsGateway;
@@ -47,7 +45,7 @@ class UpdateOrderImplTest {
     private UpdateOrderItemPort updateOrderItemPort;
 
     @Mock
-    private DemandGateway demandGateway;
+    private DemandRepository demandGateway;
 
     @Mock
     private CreateDemandPort createDemandPort;

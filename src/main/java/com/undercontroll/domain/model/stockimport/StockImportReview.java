@@ -1,7 +1,5 @@
 package com.undercontroll.domain.model.stockimport;
 
-import com.undercontroll.domain.enums.StockImportItemAction;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;

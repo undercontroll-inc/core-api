@@ -1,6 +1,6 @@
 package com.undercontroll.domain.usecase.analytics.impl;
 
-import com.undercontroll.domain.gateway.MarketViewGateway;
+import com.undercontroll.domain.repository.MarketViewRepository;
 import com.undercontroll.domain.model.market.MarketBrandSummary;
 import com.undercontroll.domain.model.market.MarketCategorySummary;
 import com.undercontroll.domain.usecase.analytics.GetMarketAnalyticsPort;
@@ -10,10 +10,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -23,7 +21,7 @@ import static org.mockito.Mockito.when;
 class GetMarketAnalyticsImplTest {
 
     @Mock
-    private MarketViewGateway marketViewGateway;
+    private MarketViewRepository marketViewGateway;
 
     @InjectMocks
     private GetMarketAnalyticsImpl getMarketAnalytics;

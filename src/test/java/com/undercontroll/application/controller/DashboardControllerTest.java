@@ -2,16 +2,15 @@ package com.undercontroll.application.controller;
 
 import com.undercontroll.application.controller.impl.DashboardController;
 import com.undercontroll.application.mapper.DashboardDtoMapperImpl;
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.enums.PeriodFilter;
-import com.undercontroll.domain.enums.StatusFilter;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.model.dashboard.PeriodFilter;
+import com.undercontroll.domain.model.dashboard.StatusFilter;
 import com.undercontroll.domain.gateway.TokenGateway;
 import com.undercontroll.domain.model.dashboard.ApplianceCount;
 import com.undercontroll.domain.model.dashboard.ComponentUsage;
 import com.undercontroll.domain.model.dashboard.CustomerTypePoint;
 import com.undercontroll.domain.model.dashboard.RevenuePoint;
 import com.undercontroll.domain.model.dashboard.StatusCount;
-import com.undercontroll.domain.usecase.dashboard.*;
 import com.undercontroll.domain.usecase.order.GetOrdersByStatusPort;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import org.junit.jupiter.api.DisplayName;
@@ -22,14 +21,21 @@ import org.springframework.context.annotation.Import;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
 import java.time.LocalDate;
 import java.util.List;
-
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import com.undercontroll.domain.usecase.dashboard.GetAverageRepairTimePort;
+import com.undercontroll.domain.usecase.dashboard.GetProfitMarginPort;
+import com.undercontroll.domain.usecase.dashboard.GetTotalRevenuePort;
+import com.undercontroll.domain.usecase.dashboard.GetOngoingOrdersPort;
+import com.undercontroll.domain.usecase.dashboard.GetTopAppliancesPort;
+import com.undercontroll.domain.usecase.dashboard.GetAverageOrderPricePort;
+import com.undercontroll.domain.usecase.dashboard.GetCustomerTypeEvolutionPort;
+import com.undercontroll.domain.usecase.dashboard.GetRevenueEvolutionPort;
+import com.undercontroll.domain.usecase.dashboard.GetTopComponentsPort;
 
 @WebMvcTest(DashboardController.class)
 @Import({SecurityConfig.class, DashboardDtoMapperImpl.class})

@@ -1,7 +1,5 @@
 package com.undercontroll.domain.model.insight;
 
-import com.undercontroll.domain.enums.InsightJobStatus;
-
 import java.time.Instant;
 
 public record InsightJob(

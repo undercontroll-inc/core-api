@@ -1,9 +1,9 @@
 package com.undercontroll.domain.usecase.insights.impl;
 
-import com.undercontroll.domain.gateway.InsightJobGateway;
-import com.undercontroll.domain.gateway.InsightPublicationGateway;
+import com.undercontroll.domain.repository.InsightJobRepository;
+import com.undercontroll.domain.repository.InsightPublicationRepository;
 import com.undercontroll.domain.gateway.InsightsLlmGateway;
-import com.undercontroll.domain.gateway.MarketSnapshotGateway;
+import com.undercontroll.domain.repository.MarketSnapshotRepository;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.model.insight.InsightReadState;
 import com.undercontroll.domain.model.insight.MarketInsightPublication;
@@ -13,7 +13,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
-
 import java.util.Optional;
 
 @Service
@@ -22,9 +21,9 @@ public class GetMarketInsightsImpl implements GetMarketInsightsPort {
 
     static final String INSIGHTS_DISABLED = "INSIGHTS_DISABLED";
 
-    private final MarketSnapshotGateway marketSnapshotGateway;
-    private final InsightPublicationGateway insightPublicationGateway;
-    private final InsightJobGateway insightJobGateway;
+    private final MarketSnapshotRepository marketSnapshotGateway;
+    private final InsightPublicationRepository insightPublicationGateway;
+    private final InsightJobRepository insightJobGateway;
     private final ObjectProvider<InsightsLlmGateway> insightsLlmGateway;
 
     @Override

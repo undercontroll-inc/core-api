@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.insights.impl;
 
-import com.undercontroll.domain.exception.InsightsDisabledException;
-import com.undercontroll.domain.exception.MarketSnapshotAwaitingException;
+import com.undercontroll.application.exception.InsightsDisabledException;
+import com.undercontroll.application.exception.MarketSnapshotAwaitingException;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.usecase.insights.EnqueueInsightJobPort;
 import com.undercontroll.domain.usecase.insights.RequestInsightJobPort;

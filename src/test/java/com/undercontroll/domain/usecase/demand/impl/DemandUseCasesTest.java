@@ -2,11 +2,11 @@ package com.undercontroll.domain.usecase.demand.impl;
 
 import com.undercontroll.domain.exception.InvalidDemandException;
 import com.undercontroll.domain.exception.OrderNotFoundException;
-import com.undercontroll.domain.gateway.ComponentGateway;
-import com.undercontroll.domain.gateway.DemandGateway;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.DemandRepository;
 import com.undercontroll.domain.gateway.MetricName;
 import com.undercontroll.domain.gateway.MetricsGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Demand;
 import com.undercontroll.domain.model.order.Order;
@@ -17,10 +17,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -31,11 +29,11 @@ import static org.mockito.Mockito.when;
 class DemandUseCasesTest {
 
     @Mock
-    private DemandGateway demandGateway;
+    private DemandRepository demandGateway;
     @Mock
-    private ComponentGateway componentGateway;
+    private ComponentPartRepository componentGateway;
     @Mock
-    private OrderGateway orderGateway;
+    private OrderRepository orderGateway;
     @Mock
     private MetricsGateway metricsGateway;
 

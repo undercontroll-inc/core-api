@@ -1,10 +1,10 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.gateway.AnnouncementGateway;
-import com.undercontroll.domain.gateway.ComponentGateway;
-import com.undercontroll.domain.gateway.DemandGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.repository.AnnouncementRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.DemandRepository;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.gateway.ShopSnapshotLoader;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.chat.ShopSnapshot;
@@ -12,7 +12,6 @@ import com.undercontroll.domain.model.chat.ShopSnapshotFactory;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
-
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
@@ -22,10 +21,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ShopSnapshotLoaderImpl implements ShopSnapshotLoader {
 
-    private final OrderGateway orderGateway;
-    private final ComponentGateway componentGateway;
-    private final DemandGateway demandGateway;
-    private final AnnouncementGateway announcementGateway;
+    private final OrderRepository orderGateway;
+    private final ComponentPartRepository componentGateway;
+    private final DemandRepository demandGateway;
+    private final AnnouncementRepository announcementGateway;
 
     @Override
     @Cacheable(value = "anaShopSnapshot", key = "'current'")

@@ -3,7 +3,7 @@ package com.undercontroll.domain.usecase.storage;
 import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
-import com.undercontroll.domain.gateway.UploadIntentGateway;
+import com.undercontroll.domain.repository.UploadIntentRepository;
 import com.undercontroll.domain.model.stockimport.InvoiceFileType;
 import com.undercontroll.domain.storage.PresignedUploadUrl;
 import com.undercontroll.domain.storage.StorageArea;
@@ -14,7 +14,6 @@ import com.undercontroll.domain.storage.UploadTicket;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Locale;
@@ -30,7 +29,7 @@ public class StorageUploadService {
     static final int MAX_NAME = 255;
 
     private final ObjectStorageGateway storage;
-    private final UploadIntentGateway intents;
+    private final UploadIntentRepository intents;
     private final CurrentUserIdPort currentUserIdPort;
     private final Clock clock;
 

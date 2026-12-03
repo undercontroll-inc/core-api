@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.gateway.UploadIntentGateway;
+import com.undercontroll.domain.repository.UploadIntentRepository;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.storage.UploadIntent;
 import com.undercontroll.infrastructure.persistence.entity.StorageUploadJpaEntity;
@@ -9,7 +9,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -17,7 +16,7 @@ import java.util.UUID;
 
 @Repository
 @RequiredArgsConstructor
-public class UploadIntentGatewayImpl implements UploadIntentGateway {
+public class UploadIntentGatewayImpl implements UploadIntentRepository {
 
     private final StorageUploadJpaRepository uploads;
 

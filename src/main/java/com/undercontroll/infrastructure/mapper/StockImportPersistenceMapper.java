@@ -3,8 +3,8 @@ package com.undercontroll.infrastructure.mapper;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.enums.StockImportItemWarning;
-import com.undercontroll.domain.enums.StockImportWarning;
+import com.undercontroll.domain.model.stockimport.StockImportItemWarning;
+import com.undercontroll.domain.model.stockimport.StockImportWarning;
 import com.undercontroll.domain.model.stockimport.ItemResult;
 import com.undercontroll.domain.model.stockimport.MatchCandidate;
 import com.undercontroll.domain.model.stockimport.NewComponentSpec;
@@ -14,7 +14,6 @@ import com.undercontroll.infrastructure.persistence.entity.StockImportItemJpaEnt
 import com.undercontroll.infrastructure.persistence.entity.StockImportJpaEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;

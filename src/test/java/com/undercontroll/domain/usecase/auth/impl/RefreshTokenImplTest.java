@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.auth.impl;
 
 import com.undercontroll.domain.usecase.auth.RefreshTokenPort;
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.gateway.RefreshTokenGateway;
 import com.undercontroll.domain.gateway.RefreshTokenGateway.RefreshTokenData;
 import com.undercontroll.domain.gateway.TokenGateway;
@@ -11,9 +11,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.time.Instant;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;

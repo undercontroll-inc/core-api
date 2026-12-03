@@ -1,7 +1,6 @@
 package com.undercontroll.domain.gateway;
 
-import com.undercontroll.domain.enums.UserType;
-
+import com.undercontroll.domain.model.auth.UserType;
 import java.time.Instant;
 
 public interface RefreshTokenGateway {

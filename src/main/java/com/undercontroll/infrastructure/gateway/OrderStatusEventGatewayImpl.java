@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.gateway.OrderStatusEventGateway;
+import com.undercontroll.domain.repository.OrderStatusEventRepository;
 import com.undercontroll.domain.model.OrderStatusEvent;
 import com.undercontroll.infrastructure.persistence.entity.OrderStatusEventJpaEntity;
 import com.undercontroll.infrastructure.persistence.repository.OrderPhotoJpaRepository;
@@ -8,12 +8,11 @@ import com.undercontroll.infrastructure.persistence.repository.OrderStatusEventJ
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 
 @Repository
 @RequiredArgsConstructor
-public class OrderStatusEventGatewayImpl implements OrderStatusEventGateway {
+public class OrderStatusEventGatewayImpl implements OrderStatusEventRepository {
 
     private final OrderStatusEventJpaRepository events;
 

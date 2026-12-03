@@ -1,12 +1,12 @@
 package com.undercontroll.application.usecase.stockimport;
 
-import com.undercontroll.domain.enums.StockImportItemAction;
-import com.undercontroll.domain.enums.StockImportStatus;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.exception.StockImportComponentNotFoundException;
 import com.undercontroll.domain.exception.StockImportInvalidStateException;
-import com.undercontroll.domain.gateway.ComponentAliasGateway;
-import com.undercontroll.domain.gateway.ComponentGateway;
-import com.undercontroll.domain.gateway.StockImportGateway;
+import com.undercontroll.domain.repository.ComponentAliasRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.stockimport.ItemResult;
 import com.undercontroll.domain.model.stockimport.NewComponentSpec;
@@ -18,14 +18,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
-
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -41,16 +39,16 @@ class ConfirmStockImportImplTest {
 
     private static final Instant NOW = Instant.parse("2026-11-06T12:00:00Z");
 
-    private StockImportGateway gateway;
-    private ComponentGateway components;
-    private ComponentAliasGateway aliases;
+    private StockImportRepository gateway;
+    private ComponentPartRepository components;
+    private ComponentAliasRepository aliases;
     private ConfirmStockImportImpl confirm;
 
     @BeforeEach
     void setUp() {
-        gateway = mock(StockImportGateway.class);
-        components = mock(ComponentGateway.class);
-        aliases = mock(ComponentAliasGateway.class);
+        gateway = mock(StockImportRepository.class);
+        components = mock(ComponentPartRepository.class);
+        aliases = mock(ComponentAliasRepository.class);
         confirm = new ConfirmStockImportImpl(gateway, components, aliases, Clock.fixed(NOW, ZoneOffset.UTC));
         when(gateway.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
     }

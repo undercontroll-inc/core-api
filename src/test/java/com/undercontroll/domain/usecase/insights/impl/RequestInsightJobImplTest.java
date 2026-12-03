@@ -1,12 +1,11 @@
 package com.undercontroll.domain.usecase.insights.impl;
 
-import com.undercontroll.domain.exception.InsightsDisabledException;
-import com.undercontroll.domain.exception.MarketSnapshotAwaitingException;
+import com.undercontroll.application.exception.InsightsDisabledException;
+import com.undercontroll.application.exception.MarketSnapshotAwaitingException;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.usecase.insights.EnqueueInsightJobPort;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;

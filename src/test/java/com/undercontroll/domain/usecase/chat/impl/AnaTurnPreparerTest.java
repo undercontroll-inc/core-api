@@ -1,16 +1,16 @@
 package com.undercontroll.domain.usecase.chat.impl;
 
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.exception.AnaUnavailableException;
-import com.undercontroll.domain.exception.ConversationBusyException;
-import com.undercontroll.domain.exception.ConversationMemoryUnavailableException;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.application.exception.AnaUnavailableException;
+import com.undercontroll.application.exception.ConversationBusyException;
+import com.undercontroll.application.exception.ConversationMemoryUnavailableException;
 import com.undercontroll.domain.gateway.AnaChatGateway;
 import com.undercontroll.domain.gateway.AnaConversationMemory;
 import com.undercontroll.domain.gateway.AnaConversationMemory.ConversationLock;
-import com.undercontroll.domain.gateway.ConversationGateway;
+import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.domain.gateway.ConversationListVersion;
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.gateway.ShopSnapshotLoader;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.order.OrderItem;
@@ -32,14 +32,12 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.ObjectProvider;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -73,13 +71,13 @@ class AnaTurnPreparerTest {
     @Mock
     private ShopSnapshotLoader shopSnapshotLoader;
     @Mock
-    private OrderGateway orderGateway;
+    private OrderRepository orderGateway;
     @Mock
     private AnaConversationMemory memory;
     @Mock
     private ConversationLock lock;
     @Mock
-    private ConversationGateway conversations;
+    private ConversationRepository conversations;
     @Mock
     private ConversationListVersion listVersion;
 

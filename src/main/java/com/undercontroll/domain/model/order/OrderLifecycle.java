@@ -1,24 +1,18 @@
 package com.undercontroll.domain.model.order;
 
-import com.undercontroll.domain.enums.ApprovalDecision;
-import com.undercontroll.domain.enums.OrderActor;
-import com.undercontroll.domain.enums.OrderOutcome;
-import com.undercontroll.domain.enums.OrderStatus;
 import com.undercontroll.domain.exception.InvalidOrderTransitionException;
 import com.undercontroll.domain.exception.OrderBudgetEmptyException;
 import com.undercontroll.domain.model.OrderStatusEvent;
-
 import java.time.Instant;
 import java.util.EnumSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-
-import static com.undercontroll.domain.enums.OrderStatus.AWAITING_APPROVAL;
-import static com.undercontroll.domain.enums.OrderStatus.DELIVERED;
-import static com.undercontroll.domain.enums.OrderStatus.IN_REPAIR;
-import static com.undercontroll.domain.enums.OrderStatus.READY_FOR_PICKUP;
-import static com.undercontroll.domain.enums.OrderStatus.RECEIVED;
+import static com.undercontroll.domain.model.order.OrderStatus.AWAITING_APPROVAL;
+import static com.undercontroll.domain.model.order.OrderStatus.DELIVERED;
+import static com.undercontroll.domain.model.order.OrderStatus.IN_REPAIR;
+import static com.undercontroll.domain.model.order.OrderStatus.READY_FOR_PICKUP;
+import static com.undercontroll.domain.model.order.OrderStatus.RECEIVED;
 
 public final class OrderLifecycle {
 

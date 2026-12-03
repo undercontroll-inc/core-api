@@ -1,8 +1,7 @@
 package com.undercontroll.domain.model.event;
 
-import com.undercontroll.domain.enums.ApprovalDecision;
-import com.undercontroll.domain.enums.OrderActor;
-
+import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.domain.model.order.OrderActor;
 import java.time.Instant;
 
 public record OrderBudgetDecidedEvent(

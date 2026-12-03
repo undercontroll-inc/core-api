@@ -8,9 +8,8 @@ import com.undercontroll.application.mapper.AnnouncementDtoMapperImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.application.dto.announcement.AnnouncementImageUploadDto;
 import com.undercontroll.domain.exception.InvalidAnnouncementException;
-import com.undercontroll.domain.enums.AnnouncementType;
+import com.undercontroll.domain.model.announcement.AnnouncementType;
 import com.undercontroll.domain.gateway.TokenGateway;
-import com.undercontroll.domain.usecase.announcement.*;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.application.dto.announcement.CreateAnnouncementRequest;
 import com.undercontroll.application.dto.announcement.UpdateAnnouncementRequest;
@@ -24,16 +23,20 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
-
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import com.undercontroll.domain.usecase.announcement.DeleteAnnouncementPort;
+import com.undercontroll.domain.usecase.announcement.UpdateAnnouncementPort;
+import com.undercontroll.domain.usecase.announcement.CreateAnnouncementPort;
+import com.undercontroll.domain.usecase.announcement.GetAnnouncementsPort;
+import com.undercontroll.domain.usecase.announcement.GetLastAnnouncementPort;
+import com.undercontroll.domain.usecase.announcement.AnnouncementOutput;
 
 @Import({SecurityConfig.class, AnnouncementDtoMapperImpl.class})
 @AutoConfigureMockMvc(addFilters = true)

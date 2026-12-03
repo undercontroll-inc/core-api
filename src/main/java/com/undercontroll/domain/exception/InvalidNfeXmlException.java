@@ -1,6 +1,6 @@
 package com.undercontroll.domain.exception;
 
-public class InvalidNfeXmlException extends RuntimeException {
+public class InvalidNfeXmlException extends BusinessException {
 
     public InvalidNfeXmlException(String message) {
         super(message);

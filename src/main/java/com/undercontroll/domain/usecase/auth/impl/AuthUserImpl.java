@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.auth.impl;
 
 import com.undercontroll.domain.exception.InvalidAuthException;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.usecase.auth.AuthUserPort;
 import com.undercontroll.domain.usecase.user.UserOutput;
@@ -14,7 +14,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import java.util.Optional;
 
 @Slf4j
@@ -22,7 +21,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class AuthUserImpl implements AuthUserPort {
 
-    private final UserGateway userGateway;
+    private final UserRepository userGateway;
     private final PasswordEncoder passwordEncoder;
     private final TokenGateway tokenGateway;
     private final RefreshTokenGateway refreshTokenGateway;

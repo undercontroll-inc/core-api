@@ -3,7 +3,7 @@ package com.undercontroll.domain.usecase.user.impl;
 import com.undercontroll.domain.usecase.user.DeleteUserPort;
 import com.undercontroll.domain.exception.InvalidUserException;
 import com.undercontroll.domain.exception.UserNotFoundException;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class DeleteUserImpl implements DeleteUserPort {
 
-    private final UserGateway userGateway;
+    private final UserRepository userGateway;
 
     @Override
     @CacheEvict(value = {"users", "customers", "user"}, allEntries = true)

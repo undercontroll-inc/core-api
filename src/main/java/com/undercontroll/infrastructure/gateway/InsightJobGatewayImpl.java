@@ -1,10 +1,10 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.enums.InsightAttemptStatus;
-import com.undercontroll.domain.enums.InsightJobStatus;
-import com.undercontroll.domain.exception.InsightLeaseLostException;
-import com.undercontroll.domain.gateway.InsightJobGateway;
-import com.undercontroll.domain.gateway.InsightPublicationGateway;
+import com.undercontroll.domain.model.insight.InsightAttemptStatus;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
+import com.undercontroll.application.exception.InsightLeaseLostException;
+import com.undercontroll.domain.repository.InsightJobRepository;
+import com.undercontroll.domain.repository.InsightPublicationRepository;
 import com.undercontroll.domain.model.insight.InsightAttempt;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.model.insight.MarketInsightPublication;
@@ -20,14 +20,13 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-public class InsightJobGatewayImpl implements InsightJobGateway, InsightPublicationGateway {
+public class InsightJobGatewayImpl implements InsightJobRepository, InsightPublicationRepository {
 
     private final InsightJobJpaRepository jobs;
     private final InsightAttemptJpaRepository attempts;

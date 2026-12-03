@@ -1,15 +1,14 @@
 package com.undercontroll.domain.stockimport;
 
-import com.undercontroll.domain.enums.StockImportMatchType;
-import com.undercontroll.domain.gateway.ComponentAliasGateway;
-import com.undercontroll.domain.gateway.ComponentGateway;
+import com.undercontroll.domain.model.stockimport.StockImportMatchType;
+import com.undercontroll.domain.repository.ComponentAliasRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.stockimport.ComponentMatch;
 import com.undercontroll.domain.model.stockimport.MatchCandidate;
 import com.undercontroll.domain.support.Texts;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -31,8 +30,8 @@ public class ComponentMatcher {
     static final Set<String> STOPWORDS = Set.of(
             "de", "da", "do", "das", "dos", "para", "com", "sem", "em", "e", "a", "o", "p", "c", "un", "pc", "pcs", "cx");
 
-    private final ComponentGateway componentGateway;
-    private final ComponentAliasGateway componentAliasGateway;
+    private final ComponentPartRepository componentGateway;
+    private final ComponentAliasRepository componentAliasGateway;
 
     public ComponentMatch match(String supplierKey, String supplierCode, String description) {
         Optional<ComponentPart> aliased = alias(supplierKey, supplierCode, description);

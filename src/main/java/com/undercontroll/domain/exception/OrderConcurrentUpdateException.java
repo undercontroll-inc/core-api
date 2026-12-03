@@ -1,6 +1,6 @@
 package com.undercontroll.domain.exception;
 
-public class OrderConcurrentUpdateException extends RuntimeException {
+public class OrderConcurrentUpdateException extends BusinessException {
 
     public static final String CODE = "ORDER_CONCURRENT_UPDATE";
 

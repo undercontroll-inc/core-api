@@ -1,6 +1,6 @@
 package com.undercontroll.domain.usecase.ticket.impl;
 
-import com.undercontroll.domain.gateway.TicketGateway;
+import com.undercontroll.domain.repository.TicketRepository;
 import com.undercontroll.domain.model.ticket.TicketDetail;
 import com.undercontroll.domain.usecase.ticket.GetTicketUseCase;
 import lombok.RequiredArgsConstructor;
@@ -10,7 +10,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class GetTicketUseCaseImpl implements GetTicketUseCase {
-    private final TicketGateway ticketGateway;
+    private final TicketRepository ticketGateway;
 
     @Override
     public TicketDetail execute(UUID id) {

@@ -1,20 +1,20 @@
 package com.undercontroll.application.usecase.stockimport;
 
-import com.undercontroll.domain.enums.StockImportFailureReason;
-import com.undercontroll.domain.enums.StockImportItemAction;
-import com.undercontroll.domain.enums.StockImportItemWarning;
-import com.undercontroll.domain.enums.StockImportMatchType;
-import com.undercontroll.domain.enums.StockImportSourceType;
-import com.undercontroll.domain.enums.StockImportStage;
-import com.undercontroll.domain.enums.StockImportStatus;
-import com.undercontroll.domain.enums.StockImportWarning;
+import com.undercontroll.domain.model.stockimport.StockImportFailureReason;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
+import com.undercontroll.domain.model.stockimport.StockImportItemWarning;
+import com.undercontroll.domain.model.stockimport.StockImportMatchType;
+import com.undercontroll.domain.model.stockimport.StockImportSourceType;
+import com.undercontroll.domain.model.stockimport.StockImportStage;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
+import com.undercontroll.domain.model.stockimport.StockImportWarning;
 import com.undercontroll.domain.exception.InvalidNfeXmlException;
-import com.undercontroll.domain.exception.InvoiceExtractionException;
+import com.undercontroll.application.exception.InvoiceExtractionException;
 import com.undercontroll.domain.gateway.InvoiceExtractionGateway;
 import com.undercontroll.domain.gateway.NfeXmlGateway;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
 import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.gateway.StockImportGateway;
+import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.stockimport.ComponentMatch;
 import com.undercontroll.domain.model.stockimport.InvoiceExtraction;
@@ -27,7 +27,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.ObjectProvider;
-
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
@@ -36,7 +35,6 @@ import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -55,7 +53,7 @@ class RunStockImportImplTest {
     private static final Instant NOW = Instant.parse("2026-11-06T12:00:00Z");
     private static final String OWNER = "worker-1";
 
-    private StockImportGateway gateway;
+    private StockImportRepository gateway;
     private InvoiceExtractionGateway ai;
     private ObjectProvider<InvoiceExtractionGateway> aiProvider;
     private NfeXmlGateway xml;
@@ -67,7 +65,7 @@ class RunStockImportImplTest {
     @BeforeEach
     @SuppressWarnings("unchecked")
     void setUp() {
-        gateway = mock(StockImportGateway.class);
+        gateway = mock(StockImportRepository.class);
         ai = mock(InvoiceExtractionGateway.class);
         aiProvider = mock(ObjectProvider.class);
         when(aiProvider.getIfAvailable()).thenReturn(ai);

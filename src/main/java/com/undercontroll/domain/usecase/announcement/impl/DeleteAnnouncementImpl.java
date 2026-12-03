@@ -3,7 +3,7 @@ package com.undercontroll.domain.usecase.announcement.impl;
 import com.undercontroll.domain.usecase.announcement.DeleteAnnouncementPort;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.domain.exception.AnnouncementNotFoundException;
-import com.undercontroll.domain.gateway.AnnouncementGateway;
+import com.undercontroll.domain.repository.AnnouncementRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class DeleteAnnouncementImpl implements DeleteAnnouncementPort {
 
-    private final AnnouncementGateway announcementGateway;
+    private final AnnouncementRepository announcementGateway;
 
     @Override
     @CacheEvict(value = {"announcements", "lastAnnouncement"}, allEntries = true)

@@ -8,11 +8,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.application.dto.order.CreateOrderRequest;
 import com.undercontroll.application.dto.order.UpdateOrderRequest;
 import com.undercontroll.domain.usecase.user.UserOutput;
-import com.undercontroll.domain.exception.UnauthorizedOrderOperation;
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.exception.UnauthorizedOrderOperationException;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.gateway.TokenGateway;
-import com.undercontroll.domain.usecase.order.*;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.application.controller.impl.OrderController;
 import org.junit.jupiter.api.DisplayName;
@@ -24,16 +23,21 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
 import java.util.List;
 import java.util.Optional;
-
 import static org.hamcrest.Matchers.nullValue;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import com.undercontroll.domain.usecase.order.DeleteOrderPort;
+import com.undercontroll.domain.usecase.order.GetOrdersPort;
+import com.undercontroll.domain.usecase.order.CreateOrderPort;
+import com.undercontroll.domain.usecase.order.GetOrderByIdPort;
+import com.undercontroll.domain.usecase.order.UpdateOrderPort;
+import com.undercontroll.domain.usecase.order.ExportOrderPort;
+import com.undercontroll.domain.usecase.order.OrderOutput;
 
 @Import({SecurityConfig.class, OrderDtoMapperImpl.class, UserDtoMapperImpl.class, OrderItemDtoMapperImpl.class, ComponentPartDtoMapperImpl.class})
 @AutoConfigureMockMvc(addFilters = true)
@@ -206,12 +210,12 @@ class OrderControllerTest {
     @DisplayName("GET /v1/api/orders - CUSTOMER without userId should be forbidden and return 403")
     void customerShouldBeForbiddenToGetAllOrders() throws Exception {
         when(getOrdersPort.execute(isNull(), anyInt(), anyInt()))
-                .thenThrow(new UnauthorizedOrderOperation("Customers can only list their own orders"));
+                .thenThrow(new UnauthorizedOrderOperationException("Customers can only list their own orders"));
 
         mockMvc.perform(get("/v1/api/orders")
                         .with(user("customer@example.com").roles("CUSTOMER")))
                 .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.code").value(UnauthorizedOrderOperation.CODE));
+                .andExpect(jsonPath("$.code").value(UnauthorizedOrderOperationException.CODE));
     }
 
     @Test
@@ -290,7 +294,7 @@ class OrderControllerTest {
     @DisplayName("GET /v1/api/orders?userId=X - CUSTOMER requesting another user's orders should be forbidden")
     void customerShouldBeForbiddenToGetAnotherUsersOrders() throws Exception {
         when(getOrdersPort.execute(eq(2), anyInt(), anyInt()))
-                .thenThrow(new UnauthorizedOrderOperation("Customers can only list their own orders"));
+                .thenThrow(new UnauthorizedOrderOperationException("Customers can only list their own orders"));
 
         mockMvc.perform(get("/v1/api/orders")
                         .with(user("1").roles("CUSTOMER"))

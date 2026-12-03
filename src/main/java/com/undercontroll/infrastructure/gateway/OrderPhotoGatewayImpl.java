@@ -1,20 +1,19 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.enums.OrderPhotoKind;
-import com.undercontroll.domain.gateway.OrderPhotoGateway;
+import com.undercontroll.domain.model.order.OrderPhotoKind;
+import com.undercontroll.domain.repository.OrderPhotoRepository;
 import com.undercontroll.domain.model.order.OrderPhoto;
 import com.undercontroll.infrastructure.persistence.entity.OrderPhotoJpaEntity;
 import com.undercontroll.infrastructure.persistence.repository.OrderPhotoJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-public class OrderPhotoGatewayImpl implements OrderPhotoGateway {
+public class OrderPhotoGatewayImpl implements OrderPhotoRepository {
 
     private final OrderPhotoJpaRepository photos;
 

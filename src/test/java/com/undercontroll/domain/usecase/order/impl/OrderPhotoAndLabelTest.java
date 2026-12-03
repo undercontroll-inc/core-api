@@ -1,16 +1,16 @@
 package com.undercontroll.domain.usecase.order.impl;
 
-import com.undercontroll.domain.enums.OrderPhotoKind;
+import com.undercontroll.domain.model.order.OrderPhotoKind;
 import com.undercontroll.domain.exception.InvalidLabelReadingException;
 import com.undercontroll.domain.exception.InvalidOrderPhotoException;
 import com.undercontroll.domain.exception.InvalidUploadException;
-import com.undercontroll.domain.exception.LabelReadingUnavailableException;
+import com.undercontroll.application.exception.LabelReadingUnavailableException;
 import com.undercontroll.domain.exception.OrderPhotoLimitException;
 import com.undercontroll.domain.exception.OrderPhotoNotFoundException;
 import com.undercontroll.domain.gateway.LabelExtractionGateway;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
-import com.undercontroll.domain.gateway.OrderPhotoGateway;
-import com.undercontroll.domain.gateway.UploadIntentGateway;
+import com.undercontroll.domain.repository.OrderPhotoRepository;
+import com.undercontroll.domain.repository.UploadIntentRepository;
 import com.undercontroll.domain.model.LabelReading;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.order.OrderPhoto;
@@ -23,13 +23,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.ObjectProvider;
-
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.Optional;
 import java.util.UUID;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -50,8 +48,8 @@ class OrderPhotoAndLabelTest {
     private static final UUID UPLOAD = UUID.fromString("0f8fad5b-d9cb-469f-a165-70867728950e");
 
     private OrderAccess access;
-    private OrderPhotoGateway photos;
-    private UploadIntentGateway intents;
+    private OrderPhotoRepository photos;
+    private UploadIntentRepository intents;
     private StorageUploadService uploads;
     private ObjectStorageGateway storage;
     private OrderPhotoUseCases useCases;
@@ -59,8 +57,8 @@ class OrderPhotoAndLabelTest {
     @BeforeEach
     void setUp() {
         access = mock(OrderAccess.class);
-        photos = mock(OrderPhotoGateway.class);
-        intents = mock(UploadIntentGateway.class);
+        photos = mock(OrderPhotoRepository.class);
+        intents = mock(UploadIntentRepository.class);
         uploads = mock(StorageUploadService.class);
         storage = mock(ObjectStorageGateway.class);
         OrderDetailsAssembler assembler = new OrderDetailsAssembler(null, photos, storage, null);

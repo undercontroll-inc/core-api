@@ -7,7 +7,7 @@ import com.undercontroll.domain.exception.InvalidStockImportException;
 import com.undercontroll.domain.exception.StockImportComponentNotFoundException;
 import com.undercontroll.domain.exception.StockImportInvalidStateException;
 import com.undercontroll.domain.exception.StockImportNotFoundException;
-import com.undercontroll.domain.exception.StockImportUnavailableException;
+import com.undercontroll.application.exception.StockImportUnavailableException;
 import com.undercontroll.domain.exception.StockImportValidationException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.core.Ordered;
@@ -19,7 +19,6 @@ import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
-
 import java.util.List;
 
 @Order(Ordered.HIGHEST_PRECEDENCE + 1)

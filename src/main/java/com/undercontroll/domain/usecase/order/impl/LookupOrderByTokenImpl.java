@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.order.impl;
 
 import com.undercontroll.domain.exception.OrderNotFoundException;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.order.TrackingTokens;
 import com.undercontroll.domain.usecase.order.LookupOrderByTokenPort;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class LookupOrderByTokenImpl implements LookupOrderByTokenPort {
 
-    private final OrderGateway orderGateway;
+    private final OrderRepository orderGateway;
 
     @Override
     public Integer execute(String token) {

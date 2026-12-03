@@ -1,21 +1,20 @@
 package com.undercontroll.infrastructure.gateway;
 
 import com.undercontroll.domain.model.order.OrderItem;
-import com.undercontroll.domain.gateway.OrderItemGateway;
+import com.undercontroll.domain.repository.OrderItemRepository;
 import com.undercontroll.infrastructure.mapper.OrderItemMapper;
 import com.undercontroll.infrastructure.persistence.entity.OrderItemJpaEntity;
 import com.undercontroll.infrastructure.persistence.repository.OrderItemJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class OrderItemGatewayImpl implements OrderItemGateway {
+public class OrderItemGatewayImpl implements OrderItemRepository {
 
     private final OrderItemJpaRepository orderItemJpaRepository;
     private final OrderItemMapper orderItemMapper;

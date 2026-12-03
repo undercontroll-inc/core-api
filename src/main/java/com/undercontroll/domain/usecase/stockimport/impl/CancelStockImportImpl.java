@@ -1,16 +1,15 @@
 package com.undercontroll.domain.usecase.stockimport.impl;
 
-import com.undercontroll.domain.enums.StockImportStatus;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.exception.StockImportInvalidStateException;
 import com.undercontroll.domain.exception.StockImportNotFoundException;
-import com.undercontroll.domain.gateway.StockImportGateway;
+import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.usecase.stockimport.CancelStockImportPort;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Clock;
 
 @Slf4j
@@ -18,7 +17,7 @@ import java.time.Clock;
 @RequiredArgsConstructor
 public class CancelStockImportImpl implements CancelStockImportPort {
 
-    private final StockImportGateway stockImportGateway;
+    private final StockImportRepository stockImportGateway;
     private final Clock clock;
 
     @Override

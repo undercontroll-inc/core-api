@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.handler;
 
 import com.undercontroll.application.dto.common.ExceptionHandlerResponse;
 import com.undercontroll.domain.exception.InvalidUploadException;
-import com.undercontroll.domain.exception.StorageUnavailableException;
+import com.undercontroll.application.exception.StorageUnavailableException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

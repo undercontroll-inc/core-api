@@ -1,6 +1,6 @@
 package com.undercontroll.domain.usecase.order.impl;
 
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.domain.model.order.OrderMessages;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 public class CreateTrackingLinkImpl implements CreateTrackingLinkPort {
 
     private final OrderLifecycleService lifecycle;
-    private final OrderGateway orderGateway;
+    private final OrderRepository orderGateway;
     private final ShopProfile shopProfile;
 
     @Override

@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.order;
 
-import com.undercontroll.domain.enums.OrderOutcome;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderStatus;
 
 public interface TransitionOrderPort {
 

@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.announcement.impl;
 
-import com.undercontroll.domain.enums.AnnouncementType;
-import com.undercontroll.domain.gateway.AnnouncementGateway;
+import com.undercontroll.domain.model.announcement.AnnouncementType;
+import com.undercontroll.domain.repository.AnnouncementRepository;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.domain.model.PaginatedResult;
@@ -10,14 +10,13 @@ import com.undercontroll.domain.usecase.announcement.AnnouncementOutputs;
 import com.undercontroll.domain.usecase.announcement.GetAnnouncementsPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class GetAnnouncementsImpl implements GetAnnouncementsPort {
 
-    private final AnnouncementGateway announcementGateway;
+    private final AnnouncementRepository announcementGateway;
     private final ObjectStorageGateway storageGateway;
 
     @Override

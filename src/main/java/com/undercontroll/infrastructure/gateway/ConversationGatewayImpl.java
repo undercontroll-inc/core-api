@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.gateway;
 
 import com.undercontroll.domain.exception.ConversationNotFoundException;
-import com.undercontroll.domain.gateway.ConversationGateway;
+import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.AppendedMessage;
 import com.undercontroll.domain.model.chat.ChatCursor;
@@ -22,13 +22,12 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
-
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
 @Repository
-public class ConversationGatewayImpl implements ConversationGateway {
+public class ConversationGatewayImpl implements ConversationRepository {
 
     static final int PURGE_BATCH = 200;
 

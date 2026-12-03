@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.gateway;
 
 import com.undercontroll.domain.model.ComponentPart;
-import com.undercontroll.domain.gateway.ComponentGateway;
+import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.infrastructure.mapper.ComponentPartMapper;
 import com.undercontroll.infrastructure.persistence.entity.ComponentPartJpaEntity;
 import com.undercontroll.infrastructure.persistence.repository.ComponentJpaRepository;
@@ -10,14 +10,13 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class ComponentGatewayImpl implements ComponentGateway {
+public class ComponentGatewayImpl implements ComponentPartRepository {
 
     private final ComponentJpaRepository componentJpaRepository;
     private final ComponentPartMapper componentPartMapper;

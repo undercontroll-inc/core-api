@@ -1,10 +1,10 @@
 package com.undercontroll.domain.usecase.insights.impl;
 
-import com.undercontroll.domain.enums.InsightJobStatus;
-import com.undercontroll.domain.gateway.InsightJobGateway;
-import com.undercontroll.domain.gateway.InsightPublicationGateway;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
+import com.undercontroll.domain.repository.InsightJobRepository;
+import com.undercontroll.domain.repository.InsightPublicationRepository;
 import com.undercontroll.domain.gateway.InsightsLlmGateway;
-import com.undercontroll.domain.gateway.MarketSnapshotGateway;
+import com.undercontroll.domain.repository.MarketSnapshotRepository;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.domain.model.insight.InsightReadState;
 import com.undercontroll.domain.model.insight.InsightsPayload;
@@ -15,11 +15,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.ObjectProvider;
-
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -35,9 +33,9 @@ class GetMarketInsightsImplTest {
             new InsightsPayload.Periodo("2026-08", "2026-07"), new InsightsPayload.CoberturaMatch(1, 0, 0, 0),
             List.of(), List.of(), List.of("Popularidade, não vendas."));
 
-    private final MarketSnapshotGateway snapshots = mock(MarketSnapshotGateway.class);
-    private final InsightPublicationGateway publications = mock(InsightPublicationGateway.class);
-    private final InsightJobGateway jobs = mock(InsightJobGateway.class);
+    private final MarketSnapshotRepository snapshots = mock(MarketSnapshotRepository.class);
+    private final InsightPublicationRepository publications = mock(InsightPublicationRepository.class);
+    private final InsightJobRepository jobs = mock(InsightJobRepository.class);
     @SuppressWarnings("unchecked")
     private final ObjectProvider<InsightsLlmGateway> llm = mock(ObjectProvider.class);
     private final GetMarketInsightsImpl useCase = new GetMarketInsightsImpl(snapshots, publications, jobs, llm);

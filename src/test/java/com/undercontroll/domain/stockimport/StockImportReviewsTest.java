@@ -1,8 +1,8 @@
 package com.undercontroll.domain.stockimport;
 
-import com.undercontroll.domain.enums.StockImportItemAction;
-import com.undercontroll.domain.enums.StockImportItemWarning;
-import com.undercontroll.domain.enums.StockImportStatus;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
+import com.undercontroll.domain.model.stockimport.StockImportItemWarning;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.exception.FieldViolation;
 import com.undercontroll.domain.exception.StockImportValidationException;
 import com.undercontroll.domain.model.stockimport.NewComponentSpec;
@@ -11,10 +11,8 @@ import com.undercontroll.domain.model.stockimport.StockImportItem;
 import com.undercontroll.domain.model.stockimport.StockImportReview;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;

@@ -2,7 +2,7 @@ package com.undercontroll.domain.usecase.order.impl;
 
 import com.undercontroll.domain.exception.InvalidLabelReadingException;
 import com.undercontroll.domain.exception.InvalidUploadException;
-import com.undercontroll.domain.exception.LabelReadingUnavailableException;
+import com.undercontroll.application.exception.LabelReadingUnavailableException;
 import com.undercontroll.domain.gateway.LabelExtractionGateway;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
 import com.undercontroll.domain.model.LabelReading;
@@ -17,7 +17,6 @@ import com.undercontroll.domain.usecase.storage.StorageUploadService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
-
 import java.util.Locale;
 import java.util.UUID;
 

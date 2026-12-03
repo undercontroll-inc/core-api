@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.ticket.impl;
 
 import com.undercontroll.domain.exception.InvalidTicketException;
-import com.undercontroll.domain.gateway.TicketGateway;
+import com.undercontroll.domain.repository.TicketRepository;
 import com.undercontroll.domain.model.ticket.TicketStatus;
 import com.undercontroll.domain.model.ticket.TicketSummary;
 import com.undercontroll.domain.usecase.ticket.ListTicketsUseCase;
@@ -12,7 +12,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class ListTicketsUseCaseImpl implements ListTicketsUseCase {
-    private final TicketGateway ticketGateway;
+    private final TicketRepository ticketGateway;
 
     @Override
     public List<TicketSummary> execute(TicketStatus status, int page, int size) {

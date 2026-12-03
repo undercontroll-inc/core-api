@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.gateway;
 
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.domain.model.Ticket;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.model.ticket.CreateTicketCommand;
@@ -55,7 +55,7 @@ class TicketWorkflowTest {
     void mobileToSupportWithAnUnavailableWebhook() {
         var user = userRepository.save(new UserJpaEntity());
         var profile = User.builder().id(user.getId()).email("support-test@example.org").build();
-        var userGateway = mock(UserGateway.class);
+        var userGateway = mock(UserRepository.class);
         when(userGateway.findById(user.getId())).thenReturn(Optional.of(profile));
         var service = new CreateTicketUseCaseImpl(ticketGateway, userGateway, user::getId, Clock.systemUTC());
         var manual = new CreateTicketCommand("Cannot open order", "Orders", "Android", null, "1", null, null, UUID.randomUUID());

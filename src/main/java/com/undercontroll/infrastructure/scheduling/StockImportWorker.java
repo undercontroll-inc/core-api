@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.scheduling;
 
 import com.undercontroll.domain.gateway.StockImportDispatcher;
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
-import com.undercontroll.domain.gateway.StockImportGateway;
+import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.storage.StorageArea;
 import com.undercontroll.domain.usecase.stockimport.ProcessStockImportsPort;
@@ -14,7 +14,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.task.TaskRejectedException;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -29,7 +28,7 @@ public class StockImportWorker implements StockImportDispatcher {
     static final int PURGE_BATCH = 200;
 
     private final ProcessStockImportsPort processStockImportsPort;
-    private final StockImportGateway stockImportGateway;
+    private final StockImportRepository stockImportGateway;
     private final ObjectStorageGateway storage;
     private final Executor executor;
     private final Clock clock;
@@ -39,7 +38,7 @@ public class StockImportWorker implements StockImportDispatcher {
 
     public StockImportWorker(
             ProcessStockImportsPort processStockImportsPort,
-            StockImportGateway stockImportGateway,
+            StockImportRepository stockImportGateway,
             ObjectStorageGateway storage,
             @Qualifier("taskExecutor") Executor executor,
             Clock clock,

@@ -2,7 +2,6 @@ package com.undercontroll.infrastructure.gateway;
 
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.exception.ComponentNotFoundException;
-import com.undercontroll.domain.exception.InsuficientComponentException;
 import com.undercontroll.domain.gateway.StockManagementGateway;
 import com.undercontroll.infrastructure.mapper.ComponentPartMapper;
 import com.undercontroll.infrastructure.persistence.entity.ComponentPartJpaEntity;
@@ -11,7 +10,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Repository;
-
 import java.util.Optional;
 
 @Slf4j
@@ -46,14 +44,11 @@ public class StockManagementGatewayImpl implements StockManagementGateway {
                     return new ComponentNotFoundException("Component not found with id " + componentId);
                 });
 
-        validateStockAvailability(component, quantity);
-
-        Long newQuantity = component.getQuantity() - quantity;
-        component.setQuantity(newQuantity);
+        component.decreaseStock(quantity);
         save(component);
 
         log.info("Stock decreased successfully for component {}. New quantity: {}",
-                componentId, newQuantity);
+                componentId, component.getQuantity());
     }
 
     @Override
@@ -67,23 +62,15 @@ public class StockManagementGatewayImpl implements StockManagementGateway {
                     return new ComponentNotFoundException("Component not found with id " + componentId);
                 });
 
-        Long newQuantity = component.getQuantity() + quantity;
-        component.setQuantity(newQuantity);
+        component.increaseStock(quantity);
         save(component);
 
         log.info("Stock increased successfully for component {}. New quantity: {}",
-                componentId, newQuantity);
+                componentId, component.getQuantity());
     }
 
     @Override
     public void validateStockAvailability(ComponentPart component, Integer requiredQuantity) {
-        if (component.getQuantity() < requiredQuantity) {
-            log.error("Insufficient stock for component {}. Required: {}, Available: {}",
-                    component.getId(), requiredQuantity, component.getQuantity());
-
-            throw new InsuficientComponentException(
-                    String.format("Insufficient stock for component '%s' (ID: %d). Required: %d, Available: %d",
-                            component.getName(), component.getId(), requiredQuantity, component.getQuantity()));
-        }
+        component.requireStock(requiredQuantity);
     }
 }

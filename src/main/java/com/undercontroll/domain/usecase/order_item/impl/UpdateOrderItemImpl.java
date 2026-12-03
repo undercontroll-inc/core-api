@@ -5,8 +5,8 @@ import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.exception.InvalidOrderItemException;
 import com.undercontroll.domain.exception.OrderItemNotFoundException;
-import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.gateway.OrderItemGateway;
+import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.repository.OrderItemRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -16,8 +16,8 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class UpdateOrderItemImpl implements UpdateOrderItemPort {
 
-    private final OrderItemGateway orderItemGateway;
-    private final OrderGateway orderGateway;
+    private final OrderItemRepository orderItemGateway;
+    private final OrderRepository orderGateway;
 
     @Override
     public void execute(Integer orderId, Integer orderItemId, Input request) {

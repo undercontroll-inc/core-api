@@ -1,6 +1,6 @@
 package com.undercontroll.domain.usecase.chat.impl;
 
-import com.undercontroll.domain.exception.AnaUnavailableException;
+import com.undercontroll.application.exception.AnaUnavailableException;
 import com.undercontroll.domain.gateway.AnaChatGateway;
 import com.undercontroll.domain.gateway.ChatStreamSink;
 import com.undercontroll.domain.model.chat.AnaReply;
@@ -9,7 +9,6 @@ import com.undercontroll.domain.usecase.chat.StreamChatMessagePort;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 

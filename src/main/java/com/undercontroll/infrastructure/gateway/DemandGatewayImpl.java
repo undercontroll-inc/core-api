@@ -2,26 +2,25 @@ package com.undercontroll.infrastructure.gateway;
 
 import com.undercontroll.domain.model.Demand;
 import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.domain.gateway.DemandGateway;
+import com.undercontroll.domain.repository.DemandRepository;
 import com.undercontroll.infrastructure.mapper.DemandMapper;
 import com.undercontroll.infrastructure.mapper.OrderMapper;
 import com.undercontroll.infrastructure.persistence.entity.DemandJpaEntity;
 import com.undercontroll.infrastructure.persistence.entity.OrderJpaEntity;
-import com.undercontroll.infrastructure.persistence.repository.DemandRepository;
+import com.undercontroll.infrastructure.persistence.repository.DemandJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class DemandGatewayImpl implements DemandGateway {
+public class DemandGatewayImpl implements DemandRepository {
 
-    private final DemandRepository demandRepository;
+    private final DemandJpaRepository demandRepository;
     private final DemandMapper demandMapper;
     private final OrderMapper orderMapper;
 

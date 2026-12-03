@@ -1,9 +1,9 @@
 package com.undercontroll.domain.order;
 
-import com.undercontroll.domain.enums.ApprovalDecision;
-import com.undercontroll.domain.enums.OrderActor;
-import com.undercontroll.domain.enums.OrderOutcome;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.domain.model.order.OrderActor;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.exception.InvalidOrderTransitionException;
 import com.undercontroll.domain.exception.OrderBudgetEmptyException;
 import com.undercontroll.domain.model.ComponentPart;
@@ -17,19 +17,17 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Stream;
-
-import static com.undercontroll.domain.enums.OrderStatus.AWAITING_APPROVAL;
-import static com.undercontroll.domain.enums.OrderStatus.DELIVERED;
-import static com.undercontroll.domain.enums.OrderStatus.IN_REPAIR;
-import static com.undercontroll.domain.enums.OrderStatus.READY_FOR_PICKUP;
-import static com.undercontroll.domain.enums.OrderStatus.RECEIVED;
+import static com.undercontroll.domain.model.order.OrderStatus.AWAITING_APPROVAL;
+import static com.undercontroll.domain.model.order.OrderStatus.DELIVERED;
+import static com.undercontroll.domain.model.order.OrderStatus.IN_REPAIR;
+import static com.undercontroll.domain.model.order.OrderStatus.READY_FOR_PICKUP;
+import static com.undercontroll.domain.model.order.OrderStatus.RECEIVED;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;

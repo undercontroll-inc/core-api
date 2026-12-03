@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.gateway;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.exception.ConversationMemoryUnavailableException;
+import com.undercontroll.application.exception.ConversationMemoryUnavailableException;
 import com.undercontroll.domain.gateway.AnaConversationMemory.ConversationLock;
 import com.undercontroll.domain.model.chat.ChatMessage;
 import com.undercontroll.domain.model.chat.ConversationKey;
@@ -16,11 +16,9 @@ import org.springframework.data.redis.RedisConnectionFailureException;
 import org.springframework.data.redis.core.ListOperations;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
-
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;

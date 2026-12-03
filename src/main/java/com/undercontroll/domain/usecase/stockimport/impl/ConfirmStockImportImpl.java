@@ -1,14 +1,14 @@
 package com.undercontroll.domain.usecase.stockimport.impl;
 
-import com.undercontroll.domain.enums.StockImportItemAction;
-import com.undercontroll.domain.enums.StockImportStatus;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.exception.FieldViolation;
 import com.undercontroll.domain.exception.StockImportComponentNotFoundException;
 import com.undercontroll.domain.exception.StockImportInvalidStateException;
 import com.undercontroll.domain.exception.StockImportNotFoundException;
-import com.undercontroll.domain.gateway.ComponentAliasGateway;
-import com.undercontroll.domain.gateway.ComponentGateway;
-import com.undercontroll.domain.gateway.StockImportGateway;
+import com.undercontroll.domain.repository.ComponentAliasRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.stockimport.ItemResult;
 import com.undercontroll.domain.model.stockimport.NewComponentSpec;
@@ -24,7 +24,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -36,9 +35,9 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class ConfirmStockImportImpl implements ConfirmStockImportPort {
 
-    private final StockImportGateway stockImportGateway;
-    private final ComponentGateway componentGateway;
-    private final ComponentAliasGateway componentAliasGateway;
+    private final StockImportRepository stockImportGateway;
+    private final ComponentPartRepository componentGateway;
+    private final ComponentAliasRepository componentAliasGateway;
     private final Clock clock;
 
     @Override

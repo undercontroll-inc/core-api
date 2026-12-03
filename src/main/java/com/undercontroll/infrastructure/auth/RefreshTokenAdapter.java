@@ -1,16 +1,15 @@
 package com.undercontroll.infrastructure.auth;
 
 import com.undercontroll.domain.exception.InvalidTokenException;
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.gateway.RefreshTokenGateway;
 import com.undercontroll.infrastructure.persistence.entity.RefreshTokenJpaEntity;
-import com.undercontroll.infrastructure.persistence.repository.RefreshTokenRepository;
+import com.undercontroll.infrastructure.persistence.repository.RefreshTokenJpaRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.security.SecureRandom;
 import java.time.Instant;
 import java.util.Base64;
@@ -22,7 +21,7 @@ public class RefreshTokenAdapter implements RefreshTokenGateway {
 
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
-    private final RefreshTokenRepository refreshTokenRepository;
+    private final RefreshTokenJpaRepository refreshTokenRepository;
 
     @Value("${jwt.refresh-token-expiration-days:7}")
     private long refreshTokenExpirationDays;

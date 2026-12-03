@@ -1,10 +1,8 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.*;
 import com.undercontroll.domain.exception.DeliveryStateConflictException;
 import com.undercontroll.domain.exception.InvalidTicketException;
 import com.undercontroll.domain.exception.TicketNotFoundException;
-import com.undercontroll.domain.gateway.*;
 import com.undercontroll.domain.model.Ticket;
 import com.undercontroll.domain.model.ticket.CreateTicketResult;
 import com.undercontroll.domain.model.ticket.TicketReceipt;
@@ -28,13 +26,18 @@ import java.util.UUID;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import com.undercontroll.application.controller.impl.TicketAdminController;
+import com.undercontroll.application.controller.impl.TicketController;
+import com.undercontroll.domain.gateway.TokenGateway;
+import com.undercontroll.domain.gateway.CurrentUserIdPort;
+import com.undercontroll.domain.repository.TicketRepository;
 
 @WebMvcTest({TicketController.class, TicketAdminController.class})
 @Import({SecurityConfig.class, ListTicketsUseCaseImpl.class, GetTicketUseCaseImpl.class, CloseTicketUseCaseImpl.class, RetryTicketNotificationUseCaseImpl.class, SimpleMeterRegistry.class})
 class TicketHttpTest {
     @Autowired MockMvc mvc;
     @MockitoBean TokenGateway tokens;
-    @MockitoBean TicketGateway ticketGateway;
+    @MockitoBean TicketRepository ticketGateway;
     @MockitoBean CreateTicketUseCase create;
     @MockitoBean CurrentUserIdPort currentUser;
     @MockitoBean Clock clock;

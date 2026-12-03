@@ -9,9 +9,9 @@ import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.User;
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.gateway.UserGateway;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.domain.gateway.StockManagementGateway;
 import com.undercontroll.domain.gateway.CurrentUserAdminPort;
 import com.undercontroll.domain.gateway.MetricName;
@@ -21,7 +21,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -34,8 +33,8 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class CreateOrderImpl implements CreateOrderPort {
 
-    private final OrderGateway orderGateway;
-    private final UserGateway userGateway;
+    private final OrderRepository orderGateway;
+    private final UserRepository userGateway;
     private final StockManagementGateway stockManagementGateway;
     private final CreateDemandPort createDemandPort;
     private final MetricsGateway metricsGateway;

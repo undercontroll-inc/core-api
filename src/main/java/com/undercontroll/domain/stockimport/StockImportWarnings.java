@@ -1,10 +1,9 @@
 package com.undercontroll.domain.stockimport;
 
-import com.undercontroll.domain.enums.StockImportItemWarning;
-import com.undercontroll.domain.enums.StockImportWarning;
+import com.undercontroll.domain.model.stockimport.StockImportItemWarning;
+import com.undercontroll.domain.model.stockimport.StockImportWarning;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.model.stockimport.StockImportItem;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;

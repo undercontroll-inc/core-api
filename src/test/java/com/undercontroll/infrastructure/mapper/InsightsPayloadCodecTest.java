@@ -1,14 +1,12 @@
 package com.undercontroll.infrastructure.mapper;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.exception.InsightPayloadUnreadableException;
+import com.undercontroll.application.exception.InsightPayloadUnreadableException;
 import com.undercontroll.domain.model.insight.InsightsPayload;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.util.List;
 import java.util.Map;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;

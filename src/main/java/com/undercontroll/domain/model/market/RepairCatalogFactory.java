@@ -18,7 +18,7 @@ public final class RepairCatalogFactory {
                         row.type(),
                         row.volume(),
                         MarketSlug.slugify(row.brand()),
-                        MarketSlug.productKey(row.brand(), row.model()),
+                        ProductKey.of(row.brand(), row.model()).map(ProductKey::value).orElse(null),
                         ApplianceTypeDomainMap.resolve(row.type(), categories)
                 ))
                 .toList();

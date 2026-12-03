@@ -4,7 +4,7 @@ import com.undercontroll.domain.exception.ComponentNotFoundException;
 import com.undercontroll.domain.exception.InvalidComponentCreationException;
 import com.undercontroll.domain.exception.InvalidDeleteComponentException;
 import com.undercontroll.domain.exception.InvalidUpdateComponentException;
-import com.undercontroll.domain.gateway.ComponentGateway;
+import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.domain.gateway.MetricName;
 import com.undercontroll.domain.gateway.MetricsGateway;
 import com.undercontroll.domain.model.ComponentPart;
@@ -18,11 +18,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -35,7 +33,7 @@ import static org.mockito.Mockito.when;
 class ComponentUseCasesTest {
 
     @Mock
-    private ComponentGateway componentGateway;
+    private ComponentPartRepository componentGateway;
 
     @Mock
     private MetricsGateway metricsGateway;

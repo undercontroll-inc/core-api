@@ -1,6 +1,6 @@
 package com.undercontroll.domain.usecase.auth;
 
-import com.undercontroll.domain.enums.PasswordEventType;
+import com.undercontroll.domain.model.auth.PasswordEventType;
 import com.undercontroll.domain.model.PasswordEvent;
 
 public interface CreatePasswordEventPort {

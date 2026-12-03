@@ -1,14 +1,13 @@
 package com.undercontroll.domain.model.insight;
 
-import com.undercontroll.domain.gateway.MarketViewGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.MarketViewRepository;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.market.RepairCatalogFactory;
 import com.undercontroll.domain.model.market.RepairCatalogMatcher;
 import com.undercontroll.domain.model.market.MarketCategorySummary;
 import com.undercontroll.domain.model.market.RepairCatalogItem;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
@@ -17,8 +16,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class InsightMarketDataLoader {
 
-    private final MarketViewGateway marketViewGateway;
-    private final OrderGateway orderGateway;
+    private final MarketViewRepository marketViewGateway;
+    private final OrderRepository orderGateway;
     private final Clock clock;
 
     public InsightMarketData load(String bucketKey, int repairCatalogDays) {

@@ -1,13 +1,12 @@
 package com.undercontroll.domain.usecase.order.impl;
 
-import com.undercontroll.domain.enums.PeriodFilter;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.model.dashboard.PeriodFilter;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.dashboard.StatusCount;
 import com.undercontroll.domain.usecase.dashboard.DashboardDateFilter;
 import com.undercontroll.domain.usecase.order.GetOrdersByStatusPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDate;
 import java.util.List;
 
@@ -15,7 +14,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class GetOrdersByStatusImpl implements GetOrdersByStatusPort {
 
-    private final OrderGateway orderGateway;
+    private final OrderRepository orderGateway;
 
     @Override
     public List<StatusCount> execute(PeriodFilter period) {

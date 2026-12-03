@@ -1,13 +1,12 @@
 package com.undercontroll.infrastructure.scheduling;
 
 import com.undercontroll.domain.gateway.ObjectStorageGateway;
-import com.undercontroll.domain.gateway.UploadIntentGateway;
+import com.undercontroll.domain.repository.UploadIntentRepository;
 import com.undercontroll.domain.storage.UploadIntent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.util.List;
@@ -20,7 +19,7 @@ public class StorageUploadSweeper {
     static final Duration GRACE = Duration.ofHours(1);
     static final int BATCH = 200;
 
-    private final UploadIntentGateway intents;
+    private final UploadIntentRepository intents;
     private final ObjectStorageGateway storage;
     private final Clock clock;
 

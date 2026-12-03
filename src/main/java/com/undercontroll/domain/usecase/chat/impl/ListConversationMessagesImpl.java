@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.chat.impl;
 
 import com.undercontroll.domain.exception.ConversationNotFoundException;
-import com.undercontroll.domain.gateway.ConversationGateway;
+import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.domain.gateway.CurrentUserIdPort;
 import com.undercontroll.domain.model.chat.ChatCursor;
 import com.undercontroll.domain.model.chat.Conversation;
@@ -9,7 +9,6 @@ import com.undercontroll.domain.model.chat.MessagePage;
 import com.undercontroll.domain.usecase.chat.ListConversationMessagesPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.ArrayList;
 
 @Service
@@ -19,7 +18,7 @@ public class ListConversationMessagesImpl implements ListConversationMessagesPor
     static final int DEFAULT_LIMIT = 50;
 
     private final CurrentUserIdPort currentUserIdPort;
-    private final ConversationGateway conversations;
+    private final ConversationRepository conversations;
     private final ConversationReadQuery readQuery;
 
     @Override

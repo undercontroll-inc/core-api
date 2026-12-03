@@ -1,15 +1,14 @@
 package com.undercontroll.domain.usecase.order;
 
-import com.undercontroll.domain.enums.ApprovalDecision;
-import com.undercontroll.domain.enums.OrderActor;
-import com.undercontroll.domain.enums.OrderOutcome;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.domain.model.order.OrderActor;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.OrderStatusEvent;
 import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.domain.usecase.order_item.OrderItemOutput;
 import com.undercontroll.domain.usecase.user.UserOutput;
-
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;

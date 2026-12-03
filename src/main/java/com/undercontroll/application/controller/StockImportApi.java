@@ -7,7 +7,7 @@ import com.undercontroll.application.dto.storage.UploadRequest;
 import com.undercontroll.application.dto.storage.UploadTicketDto;
 import com.undercontroll.application.dto.stockimport.StockImportReviewRequest;
 import com.undercontroll.application.dto.stockimport.StockImportSummaryDto;
-import com.undercontroll.domain.enums.StockImportStatus;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
@@ -26,7 +26,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
 import java.util.List;
 
 @Tag(name = "Stock imports", description = "Read a nota fiscal with AI and add its items to stock")

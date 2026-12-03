@@ -2,7 +2,7 @@ package com.undercontroll.infrastructure.mapper;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.exception.InsightPayloadUnreadableException;
+import com.undercontroll.application.exception.InsightPayloadUnreadableException;
 import com.undercontroll.domain.model.insight.InsightsPayload;
 import com.undercontroll.infrastructure.ai.InsightsPayloadJson;
 import lombok.RequiredArgsConstructor;

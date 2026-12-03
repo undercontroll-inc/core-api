@@ -3,8 +3,8 @@ package com.undercontroll.domain.usecase.order_item.impl;
 import com.undercontroll.domain.exception.InvalidOrderItemException;
 import com.undercontroll.domain.exception.OrderItemNotFoundException;
 import com.undercontroll.domain.exception.OrderNotFoundException;
-import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.gateway.OrderItemGateway;
+import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.repository.OrderItemRepository;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.usecase.order_item.CreateOrderItemPort;
@@ -15,12 +15,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -33,10 +31,10 @@ import static org.mockito.Mockito.when;
 class OrderItemUseCasesTest {
 
     @Mock
-    private OrderItemGateway orderItemGateway;
+    private OrderItemRepository orderItemGateway;
 
     @Mock
-    private OrderGateway orderGateway;
+    private OrderRepository orderGateway;
 
     private final Order order = Order.builder().id(1).orderItems(new ArrayList<>()).build();
 

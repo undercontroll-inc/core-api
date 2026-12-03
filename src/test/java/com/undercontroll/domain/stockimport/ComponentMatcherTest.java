@@ -1,16 +1,14 @@
 package com.undercontroll.domain.stockimport;
 
-import com.undercontroll.domain.enums.StockImportMatchType;
-import com.undercontroll.domain.gateway.ComponentAliasGateway;
-import com.undercontroll.domain.gateway.ComponentGateway;
+import com.undercontroll.domain.model.stockimport.StockImportMatchType;
+import com.undercontroll.domain.repository.ComponentAliasRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.stockimport.ComponentMatch;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -21,8 +19,8 @@ import static org.mockito.Mockito.when;
 
 class ComponentMatcherTest {
 
-    private final ComponentGateway components = mock(ComponentGateway.class);
-    private final ComponentAliasGateway aliases = mock(ComponentAliasGateway.class);
+    private final ComponentPartRepository components = mock(ComponentPartRepository.class);
+    private final ComponentAliasRepository aliases = mock(ComponentAliasRepository.class);
     private final ComponentMatcher matcher = new ComponentMatcher(components, aliases);
 
     private static ComponentPart component(int id, String name, String brand) {

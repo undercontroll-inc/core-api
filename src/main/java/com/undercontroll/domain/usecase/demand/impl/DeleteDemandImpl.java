@@ -1,7 +1,7 @@
 package com.undercontroll.domain.usecase.demand.impl;
 
 import com.undercontroll.domain.usecase.demand.DeleteDemandPort;
-import com.undercontroll.domain.gateway.DemandGateway;
+import com.undercontroll.domain.repository.DemandRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class DeleteDemandImpl implements DeleteDemandPort {
 
-    private final DemandGateway demandGateway;
+    private final DemandRepository demandGateway;
 
     @Override
     public void execute(Integer demandId) {

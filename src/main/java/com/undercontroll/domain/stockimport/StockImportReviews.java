@@ -1,7 +1,7 @@
 package com.undercontroll.domain.stockimport;
 
-import com.undercontroll.domain.enums.StockImportItemAction;
-import com.undercontroll.domain.enums.StockImportMatchType;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
+import com.undercontroll.domain.model.stockimport.StockImportMatchType;
 import com.undercontroll.domain.exception.FieldViolation;
 import com.undercontroll.domain.exception.StockImportValidationException;
 import com.undercontroll.domain.model.stockimport.NewComponentSpec;
@@ -9,7 +9,6 @@ import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.model.stockimport.StockImportItem;
 import com.undercontroll.domain.model.stockimport.StockImportReview;
 import com.undercontroll.domain.support.Texts;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;

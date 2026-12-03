@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.gateway;
 
 import com.undercontroll.domain.model.Demand;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.dashboard.ApplianceCount;
 import com.undercontroll.domain.model.dashboard.ComponentUsage;
@@ -13,7 +13,7 @@ import com.undercontroll.infrastructure.mapper.DemandMapper;
 import com.undercontroll.infrastructure.mapper.OrderMapper;
 import com.undercontroll.infrastructure.persistence.entity.DemandJpaEntity;
 import com.undercontroll.infrastructure.persistence.entity.OrderJpaEntity;
-import com.undercontroll.infrastructure.persistence.repository.DemandRepository;
+import com.undercontroll.infrastructure.persistence.repository.DemandJpaRepository;
 import com.undercontroll.infrastructure.persistence.repository.OrderJpaRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -21,11 +21,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verify;
@@ -38,7 +36,7 @@ class OrderGatewayImplTest {
     private OrderJpaRepository orderJpaRepository;
 
     @Mock
-    private DemandRepository demandRepository;
+    private DemandJpaRepository demandRepository;
 
     @Mock
     private OrderMapper orderMapper;

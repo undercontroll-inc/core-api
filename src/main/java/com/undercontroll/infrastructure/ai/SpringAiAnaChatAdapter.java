@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.ai;
 
-import com.undercontroll.domain.exception.AnaUnavailableException;
+import com.undercontroll.application.exception.AnaUnavailableException;
 import com.undercontroll.domain.gateway.AnaChatGateway;
 import com.undercontroll.domain.gateway.ChatStreamSink;
 import com.undercontroll.domain.model.chat.AnaReply;
@@ -20,7 +20,6 @@ import reactor.core.Disposables;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
-
 import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.TimeoutException;

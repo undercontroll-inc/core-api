@@ -1,7 +1,5 @@
 package com.undercontroll.domain.model.stockimport;
 
-import com.undercontroll.domain.enums.StockImportMatchType;
-
 import java.util.List;
 
 public record ComponentMatch(

@@ -1,9 +1,6 @@
 package com.undercontroll.domain.model.order;
 
-import com.undercontroll.domain.enums.OrderOutcome;
-import com.undercontroll.domain.enums.OrderStatus;
 import com.undercontroll.domain.model.User;
-
 import java.util.List;
 import java.util.Locale;
 

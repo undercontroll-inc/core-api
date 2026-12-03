@@ -5,8 +5,8 @@ import com.undercontroll.application.mapper.OrderDtoMapperImpl;
 import com.undercontroll.application.mapper.ComponentPartDtoMapperImpl;
 import com.undercontroll.application.mapper.OrderItemDtoMapperImpl;
 import com.undercontroll.application.mapper.UserDtoMapperImpl;
-import com.undercontroll.domain.enums.ApprovalDecision;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.exception.TrackingNotFoundException;
 import com.undercontroll.domain.gateway.TokenGateway;
 import com.undercontroll.domain.model.ShopProfile;
@@ -26,12 +26,10 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
-
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertTrue;
