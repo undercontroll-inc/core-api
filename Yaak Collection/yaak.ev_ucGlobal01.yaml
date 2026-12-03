@@ -72,7 +72,7 @@ variables:
   id: vg00000010
 - enabled: true
   name: conversation_id
-  value: app-mw6g3nrl-m0cn1p
+  value: default
   id: vg00000099
 - enabled: true
   name: chat_cursor
