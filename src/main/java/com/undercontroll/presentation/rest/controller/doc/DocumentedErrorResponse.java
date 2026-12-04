@@ -2,7 +2,7 @@ package com.undercontroll.presentation.rest.controller.doc;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
-@Schema(description = "Standard error response body")
+@Schema(name = "ErrorResponse", description = "Standard error response body")
 public class DocumentedErrorResponse {
     @Schema(description = "Error timestamp", example = "2025-11-23T14:30:00")
     private String timestamp;

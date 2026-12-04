@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.math.BigDecimal;
 import com.undercontroll.presentation.rest.response.stockimport.StockImportItemDtoNewComponent;
 
+@Schema(name = "Item")
 public record StockImportReviewRequestItem(
         @Schema(description = "Existing item id; null for an item added by hand") Long id,
         String description,

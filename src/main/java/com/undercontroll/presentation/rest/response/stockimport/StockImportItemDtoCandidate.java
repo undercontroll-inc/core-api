@@ -2,6 +2,7 @@ package com.undercontroll.presentation.rest.response.stockimport;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
+@Schema(name = "Candidate")
 public record StockImportItemDtoCandidate(
         Integer componentId,
         String name,
