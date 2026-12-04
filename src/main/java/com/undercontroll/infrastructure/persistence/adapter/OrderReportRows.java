@@ -24,7 +24,7 @@ final class OrderReportRows {
     }
 
     static StatusCount statusCount(Object[] row) {
-        return new StatusCount(status((String) row[0]), toLong(row[1]));
+        return new StatusCount(com.undercontroll.application.dto.order.OrderStatus.fromDomain(status((String) row[0])), toLong(row[1]));
     }
 
     static OrderStatus status(String value) {

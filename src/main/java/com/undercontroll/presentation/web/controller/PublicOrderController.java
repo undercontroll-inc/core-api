@@ -1,8 +1,8 @@
 package com.undercontroll.presentation.web.controller;
 
-import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.application.dto.order.ApprovalDecision;
 import com.undercontroll.domain.exception.TrackingNotFoundException;
-import com.undercontroll.domain.model.ShopProfile;
+import com.undercontroll.application.dto.order.PublicShopDetails;
 import com.undercontroll.application.port.in.order.DecidePublicOrderUseCase;
 import com.undercontroll.application.port.in.order.GetPublicOrderUseCase;
 import io.swagger.v3.oas.annotations.Hidden;
@@ -39,13 +39,13 @@ public class PublicOrderController {
 
     private final GetPublicOrderUseCase getPublicOrderPort;
     private final DecidePublicOrderUseCase decidePublicOrderPort;
-    private final ShopProfile shopProfile;
+    private final PublicShopDetails shopProfile;
     private final String securityPolicy;
 
     public PublicOrderController(
             GetPublicOrderUseCase getPublicOrderPort,
             DecidePublicOrderUseCase decidePublicOrderPort,
-            ShopProfile shopProfile,
+            PublicShopDetails shopProfile,
             @Value("${undercontroll.storage.public-endpoint:}") String storagePublicEndpoint
     ) {
         this.getPublicOrderPort = getPublicOrderPort;

@@ -1,6 +1,6 @@
 package com.undercontroll.domain.service.chat;
 
-import com.undercontroll.domain.support.Texts;
+import com.undercontroll.domain.service.text.TextNormalization;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -96,7 +96,7 @@ public final class GroundedQuestionGenerator {
         addFirst(questions, pending, GroundedQuestionGenerator::demandQuestion);
         addFirst(questions, pickup, GroundedQuestionGenerator::pickupQuestion);
         if (snapshot.lastAnnouncementTitle() != null) {
-            questions.add("O que diz o aviso " + Texts.clip(snapshot.lastAnnouncementTitle(), ANNOUNCEMENT_MAX_LENGTH) + "?");
+            questions.add("O que diz o aviso " + TextNormalization.clip(snapshot.lastAnnouncementTitle(), ANNOUNCEMENT_MAX_LENGTH) + "?");
         }
         addRest(questions, open, GroundedQuestionGenerator::repairQuestion);
         addRest(questions, stock, GroundedQuestionGenerator::stockQuestion);

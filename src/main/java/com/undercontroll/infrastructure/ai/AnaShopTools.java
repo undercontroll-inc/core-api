@@ -11,7 +11,7 @@ import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.repository.AnnouncementRepository;
 import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.domain.repository.OrderRepository;
-import com.undercontroll.domain.support.Texts;
+import com.undercontroll.domain.service.text.TextNormalization;
 import java.util.List;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
@@ -80,7 +80,7 @@ public class AnaShopTools {
     }
 
     static List<OrderStatus> statuses(String status) {
-        String value = status == null || status.isBlank() ? "abertos" : Texts.stripAccents(status.trim().toLowerCase(Locale.ROOT));
+        String value = status == null || status.isBlank() ? "abertos" : TextNormalization.stripAccents(status.trim().toLowerCase(Locale.ROOT));
         return switch (value) {
             case "abertos", "aberto", "em andamento", "andamento" -> OrderStatus.ONGOING;
             case "avaliacao", "em avaliacao", "received" -> List.of(OrderStatus.RECEIVED);

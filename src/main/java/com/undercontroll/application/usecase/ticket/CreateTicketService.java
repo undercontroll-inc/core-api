@@ -7,7 +7,7 @@ import com.undercontroll.application.dto.ticket.CreateTicketCommand;
 import com.undercontroll.application.dto.ticket.CreateTicketResult;
 import com.undercontroll.domain.model.ticket.TicketOrigin;
 import com.undercontroll.domain.model.ticket.TicketStatus;
-import com.undercontroll.domain.support.Texts;
+import com.undercontroll.domain.service.text.TextNormalization;
 import com.undercontroll.application.port.in.ticket.CreateTicketUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -48,7 +48,7 @@ public class CreateTicketService implements CreateTicketUseCase {
 
         var user = userGateway.findById(userId).orElseThrow(() -> new UserNotFoundException("User not found"));
 
-        if (Texts.firstNonBlank(user.getEmail(), user.getPhone()) == null) {
+        if (TextNormalization.firstNonBlank(user.getEmail(), user.getPhone()) == null) {
             throw new InvalidTicketException("Update your profile with a phone number or email before reporting");
         }
 

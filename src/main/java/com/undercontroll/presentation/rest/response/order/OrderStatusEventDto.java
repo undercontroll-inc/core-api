@@ -1,8 +1,8 @@
 package com.undercontroll.presentation.rest.response.order;
 
-import com.undercontroll.domain.model.order.OrderActor;
-import com.undercontroll.domain.model.order.OrderOutcome;
-import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.application.dto.order.OrderActor;
+import com.undercontroll.application.dto.order.OrderOutcome;
+import com.undercontroll.application.dto.order.OrderStatus;
 import java.time.Instant;
 
 public record OrderStatusEventDto(

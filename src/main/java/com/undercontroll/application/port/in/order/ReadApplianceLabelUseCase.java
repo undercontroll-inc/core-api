@@ -1,9 +1,9 @@
 package com.undercontroll.application.port.in.order;
 
-import com.undercontroll.domain.model.LabelReading;
+import com.undercontroll.application.dto.order.ReadApplianceLabelResult;
 import java.util.UUID;
 
 public interface ReadApplianceLabelUseCase {
 
-    LabelReading execute(UUID uploadId);
+    ReadApplianceLabelResult execute(UUID uploadId);
 }

@@ -6,7 +6,7 @@ import com.undercontroll.application.port.out.AudioTranscriptionGateway;
 import com.undercontroll.domain.model.AudioClip;
 import com.undercontroll.domain.service.transcription.AudioClipValidator;
 import com.undercontroll.application.dto.transcription.TranscribeAudioCommand;
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.domain.model.time.ElapsedTime;
 import com.undercontroll.application.port.in.transcription.TranscribeAudioUseCase;
 import lombok.extern.slf4j.Slf4j;
 import java.util.function.Supplier;
@@ -50,7 +50,7 @@ public class TranscribeAudioService implements TranscribeAudioUseCase {
             log.info(
                     "Transcription finished chars={} durationMs={}",
                     trimmed.length(),
-                    Durations.millisSince(started)
+                    ElapsedTime.millisSince(started)
             );
             return trimmed;
         } catch (TranscriptionUnavailableException | InvalidTranscriptionException ex) {

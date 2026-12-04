@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.ai;
 
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.domain.model.time.ElapsedTime;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
@@ -64,7 +64,7 @@ public class AnaWebSearchTool {
                 log.warn(
                         "Web search returned empty body queryChars={} durationMs={}",
                         queryChars,
-                        Durations.millisSince(started)
+                        ElapsedTime.millisSince(started)
                 );
                 return ToolResult.notFound(NO_RESULT);
             }
@@ -77,7 +77,7 @@ public class AnaWebSearchTool {
                     queryChars,
                     ex.getStatusCode().value(),
                     traceId,
-                    Durations.millisSince(started)
+                    ElapsedTime.millisSince(started)
             );
             return ToolResult.unavailable(traceId, !ex.getStatusCode().is4xxClientError());
         } catch (RuntimeException ex) {
@@ -86,7 +86,7 @@ public class AnaWebSearchTool {
                     "Web search failed queryChars={} traceId={} durationMs={} cause={}",
                     queryChars,
                     traceId,
-                    Durations.millisSince(started),
+                    ElapsedTime.millisSince(started),
                     ex.getClass().getSimpleName()
             );
             return ToolResult.unavailable(traceId, true);

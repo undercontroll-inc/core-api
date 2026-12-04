@@ -21,7 +21,7 @@ import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.stockimport.StockImportKeys;
 import com.undercontroll.domain.service.stockimport.StockImportReviews;
-import com.undercontroll.domain.support.Texts;
+import com.undercontroll.domain.service.text.TextNormalization;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -120,12 +120,12 @@ public class ConfirmStockImportService implements ConfirmStockImportUseCase {
         NewComponentSpec spec = item.newComponent();
         String name = spec == null ? null : spec.name();
         ComponentPart saved = componentGateway.save(ComponentPart.builder()
-                .name(Texts.clip(Texts.firstNonBlank(name, item.description()), 255))
-                .description(Texts.clip(Texts.firstNonBlank(spec == null ? null : spec.description(), item.description()), 255))
+                .name(TextNormalization.clip(TextNormalization.firstNonBlank(name, item.description()), 255))
+                .description(TextNormalization.clip(TextNormalization.firstNonBlank(spec == null ? null : spec.description(), item.description()), 255))
                 .brand(spec == null ? null : spec.brand())
                 .category(spec == null ? null : spec.category())
                 .price(item.unitPrice() == null ? null : item.unitPrice().doubleValue())
-                .supplier(Texts.clip(supplierName, 255))
+                .supplier(TextNormalization.clip(supplierName, 255))
                 .quantity(quantity)
                 .build());
         return new ItemResult(saved.getId(), true, 0L, quantity);

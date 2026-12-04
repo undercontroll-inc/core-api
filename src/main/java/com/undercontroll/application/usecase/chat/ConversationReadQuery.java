@@ -7,12 +7,12 @@ import com.undercontroll.domain.model.chat.ConversationPage;
 import com.undercontroll.domain.model.chat.MessagePage;
 import com.undercontroll.domain.model.chat.StoredChatMessage;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-@Component
+@Service
 @RequiredArgsConstructor
 public class ConversationReadQuery {
 

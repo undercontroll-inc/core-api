@@ -65,7 +65,7 @@ class ConversationHistoryUseCasesTest {
         when(listVersion.current(7)).thenReturn(3L);
         when(readQuery.conversations(7, 3L, null, 20)).thenReturn(page);
 
-        assertSame(page, list.execute(new ListConversationsCommand(null, null)));
+        assertSame(page, list.listConversations(new ListConversationsCommand(null, null)));
         assertThrows(InvalidChatHistoryRequestException.class, () -> list.execute(new ListConversationsCommand(null, 51)));
         assertThrows(InvalidChatHistoryRequestException.class, () -> list.execute(new ListConversationsCommand("nope", 10)));
     }
@@ -98,7 +98,7 @@ class ConversationHistoryUseCasesTest {
         RenameConversationService rename = new RenameConversationService(user, conversations, listVersion, CLOCK);
         when(conversations.rename(7, "kitchen", "Estoque de motores", NOW)).thenReturn(Optional.of(CONVERSATION));
 
-        assertSame(CONVERSATION, rename.execute(new RenameConversationCommand("kitchen", "  Estoque   de motores ")));
+        assertSame(CONVERSATION, rename.renameConversation(new RenameConversationCommand("kitchen", "  Estoque   de motores ")));
         verify(listVersion).bump(7);
         assertThrows(InvalidChatHistoryRequestException.class,
                 () -> rename.execute(new RenameConversationCommand("kitchen", " ")));
@@ -140,7 +140,7 @@ class ConversationHistoryUseCasesTest {
         GetConversationService get = new GetConversationService(user, conversations);
         when(conversations.findActive(7, "kitchen")).thenReturn(Optional.of(CONVERSATION));
 
-        assertSame(CONVERSATION, get.execute("kitchen"));
+        assertSame(CONVERSATION, get.getConversation("kitchen"));
         assertThrows(ConversationNotFoundException.class, () -> get.execute("gone"));
         verifyNoInteractions(readQuery);
         verify(conversations, never()).list(any(), any(), org.mockito.ArgumentMatchers.anyInt());

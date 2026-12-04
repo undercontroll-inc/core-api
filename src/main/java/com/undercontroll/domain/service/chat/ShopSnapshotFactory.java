@@ -6,7 +6,7 @@ import com.undercontroll.domain.model.Demand;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.order.OrderStatus;
-import com.undercontroll.domain.support.Texts;
+import com.undercontroll.domain.service.text.TextNormalization;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -107,7 +107,7 @@ public final class ShopSnapshotFactory {
                 .filter(Objects::nonNull)
                 .limit(DEMAND_LIMIT)
                 .toList();
-        String announcement = lastAnnouncement == null ? null : Texts.blankToNull(lastAnnouncement.getTitle());
+        String announcement = lastAnnouncement == null ? null : TextNormalization.blankToNull(lastAnnouncement.getTitle());
         return new ShopSnapshot(open, pickup, stock, pending, announcement);
     }
 
@@ -124,7 +124,7 @@ public final class ShopSnapshotFactory {
         if (demand == null || demand.getComponent() == null) {
             return null;
         }
-        String name = Texts.blankToNull(demand.getComponent().getName());
+        String name = TextNormalization.blankToNull(demand.getComponent().getName());
         if (name == null) {
             return null;
         }
@@ -134,24 +134,24 @@ public final class ShopSnapshotFactory {
 
     private static String applianceOf(Order order) {
         if (order.getOrderItems() == null || order.getOrderItems().isEmpty()) {
-            return Texts.clip(Texts.blankToNull(order.getCustomerDescription()), APPLIANCE_MAX_LENGTH);
+            return TextNormalization.clip(TextNormalization.blankToNull(order.getCustomerDescription()), APPLIANCE_MAX_LENGTH);
         }
         OrderItem item = order.getOrderItems().getFirst();
-        String type = Texts.blankToNull(item.getType());
-        String brand = Texts.blankToNull(item.getBrand());
+        String type = TextNormalization.blankToNull(item.getType());
+        String brand = TextNormalization.blankToNull(item.getBrand());
         if (type != null) {
             type = type.toLowerCase(Locale.ROOT);
         }
         if (type != null && brand != null) {
-            return Texts.clip(type + " " + brand, APPLIANCE_MAX_LENGTH);
+            return TextNormalization.clip(type + " " + brand, APPLIANCE_MAX_LENGTH);
         }
         if (type != null) {
-            return Texts.clip(type, APPLIANCE_MAX_LENGTH);
+            return TextNormalization.clip(type, APPLIANCE_MAX_LENGTH);
         }
         if (brand != null) {
-            return Texts.clip(brand, APPLIANCE_MAX_LENGTH);
+            return TextNormalization.clip(brand, APPLIANCE_MAX_LENGTH);
         }
-        return Texts.clip(Texts.blankToNull(item.getModel()), APPLIANCE_MAX_LENGTH);
+        return TextNormalization.clip(TextNormalization.blankToNull(item.getModel()), APPLIANCE_MAX_LENGTH);
     }
 
     private static String statusLabel(OrderStatus status) {

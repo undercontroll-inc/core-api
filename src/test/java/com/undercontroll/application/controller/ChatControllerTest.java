@@ -16,7 +16,7 @@ import com.undercontroll.application.dto.chat.AnaChatSession;
 import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
 import com.undercontroll.domain.model.chat.ConversationKey;
-import com.undercontroll.domain.support.Deadline;
+import com.undercontroll.domain.model.time.Deadline;
 import com.undercontroll.infrastructure.config.AsyncConfig;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.presentation.rest.handler.GlobalExceptionHandler;

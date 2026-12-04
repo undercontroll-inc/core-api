@@ -18,7 +18,7 @@ import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.insight.LlmFailureKind;
 import com.undercontroll.domain.model.insight.MarketInsightPublication;
 import com.undercontroll.domain.model.market.PublishedMarketSnapshot;
-import com.undercontroll.domain.support.Deadline;
+import com.undercontroll.domain.model.time.Deadline;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;

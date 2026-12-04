@@ -3,7 +3,7 @@ package com.undercontroll.infrastructure.ai;
 import com.undercontroll.application.exception.AnaUnavailableException;
 import com.undercontroll.application.port.in.chat.ChatStreamSink;
 import com.undercontroll.domain.model.chat.AnaReply;
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.domain.model.time.ElapsedTime;
 import com.undercontroll.infrastructure.metrics.FeatureMetrics;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -39,7 +39,7 @@ final class StreamTurn {
         }
         if (text.isBlank()) {
             log.warn("Ana chat stream unavailable conversationId={} durationMs={}",
-                    conversationId, Durations.millisSince(started));
+                    conversationId, ElapsedTime.millisSince(started));
             metrics.record(SpringAiAnaChatAdapter.EMPTY, text.finishReason, started);
             sink.error(AnaUnavailableException.CODE, AnaUnavailableException.MESSAGE);
             return;
@@ -47,7 +47,7 @@ final class StreamTurn {
         AnaReply reply = text.reply();
         metrics.record(reply.state().name(), text.finishReason, started);
         log.info("Ana chat stream finished conversationId={} state={} reason={} durationMs={}",
-                conversationId, reply.state(), reply.reason(), Durations.millisSince(started));
+                conversationId, reply.state(), reply.reason(), ElapsedTime.millisSince(started));
         if (reply.isCompleted()) {
             sink.complete(reply.content());
         } else {
@@ -60,7 +60,7 @@ final class StreamTurn {
             return;
         }
         log.warn("Ana chat stream failed conversationId={} partial={} durationMs={} cause={}",
-                conversationId, !text.isBlank(), Durations.millisSince(started), error.toString());
+                conversationId, !text.isBlank(), ElapsedTime.millisSince(started), error.toString());
         boolean timeout = error instanceof TimeoutException;
         metrics.record(text.isBlank() ? LlmErrorClassifier.classify(error).kind().name() : SpringAiAnaChatAdapter.PARTIAL,
                 AnaFinishReason.of(error), started);
@@ -76,7 +76,7 @@ final class StreamTurn {
     void cancelled() {
         if (finished.compareAndSet(false, true)) {
             log.info("Ana chat stream cancelled conversationId={} durationMs={}",
-                    conversationId, Durations.millisSince(started));
+                    conversationId, ElapsedTime.millisSince(started));
             metrics.record(SpringAiAnaChatAdapter.CANCELLED, null, started);
         }
     }

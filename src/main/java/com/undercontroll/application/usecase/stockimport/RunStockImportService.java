@@ -24,10 +24,10 @@ import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.stockimport.StockImportKeys;
 import com.undercontroll.domain.service.stockimport.StockImportWarnings;
 import com.undercontroll.domain.model.storage.StorageArea;
-import com.undercontroll.domain.support.Deadline;
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.domain.model.time.Deadline;
+import com.undercontroll.domain.model.time.ElapsedTime;
 import com.undercontroll.application.port.out.Sleeper;
-import com.undercontroll.domain.support.Texts;
+import com.undercontroll.domain.service.text.TextNormalization;
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
@@ -97,7 +97,7 @@ public class RunStockImportService implements RunStockImportUseCase {
             StockImport ready = ready(leased, extraction);
             if (stockImportGateway.complete(ready, owner, clock.instant())) {
                 log.info("Stock import ready id={} sourceType={} items={} warnings={} durationMs={}",
-                        importId, leased.sourceType(), ready.itemCount(), ready.warnings(), Durations.millisSince(started));
+                        importId, leased.sourceType(), ready.itemCount(), ready.warnings(), ElapsedTime.millisSince(started));
             } else {
                 log.info("Stock import id={} finished after its lease was lost or it was canceled", importId);
             }
@@ -124,7 +124,7 @@ public class RunStockImportService implements RunStockImportUseCase {
     private void fail(Long importId, String owner, StockImportFailureReason reason, String message, long started) {
         stockImportGateway.fail(importId, owner, reason, message, clock.instant());
         log.warn("Stock import failed id={} reason={} message={} durationMs={}",
-                importId, reason, message, Durations.millisSince(started));
+                importId, reason, message, ElapsedTime.millisSince(started));
     }
 
     private InvoiceExtraction extract(StockImport leased, byte[] content) {
@@ -170,26 +170,26 @@ public class RunStockImportService implements RunStockImportUseCase {
     }
 
     StockImport ready(StockImport leased, InvoiceExtraction extraction) {
-        String supplierName = Texts.clip(Texts.blankToNull(extraction.supplierName()), 255);
+        String supplierName = TextNormalization.clip(TextNormalization.blankToNull(extraction.supplierName()), 255);
         String supplierCnpj = StockImportKeys.digits(extraction.supplierCnpj());
         String supplierKey = StockImportKeys.supplierKey(supplierCnpj, supplierName).orElse(null);
         List<StockImportItem> items = new ArrayList<>();
         int line = 1;
         for (ExtractedItem extracted : extraction.items()) {
-            String description = Texts.clip(Texts.blankToNull(extracted.description()), 255);
+            String description = TextNormalization.clip(TextNormalization.blankToNull(extracted.description()), 255);
             if (description == null) {
                 continue;
             }
             boolean quantityKnown = extracted.quantity() != null && extracted.quantity().signum() > 0;
             double confidence = Math.clamp(extracted.confidence(), 0.0, 1.0);
-            String supplierCode = Texts.clip(Texts.blankToNull(extracted.supplierCode()), 60);
+            String supplierCode = TextNormalization.clip(TextNormalization.blankToNull(extracted.supplierCode()), 60);
             ComponentMatch match = componentMatcher.match(supplierKey, supplierCode, description);
             items.add(StockImportWarnings.withWarnings(StockImportItem.builder()
                     .lineNumber(line++)
                     .supplierCode(supplierCode)
                     .description(description)
                     .quantity(quantityKnown ? extracted.quantity() : BigDecimal.ONE)
-                    .unit(Texts.clip(Texts.blankToNull(extracted.unit()), 20))
+                    .unit(TextNormalization.clip(TextNormalization.blankToNull(extracted.unit()), 20))
                     .unitPrice(nonNegative(extracted.unitPrice()))
                     .total(nonNegative(extracted.total()))
                     .confidence(quantityKnown ? confidence : Math.min(confidence, 0.5))
@@ -214,8 +214,8 @@ public class RunStockImportService implements RunStockImportUseCase {
                 .stage(null)
                 .supplierName(supplierName)
                 .supplierCnpj(supplierCnpj)
-                .invoiceNumber(Texts.clip(Texts.blankToNull(extraction.number()), 60))
-                .invoiceSeries(Texts.clip(Texts.blankToNull(extraction.series()), 20))
+                .invoiceNumber(TextNormalization.clip(TextNormalization.blankToNull(extraction.number()), 60))
+                .invoiceSeries(TextNormalization.clip(TextNormalization.blankToNull(extraction.series()), 20))
                 .issuedAt(extraction.issuedAt())
                 .accessKey(accessKey)
                 .total(nonNegative(extraction.total()))

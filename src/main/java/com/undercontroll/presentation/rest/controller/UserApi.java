@@ -9,7 +9,7 @@ import com.undercontroll.presentation.rest.request.user.CreateUserRequest;
 import com.undercontroll.presentation.rest.response.user.CreateUserResponse;
 import com.undercontroll.presentation.rest.request.user.UpdateUserRequest;
 import com.undercontroll.presentation.rest.response.user.UserDto;
-import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.application.dto.user.UserType;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;

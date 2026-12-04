@@ -1,7 +1,7 @@
 package com.undercontroll.domain.service.chat;
 
 import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.domain.support.Texts;
+import com.undercontroll.domain.service.text.TextNormalization;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -57,7 +57,7 @@ public final class ShopBriefingWriter {
         if (text == null || text.isBlank()) {
             return List.of();
         }
-        String normalized = Texts.stripAccents(text.toLowerCase(Locale.ROOT));
+        String normalized = TextNormalization.stripAccents(text.toLowerCase(Locale.ROOT));
         Matcher matcher = MENTIONED_ORDER.matcher(normalized);
         LinkedHashSet<Integer> ids = new LinkedHashSet<>();
         while (matcher.find() && ids.size() < MENTIONED_ORDER_LIMIT) {
@@ -112,8 +112,8 @@ public final class ShopBriefingWriter {
             order.getOrderItems().stream()
                     .limit(ORDER_DETAIL_LIMIT)
                     .map(item -> String.join(" ",
-                            Objects.toString(Texts.blankToNull(item.getType()), ""),
-                            Objects.toString(Texts.blankToNull(item.getBrand()), "")).trim())
+                            Objects.toString(TextNormalization.blankToNull(item.getType()), ""),
+                            Objects.toString(TextNormalization.blankToNull(item.getBrand()), "")).trim())
                     .filter(part -> !part.isBlank())
                     .forEach(extras::add);
         }

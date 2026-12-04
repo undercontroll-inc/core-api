@@ -104,7 +104,7 @@ class OrderGatewayImplTest {
 
         assertEquals(List.of(new RevenuePoint(LocalDate.of(2026, 1, 10), 300.0, 100.0, 3L)), orderGateway.getRevenueEvolution(start, statuses));
         assertEquals(List.of(new CustomerTypePoint(LocalDate.of(2026, 1, 10), 1L, 2L)), orderGateway.getCustomerTypeEvolution(start, statuses));
-        assertEquals(List.of(new StatusCount(OrderStatus.READY_FOR_PICKUP, 4L)), orderGateway.getOrdersByStatus(start));
+        assertEquals(List.of(new StatusCount(com.undercontroll.application.dto.order.OrderStatus.READY_FOR_PICKUP, 4L)), orderGateway.getOrdersByStatus(start));
         assertEquals(List.of(new ApplianceCount("TV", "LG", 7L)), orderGateway.getTopAppliances(start, statuses));
         assertEquals(List.of(new ComponentUsage(5, "Capacitor", "Epcos", "Elétrica", 9L)), orderGateway.getTopComponents(start, statuses));
         assertEquals(List.of(new RepairCatalogRow("LG", "X1", "TV", 2L)), orderGateway.getRepairCatalog(start));

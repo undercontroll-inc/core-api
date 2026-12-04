@@ -6,7 +6,7 @@ import com.undercontroll.presentation.rest.response.user.CreateUserResponse;
 import com.undercontroll.presentation.rest.request.user.UpdateUserRequest;
 import com.undercontroll.presentation.rest.response.user.UserDto;
 import com.undercontroll.presentation.rest.mapper.UserDtoMapper;
-import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.application.dto.user.UserType;
 import com.undercontroll.application.port.in.auth.ResetPasswordUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

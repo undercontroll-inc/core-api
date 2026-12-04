@@ -7,6 +7,7 @@ import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.domain.exception.ConversationNotFoundException;
 import com.undercontroll.domain.exception.InvalidChatHistoryRequestException;
 import com.undercontroll.domain.model.chat.Conversation;
+import com.undercontroll.application.dto.chat.ConversationResult;
 import com.undercontroll.domain.service.chat.ConversationTitles;
 import com.undercontroll.domain.repository.ConversationRepository;
 import java.time.Clock;
@@ -23,7 +24,11 @@ public class RenameConversationService implements RenameConversationUseCase {
     private final Clock clock;
 
     @Override
-    public Conversation execute(RenameConversationCommand input) {
+    public ConversationResult execute(RenameConversationCommand input) {
+        return ConversationResult.from(renameConversation(input));
+    }
+
+    Conversation renameConversation(RenameConversationCommand input) {
         String id = ConversationRequests.id(input.conversationId());
         String title = input.title() == null ? "" : input.title().strip().replaceAll("\\s+", " ");
         if (title.isEmpty() || title.length() > ConversationTitles.MAX_TITLE) {

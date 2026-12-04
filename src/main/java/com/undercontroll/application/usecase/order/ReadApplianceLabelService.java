@@ -12,6 +12,7 @@ import com.undercontroll.domain.model.storage.StorageArea;
 import com.undercontroll.domain.model.storage.UploadIntent;
 import com.undercontroll.application.port.in.order.ReadApplianceLabelUseCase;
 import com.undercontroll.application.usecase.storage.StorageUploadService;
+import com.undercontroll.application.dto.order.ReadApplianceLabelResult;
 import lombok.extern.slf4j.Slf4j;
 import java.util.function.Supplier;
 import org.springframework.stereotype.Service;
@@ -37,7 +38,7 @@ public class ReadApplianceLabelService implements ReadApplianceLabelUseCase {
     }
 
     @Override
-    public LabelReading execute(UUID uploadId) {
+    public ReadApplianceLabelResult execute(UUID uploadId) {
         LabelExtractionGateway extractor = gateway.get();
         if (extractor == null) {
             throw new LabelReadingUnavailableException();
@@ -55,7 +56,7 @@ public class ReadApplianceLabelService implements ReadApplianceLabelUseCase {
         }
         InvoiceFileType type = InvoiceFileType.fromMimeType(upload.contentType()).orElseThrow();
         try {
-            return normalize(extractor.extract(new InvoiceFile(content, type.mimeType(), type.sourceType())));
+            return ReadApplianceLabelResult.from(normalize(extractor.extract(new InvoiceFile(content, type.mimeType(), type.sourceType()))));
         } catch (InvalidLabelReadingException | LabelReadingUnavailableException ex) {
             throw ex;
         } catch (RuntimeException ex) {

@@ -33,12 +33,12 @@ import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
 import com.undercontroll.domain.exception.OrderNotFoundException;
 import com.undercontroll.domain.exception.OrderPhotoLimitException;
 import com.undercontroll.domain.model.LabelReading;
-import com.undercontroll.domain.model.OrderStatusEvent;
-import com.undercontroll.domain.model.order.ApprovalDecision;
-import com.undercontroll.domain.model.order.OrderActor;
-import com.undercontroll.domain.model.order.OrderOutcome;
-import com.undercontroll.domain.model.order.OrderPhotoKind;
-import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.application.dto.order.OrderStatusEventResult;
+import com.undercontroll.application.dto.order.ApprovalDecision;
+import com.undercontroll.application.dto.order.OrderActor;
+import com.undercontroll.application.dto.order.OrderOutcome;
+import com.undercontroll.application.dto.order.OrderPhotoKind;
+import com.undercontroll.application.dto.order.OrderStatus;
 import com.undercontroll.application.dto.storage.PresignedUploadUrl;
 import com.undercontroll.application.dto.storage.UploadTicket;
 import com.undercontroll.infrastructure.config.SecurityConfig;
@@ -105,7 +105,7 @@ class OrderLifecycleControllerTest {
         return new OrderOutput(1, null, new ArrayList<>(), new ArrayList<>(), 0.0, 180.0, 0.0, 180.0, "2026-11-03",
                 "2026-11-10", null, true, null, null, status, null, outcome, "https://loja.example/p/7Hq2xLmP9vKa3TzR8dNw4c",
                 NOW, 180.0, ApprovalDecision.APPROVED, NOW, OrderActor.SHOP, null, null,
-                new ArrayList<>(List.of(new OrderStatusEvent(1L, 1, OrderStatus.AWAITING_APPROVAL, OrderStatus.IN_REPAIR, null, OrderActor.SHOP, "Aprovou por telefone", NOW))),
+                new ArrayList<>(List.of(new OrderStatusEventResult(1L, 1, OrderStatus.AWAITING_APPROVAL, OrderStatus.IN_REPAIR, null, OrderActor.SHOP, "Aprovou por telefone", NOW))),
                 new ArrayList<>(List.of(new OrderPhotoOutput(3L, OrderPhotoKind.DEVICE, "https://s3/a", NOW))));
     }
 
@@ -186,7 +186,7 @@ class OrderLifecycleControllerTest {
     void labelReading() throws Exception {
         when(requestLabelUploadPort.execute("image/jpeg", 183442L)).thenReturn(ticket("label-scans/7/a.jpg"));
         when(readApplianceLabelPort.execute(UPLOAD))
-                .thenReturn(new LabelReading(true, "liquidificador", "Arno", "LN50", "SN123", "127V", 0.92))
+                .thenReturn(new com.undercontroll.application.dto.order.ReadApplianceLabelResult(true, "liquidificador", "Arno", "LN50", "SN123", "127V", 0.92))
                 .thenThrow(new InvalidLabelReadingException("Upload não encontrado"))
                 .thenThrow(new LabelReadingUnavailableException());
         String body = "{\"uploadId\":\"" + UPLOAD + "\"}";

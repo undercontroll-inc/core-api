@@ -7,13 +7,13 @@ import com.undercontroll.domain.service.market.RepairCatalogMatcher;
 import com.undercontroll.domain.model.market.MarketCategorySummary;
 import com.undercontroll.domain.model.market.RepairCatalogItem;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
 import com.undercontroll.domain.model.insight.InsightMarketData;
 
-@Component
+@Service
 @RequiredArgsConstructor
 public class InsightMarketDataLoader {
 

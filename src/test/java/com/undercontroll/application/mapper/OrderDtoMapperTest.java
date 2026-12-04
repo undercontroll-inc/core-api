@@ -26,7 +26,7 @@ import com.undercontroll.application.dto.orderitem.OrderItemOutput;
 import com.undercontroll.presentation.rest.request.orderitem.UpdateOrderItemDto;
 import com.undercontroll.application.dto.user.UserOutput;
 import com.undercontroll.domain.model.auth.UserType;
-import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.application.dto.order.OrderStatus;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -50,7 +50,7 @@ class OrderDtoMapperTest {
     private static OrderOutput order() {
         return new OrderOutput(
                 7,
-                new UserOutput(3, "Ana", "ana@x.com", "Souza", "Rua 1", "123", "01000-000", "1199", null, true, false, false, UserType.CUSTOMER),
+                new UserOutput(3, "Ana", "ana@x.com", "Souza", "Rua 1", "123", "01000-000", "1199", null, true, false, false, com.undercontroll.application.dto.user.UserType.CUSTOMER),
                 List.of(new OrderItemOutput(1, null, "X1", "TV", "LG", "220V", "SN1", 80.0, null)),
                 List.of(new OrderPartOutput(5, "Capacitor", "desc", "Epcos", 2.5, 10L, "Loja", "Elétrica", 1L)),
                 2.5,

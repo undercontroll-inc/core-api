@@ -27,7 +27,7 @@ import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.domain.repository.OrderRepository;
-import com.undercontroll.domain.support.Deadline;
+import com.undercontroll.domain.model.time.Deadline;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;

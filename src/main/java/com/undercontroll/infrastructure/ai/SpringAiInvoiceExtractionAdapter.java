@@ -9,7 +9,7 @@ import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.insight.LlmFailureKind;
 import com.undercontroll.domain.model.stockimport.InvoiceExtraction;
 import com.undercontroll.domain.model.stockimport.InvoiceFile;
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.domain.model.time.ElapsedTime;
 import com.undercontroll.infrastructure.config.ai.AiFeatureSettings;
 import com.undercontroll.infrastructure.metrics.FeatureMetrics;
 import java.nio.charset.StandardCharsets;
@@ -67,7 +67,7 @@ public class SpringAiInvoiceExtractionAdapter implements InvoiceExtractionGatewa
             LlmFailure failure = LlmErrorClassifier.classify(ex);
             metrics.record(failure.kind().name(), null, started);
             log.warn("Invoice extraction failed sourceType={} kind={} status={} durationMs={}",
-                    file.sourceType(), failure.kind(), failure.httpStatus(), Durations.millisSince(started));
+                    file.sourceType(), failure.kind(), failure.httpStatus(), ElapsedTime.millisSince(started));
             throw new InvoiceExtractionException(failure, failure.kind() + ": " + ex.getMessage(), ex);
         }
     }
@@ -83,7 +83,7 @@ public class SpringAiInvoiceExtractionAdapter implements InvoiceExtractionGatewa
         String finishReason = finishReason(response);
         log.info("Invoice extraction sourceType={} provider={} model={} finishReason={} durationMs={}",
                 file.sourceType(), settings.provider().label(), settings.model(), finishReason,
-                Durations.millisSince(started));
+                ElapsedTime.millisSince(started));
         if (finishReason != null && TRUNCATED.contains(finishReason.toUpperCase(Locale.ROOT))) {
             metrics.record(LlmFailureKind.INVALID_OUTPUT.name(), finishReason, started);
             throw new InvoiceExtractionException(LlmFailure.of(LlmFailureKind.INVALID_OUTPUT),

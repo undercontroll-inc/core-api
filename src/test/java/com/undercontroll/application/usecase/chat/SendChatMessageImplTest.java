@@ -7,7 +7,7 @@ import com.undercontroll.application.port.out.AnaChatGateway;
 import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
 import com.undercontroll.domain.model.chat.ConversationKey;
-import com.undercontroll.domain.support.Deadline;
+import com.undercontroll.domain.model.time.Deadline;
 import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;

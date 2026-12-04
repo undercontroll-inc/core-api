@@ -14,7 +14,7 @@ import com.undercontroll.domain.model.insight.InsightGenerationSettings;
 import com.undercontroll.domain.model.insight.InsightMonthLabel;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.insight.LlmFailureKind;
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.domain.model.time.ElapsedTime;
 import com.undercontroll.infrastructure.metrics.FeatureMetrics;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -76,7 +76,7 @@ public class SpringAiInsightsLlmAdapter implements InsightsLlmGateway {
             LlmFailure failure = LlmErrorClassifier.classify(ex);
             metrics.record(failure.kind().name(), null, started);
             log.warn("Insight draft failed bucketKey={} kind={} status={} durationMs={}",
-                    input.bucketKey(), failure.kind(), failure.httpStatus(), Durations.millisSince(started));
+                    input.bucketKey(), failure.kind(), failure.httpStatus(), ElapsedTime.millisSince(started));
             throw new InsightLlmException(failure, failure.kind() + ": " + ex.getMessage(), ex);
         }
     }
@@ -91,7 +91,7 @@ public class SpringAiInsightsLlmAdapter implements InsightsLlmGateway {
         String finishReason = finishReason(response);
         log.info("Insight draft bucketKey={} repair={} provider={} model={} finishReason={} durationMs={}",
                 input.bucketKey(), request.repairing(), settings.provider(), settings.model(), finishReason,
-                Durations.millisSince(started));
+                ElapsedTime.millisSince(started));
         if (finishReason != null && TRUNCATED.contains(finishReason.toUpperCase(Locale.ROOT))) {
             metrics.record(LlmFailureKind.INVALID_OUTPUT.name(), finishReason, started);
             throw new InsightLlmException(LlmFailure.of(LlmFailureKind.INVALID_OUTPUT),

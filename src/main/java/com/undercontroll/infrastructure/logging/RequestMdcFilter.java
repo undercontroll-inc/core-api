@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.logging;
 
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.domain.model.time.ElapsedTime;
 import jakarta.servlet.AsyncEvent;
 import jakarta.servlet.AsyncListener;
 import jakarta.servlet.FilterChain;
@@ -95,7 +95,7 @@ public class RequestMdcFilter extends OncePerRequestFilter {
     private static void completed(HttpServletRequest request, int status, long started) {
         log.atInfo().addKeyValue("event", "http.completed").addKeyValue("method", request.getMethod())
                 .addKeyValue("route", routePattern(request)).addKeyValue("status", status)
-                .addKeyValue("durationMs", Durations.millisSince(started)).log("HTTP request completed");
+                .addKeyValue("durationMs", ElapsedTime.millisSince(started)).log("HTTP request completed");
     }
 
     public static String routePattern(HttpServletRequest request) {

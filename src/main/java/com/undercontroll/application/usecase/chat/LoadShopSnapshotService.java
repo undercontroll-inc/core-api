@@ -10,13 +10,13 @@ import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.chat.ShopSnapshot;
 import com.undercontroll.domain.service.chat.ShopSnapshotFactory;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 
-@Component
+@Service
 @RequiredArgsConstructor
 public class LoadShopSnapshotService implements LoadShopSnapshotUseCase {
 

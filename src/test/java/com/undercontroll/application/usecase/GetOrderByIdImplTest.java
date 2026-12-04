@@ -71,7 +71,7 @@ class GetOrderByIdImplTest {
         Optional<OrderOutput> output = getOrderByIdImpl.execute(1);
 
         assertTrue(output.isPresent());
-        assertEquals(OrderStatus.RECEIVED, output.get().status());
+        assertEquals(com.undercontroll.application.dto.order.OrderStatus.RECEIVED, output.get().status());
         assertNull(output.get().technicalDescription());
         assertEquals(List.of(), output.get().statusHistory());
         assertEquals(List.of(), output.get().photos());

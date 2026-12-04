@@ -57,8 +57,8 @@ class UserUseCasesTest {
         when(userGateway.findAll(GetUsersService.LIST_LIMIT)).thenReturn(List.of(user(1, "ana"), user(2, "bia"), user(3, "caio")));
         GetUsersService useCase = new GetUsersService(userGateway);
 
-        assertEquals(1, useCase.execute(UserType.CUSTOMER, true).size());
-        assertEquals(2, useCase.execute(UserType.CUSTOMER, null).size());
+        assertEquals(1, useCase.execute(com.undercontroll.application.dto.user.UserType.CUSTOMER, true).size());
+        assertEquals(2, useCase.execute(com.undercontroll.application.dto.user.UserType.CUSTOMER, null).size());
         assertEquals(3, useCase.execute(null, null).size());
     }
 
@@ -70,7 +70,7 @@ class UserUseCasesTest {
         when(passwordEncoder.encode("new")).thenReturn("encoded-new");
 
         new UpdateUserService(userGateway, passwordEncoder).execute(1, new UpdateUserCommand(
-                "Ana", "Souza", "new", "Rua 2", "123", "1198", "avatar", "01000-000", true, false, false, UserType.ADMINISTRATOR
+                "Ana", "Souza", "new", "Rua 2", "123", "1198", "avatar", "01000-000", true, false, false, com.undercontroll.application.dto.user.UserType.ADMINISTRATOR
         ));
 
         assertEquals("Ana", existing.getName());

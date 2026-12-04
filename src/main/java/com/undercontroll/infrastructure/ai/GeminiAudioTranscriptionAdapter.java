@@ -12,7 +12,7 @@ import com.undercontroll.application.exception.TranscriptionUnavailableException
 import com.undercontroll.application.port.out.AudioTranscriptionGateway;
 import com.undercontroll.domain.model.AudioClip;
 import com.undercontroll.domain.model.AudioFormat;
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.domain.model.time.ElapsedTime;
 import com.undercontroll.infrastructure.config.ai.AiFeatureSettings;
 import com.undercontroll.infrastructure.config.ai.ModelCapabilities;
 import com.undercontroll.infrastructure.config.ai.ThinkingControl;
@@ -74,7 +74,7 @@ public class GeminiAudioTranscriptionAdapter implements AudioTranscriptionGatewa
                         model,
                         mimeType,
                         bytes.length,
-                        Durations.millisSince(started)
+                        ElapsedTime.millisSince(started)
                 );
                 metrics.record("empty", null, started);
                 throw new TranscriptionUnavailableException();
@@ -85,7 +85,7 @@ public class GeminiAudioTranscriptionAdapter implements AudioTranscriptionGatewa
                     mimeType,
                     bytes.length,
                     text.trim().length(),
-                    Durations.millisSince(started)
+                    ElapsedTime.millisSince(started)
             );
             metrics.record("success", null, started);
             return text.trim();
@@ -95,7 +95,7 @@ public class GeminiAudioTranscriptionAdapter implements AudioTranscriptionGatewa
             log.warn(
                     "Gemini transcription failed model={} durationMs={} cause={}",
                     model,
-                    Durations.millisSince(started),
+                    ElapsedTime.millisSince(started),
                     ex.toString()
             );
             metrics.record(LlmErrorClassifier.classify(ex).kind().name(), null, started);

@@ -13,8 +13,8 @@ import com.undercontroll.domain.service.insight.InsightRetryPolicy;
 import com.undercontroll.domain.repository.InsightJobRepository;
 import com.undercontroll.domain.repository.MarketSnapshotRepository;
 import com.undercontroll.domain.repository.MarketViewRepository;
-import com.undercontroll.domain.support.Deadline;
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.domain.model.time.Deadline;
+import com.undercontroll.domain.model.time.ElapsedTime;
 import com.undercontroll.application.port.out.Sleeper;
 import java.time.Clock;
 import java.time.Duration;
@@ -61,7 +61,7 @@ public class RunInsightJobService implements RunInsightJobUseCase {
         RunInsightJobOutcome outcome = run.execute(deadline);
         resources.metrics().recordJob(outcome.name(), Duration.ofNanos(System.nanoTime() - started));
         log.info("Insight job finished jobId={} snapshotId={} attempt={} outcome={} durationMs={}",
-                job.id(), job.snapshotId(), job.attemptCount(), outcome, Durations.millisSince(started));
+                job.id(), job.snapshotId(), job.attemptCount(), outcome, ElapsedTime.millisSince(started));
         return outcome;
     }
 

@@ -22,7 +22,7 @@ import com.undercontroll.domain.model.chat.StoredChatMessage;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.domain.repository.OrderRepository;
-import com.undercontroll.domain.support.Deadline;
+import com.undercontroll.domain.model.time.Deadline;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.ArrayList;

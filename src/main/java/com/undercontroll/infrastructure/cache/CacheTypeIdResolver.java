@@ -54,9 +54,17 @@ final class CacheTypeIdResolver extends ClassNameIdResolver {
     private static Map<String, String> reverseAliases() {
         Map<String, String> wire = new HashMap<>();
         CURRENT_TYPES.forEach((oldType, newType) -> wire.put(newType, oldType));
-        // Both sides of the application boundary used this enum identifier before the split.
+        // Concrete domain and application properties share the original wire identifiers.
         wire.put(com.undercontroll.application.dto.announcement.AnnouncementType.class.getName(),
                 "com.undercontroll.domain.enums.AnnouncementType");
+        wire.put(com.undercontroll.application.dto.user.UserType.class.getName(), "com.undercontroll.domain.enums.UserType");
+        wire.put(com.undercontroll.application.dto.order.OrderStatus.class.getName(), "com.undercontroll.domain.enums.OrderStatus");
+        wire.put(com.undercontroll.application.dto.order.OrderOutcome.class.getName(), "com.undercontroll.domain.enums.OrderOutcome");
+        wire.put(com.undercontroll.application.dto.order.OrderActor.class.getName(), "com.undercontroll.domain.enums.OrderActor");
+        wire.put(com.undercontroll.application.dto.order.ApprovalDecision.class.getName(), "com.undercontroll.domain.enums.ApprovalDecision");
+        wire.put(com.undercontroll.application.dto.order.OrderPhotoKind.class.getName(), "com.undercontroll.domain.enums.OrderPhotoKind");
+        wire.put(com.undercontroll.application.dto.order.OrderStatusEventResult.class.getName(),
+                "com.undercontroll.domain.model.OrderStatusEvent");
         return Map.copyOf(wire);
     }
 }

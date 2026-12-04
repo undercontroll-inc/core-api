@@ -4,10 +4,10 @@ import com.undercontroll.application.dto.order.PublicOrderView;
 import com.undercontroll.application.dto.order.PublicOrderViewBudget;
 import com.undercontroll.application.dto.order.PublicOrderViewDevice;
 import com.undercontroll.application.dto.order.PublicOrderViewShop;
-import com.undercontroll.domain.model.order.ApprovalDecision;
-import com.undercontroll.domain.model.order.OrderMessages;
-import com.undercontroll.domain.model.order.OrderOutcome;
-import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.application.dto.order.ApprovalDecision;
+
+import com.undercontroll.application.dto.order.OrderOutcome;
+import com.undercontroll.application.dto.order.OrderStatus;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -39,6 +39,10 @@ public record PublicOrderPage(
 
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.forLanguageTag("pt-BR"));
 
+    private static String money(Double value) {
+        return String.format(java.util.Locale.forLanguageTag("pt-BR"), "R$ %,.2f", value == null ? 0.0 : value);
+    }
+
     public static PublicOrderPage of(PublicOrderView view, String confirm, ZoneId zone) {
         PublicOrderViewBudget budget = view.budget();
         boolean awaiting = view.status() == OrderStatus.AWAITING_APPROVAL;
@@ -54,10 +58,10 @@ public record PublicOrderPage(
                 view.canDecide(),
                 confirmation,
                 budget != null && (awaiting || view.approvalDecision() != null),
-                budget == null ? null : OrderMessages.money(budget.laborTotal()),
-                budget == null ? null : OrderMessages.money(budget.partsTotal()),
-                budget == null || budget.discount() == null || budget.discount() <= 0 ? null : OrderMessages.money(budget.discount()),
-                budget == null ? null : OrderMessages.money(budget.total()),
+                budget == null ? null : money(budget.laborTotal()),
+                budget == null ? null : money(budget.partsTotal()),
+                budget == null || budget.discount() == null || budget.discount() <= 0 ? null : money(budget.discount()),
+                budget == null ? null : money(budget.total()),
                 budget == null ? null : budget.warranty(),
                 decisionMessage(view, zone),
                 view.status() == OrderStatus.READY_FOR_PICKUP,

@@ -1,6 +1,6 @@
 package com.undercontroll.presentation.rest.request.order;
 
-import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.application.dto.order.ApprovalDecision;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record BudgetDecisionRequest(

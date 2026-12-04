@@ -61,7 +61,7 @@ public class ChatConversationController implements ChatConversationApi {
         return ResponseEntity.ok()
                 .eTag(etag)
                 .cacheControl(cacheControl)
-                .body(mapper.toDto(output.conversation().publicId(), output.page()));
+                .body(mapper.toDto(output.publicId(), output.messages()));
     }
 
     @Override

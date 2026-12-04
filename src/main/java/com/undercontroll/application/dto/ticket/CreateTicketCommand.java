@@ -1,6 +1,6 @@
 package com.undercontroll.application.dto.ticket;
 
-import com.undercontroll.domain.support.Texts;
+import com.undercontroll.domain.service.text.TextNormalization;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
@@ -20,7 +20,7 @@ public record CreateTicketCommand(String content, String screenOpened, String os
     }
 
     private static String redact(String text) {
-        String value = Texts.blankToNull(text);
+        String value = TextNormalization.blankToNull(text);
         return value == null ? null : SECRET.matcher(HEADER.matcher(value).replaceAll("***")).replaceAll("***");
     }
 }

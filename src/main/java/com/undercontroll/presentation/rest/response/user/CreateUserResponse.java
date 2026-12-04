@@ -1,6 +1,6 @@
 package com.undercontroll.presentation.rest.response.user;
 
-import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.application.dto.user.UserType;
 
 public record CreateUserResponse(
         String name,

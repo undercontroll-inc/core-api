@@ -1,9 +1,9 @@
 package com.undercontroll.application.dto.order;
 
-import com.undercontroll.domain.model.order.ApprovalDecision;
-import com.undercontroll.domain.model.order.OrderActor;
-import com.undercontroll.domain.model.order.OrderOutcome;
-import com.undercontroll.domain.model.order.OrderStatus;
+
+
+
+
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.OrderStatusEvent;
 import com.undercontroll.domain.model.ShopProfile;
@@ -39,7 +39,7 @@ public record OrderOutput(
         OrderActor decidedVia,
         Instant completedAt,
         Instant deliveredAt,
-        List<OrderStatusEvent> statusHistory,
+        List<OrderStatusEventResult> statusHistory,
         List<OrderPhotoOutput> photos
 ) {
 
@@ -59,15 +59,15 @@ public record OrderOutput(
                 order.isReturnGuarantee(),
                 order.getCustomerDescription(),
                 includeTechnical ? order.getTechnicalDescription() : null,
-                order.getStatus(),
+                OrderStatus.fromDomain(order.getStatus()),
                 order.getUpdatedAt() != null ? order.getUpdatedAt().toString() : null,
-                order.getOutcome(),
+                OrderOutcome.fromDomain(order.getOutcome()),
                 order.getTrackingToken() != null && shop != null ? shop.trackingUrl(order.getTrackingToken()) : null,
                 order.getBudgetSentAt(),
                 order.getBudgetTotal(),
-                order.getApprovalDecision(),
+                ApprovalDecision.fromDomain(order.getApprovalDecision()),
                 order.getDecidedAt(),
-                order.getDecidedVia(),
+                OrderActor.fromDomain(order.getDecidedVia()),
                 order.getCompletedAt(),
                 order.getDeliveredAt(),
                 null,
@@ -79,6 +79,6 @@ public record OrderOutput(
         return new OrderOutput(id, user, appliances, parts, partsTotal, laborTotal, discount, totalValue, receivedAt,
                 deadline, nf, haveReturnGuarantee, customerDescription, technicalDescription, status, updatedAt,
                 outcome, trackingUrl, budgetSentAt, budgetTotal, approvalDecision, decidedAt, decidedVia,
-                completedAt, deliveredAt, new ArrayList<>(history), new ArrayList<>(photoOutputs));
+                completedAt, deliveredAt, new ArrayList<>(history.stream().map(OrderStatusEventResult::fromDomain).toList()), new ArrayList<>(photoOutputs));
     }
 }

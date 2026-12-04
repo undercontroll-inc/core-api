@@ -20,8 +20,8 @@ import com.undercontroll.application.dto.order.UpdateOrderAppliance;
 import com.undercontroll.application.dto.order.UpdateOrderCommand;
 import com.undercontroll.presentation.rest.request.order.UpdateOrderRequest;
 import com.undercontroll.presentation.rest.request.orderitem.UpdateOrderItemDto;
-import com.undercontroll.domain.model.LabelReading;
-import com.undercontroll.domain.model.OrderStatusEvent;
+import com.undercontroll.application.dto.order.ReadApplianceLabelResult;
+import com.undercontroll.application.dto.order.OrderStatusEventResult;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
@@ -50,11 +50,11 @@ public interface OrderDtoMapper {
 
     OrderPhotoDto toDto(OrderPhotoOutput output);
 
-    OrderStatusEventDto toDto(OrderStatusEvent event);
+    OrderStatusEventDto toDto(OrderStatusEventResult event);
 
     PublicOrderDto toDto(PublicOrderView view);
 
-    default LabelReadingResponse toResponse(LabelReading reading) {
+    default LabelReadingResponse toResponse(ReadApplianceLabelResult reading) {
         return new LabelReadingResponse(reading.isLabel(), reading.type(), reading.brand(), reading.model(),
                 reading.serial(), reading.voltage(), reading.confidence());
     }

@@ -4,7 +4,7 @@ import com.undercontroll.application.exception.TranscriptionUnavailableException
 import com.undercontroll.application.port.out.AudioTranscriptionGateway;
 import com.undercontroll.domain.model.AudioClip;
 import com.undercontroll.domain.model.AudioFormat;
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.domain.model.time.ElapsedTime;
 import com.undercontroll.infrastructure.metrics.FeatureMetrics;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.audio.transcription.AudioTranscriptionPrompt;
@@ -51,7 +51,7 @@ public class OpenAiAudioTranscriptionAdapter implements AudioTranscriptionGatewa
                 log.warn(
                         "OpenAI transcription returned empty text model={} durationMs={}",
                         model,
-                        Durations.millisSince(started)
+                        ElapsedTime.millisSince(started)
                 );
                 metrics.record("empty", null, started);
                 throw new TranscriptionUnavailableException();
@@ -60,7 +60,7 @@ public class OpenAiAudioTranscriptionAdapter implements AudioTranscriptionGatewa
                     "OpenAI transcription finished model={} chars={} durationMs={}",
                     model,
                     text.trim().length(),
-                    Durations.millisSince(started)
+                    ElapsedTime.millisSince(started)
             );
             metrics.record("success", null, started);
             return text.trim();
@@ -70,7 +70,7 @@ public class OpenAiAudioTranscriptionAdapter implements AudioTranscriptionGatewa
             log.warn(
                     "OpenAI transcription failed model={} durationMs={} cause={}",
                     model,
-                    Durations.millisSince(started),
+                    ElapsedTime.millisSince(started),
                     ex.toString()
             );
             metrics.record(LlmErrorClassifier.classify(ex).kind().name(), null, started);

@@ -54,7 +54,7 @@ class OrderOutputTest {
 
         assertEquals("2026-01-20", output.deadline());
         assertEquals("https://loja.example/p/7Hq2xLmP9vKa3TzR8dNw4c", output.trackingUrl());
-        assertEquals(OrderStatus.AWAITING_APPROVAL, output.status());
+        assertEquals(com.undercontroll.application.dto.order.OrderStatus.AWAITING_APPROVAL, output.status());
         assertNull(output.statusHistory());
         assertNull(output.photos());
         assertEquals(output.parts().get(0).demandQuantity(), order.getDemands().get(0).getQuantity());

@@ -9,7 +9,7 @@ import com.undercontroll.domain.model.stockimport.StockImportItemAction;
 import com.undercontroll.domain.model.stockimport.StockImportMatchType;
 import com.undercontroll.domain.model.stockimport.StockImportReview;
 import com.undercontroll.domain.model.stockimport.StockImportReviewItem;
-import com.undercontroll.domain.support.Texts;
+import com.undercontroll.domain.service.text.TextNormalization;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
@@ -158,7 +158,7 @@ public final class StockImportReviews {
         return StockImportWarnings.withWarnings(base.toBuilder()
                 .description(reviewed.description().strip())
                 .quantity(reviewed.quantity())
-                .unit(Texts.blankToNull(reviewed.unit()))
+                .unit(TextNormalization.blankToNull(reviewed.unit()))
                 .unitPrice(reviewed.unitPrice())
                 .total(total)
                 .action(action)
@@ -172,8 +172,8 @@ public final class StockImportReviews {
         if (spec == null) {
             return null;
         }
-        return new NewComponentSpec(Texts.blankToNull(spec.name()), Texts.blankToNull(spec.brand()),
-                Texts.blankToNull(spec.category()), Texts.blankToNull(spec.description()));
+        return new NewComponentSpec(TextNormalization.blankToNull(spec.name()), TextNormalization.blankToNull(spec.brand()),
+                TextNormalization.blankToNull(spec.category()), TextNormalization.blankToNull(spec.description()));
     }
 
     private static boolean sameNumber(BigDecimal a, BigDecimal b) {
@@ -184,7 +184,7 @@ public final class StockImportReviews {
     }
 
     private static String keep(String reviewed, String current) {
-        return reviewed == null ? current : Texts.blankToNull(reviewed);
+        return reviewed == null ? current : TextNormalization.blankToNull(reviewed);
     }
 
     private static void tooLong(List<FieldViolation> violations, String field, String value, int max) {

@@ -10,10 +10,10 @@ import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.application.dto.order.OrderOutput;
 import com.undercontroll.application.dto.order.OrderPhotoOutput;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import java.util.List;
 
-@Component
+@Service
 @RequiredArgsConstructor
 public class OrderDetailsAssembler {
 
@@ -38,7 +38,7 @@ public class OrderDetailsAssembler {
     }
 
     public OrderPhotoOutput photo(OrderPhoto photo) {
-        return new OrderPhotoOutput(photo.id(), photo.kind(), storage.presignRead(StorageArea.ORDER_PHOTOS, photo.storageKey()),
+        return new OrderPhotoOutput(photo.id(), com.undercontroll.application.dto.order.OrderPhotoKind.fromDomain(photo.kind()), storage.presignRead(StorageArea.ORDER_PHOTOS, photo.storageKey()),
                 photo.createdAt());
     }
 }

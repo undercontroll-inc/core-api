@@ -23,7 +23,7 @@ public class TransitionOrderService implements TransitionOrderUseCase {
         if (input.to() == null) {
             throw new InvalidOrderTransitionException("Informe o novo status em 'to'");
         }
-        Order order = lifecycle.transition(input.orderId(), input.to(), input.outcome(), OrderActor.SHOP, input.note());
+        Order order = lifecycle.transition(input.orderId(), input.to().toDomain(), input.outcome() == null ? null : input.outcome().toDomain(), OrderActor.SHOP, input.note());
         return assembler.detail(orderGateway.findById(order.getId()).orElse(order), true);
     }
 }

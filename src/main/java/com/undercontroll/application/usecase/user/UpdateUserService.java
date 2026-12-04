@@ -37,7 +37,7 @@ public class UpdateUserService implements UpdateUserUseCase {
             userFound.setAddress(request.address());
         }
         if (request.userType() != null) {
-            userFound.setUserType(request.userType());
+            userFound.setUserType(request.userType().toDomain());
         }
         if (request.cpf() != null) {
             userFound.setCpf(request.cpf());

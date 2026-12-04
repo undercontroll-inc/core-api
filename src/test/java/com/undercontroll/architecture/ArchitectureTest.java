@@ -28,7 +28,8 @@ class ArchitectureTest {
                         "com.fasterxml.jackson..", "org.springframework.http..", "org.springframework.web..")
                 .check(PRODUCTION);
         noClasses().that().resideInAPackage(BASE + "presentation..").should().dependOnClassesThat()
-                .resideInAnyPackage(BASE + "domain.repository..", BASE + "infrastructure..").check(PRODUCTION);
+                .resideInAnyPackage(BASE + "domain.repository..", BASE + "domain.model..", BASE + "domain.service..",
+                        BASE + "domain.support..", BASE + "application.usecase..", BASE + "infrastructure..").check(PRODUCTION);
     }
 
     @Test
@@ -62,7 +63,7 @@ class ArchitectureTest {
             for (JavaClass port : type.getRawInterfaces()) {
                 if (port.getPackageName().startsWith(BASE + "application.port.in.")
                         && port.getSimpleName().endsWith("UseCase")) {
-                    assertTrue(type.getSimpleName().endsWith("Service"), type::getName);
+                    assertTrue(type.getSimpleName().equals(port.getSimpleName().replaceFirst("UseCase$", "Service")), type::getName);
                 }
                 if (pkg.startsWith(BASE + "infrastructure.") && (port.getPackageName().equals(BASE + "domain.repository")
                         || port.getPackageName().equals(BASE + "application.port.out"))) {

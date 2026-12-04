@@ -2,7 +2,7 @@ package com.undercontroll.application.usecase.user;
 
 import com.undercontroll.application.port.in.user.GetUsersUseCase;
 import com.undercontroll.application.dto.user.UserOutput;
-import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.application.dto.user.UserType;
 import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.domain.model.User;
 import lombok.RequiredArgsConstructor;

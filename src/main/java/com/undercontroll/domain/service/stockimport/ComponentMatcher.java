@@ -4,7 +4,7 @@ import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.stockimport.ComponentMatch;
 import com.undercontroll.domain.model.stockimport.MatchCandidate;
 import com.undercontroll.domain.model.stockimport.StockImportMatchType;
-import com.undercontroll.domain.support.Texts;
+import com.undercontroll.domain.service.text.TextNormalization;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -87,7 +87,7 @@ public final class ComponentMatcher {
     }
 
     public static List<String> tokens(String value) {
-        String normalized = Texts.normalize(value);
+        String normalized = TextNormalization.normalize(value);
         if (normalized.isEmpty()) {
             return List.of();
         }

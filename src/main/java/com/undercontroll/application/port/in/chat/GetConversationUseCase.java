@@ -1,8 +1,8 @@
 package com.undercontroll.application.port.in.chat;
 
-import com.undercontroll.domain.model.chat.Conversation;
+import com.undercontroll.application.dto.chat.ConversationResult;
 
 public interface GetConversationUseCase {
 
-    Conversation execute(String conversationId);
+    ConversationResult execute(String conversationId);
 }

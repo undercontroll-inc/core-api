@@ -1,6 +1,6 @@
 package com.undercontroll.domain.service.chat;
 
-import com.undercontroll.domain.support.Texts;
+import com.undercontroll.domain.service.text.TextNormalization;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -28,8 +28,8 @@ public final class QuestionSimilarity {
     }
 
     public static boolean similar(String left, String right) {
-        String a = Texts.normalize(left);
-        String b = Texts.normalize(right);
+        String a = TextNormalization.normalize(left);
+        String b = TextNormalization.normalize(right);
         if (a.equals(b) || a.contains(b) || b.contains(a)) {
             return true;
         }

@@ -1,16 +1,16 @@
-package com.undercontroll.domain.support;
+package com.undercontroll.domain.service.text;
 
 import java.text.Normalizer;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-public final class Texts {
+public final class TextNormalization {
 
     private static final Pattern COMBINING_MARKS = Pattern.compile("\\p{M}+");
     private static final Pattern NON_ALPHANUMERIC = Pattern.compile("[^a-z0-9\\s]");
     private static final Pattern WHITESPACE = Pattern.compile("\\s+");
 
-    private Texts() {
+    private TextNormalization() {
     }
 
     public static String firstNonBlank(String... values) {

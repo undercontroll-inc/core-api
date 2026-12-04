@@ -61,7 +61,7 @@ class CreateUserImplTest {
                 "Rua A",
                 "12345678901",
                 null,
-                UserType.CUSTOMER,
+                com.undercontroll.application.dto.user.UserType.CUSTOMER,
                 true,
                 false,
                 true,
@@ -91,7 +91,7 @@ class CreateUserImplTest {
         CreateUserResult output = useCase.execute(request);
 
         assertThat(output.name()).isEqualTo("Maria");
-        assertThat(output.userType()).isEqualTo(UserType.CUSTOMER);
+        assertThat(output.userType()).isEqualTo(com.undercontroll.application.dto.user.UserType.CUSTOMER);
 
         ArgumentCaptor<UserCreatedEvent> eventCaptor = ArgumentCaptor.forClass(UserCreatedEvent.class);
         verify(notificationGateway).handleUserCreated(eventCaptor.capture());
@@ -113,7 +113,7 @@ class CreateUserImplTest {
                 "Rua B",
                 "10987654321",
                 null,
-                UserType.ADMINISTRATOR,
+                com.undercontroll.application.dto.user.UserType.ADMINISTRATOR,
                 false,
                 false,
                 false,
@@ -151,7 +151,7 @@ class CreateUserImplTest {
     void execute_shouldRejectMissingRequiredFields() {
         CreateUserCommand request = new CreateUserCommand(
                 " ", "x@teste.com", "1199", "Silva", "pass", "Rua", "123", null,
-                UserType.CUSTOMER, false, false, false, "03143000"
+                com.undercontroll.application.dto.user.UserType.CUSTOMER, false, false, false, "03143000"
         );
 
         assertThrows(InvalidUserException.class, () -> useCase.execute(request));
@@ -162,7 +162,7 @@ class CreateUserImplTest {
     private static CreateUserCommand validInput() {
         return new CreateUserCommand(
                 "Maria", "maria@teste.com", "11999999999", "Silva", "any-pass", "Rua A",
-                "12345678901", null, UserType.CUSTOMER, true, false, true, "03143000"
+                "12345678901", null, com.undercontroll.application.dto.user.UserType.CUSTOMER, true, false, true, "03143000"
         );
     }
 }

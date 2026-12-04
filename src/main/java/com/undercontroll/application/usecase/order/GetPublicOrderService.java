@@ -85,9 +85,9 @@ public class GetPublicOrderService implements GetPublicOrderUseCase {
                 order.getId(),
                 OrderMessages.firstName(order.getUser()),
                 item == null ? null : new PublicOrderViewDevice(item.getType(), item.getBrand(), item.getModel()),
-                order.getStatus(),
+                com.undercontroll.application.dto.order.OrderStatus.fromDomain(order.getStatus()),
                 statusLabel(order),
-                order.getOutcome(),
+                com.undercontroll.application.dto.order.OrderOutcome.fromDomain(order.getOutcome()),
                 timeline(order),
                 devicePhotoUrl,
                 order.getBudgetSentAt() == null ? null : new PublicOrderViewBudget(
@@ -97,7 +97,7 @@ public class GetPublicOrderService implements GetPublicOrderUseCase {
                         order.getBudgetTotal(),
                         order.isReturnGuarantee() && shop.warrantyDays() > 0
                                 ? "Garantia de " + shop.warrantyDays() + " dias no conserto" : null),
-                order.getApprovalDecision() == ApprovalDecision.PENDING ? null : order.getApprovalDecision(),
+                order.getApprovalDecision() == ApprovalDecision.PENDING ? null : com.undercontroll.application.dto.order.ApprovalDecision.fromDomain(order.getApprovalDecision()),
                 order.getDecidedAt(),
                 order.getStatus() == OrderStatus.AWAITING_APPROVAL,
                 new PublicOrderViewShop(

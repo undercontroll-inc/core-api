@@ -2,10 +2,10 @@ package com.undercontroll.presentation.rest.response.order;
 
 import com.undercontroll.presentation.rest.response.orderitem.OrderItemDto;
 import com.undercontroll.presentation.rest.response.user.UserDto;
-import com.undercontroll.domain.model.order.ApprovalDecision;
-import com.undercontroll.domain.model.order.OrderActor;
-import com.undercontroll.domain.model.order.OrderOutcome;
-import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.application.dto.order.ApprovalDecision;
+import com.undercontroll.application.dto.order.OrderActor;
+import com.undercontroll.application.dto.order.OrderOutcome;
+import com.undercontroll.application.dto.order.OrderStatus;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.Instant;
 import java.util.List;

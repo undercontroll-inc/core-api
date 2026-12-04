@@ -8,7 +8,7 @@ import com.undercontroll.domain.model.LabelReading;
 import com.undercontroll.domain.model.insight.LlmFailure;
 import com.undercontroll.domain.model.insight.LlmFailureKind;
 import com.undercontroll.domain.model.stockimport.InvoiceFile;
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.domain.model.time.ElapsedTime;
 import com.undercontroll.infrastructure.config.ai.AiFeatureSettings;
 import com.undercontroll.infrastructure.metrics.FeatureMetrics;
 import java.nio.charset.StandardCharsets;
@@ -74,7 +74,7 @@ public class SpringAiLabelExtractionAdapter implements LabelExtractionGateway {
             LabelReading reading = objectMapper.readValue(content, LabelReadingJson.class).toDomain();
             metrics.record("success", finishReason, started);
             log.info("Label reading provider={} model={} isLabel={} durationMs={}", settings.provider().label(),
-                    settings.model(), reading.isLabel(), Durations.millisSince(started));
+                    settings.model(), reading.isLabel(), ElapsedTime.millisSince(started));
             return reading;
         } catch (JsonProcessingException ex) {
             metrics.record(LlmFailureKind.INVALID_OUTPUT.name(), finishReason, started);
@@ -85,7 +85,7 @@ public class SpringAiLabelExtractionAdapter implements LabelExtractionGateway {
             LlmFailure failure = LlmErrorClassifier.classify(ex);
             metrics.record(failure.kind().name(), null, started);
             log.warn("Label reading failed kind={} status={} durationMs={}", failure.kind(), failure.httpStatus(),
-                    Durations.millisSince(started));
+                    ElapsedTime.millisSince(started));
             throw new LabelReadingUnavailableException(ex);
         }
     }

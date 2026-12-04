@@ -79,7 +79,7 @@ class ChatConversationControllerTest {
     @DisplayName("list returns summaries with the public id and next cursor, never cached by clients")
     void list() throws Exception {
         when(listConversationsPort.execute(new ListConversationsCommand("abc", 5)))
-                .thenReturn(new ConversationPage(new ArrayList<>(List.of(CONVERSATION)), "next"));
+                .thenReturn(com.undercontroll.application.dto.chat.ListConversationsResult.from(new ConversationPage(new ArrayList<>(List.of(CONVERSATION)), "next")));
 
         mockMvc.perform(get(BASE).param("cursor", "abc").param("limit", "5"))
                 .andExpect(status().isOk())
@@ -139,7 +139,7 @@ class ChatConversationControllerTest {
     @DisplayName("rename returns the summary and delete returns 204")
     void renameAndDelete() throws Exception {
         when(renameConversationPort.execute(new RenameConversationCommand("kitchen", "Estoque")))
-                .thenReturn(CONVERSATION);
+                .thenReturn(com.undercontroll.application.dto.chat.ConversationResult.from(CONVERSATION));
 
         mockMvc.perform(patch(BASE + "/kitchen").contentType(MediaType.APPLICATION_JSON).content("{\"title\":\"Estoque\"}"))
                 .andExpect(status().isOk())

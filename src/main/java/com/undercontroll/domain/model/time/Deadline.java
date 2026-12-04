@@ -1,4 +1,4 @@
-package com.undercontroll.domain.support;
+package com.undercontroll.domain.model.time;
 
 import java.time.Duration;
 import java.util.function.LongSupplier;

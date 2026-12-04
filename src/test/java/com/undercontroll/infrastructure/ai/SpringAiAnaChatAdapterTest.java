@@ -5,7 +5,7 @@ import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.AnaReplyState;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
 import com.undercontroll.domain.model.chat.ChatMessage;
-import com.undercontroll.domain.support.Deadline;
+import com.undercontroll.domain.model.time.Deadline;
 import com.undercontroll.infrastructure.metrics.AiMetricsAdapter;
 import com.undercontroll.infrastructure.metrics.TestMetrics;
 import io.micrometer.core.instrument.Tag;

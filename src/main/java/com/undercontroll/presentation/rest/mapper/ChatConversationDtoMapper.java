@@ -4,36 +4,29 @@ import com.undercontroll.presentation.rest.response.chat.ChatMessageDto;
 import com.undercontroll.presentation.rest.response.chat.ConversationMessagesDto;
 import com.undercontroll.presentation.rest.response.chat.ConversationPageDto;
 import com.undercontroll.presentation.rest.response.chat.ConversationSummaryDto;
-import com.undercontroll.domain.model.chat.Conversation;
-import com.undercontroll.domain.model.chat.ConversationPage;
-import com.undercontroll.domain.model.chat.MessagePage;
-import com.undercontroll.domain.model.chat.StoredChatMessage;
+import com.undercontroll.application.dto.chat.ConversationResult;
+import com.undercontroll.application.dto.chat.ListConversationsResult;
+import com.undercontroll.application.dto.chat.ChatMessagePageResult;
+import com.undercontroll.application.dto.chat.ChatMessageResult;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
-import java.util.Locale;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface ChatConversationDtoMapper {
 
     @Mapping(target = "conversationId", source = "publicId")
-    ConversationSummaryDto toDto(Conversation conversation);
+    ConversationSummaryDto toDto(ConversationResult conversation);
 
-    ConversationPageDto toDto(ConversationPage page);
+    ConversationPageDto toDto(ListConversationsResult page);
 
-    @Mapping(target = "role", expression = "java(lower(message.role()))")
-    @Mapping(target = "state", expression = "java(lower(message.state()))")
-    ChatMessageDto toDto(StoredChatMessage message);
+    ChatMessageDto toDto(ChatMessageResult message);
 
-    default ConversationMessagesDto toDto(String conversationId, MessagePage page) {
+    default ConversationMessagesDto toDto(String conversationId, ChatMessagePageResult page) {
         return new ConversationMessagesDto(
                 conversationId,
                 page.items().stream().map(this::toDto).toList(),
                 page.nextCursor()
         );
-    }
-
-    default String lower(Enum<?> value) {
-        return value == null ? null : value.name().toLowerCase(Locale.ROOT);
     }
 }

@@ -17,14 +17,14 @@ import com.undercontroll.domain.model.order.OrderLifecycle;
 import com.undercontroll.domain.model.order.TrackingTokens;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Optional;
 
 @Slf4j
-@Component
+@Service
 @RequiredArgsConstructor
 public class OrderLifecycleService {
 

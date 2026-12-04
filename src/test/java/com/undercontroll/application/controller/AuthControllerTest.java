@@ -15,7 +15,7 @@ import com.undercontroll.application.port.in.auth.RefreshTokenUseCase;
 import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.domain.exception.InvalidTokenException;
 import com.undercontroll.application.dto.auth.AuthProvider;
-import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.application.dto.user.UserType;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import com.undercontroll.presentation.rest.handler.GlobalExceptionHandler;
 import org.junit.jupiter.api.DisplayName;

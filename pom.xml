@@ -261,7 +261,7 @@
                                         <include>com.undercontroll.domain.service.market</include>
                                         <include>com.undercontroll.domain.model</include>
                                         <include>com.undercontroll.domain.model.*</include>
-                                        <include>com.undercontroll.domain.support</include>
+                                        <include>com.undercontroll.domain.service.text</include>
                                         <include>com.undercontroll.application.usecase.*</include>
                                         <include>com.undercontroll.infrastructure.logging</include>
                                         <include>com.undercontroll.infrastructure.messaging.producers</include>

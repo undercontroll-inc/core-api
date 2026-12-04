@@ -1,6 +1,6 @@
 package com.undercontroll.application.dto.user;
 
-import com.undercontroll.domain.model.auth.UserType;
+
 import com.undercontroll.domain.model.User;
 
 public record UserOutput(
@@ -36,7 +36,7 @@ public record UserOutput(
                 user.getHasWhatsApp(),
                 user.getAlreadyRecurrent(),
                 user.getInFirstLogin(),
-                user.getUserType()
+                UserType.fromDomain(user.getUserType())
         );
     }
 }

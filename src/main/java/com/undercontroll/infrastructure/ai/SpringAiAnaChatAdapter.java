@@ -7,8 +7,8 @@ import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
 import com.undercontroll.domain.model.chat.ChatMessage;
 import com.undercontroll.domain.model.chat.ChatMessageRole;
-import com.undercontroll.domain.support.Deadline;
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.domain.model.time.Deadline;
+import com.undercontroll.domain.model.time.ElapsedTime;
 import com.undercontroll.infrastructure.metrics.FeatureMetrics;
 import java.time.Duration;
 import java.util.List;
@@ -64,25 +64,25 @@ public class SpringAiAnaChatAdapter implements AnaChatGateway {
         } catch (RuntimeException ex) {
             if (text.isBlank()) {
                 log.warn("Ana chat failed conversationId={} durationMs={} cause={}",
-                        turn.conversationId(), Durations.millisSince(started), ex.toString());
+                        turn.conversationId(), ElapsedTime.millisSince(started), ex.toString());
                 metrics.record(LlmErrorClassifier.classify(ex).kind().name(), null, started);
                 throw new AnaUnavailableException(ex);
             }
             log.warn("Ana chat interrupted conversationId={} durationMs={} cause={}",
-                    turn.conversationId(), Durations.millisSince(started), ex.toString());
+                    turn.conversationId(), ElapsedTime.millisSince(started), ex.toString());
             metrics.record(PARTIAL, AnaFinishReason.of(ex), started);
             return AnaReply.partial(text.content(), AnaFinishReason.of(ex));
         }
         if (text.isBlank()) {
             log.warn("Ana chat unavailable conversationId={} durationMs={}",
-                    turn.conversationId(), Durations.millisSince(started));
+                    turn.conversationId(), ElapsedTime.millisSince(started));
             metrics.record(EMPTY, text.finishReason, started);
             throw new AnaUnavailableException();
         }
         AnaReply reply = text.reply();
         metrics.record(reply.state().name(), text.finishReason, started);
         log.info("Ana chat finished conversationId={} state={} reason={} durationMs={}",
-                turn.conversationId(), reply.state(), reply.reason(), Durations.millisSince(started));
+                turn.conversationId(), reply.state(), reply.reason(), ElapsedTime.millisSince(started));
         return reply;
     }
 

@@ -20,7 +20,7 @@ import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.storage.StorageArea;
 import com.undercontroll.domain.model.storage.UploadIntent;
-import com.undercontroll.domain.support.Texts;
+import com.undercontroll.domain.service.text.TextNormalization;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Clock;
@@ -102,7 +102,7 @@ public class CreateStockImportService implements CreateStockImportUseCase {
                 .status(StockImportStatus.PROCESSING)
                 .stage(StockImportStage.RECEIVED)
                 .sourceType(type.sourceType())
-                .fileName(Texts.clip(Texts.blankToNull(upload.fileName()), 255))
+                .fileName(TextNormalization.clip(TextNormalization.blankToNull(upload.fileName()), 255))
                 .mimeType(type.mimeType())
                 .fileSha256(sha256(upload.content()))
                 .storageKey(intent.objectKey())

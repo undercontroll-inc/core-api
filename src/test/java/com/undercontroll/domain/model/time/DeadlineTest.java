@@ -1,4 +1,4 @@
-package com.undercontroll.domain.support;
+package com.undercontroll.domain.model.time;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

@@ -89,11 +89,11 @@ class OrderPhotoAndLabelTest {
         when(photos.countByOrderId(1)).thenReturn(3L);
         when(intents.countPending(StorageArea.ORDER_PHOTOS, "1", NOW)).thenReturn(2L);
 
-        assertSame(ticket, request.execute(new RequestOrderPhotoUploadCommand(1, OrderPhotoKind.DEVICE, "image/png", 6L)));
+        assertSame(ticket, request.execute(new RequestOrderPhotoUploadCommand(1, com.undercontroll.application.dto.order.OrderPhotoKind.DEVICE, "image/png", 6L)));
 
         when(intents.countPending(StorageArea.ORDER_PHOTOS, "1", NOW)).thenReturn(3L);
         assertThrows(OrderPhotoLimitException.class,
-                () -> request.execute(new RequestOrderPhotoUploadCommand(1, OrderPhotoKind.DEVICE, "image/png", 6L)));
+                () -> request.execute(new RequestOrderPhotoUploadCommand(1, com.undercontroll.application.dto.order.OrderPhotoKind.DEVICE, "image/png", 6L)));
         assertThrows(InvalidOrderPhotoException.class,
                 () -> request.execute(new RequestOrderPhotoUploadCommand(1, null, "image/png", 6L)));
     }
@@ -109,7 +109,7 @@ class OrderPhotoAndLabelTest {
         var second = complete.execute(1, UPLOAD);
 
         assertEquals(9L, first.id());
-        assertEquals(OrderPhotoKind.LABEL, first.kind());
+        assertEquals(com.undercontroll.application.dto.order.OrderPhotoKind.LABEL, first.kind());
         assertEquals("https://minio/signed", first.url());
         assertEquals(first.id(), second.id());
         verify(photos, times(1)).save(any());
@@ -139,13 +139,13 @@ class OrderPhotoAndLabelTest {
         when(uploads.complete(UPLOAD, StorageArea.LABEL_SCANS, null)).thenReturn(scan);
         when(storage.read(eq(StorageArea.LABEL_SCANS), eq("label-scans/7/a.png"), anyLong())).thenReturn(new byte[]{1});
 
-        LabelReading reading = reader.execute(UPLOAD);
+        var reading = reader.execute(UPLOAD);
         assertEquals("liquidificador", reading.type());
         assertEquals("127V", reading.voltage());
         assertEquals(1.0, reading.confidence());
 
         when(provider.get()).thenReturn(image -> new LabelReading(false, "x", "y", "z", "w", "220V", 0.2));
-        LabelReading notLabel = reader.execute(UPLOAD);
+        var notLabel = reader.execute(UPLOAD);
         assertFalse(notLabel.isLabel());
         assertNull(notLabel.brand());
 

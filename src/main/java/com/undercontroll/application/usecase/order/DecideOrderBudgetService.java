@@ -23,7 +23,7 @@ public class DecideOrderBudgetService implements DecideOrderBudgetUseCase {
         if (input.decision() == null) {
             throw new InvalidOrderTransitionException("Informe a decisão: APPROVED ou DECLINED");
         }
-        Order order = lifecycle.decide(input.orderId(), input.decision(), OrderActor.SHOP, input.note());
+        Order order = lifecycle.decide(input.orderId(), input.decision().toDomain(), OrderActor.SHOP, input.note());
         return assembler.detail(orderGateway.findById(order.getId()).orElse(order), true);
     }
 }

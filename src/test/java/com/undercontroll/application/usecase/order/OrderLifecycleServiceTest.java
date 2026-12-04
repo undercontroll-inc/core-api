@@ -179,14 +179,14 @@ class OrderLifecycleServiceTest {
         when(orders.findByTrackingToken("7Hq2xLmP9vKa3TzR8dNw4c")).thenReturn(Optional.of(order));
         when(orders.findById(123)).thenReturn(Optional.of(order));
 
-        PublicOrderView first = decisions.execute("7Hq2xLmP9vKa3TzR8dNw4c", ApprovalDecision.APPROVED);
-        PublicOrderView second = decisions.execute("7Hq2xLmP9vKa3TzR8dNw4c", ApprovalDecision.DECLINED);
+        PublicOrderView first = decisions.execute("7Hq2xLmP9vKa3TzR8dNw4c", com.undercontroll.application.dto.order.ApprovalDecision.APPROVED);
+        PublicOrderView second = decisions.execute("7Hq2xLmP9vKa3TzR8dNw4c", com.undercontroll.application.dto.order.ApprovalDecision.DECLINED);
 
-        assertEquals(ApprovalDecision.APPROVED, first.approvalDecision());
+        assertEquals(com.undercontroll.application.dto.order.ApprovalDecision.APPROVED, first.approvalDecision());
         assertEquals(OrderActor.CUSTOMER_LINK, order.getDecidedVia());
         assertFalse(first.canDecide());
-        assertEquals(ApprovalDecision.APPROVED, second.approvalDecision());
-        assertEquals(OrderStatus.IN_REPAIR, second.status());
+        assertEquals(com.undercontroll.application.dto.order.ApprovalDecision.APPROVED, second.approvalDecision());
+        assertEquals(com.undercontroll.application.dto.order.OrderStatus.IN_REPAIR, second.status());
     }
 
     @Test
@@ -198,7 +198,7 @@ class OrderLifecycleServiceTest {
         when(orders.findById(123)).thenReturn(Optional.of(order));
         when(orders.save(any(Order.class))).thenThrow(new OrderConcurrentUpdateException(123, null));
 
-        assertNotNull(decisions.execute("7Hq2xLmP9vKa3TzR8dNw4c", ApprovalDecision.APPROVED));
+        assertNotNull(decisions.execute("7Hq2xLmP9vKa3TzR8dNw4c", com.undercontroll.application.dto.order.ApprovalDecision.APPROVED));
     }
 
     @Test

@@ -139,7 +139,7 @@ class CreateOrderImplTest {
 
         assertNotNull(output);
         assertEquals(1, output.id());
-        assertEquals(OrderStatus.RECEIVED, output.status());
+        assertEquals(com.undercontroll.application.dto.order.OrderStatus.RECEIVED, output.status());
 
         verify(stockManagementGateway, times(1)).findComponentById(1);
         verify(stockManagementGateway, times(1)).validateStockAvailability(any(ComponentPart.class), eq(10));

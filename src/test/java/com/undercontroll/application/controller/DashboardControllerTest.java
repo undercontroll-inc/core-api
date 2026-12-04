@@ -2,7 +2,7 @@ package com.undercontroll.application.controller;
 
 import com.undercontroll.presentation.rest.controller.DashboardController;
 import com.undercontroll.presentation.rest.mapper.DashboardDtoMapperImpl;
-import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.application.dto.order.OrderStatus;
 import com.undercontroll.application.dto.dashboard.PeriodFilter;
 import com.undercontroll.application.dto.dashboard.StatusFilter;
 import com.undercontroll.application.port.out.TokenGateway;

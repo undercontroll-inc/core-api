@@ -1,10 +1,10 @@
-package com.undercontroll.domain.support;
+package com.undercontroll.domain.model.time;
 
 import java.util.concurrent.TimeUnit;
 
-public final class Durations {
+public final class ElapsedTime {
 
-    private Durations() {
+    private ElapsedTime() {
     }
 
     public static long millisSince(long startNanos) {

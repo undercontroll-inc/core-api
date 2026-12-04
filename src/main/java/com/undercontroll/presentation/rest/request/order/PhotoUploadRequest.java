@@ -1,6 +1,6 @@
 package com.undercontroll.presentation.rest.request.order;
 
-import com.undercontroll.domain.model.order.OrderPhotoKind;
+import com.undercontroll.application.dto.order.OrderPhotoKind;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record PhotoUploadRequest(

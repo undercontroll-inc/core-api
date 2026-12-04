@@ -5,7 +5,7 @@ import com.undercontroll.application.dto.chat.SendChatMessageCommand;
 import com.undercontroll.application.dto.chat.SendChatMessageResult;
 import com.undercontroll.application.port.in.chat.SendChatMessageUseCase;
 import com.undercontroll.domain.model.chat.AnaReply;
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.domain.model.time.ElapsedTime;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -35,7 +35,7 @@ public class SendChatMessageService implements SendChatMessageUseCase {
                 session.key().userId(),
                 session.conversationId(),
                 reply.state(),
-                Durations.millisSince(started)
+                ElapsedTime.millisSince(started)
         );
         return new SendChatMessageResult(session.conversationId(), reply, session.userMessageId(), assistantMessageId);
     }

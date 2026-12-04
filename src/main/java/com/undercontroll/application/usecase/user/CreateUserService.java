@@ -52,7 +52,7 @@ public class CreateUserService implements CreateUserUseCase {
             }
 
             String password = passwordEncoder.encode(
-                    request.userType().equals(UserType.ADMINISTRATOR)
+                    request.userType().toDomain().equals(UserType.ADMINISTRATOR)
                             ? request.password()
                             : createPasswordEventPort.execute(
                                     new CreatePasswordEventCommand(
@@ -77,7 +77,7 @@ public class CreateUserService implements CreateUserUseCase {
                     .hasWhatsApp(request.hasWhatsApp())
                     .alreadyRecurrent(request.alreadyRecurrent())
                     .inFirstLogin(request.inFirstLogin())
-                    .userType(request.userType())
+                    .userType(request.userType() == null ? null : request.userType().toDomain())
                     .build();
 
             User createdUser = userGateway.save(user);
@@ -101,7 +101,7 @@ public class CreateUserService implements CreateUserUseCase {
                     createdUser.getCEP(),
                     createdUser.getPhone(),
                     createdUser.getAvatarUrl(),
-                    createdUser.getUserType()
+                    com.undercontroll.application.dto.user.UserType.fromDomain(createdUser.getUserType())
             );
         } catch (InvalidUserException e) {
             metricsGateway.increment(MetricName.ACCOUNT_CREATION_FAILED);
