@@ -1,6 +1,6 @@
 package com.undercontroll.presentation.rest.request.auth;
 
-import com.undercontroll.domain.model.auth.AuthProvider;
+import com.undercontroll.application.dto.auth.AuthProvider;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

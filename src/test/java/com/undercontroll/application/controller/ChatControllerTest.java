@@ -12,7 +12,7 @@ import com.undercontroll.application.port.in.chat.GetChatSuggestionsUseCase;
 import com.undercontroll.application.port.in.chat.SendChatMessageUseCase;
 import com.undercontroll.application.port.in.chat.StreamChatMessageUseCase;
 import com.undercontroll.application.port.out.TokenGateway;
-import com.undercontroll.application.usecase.chat.AnaChatSession;
+import com.undercontroll.application.dto.chat.AnaChatSession;
 import com.undercontroll.domain.model.chat.AnaReply;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;
 import com.undercontroll.domain.model.chat.ConversationKey;

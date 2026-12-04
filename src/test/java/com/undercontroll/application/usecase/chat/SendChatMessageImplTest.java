@@ -1,5 +1,6 @@
 package com.undercontroll.application.usecase.chat;
 
+import com.undercontroll.application.dto.chat.AnaChatSession;
 import com.undercontroll.application.dto.chat.SendChatMessageCommand;
 import com.undercontroll.application.dto.chat.SendChatMessageResult;
 import com.undercontroll.application.port.out.AnaChatGateway;

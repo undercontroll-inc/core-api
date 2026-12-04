@@ -1,7 +1,7 @@
 package com.undercontroll.presentation.rest.sse;
 
 import com.undercontroll.presentation.rest.request.chat.SendChatMessageRequest;
-import com.undercontroll.application.usecase.chat.AnaChatSession;
+import com.undercontroll.application.dto.chat.AnaChatSession;
 import com.undercontroll.application.port.in.chat.StreamChatMessageUseCase;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Qualifier;

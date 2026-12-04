@@ -8,8 +8,6 @@ import com.undercontroll.presentation.rest.response.chat.SendChatMessageResponse
 import com.undercontroll.application.dto.chat.SendChatMessageResult;
 import com.undercontroll.application.port.in.chat.GetChatSuggestionsUseCase;
 import com.undercontroll.application.port.in.chat.SendChatMessageUseCase;
-import com.undercontroll.domain.model.chat.AnaReply;
-import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
@@ -27,12 +25,11 @@ public class ChatController implements ChatApi {
     public ResponseEntity<SendChatMessageResponse> sendMessage(SendChatMessageRequest message) {
         SendChatMessageResult output = sendChatMessagePort.execute(
                 new SendChatMessageCommand(message.content(), message.conversationId()));
-        AnaReply reply = output.reply();
         return ResponseEntity.ok(new SendChatMessageResponse(
                 output.conversationId(),
-                reply.content(),
-                reply.state().name().toLowerCase(Locale.ROOT),
-                reply.reason(),
+                output.content(),
+                output.state(),
+                output.reason(),
                 output.userMessageId(),
                 output.assistantMessageId()
         ));

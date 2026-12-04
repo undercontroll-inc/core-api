@@ -1,5 +1,6 @@
 package com.undercontroll.application.usecase.chat;
 
+import com.undercontroll.application.dto.chat.AnaChatSession;
 import com.undercontroll.application.port.in.chat.ChatStreamSink;
 import com.undercontroll.domain.model.chat.AnaReply;
 import java.util.Locale;

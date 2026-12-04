@@ -1,4 +1,4 @@
-package com.undercontroll.application.usecase.chat;
+package com.undercontroll.application.dto.chat;
 
 import com.undercontroll.application.port.out.ConversationLock;
 import com.undercontroll.domain.model.chat.AnaTurnRequest;

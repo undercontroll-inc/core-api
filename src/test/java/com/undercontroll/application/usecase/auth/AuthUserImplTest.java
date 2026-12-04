@@ -10,7 +10,7 @@ import com.undercontroll.application.port.out.RefreshTokenGateway;
 import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.domain.exception.InvalidAuthException;
 import com.undercontroll.domain.model.User;
-import com.undercontroll.domain.model.auth.AuthProvider;
+import com.undercontroll.application.dto.auth.AuthProvider;
 import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.repository.UserRepository;
 import java.util.Optional;

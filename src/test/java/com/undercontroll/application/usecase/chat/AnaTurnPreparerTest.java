@@ -1,5 +1,6 @@
 package com.undercontroll.application.usecase.chat;
 
+import com.undercontroll.application.dto.chat.AnaChatSession;
 import com.undercontroll.application.exception.AnaUnavailableException;
 import com.undercontroll.application.exception.ConversationBusyException;
 import com.undercontroll.application.exception.ConversationMemoryUnavailableException;
