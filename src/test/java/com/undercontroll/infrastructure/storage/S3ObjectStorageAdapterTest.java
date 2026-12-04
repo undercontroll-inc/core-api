@@ -1,5 +1,9 @@
 package com.undercontroll.infrastructure.storage;
 
+import software.amazon.awssdk.core.ResponseBytes;
+import software.amazon.awssdk.services.s3.model.GetObjectRequest;
+import software.amazon.awssdk.services.s3.model.GetObjectResponse;
+
 import com.undercontroll.application.exception.StorageUnavailableException;
 import com.undercontroll.application.dto.storage.PresignedUploadUrl;
 import com.undercontroll.domain.model.storage.StorageArea;
@@ -119,5 +123,20 @@ class S3ObjectStorageAdapterTest {
 
         assertThatThrownBy(() -> adapter.put(StorageArea.ORDER_EXPORTS, "order-exports/1.pdf", new byte[]{1}, "application/pdf"))
                 .isInstanceOf(StorageUnavailableException.class);
+    }
+
+    @Test
+    void readsOnlyTheRequestedPrefixAndRejectsOversizeDownloads() {
+        var area = StorageArea.ORDER_PHOTOS;
+        String key = "order-photos/12/sample.jpg";
+        var range = GetObjectRequest.builder().bucket("undercontroll-uploads").key(key).range("bytes=0-2").build();
+        byte[] bytes = {1, 2, 3};
+        when(s3.getObjectAsBytes(range)).thenReturn(ResponseBytes.fromByteArray(GetObjectResponse.builder().build(), bytes));
+        assertThat(adapter.readHead(area, key, 3)).containsExactly(bytes);
+        when(s3.headObject(any(HeadObjectRequest.class))).thenReturn(HeadObjectResponse.builder().contentLength(3L).build());
+        assertThatThrownBy(() -> adapter.read(area, key, 2)).hasMessage("Arquivo maior que o permitido");
+        var full = GetObjectRequest.builder().bucket("undercontroll-uploads").key(key).build();
+        when(s3.getObjectAsBytes(full)).thenReturn(ResponseBytes.fromByteArray(GetObjectResponse.builder().build(), bytes));
+        assertThat(adapter.read(area, key, 3)).containsExactly(bytes);
     }
 }
