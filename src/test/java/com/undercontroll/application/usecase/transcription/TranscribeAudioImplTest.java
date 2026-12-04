@@ -4,6 +4,8 @@ import com.undercontroll.domain.exception.InvalidTranscriptionException;
 import com.undercontroll.application.exception.TranscriptionUnavailableException;
 import com.undercontroll.application.port.out.AudioTranscriptionGateway;
 import com.undercontroll.domain.model.AudioClip;
+import com.undercontroll.application.dto.transcription.TranscribeAudioCommand;
+import com.undercontroll.domain.service.transcription.AudioClipValidator;
 import com.undercontroll.domain.model.AudioFormat;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -46,7 +48,7 @@ class TranscribeAudioImplTest {
         ready(EnumSet.allOf(AudioFormat.class));
         when(gateway.transcribe(any())).thenReturn("  Geladeira não gela  ");
 
-        String text = useCase.execute(new AudioClip(fixture("note.wav"), "audio/x-wav", "gravacao.WAV"));
+        String text = useCase.execute(new TranscribeAudioCommand(fixture("note.wav"), "audio/x-wav", "gravacao.WAV"));
 
         ArgumentCaptor<AudioClip> sent = ArgumentCaptor.forClass(AudioClip.class);
         verify(gateway).transcribe(sent.capture());
@@ -59,8 +61,8 @@ class TranscribeAudioImplTest {
     @Test
     @DisplayName("content decides the format when the MIME is missing or generic, whatever the extension says")
     void contentWins() throws IOException {
-        AudioClip octet = useCase.validate(new AudioClip(fixture("note.m4a"), "application/octet-stream", "audio.webm"));
-        AudioClip none = useCase.validate(new AudioClip(fixture("note.webm"), null, null));
+        AudioClip octet = AudioClipValidator.validate(new AudioClip(fixture("note.m4a"), "application/octet-stream", "audio.webm"), Duration.ofSeconds(180));
+        AudioClip none = AudioClipValidator.validate(new AudioClip(fixture("note.webm"), null, null), Duration.ofSeconds(180));
 
         assertThat(octet.format()).isEqualTo(AudioFormat.M4A);
         assertThat(octet.filename()).isEqualTo("audio.m4a");
@@ -70,7 +72,7 @@ class TranscribeAudioImplTest {
     @Test
     @DisplayName("a declared MIME that contradicts the content is rejected with both formats named")
     void mimeConflict() throws IOException {
-        AudioClip clip = new AudioClip(fixture("note.webm"), "audio/wav", "note.wav");
+        TranscribeAudioCommand clip = new TranscribeAudioCommand(fixture("note.webm"), "audio/wav", "note.wav");
 
         assertThatThrownBy(() -> useCase.execute(clip))
                 .isInstanceOf(InvalidTranscriptionException.class)
@@ -81,8 +83,8 @@ class TranscribeAudioImplTest {
     @Test
     @DisplayName("non-audio MIME and unrecognized content are rejected")
     void rejectsNonAudio() throws IOException {
-        AudioClip textMime = new AudioClip(fixture("note.wav"), "text/plain", "note.wav");
-        AudioClip garbage = new AudioClip("not audio".getBytes(), "audio/webm", "note.webm");
+        TranscribeAudioCommand textMime = new TranscribeAudioCommand(fixture("note.wav"), "text/plain", "note.wav");
+        TranscribeAudioCommand garbage = new TranscribeAudioCommand("not audio".getBytes(), "audio/webm", "note.webm");
 
         assertThatThrownBy(() -> useCase.execute(textMime)).hasMessageContaining("Unsupported audio type text/plain");
         assertThatThrownBy(() -> useCase.execute(garbage)).hasMessageContaining("unrecognized audio content");
@@ -92,7 +94,7 @@ class TranscribeAudioImplTest {
     @DisplayName("WAV longer than the maximum duration is rejected")
     void rejectsLongWav() throws IOException {
         TranscribeAudioService strict = new TranscribeAudioService(audioTranscriptionGateway, Duration.ofMillis(100));
-        AudioClip clip = new AudioClip(fixture("note.wav"), "audio/wav", "note.wav");
+        TranscribeAudioCommand clip = new TranscribeAudioCommand(fixture("note.wav"), "audio/wav", "note.wav");
 
         assertThatThrownBy(() -> strict.execute(clip)).hasMessageContaining("longer than");
     }
@@ -101,7 +103,7 @@ class TranscribeAudioImplTest {
     @DisplayName("a format the provider does not accept is a 400, not a provider error")
     void providerCapabilities() throws IOException {
         ready(EnumSet.of(AudioFormat.WAV));
-        AudioClip clip = new AudioClip(fixture("note.ogg"), "audio/ogg", "note.ogg");
+        TranscribeAudioCommand clip = new TranscribeAudioCommand(fixture("note.ogg"), "audio/ogg", "note.ogg");
 
         assertThatThrownBy(() -> useCase.execute(clip))
                 .isInstanceOf(InvalidTranscriptionException.class)
@@ -112,7 +114,7 @@ class TranscribeAudioImplTest {
     @DisplayName("returns 503 when no transcription gateway is configured")
     void unavailableWithoutGateway() throws IOException {
         when(audioTranscriptionGateway.get()).thenReturn(null);
-        AudioClip clip = new AudioClip(fixture("note.mp3"), "audio/mpeg", "note.mp3");
+        TranscribeAudioCommand clip = new TranscribeAudioCommand(fixture("note.mp3"), "audio/mpeg", "note.mp3");
 
         assertThatThrownBy(() -> useCase.execute(clip)).isInstanceOf(TranscriptionUnavailableException.class);
     }
@@ -122,7 +124,7 @@ class TranscribeAudioImplTest {
     void providerFailures() throws IOException {
         ready(EnumSet.allOf(AudioFormat.class));
         when(gateway.transcribe(any())).thenReturn(" ").thenThrow(new IllegalStateException("down"));
-        AudioClip clip = new AudioClip(fixture("note.mp3"), "audio/mpeg", "note.mp3");
+        TranscribeAudioCommand clip = new TranscribeAudioCommand(fixture("note.mp3"), "audio/mpeg", "note.mp3");
 
         assertThatThrownBy(() -> useCase.execute(clip)).isInstanceOf(TranscriptionUnavailableException.class);
         assertThatThrownBy(() -> useCase.execute(clip)).isInstanceOf(TranscriptionUnavailableException.class);
@@ -132,9 +134,9 @@ class TranscribeAudioImplTest {
     @DisplayName("requires a non-empty clip within 8MB")
     void sizeRules() {
         assertThatThrownBy(() -> useCase.execute(null)).isInstanceOf(InvalidTranscriptionException.class);
-        assertThatThrownBy(() -> useCase.execute(new AudioClip(new byte[0], "audio/webm", "note.webm")))
+        assertThatThrownBy(() -> useCase.execute(new TranscribeAudioCommand(new byte[0], "audio/webm", "note.webm")))
                 .hasMessageContaining("empty");
-        assertThatThrownBy(() -> useCase.execute(new AudioClip(new byte[(int) TranscribeAudioService.MAX_BYTES + 1], "audio/webm", "n.webm")))
+        assertThatThrownBy(() -> useCase.execute(new TranscribeAudioCommand(new byte[(int) AudioClipValidator.MAX_BYTES + 1], "audio/webm", "n.webm")))
                 .hasMessageContaining("8MB");
     }
 

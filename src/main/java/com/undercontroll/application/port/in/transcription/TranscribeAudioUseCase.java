@@ -1,8 +1,8 @@
 package com.undercontroll.application.port.in.transcription;
 
-import com.undercontroll.domain.model.AudioClip;
+import com.undercontroll.application.dto.transcription.TranscribeAudioCommand;
 
 public interface TranscribeAudioUseCase {
 
-    String execute(AudioClip audio);
+    String execute(TranscribeAudioCommand audio);
 }
