@@ -13,7 +13,7 @@ import static org.mockito.Mockito.mock;
 
 class RepositoryTransactionContractTest {
     @ParameterizedTest
-    @ValueSource(classes = {OrderTransactions.class, ComponentPartTransactions.class, DemandTransactions.class,
+    @ValueSource(classes = {OrderTransactions.class, DashboardReadTransactions.class, ComponentPartTransactions.class, DemandTransactions.class,
             OrderItemTransactions.class, OrderPhotoTransactions.class, OrderStatusEventTransactions.class,
             ComponentAliasTransactions.class, RefreshTokenTransactions.class})
     void forwardsRepositoryOperationArgumentsAndResults(Class<?> decorator) throws Exception {

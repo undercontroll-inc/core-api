@@ -8,8 +8,8 @@ import com.undercontroll.presentation.rest.response.dashboard.RevenueEvolutionRe
 import com.undercontroll.presentation.rest.response.dashboard.TopAppliancesResponse;
 import com.undercontroll.presentation.rest.response.dashboard.TopComponentsResponse;
 import com.undercontroll.presentation.rest.mapper.DashboardDtoMapper;
-import com.undercontroll.domain.model.dashboard.PeriodFilter;
-import com.undercontroll.domain.model.dashboard.StatusFilter;
+import com.undercontroll.application.dto.dashboard.PeriodFilter;
+import com.undercontroll.application.dto.dashboard.StatusFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;

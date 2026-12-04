@@ -1,10 +1,10 @@
 package com.undercontroll.application.usecase.dashboard;
 
-import com.undercontroll.domain.model.dashboard.PeriodFilter;
-import com.undercontroll.domain.model.dashboard.StatusFilter;
+import com.undercontroll.application.dto.dashboard.PeriodFilter;
+import com.undercontroll.application.dto.dashboard.StatusFilter;
 import com.undercontroll.application.dto.dashboard.DashboardDateFilter;
 import com.undercontroll.application.port.in.dashboard.GetAverageOrderPriceUseCase;
-import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.application.port.out.DashboardReadGateway;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
@@ -13,7 +13,7 @@ import java.time.LocalDate;
 @RequiredArgsConstructor
 public class GetAverageOrderPriceService implements GetAverageOrderPriceUseCase {
 
-    private final OrderRepository orderGateway;
+    private final DashboardReadGateway orderGateway;
 
     @Override
     public Double execute(PeriodFilter period, StatusFilter status) {

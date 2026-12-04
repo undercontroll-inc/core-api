@@ -1,6 +1,6 @@
 package com.undercontroll.application.dto.dashboard;
 
-import com.undercontroll.domain.model.dashboard.PeriodFilter;
+import com.undercontroll.application.dto.dashboard.PeriodFilter;
 import java.time.LocalDate;
 
 public final class DashboardDateFilter {

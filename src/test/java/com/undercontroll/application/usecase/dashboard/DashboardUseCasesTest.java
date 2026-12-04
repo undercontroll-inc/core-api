@@ -1,14 +1,14 @@
 package com.undercontroll.application.usecase.dashboard;
 
 import com.undercontroll.domain.model.order.OrderStatus;
-import com.undercontroll.domain.model.dashboard.PeriodFilter;
-import com.undercontroll.domain.model.dashboard.StatusFilter;
-import com.undercontroll.domain.repository.OrderRepository;
-import com.undercontroll.domain.model.dashboard.ApplianceCount;
-import com.undercontroll.domain.model.dashboard.ComponentUsage;
-import com.undercontroll.domain.model.dashboard.CustomerTypePoint;
-import com.undercontroll.domain.model.dashboard.RevenuePoint;
-import com.undercontroll.domain.model.dashboard.StatusCount;
+import com.undercontroll.application.dto.dashboard.PeriodFilter;
+import com.undercontroll.application.dto.dashboard.StatusFilter;
+import com.undercontroll.application.port.out.DashboardReadGateway;
+import com.undercontroll.application.dto.dashboard.ApplianceCount;
+import com.undercontroll.application.dto.dashboard.ComponentUsage;
+import com.undercontroll.application.dto.dashboard.CustomerTypePoint;
+import com.undercontroll.application.dto.dashboard.RevenuePoint;
+import com.undercontroll.application.dto.dashboard.StatusCount;
 import com.undercontroll.application.usecase.order.GetOrdersByStatusService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -30,7 +30,7 @@ class DashboardUseCasesTest {
     private static final List<String> ONGOING = List.of("RECEIVED", "AWAITING_APPROVAL", "IN_REPAIR");
 
     @Mock
-    private OrderRepository orderGateway;
+    private DashboardReadGateway orderGateway;
 
     @Test
     @DisplayName("scalar metrics query the gateway with the status filter names")

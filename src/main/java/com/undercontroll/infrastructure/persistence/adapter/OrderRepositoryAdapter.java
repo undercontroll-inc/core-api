@@ -1,16 +1,17 @@
 package com.undercontroll.infrastructure.persistence.adapter;
 
+import com.undercontroll.application.port.out.DashboardReadGateway;
 import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.PaginatedResult;
 import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
 import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.Demand;
-import com.undercontroll.domain.model.dashboard.ApplianceCount;
-import com.undercontroll.domain.model.dashboard.ComponentUsage;
-import com.undercontroll.domain.model.dashboard.CustomerTypePoint;
-import com.undercontroll.domain.model.dashboard.RevenuePoint;
-import com.undercontroll.domain.model.dashboard.StatusCount;
+import com.undercontroll.application.dto.dashboard.ApplianceCount;
+import com.undercontroll.application.dto.dashboard.ComponentUsage;
+import com.undercontroll.application.dto.dashboard.CustomerTypePoint;
+import com.undercontroll.application.dto.dashboard.RevenuePoint;
+import com.undercontroll.application.dto.dashboard.StatusCount;
 import com.undercontroll.domain.model.market.RepairCatalogRow;
 import com.undercontroll.infrastructure.persistence.mapper.DemandMapper;
 import com.undercontroll.infrastructure.persistence.mapper.OrderMapper;
@@ -31,7 +32,7 @@ import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-public class OrderRepositoryAdapter implements OrderRepository {
+public class OrderRepositoryAdapter implements OrderRepository, DashboardReadGateway {
 
     private final OrderJpaRepository orderJpaRepository;
     private final DemandJpaRepository demandRepository;

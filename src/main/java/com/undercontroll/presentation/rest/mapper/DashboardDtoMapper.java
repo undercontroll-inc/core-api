@@ -5,11 +5,11 @@ import com.undercontroll.presentation.rest.response.dashboard.OrdersByStatusResp
 import com.undercontroll.presentation.rest.response.dashboard.RevenueEvolutionResponseDataPoint;
 import com.undercontroll.presentation.rest.response.dashboard.TopAppliancesResponseApplianceCount;
 import com.undercontroll.presentation.rest.response.dashboard.TopComponentsResponseComponentUsage;
-import com.undercontroll.domain.model.dashboard.ApplianceCount;
-import com.undercontroll.domain.model.dashboard.ComponentUsage;
-import com.undercontroll.domain.model.dashboard.CustomerTypePoint;
-import com.undercontroll.domain.model.dashboard.RevenuePoint;
-import com.undercontroll.domain.model.dashboard.StatusCount;
+import com.undercontroll.application.dto.dashboard.ApplianceCount;
+import com.undercontroll.application.dto.dashboard.ComponentUsage;
+import com.undercontroll.application.dto.dashboard.CustomerTypePoint;
+import com.undercontroll.application.dto.dashboard.RevenuePoint;
+import com.undercontroll.application.dto.dashboard.StatusCount;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;

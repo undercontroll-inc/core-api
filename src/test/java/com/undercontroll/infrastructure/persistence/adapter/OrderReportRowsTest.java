@@ -1,11 +1,11 @@
 package com.undercontroll.infrastructure.persistence.adapter;
 
 import com.undercontroll.domain.model.order.OrderStatus;
-import com.undercontroll.domain.model.dashboard.ApplianceCount;
-import com.undercontroll.domain.model.dashboard.ComponentUsage;
-import com.undercontroll.domain.model.dashboard.CustomerTypePoint;
-import com.undercontroll.domain.model.dashboard.RevenuePoint;
-import com.undercontroll.domain.model.dashboard.StatusCount;
+import com.undercontroll.application.dto.dashboard.ApplianceCount;
+import com.undercontroll.application.dto.dashboard.ComponentUsage;
+import com.undercontroll.application.dto.dashboard.CustomerTypePoint;
+import com.undercontroll.application.dto.dashboard.RevenuePoint;
+import com.undercontroll.application.dto.dashboard.StatusCount;
 import com.undercontroll.domain.model.market.RepairCatalogRow;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

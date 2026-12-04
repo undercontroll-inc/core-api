@@ -7,8 +7,8 @@ import com.undercontroll.presentation.rest.response.dashboard.OrdersByStatusResp
 import com.undercontroll.presentation.rest.response.dashboard.RevenueEvolutionResponse;
 import com.undercontroll.presentation.rest.response.dashboard.TopAppliancesResponse;
 import com.undercontroll.presentation.rest.response.dashboard.TopComponentsResponse;
-import com.undercontroll.domain.model.dashboard.PeriodFilter;
-import com.undercontroll.domain.model.dashboard.StatusFilter;
+import com.undercontroll.application.dto.dashboard.PeriodFilter;
+import com.undercontroll.application.dto.dashboard.StatusFilter;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;

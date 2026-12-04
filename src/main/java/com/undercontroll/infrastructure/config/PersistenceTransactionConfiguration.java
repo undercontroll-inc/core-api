@@ -1,5 +1,6 @@
 package com.undercontroll.infrastructure.config;
 
+import com.undercontroll.application.usecase.transaction.DashboardReadTransactions;
 import com.undercontroll.application.usecase.transaction.ComponentAliasTransactions;
 import com.undercontroll.application.usecase.transaction.ComponentPartTransactions;
 import com.undercontroll.application.usecase.transaction.ConversationTransactions;
@@ -35,6 +36,12 @@ import org.springframework.context.annotation.Primary;
 
 @Configuration(proxyBeanMethods = false)
 public class PersistenceTransactionConfiguration {
+
+    @Bean
+    @Primary
+    DashboardReadTransactions dashboardReadTransactions(OrderRepositoryAdapter adapter) {
+        return new DashboardReadTransactions(adapter);
+    }
 
     @Bean
     @Primary

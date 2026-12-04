@@ -1,4 +1,4 @@
-package com.undercontroll.domain.model.dashboard;
+package com.undercontroll.application.dto.dashboard;
 
 import com.undercontroll.domain.model.order.OrderStatus;
 
