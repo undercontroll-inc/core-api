@@ -1,9 +1,9 @@
 package com.undercontroll.application.port.in.stockimport;
 
-import com.undercontroll.domain.model.stockimport.StockImport;
-import com.undercontroll.domain.model.stockimport.StockImportReview;
+import com.undercontroll.application.dto.stockimport.StockImportResult;
+import com.undercontroll.application.dto.stockimport.ReviewStockImportCommand;
 
 public interface ConfirmStockImportUseCase {
 
-    StockImport execute(Long importId, StockImportReview review);
+    StockImportResult execute(Long importId, ReviewStockImportCommand review);
 }

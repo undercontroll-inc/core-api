@@ -1,6 +1,6 @@
 package com.undercontroll.presentation.rest.response.stockimport;
 
-import com.undercontroll.domain.model.stockimport.StockImportMatchType;
+import com.undercontroll.application.dto.stockimport.StockImportMatchType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
 

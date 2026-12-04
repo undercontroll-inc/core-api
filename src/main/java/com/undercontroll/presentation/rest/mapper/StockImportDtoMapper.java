@@ -11,26 +11,26 @@ import com.undercontroll.presentation.rest.response.stockimport.StockImportItemD
 import com.undercontroll.presentation.rest.request.stockimport.StockImportReviewRequest;
 import com.undercontroll.presentation.rest.request.stockimport.StockImportReviewRequestInvoice;
 import com.undercontroll.presentation.rest.response.stockimport.StockImportSummaryDto;
-import com.undercontroll.domain.model.stockimport.MatchCandidate;
-import com.undercontroll.domain.model.stockimport.NewComponentSpec;
-import com.undercontroll.domain.model.stockimport.StockImport;
-import com.undercontroll.domain.model.stockimport.StockImportItem;
-import com.undercontroll.domain.model.stockimport.StockImportReview;
-import com.undercontroll.domain.model.stockimport.StockImportReviewItem;
+import com.undercontroll.application.dto.stockimport.MatchCandidateResult;
+import com.undercontroll.application.dto.stockimport.NewComponentCommand;
+import com.undercontroll.application.dto.stockimport.StockImportResult;
+import com.undercontroll.application.dto.stockimport.StockImportLineResult;
+import com.undercontroll.application.dto.stockimport.ReviewStockImportCommand;
+import com.undercontroll.application.dto.stockimport.ReviewStockImportLineCommand;
 import java.util.List;
 import org.springframework.stereotype.Component;
 
 @Component
 public class StockImportDtoMapper {
 
-    public StockImportReview toReview(StockImportReviewRequest request) {
+    public ReviewStockImportCommand toReview(StockImportReviewRequest request) {
         if (request == null) {
             return null;
         }
         StockImportDtoSupplier supplier = request.supplier();
         StockImportReviewRequestInvoice invoice = request.invoice();
-        List<StockImportReviewItem> items = request.items() == null ? null : request.items().stream()
-                .map(item -> item == null ? null : new StockImportReviewItem(
+        List<ReviewStockImportLineCommand> items = request.items() == null ? null : request.items().stream()
+                .map(item -> item == null ? null : new ReviewStockImportLineCommand(
                         item.id(),
                         item.description(),
                         item.quantity(),
@@ -39,13 +39,13 @@ public class StockImportDtoMapper {
                         item.action(),
                         item.componentId(),
                         Boolean.TRUE.equals(item.updatePrice()),
-                        item.newComponent() == null ? null : new NewComponentSpec(
+                        item.newComponent() == null ? null : new NewComponentCommand(
                                 item.newComponent().name(),
                                 item.newComponent().brand(),
                                 item.newComponent().category(),
                                 item.newComponent().description())))
                 .toList();
-        return new StockImportReview(
+        return new ReviewStockImportCommand(
                 supplier == null ? null : supplier.name(),
                 supplier == null ? null : supplier.cnpj(),
                 invoice == null ? null : invoice.number(),
@@ -55,7 +55,7 @@ public class StockImportDtoMapper {
         );
     }
 
-    public StockImportDto toDto(StockImport stockImport) {
+    public StockImportDto toDto(StockImportResult stockImport) {
         return new StockImportDto(
                 stockImport.id(),
                 stockImport.status(),
@@ -77,7 +77,7 @@ public class StockImportDtoMapper {
         );
     }
 
-    public StockImportSummaryDto toSummary(StockImport stockImport) {
+    public StockImportSummaryDto toSummary(StockImportResult stockImport) {
         return new StockImportSummaryDto(
                 stockImport.id(),
                 stockImport.status(),
@@ -92,8 +92,8 @@ public class StockImportDtoMapper {
         );
     }
 
-    StockImportItemDto toDto(StockImportItem item) {
-        NewComponentSpec spec = item.newComponent();
+    StockImportItemDto toDto(StockImportLineResult item) {
+        NewComponentCommand spec = item.newComponent();
         return new StockImportItemDto(
                 item.id(),
                 item.lineNumber(),
@@ -119,7 +119,7 @@ public class StockImportDtoMapper {
         );
     }
 
-    private StockImportItemDtoCandidate toDto(MatchCandidate candidate) {
+    private StockImportItemDtoCandidate toDto(MatchCandidateResult candidate) {
         return new StockImportItemDtoCandidate(candidate.componentId(), candidate.name(), candidate.brand(),
                 candidate.currentQuantity(), candidate.price(), candidate.score());
     }

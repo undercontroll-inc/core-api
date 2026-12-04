@@ -1,6 +1,6 @@
 package com.undercontroll.presentation.rest.request.stockimport;
 
-import com.undercontroll.domain.model.stockimport.StockImportItemAction;
+import com.undercontroll.application.dto.stockimport.StockImportItemAction;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.math.BigDecimal;
 import com.undercontroll.presentation.rest.response.stockimport.StockImportItemDtoNewComponent;

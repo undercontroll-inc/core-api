@@ -6,6 +6,7 @@ import com.undercontroll.domain.exception.StockImportNotFoundException;
 import com.undercontroll.application.port.out.StockImportDispatchGateway;
 import com.undercontroll.domain.repository.StockImportRepository;
 import com.undercontroll.domain.model.stockimport.StockImport;
+import com.undercontroll.application.dto.stockimport.StockImportResult;
 import com.undercontroll.application.port.in.stockimport.RetryStockImportUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -20,7 +21,11 @@ public class RetryStockImportService implements RetryStockImportUseCase {
     private final Clock clock;
 
     @Override
-    public StockImport execute(Long importId) {
+    public StockImportResult execute(Long importId) {
+        return StockImportResult.fromDomain(retryImport(importId));
+    }
+
+    StockImport retryImport(Long importId) {
         StockImport current = stockImportGateway.findById(importId)
                 .orElseThrow(() -> new StockImportNotFoundException(importId));
         if (current.status() != StockImportStatus.FAILED || !stockImportGateway.requeue(importId, clock.instant())) {

@@ -17,7 +17,7 @@ import com.undercontroll.application.port.in.stockimport.ListStockImportsUseCase
 import com.undercontroll.application.port.in.stockimport.RequestStockImportUploadUseCase;
 import com.undercontroll.application.port.in.stockimport.RetryStockImportUseCase;
 import com.undercontroll.application.port.in.stockimport.UpdateStockImportUseCase;
-import com.undercontroll.domain.model.stockimport.StockImportStatus;
+import com.undercontroll.application.dto.stockimport.StockImportStatus;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

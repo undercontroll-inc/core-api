@@ -25,7 +25,8 @@ import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.model.stockimport.StockImportItem;
 import com.undercontroll.domain.model.stockimport.StockImportItemAction;
 import com.undercontroll.domain.model.stockimport.StockImportMatchType;
-import com.undercontroll.domain.model.stockimport.StockImportReview;
+import com.undercontroll.application.dto.stockimport.ReviewStockImportCommand;
+import com.undercontroll.application.dto.stockimport.StockImportResult;
 import com.undercontroll.domain.model.stockimport.StockImportSourceType;
 import com.undercontroll.domain.model.stockimport.StockImportStage;
 import com.undercontroll.domain.model.stockimport.StockImportStatus;
@@ -148,9 +149,9 @@ class StockImportControllerTest {
                 .thenReturn(new UploadTicket(UPLOAD, new PresignedUploadUrl("http://minio:9000/undercontroll-uploads/stock-imports/12/a.pdf?sig",
                         "PUT", Map.of("Content-Type", "application/pdf", "Content-Length", "52000"), "stock-imports/12/a.pdf",
                         Instant.parse("2026-11-08T12:05:00Z"))));
-        when(createStockImportPort.execute(UPLOAD)).thenReturn(StockImport.builder()
+        when(createStockImportPort.execute(UPLOAD)).thenReturn(StockImportResult.fromDomain(StockImport.builder()
                 .id(1L).status(StockImportStatus.PROCESSING).stage(StockImportStage.RECEIVED)
-                .sourceType(StockImportSourceType.PDF).build());
+                .sourceType(StockImportSourceType.PDF).build()));
 
         mockMvc.perform(post(BASE + "/uploads").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"contentType\":\"application/pdf\",\"sizeBytes\":52000,\"fileName\":\"nota.pdf\"}"))
@@ -211,7 +212,7 @@ class StockImportControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("GET returns the import with nested supplier, invoice, match and item choices")
     void getImport() throws Exception {
-        when(getStockImportPort.execute(1L)).thenReturn(ready());
+        when(getStockImportPort.execute(1L)).thenReturn(StockImportResult.fromDomain(ready()));
 
         mockMvc.perform(get(BASE + "/1"))
                 .andExpect(status().isOk())
@@ -246,7 +247,7 @@ class StockImportControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("list passes status and limit and returns summaries")
     void list() throws Exception {
-        when(listStockImportsPort.execute(StockImportStatus.READY, 5)).thenReturn(List.of(ready()));
+        when(listStockImportsPort.execute(com.undercontroll.application.dto.stockimport.StockImportStatus.READY, 5)).thenReturn(List.of(StockImportResult.fromDomain(ready())));
 
         mockMvc.perform(get(BASE).param("status", "READY").param("limit", "5"))
                 .andExpect(status().isOk())
@@ -259,14 +260,14 @@ class StockImportControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("PUT maps the review request to the domain review")
     void update() throws Exception {
-        when(updateStockImportPort.execute(eq(1L), any())).thenReturn(ready());
+        when(updateStockImportPort.execute(eq(1L), any())).thenReturn(StockImportResult.fromDomain(ready()));
 
         mockMvc.perform(put(BASE + "/1").contentType(MediaType.APPLICATION_JSON).content(REVIEW))
                 .andExpect(status().isOk());
 
-        ArgumentCaptor<StockImportReview> captor = ArgumentCaptor.forClass(StockImportReview.class);
+        ArgumentCaptor<ReviewStockImportCommand> captor = ArgumentCaptor.forClass(ReviewStockImportCommand.class);
         verify(updateStockImportPort).execute(eq(1L), captor.capture());
-        StockImportReview review = captor.getValue();
+        ReviewStockImportCommand review = captor.getValue();
         assertEquals("12345678000195", review.supplierCnpj());
         assertEquals("1234", review.invoiceNumber());
         assertEquals(2, review.items().size());
@@ -308,7 +309,7 @@ class StockImportControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("retry is 202 and cancel is 204, 409 when confirmed")
     void retryAndCancel() throws Exception {
-        when(retryStockImportPort.execute(1L)).thenReturn(ready().toBuilder().status(StockImportStatus.PROCESSING).build());
+        when(retryStockImportPort.execute(1L)).thenReturn(StockImportResult.fromDomain(ready().toBuilder().status(StockImportStatus.PROCESSING).build()));
         mockMvc.perform(post(BASE + "/1/retry"))
                 .andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.status").value("PROCESSING"));

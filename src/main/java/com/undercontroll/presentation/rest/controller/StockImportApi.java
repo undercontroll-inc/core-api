@@ -7,7 +7,7 @@ import com.undercontroll.presentation.rest.response.stockimport.StockImportSumma
 import com.undercontroll.presentation.rest.request.storage.UploadReference;
 import com.undercontroll.presentation.rest.request.storage.UploadRequest;
 import com.undercontroll.presentation.rest.response.storage.UploadTicketDto;
-import com.undercontroll.domain.model.stockimport.StockImportStatus;
+import com.undercontroll.application.dto.stockimport.StockImportStatus;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;

@@ -88,7 +88,7 @@ class CreateStockImportImplTest {
     void createsImage() {
         uploaded("image/jpeg", JPEG);
 
-        StockImport created = create.execute(UPLOAD);
+        var created = create.execute(UPLOAD);
 
         ArgumentCaptor<StockImport> captor = ArgumentCaptor.forClass(StockImport.class);
         verify(gateway).create(captor.capture());
@@ -110,7 +110,7 @@ class CreateStockImportImplTest {
         StockImport existing = StockImport.builder().id(5L).build();
         when(gateway.findByStorageKey("stock-imports/12/a.bin")).thenReturn(Optional.of(existing));
 
-        assertSame(existing, create.execute(UPLOAD));
+        assertSame(existing, create.createImport(UPLOAD));
         verify(gateway, never()).create(any());
     }
 
@@ -153,6 +153,6 @@ class CreateStockImportImplTest {
     void xml() {
         uploaded("text/xml", XML);
 
-        assertEquals(StockImportSourceType.NFE_XML, create.execute(UPLOAD).sourceType());
+        assertEquals(StockImportSourceType.NFE_XML, create.createImport(UPLOAD).sourceType());
     }
 }

@@ -96,7 +96,7 @@ class ConfirmStockImportImplTest {
             return part;
         });
 
-        StockImport confirmed = confirm.execute(1L, review(5));
+        StockImport confirmed = confirm.confirmImport(1L, review(5));
 
         assertEquals(StockImportStatus.CONFIRMED, confirmed.status());
         assertEquals(NOW, confirmed.confirmedAt());
@@ -124,7 +124,7 @@ class ConfirmStockImportImplTest {
         when(components.existsById(9)).thenReturn(false);
 
         StockImportComponentNotFoundException ex = assertThrows(StockImportComponentNotFoundException.class,
-                () -> confirm.execute(1L, review(9)));
+                () -> confirm.confirmImport(1L, review(9)));
 
         assertEquals("items[0].componentId", ex.violations().getFirst().field());
         verify(components, never()).addStock(anyInt(), eq(100L), any());
@@ -136,7 +136,7 @@ class ConfirmStockImportImplTest {
     void alreadyConfirmed() {
         when(gateway.findByIdForUpdate(1L)).thenReturn(Optional.of(ready().toBuilder().status(StockImportStatus.CONFIRMED).build()));
 
-        assertThrows(StockImportInvalidStateException.class, () -> confirm.execute(1L, review(5)));
+        assertThrows(StockImportInvalidStateException.class, () -> confirm.confirmImport(1L, review(5)));
         verify(components, never()).addStock(any(), eq(100L), any());
     }
 }

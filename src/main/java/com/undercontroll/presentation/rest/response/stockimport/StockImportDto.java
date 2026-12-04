@@ -1,10 +1,10 @@
 package com.undercontroll.presentation.rest.response.stockimport;
 
-import com.undercontroll.domain.model.stockimport.StockImportFailureReason;
-import com.undercontroll.domain.model.stockimport.StockImportSourceType;
-import com.undercontroll.domain.model.stockimport.StockImportStage;
-import com.undercontroll.domain.model.stockimport.StockImportStatus;
-import com.undercontroll.domain.model.stockimport.StockImportWarning;
+import com.undercontroll.application.dto.stockimport.StockImportFailureReason;
+import com.undercontroll.application.dto.stockimport.StockImportSourceType;
+import com.undercontroll.application.dto.stockimport.StockImportStage;
+import com.undercontroll.application.dto.stockimport.StockImportStatus;
+import com.undercontroll.application.dto.stockimport.StockImportWarning;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.math.BigDecimal;
 import java.time.Instant;

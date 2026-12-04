@@ -9,9 +9,11 @@ import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.stockimport.ItemResult;
 import com.undercontroll.domain.model.stockimport.NewComponentSpec;
 import com.undercontroll.domain.model.stockimport.StockImport;
+import com.undercontroll.application.dto.stockimport.StockImportResult;
 import com.undercontroll.domain.model.stockimport.StockImportItem;
 import com.undercontroll.domain.model.stockimport.StockImportItemAction;
 import com.undercontroll.domain.model.stockimport.StockImportReview;
+import com.undercontroll.application.dto.stockimport.ReviewStockImportCommand;
 import com.undercontroll.domain.model.stockimport.StockImportReviewItem;
 import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import com.undercontroll.domain.repository.ComponentAliasRepository;
@@ -42,7 +44,11 @@ public class ConfirmStockImportService implements ConfirmStockImportUseCase {
 
     @Override
     @Transactional
-    public StockImport execute(Long importId, StockImportReview review) {
+    public StockImportResult execute(Long importId, ReviewStockImportCommand review) {
+        return StockImportResult.fromDomain(confirmImport(importId, review == null ? null : review.toDomain()));
+    }
+
+    StockImport confirmImport(Long importId, StockImportReview review) {
         StockImport current = stockImportGateway.findByIdForUpdate(importId)
                 .orElseThrow(() -> new StockImportNotFoundException(importId));
         if (current.status() != StockImportStatus.READY) {

@@ -13,6 +13,7 @@ import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.domain.model.stockimport.InvoiceFileType;
 import com.undercontroll.application.dto.stockimport.InvoiceUpload;
 import com.undercontroll.domain.model.stockimport.StockImport;
+import com.undercontroll.application.dto.stockimport.StockImportResult;
 import com.undercontroll.domain.model.stockimport.StockImportSourceType;
 import com.undercontroll.domain.model.stockimport.StockImportStage;
 import com.undercontroll.domain.model.stockimport.StockImportStatus;
@@ -70,7 +71,11 @@ public class CreateStockImportService implements CreateStockImportUseCase {
     }
 
     @Override
-    public StockImport execute(UUID uploadId) {
+    public StockImportResult execute(UUID uploadId) {
+        return StockImportResult.fromDomain(createImport(uploadId));
+    }
+
+    StockImport createImport(UUID uploadId) {
         if (uploadId == null) {
             throw new InvalidStockImportException("Informe o uploadId do arquivo enviado");
         }
