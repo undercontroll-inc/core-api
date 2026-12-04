@@ -1,5 +1,7 @@
 package com.undercontroll.infrastructure.scheduling;
 
+import com.undercontroll.application.usecase.stockimport.PurgeStockImportFilesService;
+import com.undercontroll.application.usecase.chat.PurgeDeletedConversationsService;
 import com.undercontroll.application.port.in.stockimport.ProcessStockImportsUseCase;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.model.stockimport.StockImport;
@@ -21,8 +23,8 @@ class StockImportWorkerTest {
     private final ObjectStorageGateway storage = mock(ObjectStorageGateway.class);
     private final Clock clock = Clock.fixed(Instant.parse("2026-11-20T10:00:00Z"), ZoneOffset.UTC);
     private final Duration retention = Duration.ofDays(30);
-    private final StockImportWorkerAdapter worker = new StockImportWorkerAdapter(process, imports, storage,
-            Runnable::run, clock, retention);
+    private final StockImportWorkerAdapter worker = new StockImportWorkerAdapter(process,
+            new PurgeStockImportFilesService(imports, storage, clock), Runnable::run, retention);
 
     @Test
     void drainsBatchesAndAcceptsDispatchAfterFailure() {
@@ -49,7 +51,7 @@ class StockImportWorkerTest {
         var conversations = mock(ConversationRepository.class);
         Instant before = clock.instant().minus(retention);
         when(conversations.purgeDeleted(before)).thenReturn(200, 5, 0);
-        new ChatHistoryPurgeJob(conversations, clock, retention).purge();
+        new ChatHistoryPurgeJob(new PurgeDeletedConversationsService(conversations, clock), retention).purge();
         verify(conversations, times(3)).purgeDeleted(before);
     }
 }

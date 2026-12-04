@@ -1,5 +1,6 @@
 package com.undercontroll.infrastructure.persistence.adapter;
 
+import com.undercontroll.application.usecase.storage.PurgeAbandonedUploadsService;
 import com.undercontroll.application.usecase.transaction.UploadIntentTransactions;
 
 import com.undercontroll.application.port.out.ObjectStorageGateway;
@@ -72,7 +73,7 @@ class UploadIntentGatewayImplTest {
         UploadIntent recent = pending("order-photos/12/new.jpg", NOW.minus(Duration.ofMinutes(10)));
         ObjectStorageGateway storage = mock(ObjectStorageGateway.class);
 
-        new StorageUploadSweeper(gateway, storage, Clock.fixed(NOW, ZoneOffset.UTC)).sweep();
+        new StorageUploadSweeper(new PurgeAbandonedUploadsService(gateway, storage, Clock.fixed(NOW, ZoneOffset.UTC))).sweep();
 
         verify(storage).delete(StorageArea.ORDER_PHOTOS, "order-photos/12/old.jpg");
         assertTrue(gateway.findById(abandoned.id()).isEmpty());

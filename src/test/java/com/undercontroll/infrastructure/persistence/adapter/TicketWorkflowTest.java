@@ -30,6 +30,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
+import com.undercontroll.application.usecase.ticket.DispatchTicketNotificationsService;
+import com.undercontroll.infrastructure.metrics.TicketDeliveryGatewayAdapter;
 import java.time.*;
 import java.util.*;
 import java.util.concurrent.*;
@@ -77,7 +79,10 @@ class TicketWorkflowTest {
         assertThat(service.execute(manual).receipt()).isEqualTo(first.receipt());
         assertThat(ticketGateway.detail(second.receipt().id()).ticket().getStackTrace()).doesNotContain("hidden-secret");
         var result = new java.util.concurrent.atomic.AtomicReference<>(NotificationOutcome.RETRY);
-        var worker = new TicketNotificationWorker(deliveryQueue, t -> new NotificationAttempt(result.get(), Duration.ZERO), new SimpleMeterRegistry(), io.micrometer.observation.ObservationRegistry.NOOP);
+        var meters = new SimpleMeterRegistry();
+        var delivery = new TicketDeliveryGatewayAdapter(t -> new NotificationAttempt(result.get(), Duration.ZERO),
+                meters, io.micrometer.observation.ObservationRegistry.NOOP);
+        var worker = new TicketNotificationWorker(new DispatchTicketNotificationsService(deliveryQueue, delivery), meters);
         worker.dispatch();
         assertThat(deliveryQueue.backlog().count()).isEqualTo(2);
         assertThat(ticketGateway.list(TicketStatus.OPEN, 0, 10)).hasSize(2);

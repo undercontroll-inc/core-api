@@ -1,10 +1,7 @@
 package com.undercontroll.infrastructure.scheduling;
 
+import com.undercontroll.application.port.in.stockimport.PurgeStockImportFilesUseCase;
 import com.undercontroll.application.port.out.StockImportDispatchGateway;
-import com.undercontroll.application.port.out.ObjectStorageGateway;
-import com.undercontroll.domain.repository.StockImportRepository;
-import com.undercontroll.domain.model.stockimport.StockImport;
-import com.undercontroll.domain.model.storage.StorageArea;
 import com.undercontroll.application.port.in.stockimport.ProcessStockImportsUseCase;
 import com.undercontroll.infrastructure.logging.MdcKeys;
 import lombok.extern.slf4j.Slf4j;
@@ -14,9 +11,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.task.TaskRejectedException;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-import java.time.Clock;
 import java.time.Duration;
-import java.time.Instant;
 import java.util.UUID;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -24,31 +19,23 @@ import java.util.concurrent.atomic.AtomicBoolean;
 @Slf4j
 @Component
 public class StockImportWorkerAdapter implements StockImportDispatchGateway {
-
-    static final int PURGE_BATCH = 200;
+    private final PurgeStockImportFilesUseCase purgeFiles;
 
     private final ProcessStockImportsUseCase processStockImportsPort;
-    private final StockImportRepository stockImportGateway;
-    private final ObjectStorageGateway storage;
     private final Executor executor;
-    private final Clock clock;
     private final Duration fileRetention;
     private final AtomicBoolean running = new AtomicBoolean(false);
     private final AtomicBoolean pending = new AtomicBoolean(false);
 
     public StockImportWorkerAdapter(
             ProcessStockImportsUseCase processStockImportsPort,
-            StockImportRepository stockImportGateway,
-            ObjectStorageGateway storage,
+            PurgeStockImportFilesUseCase purgeFiles,
             @Qualifier("taskExecutor") Executor executor,
-            Clock clock,
             @Value("${undercontroll.ai.stock-import.file-retention:30d}") Duration fileRetention
     ) {
         this.processStockImportsPort = processStockImportsPort;
-        this.stockImportGateway = stockImportGateway;
-        this.storage = storage;
+        this.purgeFiles = purgeFiles;
         this.executor = executor;
-        this.clock = clock;
         this.fileRetention = fileRetention;
     }
 
@@ -74,13 +61,7 @@ public class StockImportWorkerAdapter implements StockImportDispatchGateway {
     @Scheduled(cron = "${undercontroll.ai.stock-import.purge-cron:0 30 3 * * *}")
     public void purge() {
         try {
-            Instant before = clock.instant().minus(fileRetention);
-            int purged = stockImportGateway.purgeLegacyFiles(before);
-            for (StockImport stockImport : stockImportGateway.findStoredFilesToPurge(before, PURGE_BATCH)) {
-                storage.delete(StorageArea.STOCK_IMPORTS, stockImport.storageKey());
-                stockImportGateway.markFilePurged(stockImport.id(), clock.instant());
-                purged++;
-            }
+            int purged = purgeFiles.execute(fileRetention);
             if (purged > 0) {
                 log.info("Stock import purged {} stored file(s)", purged);
             }
