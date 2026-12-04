@@ -1,5 +1,6 @@
 package com.undercontroll.application.usecase.announcement;
 
+import com.undercontroll.application.dto.announcement.AnnouncementType;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.application.dto.announcement.AnnouncementOutput;
@@ -19,7 +20,7 @@ public final class AnnouncementOutputs {
                 announcement.getTitle(),
                 announcement.getContent(),
                 imageUrl(announcement, storageGateway),
-                announcement.getType(),
+                AnnouncementType.fromDomain(announcement.getType()),
                 announcement.getPublishedAt(),
                 announcement.getUpdatedAt()
         );

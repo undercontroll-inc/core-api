@@ -1,7 +1,7 @@
 package com.undercontroll.application.port.in.announcement;
 
 import com.undercontroll.application.dto.announcement.GetAnnouncementsResult;
-import com.undercontroll.domain.model.announcement.AnnouncementType;
+import com.undercontroll.application.dto.announcement.AnnouncementType;
 
 public interface GetAnnouncementsUseCase {
 

@@ -1,5 +1,6 @@
 package com.undercontroll.application.usecase.announcement;
 
+import com.undercontroll.application.dto.announcement.AnnouncementType;
 import com.undercontroll.application.dto.announcement.CreateAnnouncementCommand;
 import com.undercontroll.application.dto.announcement.CreateAnnouncementResult;
 import com.undercontroll.application.port.in.announcement.CreateAnnouncementUseCase;
@@ -34,7 +35,7 @@ public class CreateAnnouncementService implements CreateAnnouncementUseCase {
         Announcement announcement = Announcement.builder()
                 .title(input.title())
                 .content(input.description())
-                .type(input.type())
+                .type(AnnouncementType.toDomain(input.type()))
                 .build();
 
         Announcement announcementCreated = announcementGateway.save(announcement);
@@ -58,7 +59,7 @@ public class CreateAnnouncementService implements CreateAnnouncementUseCase {
                 announcementCreated.getTitle(),
                 announcementCreated.getContent(),
                 presignedUpload,
-                announcementCreated.getType(),
+                AnnouncementType.fromDomain(announcementCreated.getType()),
                 announcementCreated.getPublishedAt(),
                 announcementCreated.getUpdatedAt()
         );

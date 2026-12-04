@@ -1,5 +1,6 @@
 package com.undercontroll.application.usecase.announcement;
 
+import com.undercontroll.application.dto.announcement.AnnouncementType;
 import com.undercontroll.application.dto.announcement.UpdateAnnouncementCommand;
 import com.undercontroll.application.dto.announcement.UpdateAnnouncementResult;
 import com.undercontroll.application.port.in.announcement.UpdateAnnouncementUseCase;
@@ -44,7 +45,7 @@ public class UpdateAnnouncementService implements UpdateAnnouncementUseCase {
         }
 
         if (input.type() != null) {
-            announcement.setType(input.type());
+            announcement.setType(AnnouncementType.toDomain(input.type()));
         }
 
         PresignedUploadUrl imageUpload = input.imageUpload() == null
@@ -63,7 +64,7 @@ public class UpdateAnnouncementService implements UpdateAnnouncementUseCase {
                 saved.getContent(),
                 AnnouncementOutputs.imageUrl(saved, storageGateway),
                 imageUpload,
-                saved.getType(),
+                AnnouncementType.fromDomain(saved.getType()),
                 saved.getPublishedAt(),
                 saved.getUpdatedAt()
         );

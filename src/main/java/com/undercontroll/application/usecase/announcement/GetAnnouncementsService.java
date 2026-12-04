@@ -6,7 +6,7 @@ import com.undercontroll.application.port.in.announcement.GetAnnouncementsUseCas
 import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.domain.model.PaginatedResult;
-import com.undercontroll.domain.model.announcement.AnnouncementType;
+import com.undercontroll.application.dto.announcement.AnnouncementType;
 import com.undercontroll.domain.repository.AnnouncementRepository;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +22,7 @@ public class GetAnnouncementsService implements GetAnnouncementsUseCase {
     @Override
     public GetAnnouncementsResult execute(Integer page, Integer size, AnnouncementType type) {
         PaginatedResult<Announcement> result = announcementGateway
-                .findAllPaginated(page, size, type);
+                .findAllPaginated(page, size, AnnouncementType.toDomain(type));
 
         List<AnnouncementOutput> announcements = result.content().stream()
                 .map(announcement -> AnnouncementOutputs.from(announcement, storageGateway))

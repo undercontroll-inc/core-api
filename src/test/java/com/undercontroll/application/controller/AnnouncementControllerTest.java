@@ -20,7 +20,7 @@ import com.undercontroll.application.port.in.announcement.UpdateAnnouncementUseC
 import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.domain.exception.InvalidAnnouncementException;
 import com.undercontroll.application.dto.auth.AccessTokenClaims;
-import com.undercontroll.domain.model.announcement.AnnouncementType;
+import com.undercontroll.application.dto.announcement.AnnouncementType;
 import com.undercontroll.application.dto.storage.PresignedUploadUrl;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import java.time.Instant;

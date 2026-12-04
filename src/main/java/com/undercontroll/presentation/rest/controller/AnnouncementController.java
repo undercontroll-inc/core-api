@@ -7,7 +7,7 @@ import com.undercontroll.presentation.rest.response.announcement.GetPaginatedAnn
 import com.undercontroll.presentation.rest.request.announcement.UpdateAnnouncementRequest;
 import com.undercontroll.presentation.rest.response.announcement.UpdateAnnouncementResponse;
 import com.undercontroll.presentation.rest.mapper.AnnouncementDtoMapper;
-import com.undercontroll.domain.model.announcement.AnnouncementType;
+import com.undercontroll.application.dto.announcement.AnnouncementType;
 import com.undercontroll.application.port.in.announcement.CreateAnnouncementUseCase;
 import com.undercontroll.application.port.in.announcement.DeleteAnnouncementUseCase;
 import com.undercontroll.application.port.in.announcement.GetAnnouncementsUseCase;

@@ -20,7 +20,7 @@ import com.undercontroll.domain.exception.InvalidAnnouncementException;
 import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.domain.model.PaginatedResult;
-import com.undercontroll.domain.model.announcement.AnnouncementType;
+import com.undercontroll.application.dto.announcement.AnnouncementType;
 import com.undercontroll.domain.model.event.AnnouncementCreatedEvent;
 import com.undercontroll.domain.repository.AnnouncementRepository;
 import com.undercontroll.application.dto.storage.PresignedUploadUrl;
@@ -124,14 +124,14 @@ class AnnouncementImageUseCaseTest {
                 .title("With image")
                 .content("Content")
                 .imageKey("announcements/1/cover.png")
-                .type(AnnouncementType.UPDATES)
+                .type(com.undercontroll.domain.model.announcement.AnnouncementType.UPDATES)
                 .build();
         Announcement withoutImage = Announcement.builder()
                 .id(2)
                 .title("Without image")
                 .content("Content")
                 .imageKey(" ")
-                .type(AnnouncementType.HOLIDAY)
+                .type(com.undercontroll.domain.model.announcement.AnnouncementType.HOLIDAY)
                 .build();
 
         when(announcementGateway.findAllPaginated(0, 10, null))
@@ -174,7 +174,7 @@ class AnnouncementImageUseCaseTest {
                 .title("Title")
                 .content("Content")
                 .imageKey("announcements/3/cover.png")
-                .type(AnnouncementType.PROMOTIONS)
+                .type(com.undercontroll.domain.model.announcement.AnnouncementType.PROMOTIONS)
                 .build();
 
         when(announcementGateway.findById(3)).thenReturn(Optional.of(announcement));
@@ -198,7 +198,7 @@ class AnnouncementImageUseCaseTest {
     @Test
     void shouldReplaceImageAndFieldsOnUpdate() {
         UpdateAnnouncementService useCase = new UpdateAnnouncementService(announcementGateway, storageGateway);
-        Announcement announcement = Announcement.builder().id(5).title("Old").content("Old").type(AnnouncementType.UPDATES).build();
+        Announcement announcement = Announcement.builder().id(5).title("Old").content("Old").type(com.undercontroll.domain.model.announcement.AnnouncementType.UPDATES).build();
         when(announcementGateway.findById(5)).thenReturn(Optional.of(announcement));
         when(announcementGateway.save(any(Announcement.class))).thenAnswer(invocation -> invocation.getArgument(0));
         when(storageGateway.presignUpload(eq(StorageArea.ANNOUNCEMENT_IMAGES), any(String.class), any(String.class), anyLong()))

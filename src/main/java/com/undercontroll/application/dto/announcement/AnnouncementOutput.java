@@ -1,6 +1,6 @@
 package com.undercontroll.application.dto.announcement;
 
-import com.undercontroll.domain.model.announcement.AnnouncementType;
+
 import java.time.LocalDateTime;
 
 public record AnnouncementOutput(

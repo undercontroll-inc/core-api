@@ -34,7 +34,9 @@ final class CacheTypeIdResolver extends ClassNameIdResolver {
 
     @Override
     public JavaType typeFromId(DatabindContext context, String id) throws IOException {
-        return super.typeFromId(context, CURRENT_TYPES.getOrDefault(id, id));
+        String expectedType = _baseType.getRawClass().getName();
+        String currentType = id.equals(WIRE_TYPES.get(expectedType)) ? expectedType : CURRENT_TYPES.getOrDefault(id, id);
+        return super.typeFromId(context, currentType);
     }
 
     private static Map<String, String> loadAliases() {
@@ -52,6 +54,9 @@ final class CacheTypeIdResolver extends ClassNameIdResolver {
     private static Map<String, String> reverseAliases() {
         Map<String, String> wire = new HashMap<>();
         CURRENT_TYPES.forEach((oldType, newType) -> wire.put(newType, oldType));
+        // Both sides of the application boundary used this enum identifier before the split.
+        wire.put(com.undercontroll.application.dto.announcement.AnnouncementType.class.getName(),
+                "com.undercontroll.domain.enums.AnnouncementType");
         return Map.copyOf(wire);
     }
 }

@@ -10,7 +10,7 @@ import com.undercontroll.presentation.rest.response.announcement.CreateAnnouncem
 import com.undercontroll.presentation.rest.response.announcement.GetPaginatedAnnouncementResponse;
 import com.undercontroll.presentation.rest.request.announcement.UpdateAnnouncementRequest;
 import com.undercontroll.presentation.rest.response.announcement.UpdateAnnouncementResponse;
-import com.undercontroll.domain.model.announcement.AnnouncementType;
+import com.undercontroll.application.dto.announcement.AnnouncementType;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
