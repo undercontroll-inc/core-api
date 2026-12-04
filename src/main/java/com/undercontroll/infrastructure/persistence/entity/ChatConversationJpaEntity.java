@@ -4,14 +4,12 @@ import com.undercontroll.domain.model.chat.TitleSource;
 import jakarta.persistence.*;
 import java.time.Instant;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
-@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
@@ -59,4 +57,8 @@ public class ChatConversationJpaEntity {
 
     @Column(name = "deleted_at")
     private Instant deletedAt;
+
+    public static ChatConversationJpaEntityBuilder builder() {
+        return new ChatConversationJpaEntityBuilder();
+    }
 }

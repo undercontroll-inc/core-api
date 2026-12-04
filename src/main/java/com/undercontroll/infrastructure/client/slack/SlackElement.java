@@ -5,7 +5,6 @@ import lombok.*;
 
 @Getter
 @Setter
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -13,5 +12,8 @@ public class SlackElement {
 
     private String type;
     private String text;
-}
 
+    public static SlackElementBuilder builder() {
+        return new SlackElementBuilder();
+    }
+}

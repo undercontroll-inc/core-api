@@ -5,7 +5,6 @@ import lombok.*;
 
 @Getter
 @Setter
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -15,5 +14,8 @@ public class SlackText {
     private String text;
     private Boolean emoji;
     private String verbatim;
-}
 
+    public static SlackTextBuilder builder() {
+        return new SlackTextBuilder();
+    }
+}

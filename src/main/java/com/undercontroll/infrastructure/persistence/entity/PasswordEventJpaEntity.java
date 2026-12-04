@@ -12,7 +12,6 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 @Entity
 @Table(name = "password_event")
 public class PasswordEventJpaEntity {
@@ -35,4 +34,7 @@ public class PasswordEventJpaEntity {
     @CreationTimestamp
     private LocalDateTime createdAt;
 
+    public static PasswordEventJpaEntityBuilder builder() {
+        return new PasswordEventJpaEntityBuilder();
+    }
 }

@@ -8,7 +8,6 @@ import java.util.List;
 
 @Getter
 @Setter
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
@@ -34,7 +33,9 @@ public class ComponentPartJpaEntity {
     private Long quantity;
 
     @OneToMany(mappedBy = "component", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
     private List<DemandJpaEntity> demands = new ArrayList<>();
 
+    public static ComponentPartJpaEntityBuilder builder() {
+        return new ComponentPartJpaEntityBuilder();
+    }
 }

@@ -12,7 +12,6 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @AllArgsConstructor
-@Builder
 @NoArgsConstructor
 @Table(name = "`user`")
 public class UserJpaEntity {
@@ -52,4 +51,7 @@ public class UserJpaEntity {
     @Enumerated(EnumType.STRING)
     private UserType userType;
 
+    public static UserJpaEntityBuilder builder() {
+        return new UserJpaEntityBuilder();
+    }
 }

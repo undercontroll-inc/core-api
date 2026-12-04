@@ -6,7 +6,6 @@ import java.util.List;
 
 @Getter
 @Setter
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -22,5 +21,8 @@ public class SlackBlock {
     private List<SlackElement> elements;
 
     private List<SlackElement> accessory;
-}
 
+    public static SlackBlockBuilder builder() {
+        return new SlackBlockBuilder();
+    }
+}

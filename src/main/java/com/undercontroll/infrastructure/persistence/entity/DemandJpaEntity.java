@@ -5,7 +5,6 @@ import lombok.*;
 
 @Getter
 @Setter
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
@@ -25,4 +24,7 @@ public class DemandJpaEntity {
     @JoinColumn(name = "order_id")
     private OrderJpaEntity order;
 
+    public static DemandJpaEntityBuilder builder() {
+        return new DemandJpaEntityBuilder();
+    }
 }

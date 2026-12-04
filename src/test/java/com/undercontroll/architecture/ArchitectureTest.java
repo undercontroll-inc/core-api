@@ -20,6 +20,14 @@ class ArchitectureTest {
             .importPackages("com.undercontroll");
 
     @Test
+    void generatedAndHandwrittenProductionTypesAreTopLevel() {
+        for (JavaClass type : PRODUCTION) {
+            assertTrue(type.isTopLevelClass() || type.isAnonymousClass() || type.reflect().isSynthetic(),
+                    type::getName);
+        }
+    }
+
+    @Test
     void dependencyRule() {
         classes().that().resideInAPackage(BASE + "domain..").should()
                 .onlyDependOnClassesThat().resideInAnyPackage("java..", BASE + "domain..").check(PRODUCTION);

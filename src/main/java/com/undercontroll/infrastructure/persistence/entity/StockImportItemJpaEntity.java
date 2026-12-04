@@ -4,7 +4,6 @@ import com.undercontroll.domain.model.stockimport.StockImportItemAction;
 import com.undercontroll.domain.model.stockimport.StockImportMatchType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -12,7 +11,6 @@ import java.math.BigDecimal;
 
 @Getter
 @Setter
-@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
@@ -100,4 +98,8 @@ public class StockImportItemJpaEntity {
 
     @Column(name = "result_new_quantity")
     private Long resultNewQuantity;
+
+    public static StockImportItemJpaEntityBuilder builder() {
+        return new StockImportItemJpaEntityBuilder();
+    }
 }

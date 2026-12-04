@@ -6,7 +6,6 @@ import com.undercontroll.domain.model.stockimport.StockImportStage;
 import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -18,7 +17,6 @@ import java.util.List;
 
 @Getter
 @Setter
-@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
@@ -129,6 +127,9 @@ public class StockImportJpaEntity {
 
     @OneToMany(mappedBy = "stockImport", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("lineNumber ASC")
-    @Builder.Default
     private List<StockImportItemJpaEntity> items = new ArrayList<>();
+
+    public static StockImportJpaEntityBuilder builder() {
+        return new StockImportJpaEntityBuilder();
+    }
 }

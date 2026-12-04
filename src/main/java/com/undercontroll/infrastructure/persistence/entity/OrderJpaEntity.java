@@ -17,7 +17,6 @@ import java.util.List;
 
 @Getter
 @Setter
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
@@ -30,11 +29,9 @@ public class OrderJpaEntity {
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "order_id")
-    @Builder.Default
     private List<OrderItemJpaEntity> orderItems = new ArrayList<>();
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
     private List<DemandJpaEntity> demands = new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -112,5 +109,9 @@ public class OrderJpaEntity {
 
     public void removeOrderItem(OrderItemJpaEntity orderItem) {
         this.orderItems.remove(orderItem);
+    }
+
+    public static OrderJpaEntityBuilder builder() {
+        return new OrderJpaEntityBuilder();
     }
 }

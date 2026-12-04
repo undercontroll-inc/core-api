@@ -6,7 +6,6 @@ import java.util.List;
 
 @Getter
 @Setter
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -15,5 +14,8 @@ public class SlackMessage {
     private String text;
 
     private List<SlackBlock> blocks;
-}
 
+    public static SlackMessageBuilder builder() {
+        return new SlackMessageBuilder();
+    }
+}
