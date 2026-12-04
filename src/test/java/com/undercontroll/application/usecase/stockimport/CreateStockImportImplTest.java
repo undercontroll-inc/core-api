@@ -57,6 +57,7 @@ class CreateStockImportImplTest {
     private StorageUploadService uploads;
     private ObjectStorageGateway storage;
     private CreateStockImportService create;
+    private RequestStockImportUploadService requestUpload;
 
     @BeforeEach
     @SuppressWarnings("unchecked")
@@ -69,6 +70,7 @@ class CreateStockImportImplTest {
         uploads = mock(StorageUploadService.class);
         storage = mock(ObjectStorageGateway.class);
         CurrentUserIdGateway user = () -> 12;
+        requestUpload = new RequestStockImportUploadService(ai, uploads);
         create = new CreateStockImportService(gateway, ai, pdf, dispatcher, user, Clock.fixed(NOW, ZoneOffset.UTC), uploads, storage);
         when(gateway.create(any())).thenAnswer(invocation -> ((StockImport) invocation.getArgument(0)).toBuilder().id(1L).build());
         when(gateway.findByStorageKey(any())).thenReturn(Optional.empty());
@@ -120,12 +122,12 @@ class CreateStockImportImplTest {
         when(uploads.request(StorageArea.STOCK_IMPORTS, "image/heic", 10L, "a.heic", null, null)).thenThrow(new InvalidUploadException("Tipo"));
         when(ai.get()).thenReturn(null);
 
-        assertSame(ticket, create.execute(new RequestStockImportUploadCommand("text/xml", 10L, "nfe.xml")));
+        assertSame(ticket, requestUpload.execute(new RequestStockImportUploadCommand("text/xml", 10L, "nfe.xml")));
         assertThrows(StockImportUnavailableException.class,
-                () -> create.execute(new RequestStockImportUploadCommand("image/jpeg", 10L, "a.jpg")));
+                () -> requestUpload.execute(new RequestStockImportUploadCommand("image/jpeg", 10L, "a.jpg")));
         when(ai.get()).thenReturn(mock(InvoiceExtractionGateway.class));
         assertThrows(InvalidStockImportException.class,
-                () -> create.execute(new RequestStockImportUploadCommand("image/heic", 10L, "a.heic")));
+                () -> requestUpload.execute(new RequestStockImportUploadCommand("image/heic", 10L, "a.heic")));
     }
 
     @Test

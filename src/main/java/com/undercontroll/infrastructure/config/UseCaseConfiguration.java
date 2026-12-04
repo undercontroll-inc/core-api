@@ -16,8 +16,7 @@ import com.undercontroll.application.port.out.Sleeper;
 import com.undercontroll.application.port.out.SuggestionStoreGateway;
 import com.undercontroll.application.usecase.chat.AnaTurnPreparer;
 import com.undercontroll.application.usecase.chat.GetChatSuggestionsService;
-import com.undercontroll.application.usecase.order.OrderLifecycleService;
-import com.undercontroll.application.usecase.order.PublicOrderService;
+import com.undercontroll.application.usecase.order.GetPublicOrderService;
 import com.undercontroll.application.usecase.stockimport.MatchStockComponentService;
 import com.undercontroll.application.usecase.stockimport.ProcessStockImportsService;
 import com.undercontroll.application.usecase.stockimport.RunStockImportService;
@@ -41,17 +40,16 @@ import org.springframework.context.annotation.Configuration;
 public class UseCaseConfiguration {
 
     @Bean
-    PublicOrderService publicOrderService(
+    GetPublicOrderService publicOrderService(
             OrderRepository orderGateway,
             OrderStatusEventRepository statusEvents,
             OrderPhotoRepository photos,
             ObjectStorageGateway storage,
-            OrderLifecycleService lifecycle,
             ShopProfile shop,
             Clock clock,
             @Value("${undercontroll.public.link-ttl-after-delivery:60d}") Duration linkTtlAfterDelivery
     ) {
-        return new PublicOrderService(orderGateway, statusEvents, photos, storage, lifecycle, shop, clock, linkTtlAfterDelivery);
+        return new GetPublicOrderService(orderGateway, statusEvents, photos, storage, shop, clock, linkTtlAfterDelivery);
     }
 
     @Bean

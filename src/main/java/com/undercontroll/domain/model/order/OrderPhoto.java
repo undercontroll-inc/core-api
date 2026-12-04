@@ -11,4 +11,5 @@ public record OrderPhoto(
         long size,
         Instant createdAt
 ) {
+    public static final int MAX_PER_ORDER = 6;
 }

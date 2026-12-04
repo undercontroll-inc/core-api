@@ -53,7 +53,9 @@ class OrderPhotoAndLabelTest {
     private UploadIntentRepository intents;
     private StorageUploadService uploads;
     private ObjectStorageGateway storage;
-    private OrderPhotoService useCases;
+    private RequestOrderPhotoUploadService request;
+    private CompleteOrderPhotoUploadService complete;
+    private DeleteOrderPhotoService delete;
 
     @BeforeEach
     void setUp() {
@@ -63,7 +65,10 @@ class OrderPhotoAndLabelTest {
         uploads = mock(StorageUploadService.class);
         storage = mock(ObjectStorageGateway.class);
         OrderDetailsAssembler assembler = new OrderDetailsAssembler(null, photos, storage, null);
-        useCases = new OrderPhotoService(access, photos, intents, uploads, storage, assembler, Clock.fixed(NOW, ZoneOffset.UTC));
+        var clock = Clock.fixed(NOW, ZoneOffset.UTC);
+        request = new RequestOrderPhotoUploadService(access, photos, intents, uploads, clock);
+        complete = new CompleteOrderPhotoUploadService(access, photos, uploads, assembler, clock);
+        delete = new DeleteOrderPhotoService(photos, storage);
         when(access.require(1)).thenReturn(Order.builder().id(1).build());
         when(photos.save(any())).thenAnswer(invocation -> {
             OrderPhoto photo = invocation.getArgument(0);
@@ -84,13 +89,13 @@ class OrderPhotoAndLabelTest {
         when(photos.countByOrderId(1)).thenReturn(3L);
         when(intents.countPending(StorageArea.ORDER_PHOTOS, "1", NOW)).thenReturn(2L);
 
-        assertSame(ticket, useCases.execute(new RequestOrderPhotoUploadCommand(1, OrderPhotoKind.DEVICE, "image/png", 6L)));
+        assertSame(ticket, request.execute(new RequestOrderPhotoUploadCommand(1, OrderPhotoKind.DEVICE, "image/png", 6L)));
 
         when(intents.countPending(StorageArea.ORDER_PHOTOS, "1", NOW)).thenReturn(3L);
         assertThrows(OrderPhotoLimitException.class,
-                () -> useCases.execute(new RequestOrderPhotoUploadCommand(1, OrderPhotoKind.DEVICE, "image/png", 6L)));
+                () -> request.execute(new RequestOrderPhotoUploadCommand(1, OrderPhotoKind.DEVICE, "image/png", 6L)));
         assertThrows(InvalidOrderPhotoException.class,
-                () -> useCases.execute(new RequestOrderPhotoUploadCommand(1, null, "image/png", 6L)));
+                () -> request.execute(new RequestOrderPhotoUploadCommand(1, null, "image/png", 6L)));
     }
 
     @Test
@@ -100,8 +105,8 @@ class OrderPhotoAndLabelTest {
         when(photos.findByStorageKey("order-photos/1/a.png")).thenReturn(Optional.empty())
                 .thenReturn(Optional.of(new OrderPhoto(9L, 1, OrderPhotoKind.LABEL, "order-photos/1/a.png", "image/png", 6, NOW)));
 
-        var first = useCases.execute(1, UPLOAD);
-        var second = useCases.execute(1, UPLOAD);
+        var first = complete.execute(1, UPLOAD);
+        var second = complete.execute(1, UPLOAD);
 
         assertEquals(9L, first.id());
         assertEquals(OrderPhotoKind.LABEL, first.kind());
@@ -115,11 +120,11 @@ class OrderPhotoAndLabelTest {
     void deletes() {
         when(photos.findById(1, 9L)).thenReturn(Optional.of(new OrderPhoto(9L, 1, OrderPhotoKind.DEVICE, "order-photos/1/a.jpg", "image/jpeg", 5, NOW)));
 
-        useCases.execute(1, 9L);
+        delete.execute(1, 9L);
 
         verify(photos).delete(9L);
         verify(storage).delete(StorageArea.ORDER_PHOTOS, "order-photos/1/a.jpg");
-        assertThrows(OrderPhotoNotFoundException.class, () -> useCases.execute(1, 10L));
+        assertThrows(OrderPhotoNotFoundException.class, () -> delete.execute(1, 10L));
     }
 
     @Test
@@ -155,7 +160,7 @@ class OrderPhotoAndLabelTest {
 
         when(provider.get()).thenReturn(null);
         assertThrows(LabelReadingUnavailableException.class, () -> reader.execute(UPLOAD));
-        assertThrows(LabelReadingUnavailableException.class, () -> reader.execute("image/png", 10L));
+        assertThrows(LabelReadingUnavailableException.class, () -> new RequestLabelUploadService(provider, uploads).execute("image/png", 10L));
         verify(uploads, never()).request(eq(StorageArea.LABEL_SCANS), any(), any(), any(), any(), any());
     }
 }

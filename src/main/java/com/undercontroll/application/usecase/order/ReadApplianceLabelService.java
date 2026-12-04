@@ -10,9 +10,7 @@ import com.undercontroll.domain.model.stockimport.InvoiceFile;
 import com.undercontroll.domain.model.stockimport.InvoiceFileType;
 import com.undercontroll.domain.model.storage.StorageArea;
 import com.undercontroll.domain.model.storage.UploadIntent;
-import com.undercontroll.application.dto.storage.UploadTicket;
 import com.undercontroll.application.port.in.order.ReadApplianceLabelUseCase;
-import com.undercontroll.application.port.in.order.RequestLabelUploadUseCase;
 import com.undercontroll.application.usecase.storage.StorageUploadService;
 import lombok.extern.slf4j.Slf4j;
 import java.util.function.Supplier;
@@ -22,7 +20,7 @@ import java.util.UUID;
 
 @Slf4j
 @Service
-public class ReadApplianceLabelService implements ReadApplianceLabelUseCase, RequestLabelUploadUseCase {
+public class ReadApplianceLabelService implements ReadApplianceLabelUseCase {
 
     private final Supplier<LabelExtractionGateway> gateway;
     private final StorageUploadService uploads;
@@ -36,18 +34,6 @@ public class ReadApplianceLabelService implements ReadApplianceLabelUseCase, Req
         this.gateway = gateway;
         this.uploads = uploads;
         this.storage = storage;
-    }
-
-    @Override
-    public UploadTicket execute(String contentType, Long sizeBytes) {
-        if (gateway.get() == null) {
-            throw new LabelReadingUnavailableException();
-        }
-        try {
-            return uploads.request(StorageArea.LABEL_SCANS, contentType, sizeBytes, null, null, null);
-        } catch (InvalidUploadException ex) {
-            throw new InvalidLabelReadingException(ex.getMessage());
-        }
     }
 
     @Override

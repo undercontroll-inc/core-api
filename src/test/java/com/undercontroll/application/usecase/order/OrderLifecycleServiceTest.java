@@ -64,7 +64,8 @@ class OrderLifecycleServiceTest {
     private OrderPhotoRepository photos;
     private ObjectStorageGateway storage;
     private OrderLifecycleService service;
-    private PublicOrderService publicService;
+    private GetPublicOrderService publicService;
+    private DecidePublicOrderService decisions;
 
     @BeforeEach
     void setUp() {
@@ -76,7 +77,8 @@ class OrderLifecycleServiceTest {
         storage = mock(ObjectStorageGateway.class);
         Clock clock = Clock.fixed(NOW, ZoneOffset.UTC);
         service = new OrderLifecycleService(orders, events, publisher, metrics, clock);
-        publicService = new PublicOrderService(orders, events, photos, storage, service, SHOP, clock, Duration.ofDays(60));
+        publicService = new GetPublicOrderService(orders, events, photos, storage, SHOP, clock, Duration.ofDays(60));
+        decisions = new DecidePublicOrderService(publicService, service);
         when(orders.save(any(Order.class))).thenAnswer(invocation -> invocation.getArgument(0));
         when(events.findByOrderId(any())).thenReturn(List.of());
         when(photos.findFirstByOrderIdAndKind(any(), any())).thenReturn(Optional.empty());
@@ -177,8 +179,8 @@ class OrderLifecycleServiceTest {
         when(orders.findByTrackingToken("7Hq2xLmP9vKa3TzR8dNw4c")).thenReturn(Optional.of(order));
         when(orders.findById(123)).thenReturn(Optional.of(order));
 
-        PublicOrderView first = publicService.execute("7Hq2xLmP9vKa3TzR8dNw4c", ApprovalDecision.APPROVED);
-        PublicOrderView second = publicService.execute("7Hq2xLmP9vKa3TzR8dNw4c", ApprovalDecision.DECLINED);
+        PublicOrderView first = decisions.execute("7Hq2xLmP9vKa3TzR8dNw4c", ApprovalDecision.APPROVED);
+        PublicOrderView second = decisions.execute("7Hq2xLmP9vKa3TzR8dNw4c", ApprovalDecision.DECLINED);
 
         assertEquals(ApprovalDecision.APPROVED, first.approvalDecision());
         assertEquals(OrderActor.CUSTOMER_LINK, order.getDecidedVia());
@@ -196,7 +198,7 @@ class OrderLifecycleServiceTest {
         when(orders.findById(123)).thenReturn(Optional.of(order));
         when(orders.save(any(Order.class))).thenThrow(new OrderConcurrentUpdateException(123, null));
 
-        assertNotNull(publicService.execute("7Hq2xLmP9vKa3TzR8dNw4c", ApprovalDecision.APPROVED));
+        assertNotNull(decisions.execute("7Hq2xLmP9vKa3TzR8dNw4c", ApprovalDecision.APPROVED));
     }
 
     @Test

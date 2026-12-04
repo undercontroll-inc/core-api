@@ -5,17 +5,13 @@ import com.undercontroll.application.dto.order.PublicOrderViewBudget;
 import com.undercontroll.application.dto.order.PublicOrderViewDevice;
 import com.undercontroll.application.dto.order.PublicOrderViewShop;
 import com.undercontroll.application.dto.order.PublicOrderViewTimelineEntry;
-import com.undercontroll.application.port.in.order.DecidePublicOrderUseCase;
 import com.undercontroll.application.port.in.order.GetPublicOrderUseCase;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
-import com.undercontroll.domain.exception.InvalidOrderTransitionException;
-import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
 import com.undercontroll.domain.exception.TrackingNotFoundException;
 import com.undercontroll.domain.model.OrderStatusEvent;
 import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.domain.model.order.ApprovalDecision;
 import com.undercontroll.domain.model.order.Order;
-import com.undercontroll.domain.model.order.OrderActor;
 import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.order.OrderMessages;
 import com.undercontroll.domain.model.order.OrderOutcome;
@@ -32,26 +28,22 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
-public class PublicOrderService implements GetPublicOrderUseCase, DecidePublicOrderUseCase {
+public class GetPublicOrderService implements GetPublicOrderUseCase {
 
     private final OrderRepository orderGateway;
     private final OrderStatusEventRepository statusEvents;
     private final OrderPhotoRepository photos;
     private final ObjectStorageGateway storage;
-    private final OrderLifecycleService lifecycle;
     private final ShopProfile shop;
     private final Clock clock;
     private final Duration linkTtlAfterDelivery;
 
-    public PublicOrderService(
+    public GetPublicOrderService(
             OrderRepository orderGateway,
             OrderStatusEventRepository statusEvents,
             OrderPhotoRepository photos,
             ObjectStorageGateway storage,
-            OrderLifecycleService lifecycle,
             ShopProfile shop,
             Clock clock,
             Duration linkTtlAfterDelivery
@@ -60,7 +52,6 @@ public class PublicOrderService implements GetPublicOrderUseCase, DecidePublicOr
         this.statusEvents = statusEvents;
         this.photos = photos;
         this.storage = storage;
-        this.lifecycle = lifecycle;
         this.shop = shop;
         this.clock = clock;
         this.linkTtlAfterDelivery = linkTtlAfterDelivery;
@@ -68,19 +59,6 @@ public class PublicOrderService implements GetPublicOrderUseCase, DecidePublicOr
 
     @Override
     public PublicOrderView execute(String token) {
-        return view(find(token));
-    }
-
-    @Override
-    public PublicOrderView execute(String token, ApprovalDecision decision) {
-        Order order = find(token);
-        if (decision == ApprovalDecision.APPROVED || decision == ApprovalDecision.DECLINED) {
-            try {
-                lifecycle.decide(order.getId(), decision, OrderActor.CUSTOMER_LINK, null);
-            } catch (InvalidOrderTransitionException | OrderConcurrentUpdateException ex) {
-                log.info("Public decision not applied orderId={} decision={} cause={}", order.getId(), decision, ex.getMessage());
-            }
-        }
         return view(find(token));
     }
 
