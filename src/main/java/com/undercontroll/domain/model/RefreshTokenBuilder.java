@@ -10,6 +10,7 @@ public final class RefreshTokenBuilder {
     private String userRole;
     private Instant expiresAt;
     private boolean revoked;
+    private long sessionVersion;
 
     RefreshTokenBuilder() {
     }
@@ -49,8 +50,13 @@ public final class RefreshTokenBuilder {
         return this;
     }
 
+    public RefreshTokenBuilder sessionVersion(long sessionVersion) {
+        this.sessionVersion = sessionVersion;
+        return this;
+    }
+
     public RefreshToken build() {
-        return new RefreshToken(this.id, this.token, this.userId, this.userEmail, this.userRole, this.expiresAt, this.revoked);
+        return new RefreshToken(this.id, this.token, this.userId, this.userEmail, this.userRole, this.expiresAt, this.revoked, this.sessionVersion);
     }
 
     @Override

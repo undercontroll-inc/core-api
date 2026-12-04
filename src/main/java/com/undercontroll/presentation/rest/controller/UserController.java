@@ -1,5 +1,6 @@
 package com.undercontroll.presentation.rest.controller;
 
+import com.undercontroll.application.port.in.user.PromoteUserUseCase;
 import com.undercontroll.presentation.rest.request.auth.ResetPasswordRequest;
 import com.undercontroll.presentation.rest.request.user.CreateUserRequest;
 import com.undercontroll.presentation.rest.response.user.CreateUserResponse;
@@ -22,6 +23,7 @@ import com.undercontroll.application.port.in.user.UpdateUserUseCase;
 @RequiredArgsConstructor
 public class UserController implements UserApi {
 
+    private final PromoteUserUseCase promoteUser;
     private final CreateUserUseCase createUserPort;
     private final UpdateUserUseCase updateUserPort;
     private final GetUsersUseCase getUsersPort;
@@ -61,9 +63,14 @@ public class UserController implements UserApi {
     }
 
     @Override
-    public ResponseEntity<Void> changePassword(ResetPasswordRequest request, Integer userId, String authHeader) {
-        String token = authHeader.substring(7);
-        resetPasswordPort.execute(userId, mapper.toInput(request), token);
+    public ResponseEntity<Void> promoteUser(Integer userId) {
+        promoteUser.execute(userId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @Override
+    public ResponseEntity<Void> changePassword(ResetPasswordRequest request, Integer userId) {
+        resetPasswordPort.execute(userId, mapper.toInput(request));
         return ResponseEntity.ok().build();
     }
 }

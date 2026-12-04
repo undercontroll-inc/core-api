@@ -19,6 +19,7 @@ public final class UserBuilder {
     private Boolean hasWhatsApp;
     private LocalDateTime createdAt;
     private UserType userType;
+    private long sessionVersion;
 
     UserBuilder() {
     }
@@ -98,8 +99,13 @@ public final class UserBuilder {
         return this;
     }
 
+    public UserBuilder sessionVersion(long sessionVersion) {
+        this.sessionVersion = sessionVersion;
+        return this;
+    }
+
     public User build() {
-        return new User(this.id, this.name, this.lastName, this.email, this.password, this.address, this.cpf, this.CEP, this.phone, this.alreadyRecurrent, this.inFirstLogin, this.avatarUrl, this.hasWhatsApp, this.createdAt, this.userType);
+        return new User(this.id, this.name, this.lastName, this.email, this.password, this.address, this.cpf, this.CEP, this.phone, this.alreadyRecurrent, this.inFirstLogin, this.avatarUrl, this.hasWhatsApp, this.createdAt, this.userType, this.sessionVersion);
     }
 
     @Override

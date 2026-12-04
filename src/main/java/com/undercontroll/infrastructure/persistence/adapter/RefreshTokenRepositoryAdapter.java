@@ -27,7 +27,7 @@ public class RefreshTokenRepositoryAdapter implements RefreshTokenGateway {
     private long refreshTokenExpirationDays;
 
     @Override
-    public String createRefreshToken(Integer userId, String userEmail, UserType userType) {
+    public String createRefreshToken(Integer userId, String userEmail, UserType userType, long sessionVersion) {
         byte[] randomBytes = new byte[64];
         SECURE_RANDOM.nextBytes(randomBytes);
         String token = Base64.getUrlEncoder().withoutPadding().encodeToString(randomBytes);
@@ -38,6 +38,7 @@ public class RefreshTokenRepositoryAdapter implements RefreshTokenGateway {
                 .userEmail(userEmail)
                 .userRole(userType.name())
                 .expiresAt(Instant.now().plusSeconds(refreshTokenExpirationDays * 24 * 60 * 60))
+                .sessionVersion(sessionVersion)
                 .revoked(false)
                 .build();
 
@@ -82,7 +83,8 @@ public class RefreshTokenRepositoryAdapter implements RefreshTokenGateway {
                 entity.getUserId(),
                 entity.getUserEmail(),
                 entity.getUserRole(),
-                entity.getExpiresAt()
+                entity.getExpiresAt(),
+                entity.getSessionVersion()
         );
     }
 

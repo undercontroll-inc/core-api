@@ -58,8 +58,8 @@ class AuthUserImplTest {
     void passwordLogin() {
         when(userGateway.findByEmail("ana@x.com")).thenReturn(Optional.of(user));
         when(passwordEncoder.matches("secret", "hash")).thenReturn(true);
-        when(tokenGateway.generateToken("42", UserType.ADMINISTRATOR)).thenReturn("access");
-        when(refreshTokenGateway.createRefreshToken(42, "ana@x.com", UserType.ADMINISTRATOR)).thenReturn("refresh");
+        when(tokenGateway.generateToken("42", UserType.ADMINISTRATOR, 0L)).thenReturn("access");
+        when(refreshTokenGateway.createRefreshToken(42, "ana@x.com", UserType.ADMINISTRATOR, 0L)).thenReturn("refresh");
 
         AuthUserResult output = useCase.execute(new AuthUserCommand(AuthProvider.PASSWORD, "ana@x.com", "secret", null));
 
@@ -74,7 +74,7 @@ class AuthUserImplTest {
     void googleLogin() {
         when(userGateway.findByEmail("ana@x.com")).thenReturn(Optional.of(user));
         when(googleAuthGateway.verify("id-token", "ana@x.com")).thenReturn(true);
-        when(tokenGateway.generateToken("42", UserType.ADMINISTRATOR)).thenReturn("access");
+        when(tokenGateway.generateToken("42", UserType.ADMINISTRATOR, 0L)).thenReturn("access");
 
         AuthUserResult output = useCase.execute(new AuthUserCommand(AuthProvider.GOOGLE, "ana@x.com", null, "id-token"));
 
@@ -95,6 +95,6 @@ class AuthUserImplTest {
         assertThrows(InvalidAuthException.class, () -> useCase.execute(new AuthUserCommand(AuthProvider.GOOGLE, "ana@x.com", null, " ")));
 
         verify(metricsGateway, org.mockito.Mockito.times(5)).increment(MetricName.LOGIN_FAILED);
-        verify(tokenGateway, never()).generateToken(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+        verify(tokenGateway, never()).generateToken(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.anyLong());
     }
 }

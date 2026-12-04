@@ -10,6 +10,7 @@ public class RefreshToken {
     private String userRole;
     private Instant expiresAt;
     private boolean revoked;
+    private long sessionVersion;
 
     public static RefreshTokenBuilder builder() {
         return new RefreshTokenBuilder();
@@ -37,6 +38,10 @@ public class RefreshToken {
 
     public Instant getExpiresAt() {
         return this.expiresAt;
+    }
+
+    public long sessionVersion() {
+        return sessionVersion;
     }
 
     public boolean isRevoked() {
@@ -71,7 +76,8 @@ public class RefreshToken {
         this.revoked = revoked;
     }
 
-    public RefreshToken(final Long id, final String token, final Integer userId, final String userEmail, final String userRole, final Instant expiresAt, final boolean revoked) {
+    public RefreshToken(final Long id, final String token, final Integer userId, final String userEmail, final String userRole, final Instant expiresAt, final boolean revoked, final long sessionVersion) {
+        this.sessionVersion = sessionVersion;
         this.id = id;
         this.token = token;
         this.userId = userId;

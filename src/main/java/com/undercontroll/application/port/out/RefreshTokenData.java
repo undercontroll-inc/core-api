@@ -7,5 +7,6 @@ public record RefreshTokenData(
         Integer userId,
         String userEmail,
         String userRole,
-        Instant expiresAt
+        Instant expiresAt,
+        long sessionVersion
 ) {}

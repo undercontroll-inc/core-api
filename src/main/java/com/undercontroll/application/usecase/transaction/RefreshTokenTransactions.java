@@ -15,8 +15,8 @@ public class RefreshTokenTransactions implements RefreshTokenGateway {
 
     @Override
     @Transactional
-    public String createRefreshToken(Integer userId, String userEmail, UserType userType) {
-        return operations.createRefreshToken(userId, userEmail, userType);
+    public String createRefreshToken(Integer userId, String userEmail, UserType userType, long sessionVersion) {
+        return operations.createRefreshToken(userId, userEmail, userType, sessionVersion);
     }
 
     @Override

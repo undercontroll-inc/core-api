@@ -17,9 +17,7 @@ body:
       "phone": "11987654321",
       "avatarUrl": "https://i.pravatar.cc/150?img=12",
       "CEP": "01310200",
-      "alreadyRecurrent": true,
       "hasWhatsApp": true,
-      "inFirstLogin": false,
       "userType": "CUSTOMER"
     }
 bodyType: application/json

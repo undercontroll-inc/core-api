@@ -19,6 +19,14 @@ public record UserOutput(
         UserType userType
 ) {
 
+    public static UserOutput forLogin(User user) {
+        if (Boolean.TRUE.equals(user.getInFirstLogin())) {
+            return new UserOutput(user.getId(), user.getName(), null, null, null, null, null, null, null, null,
+                    null, true, UserType.fromDomain(user.getUserType()));
+        }
+        return from(user);
+    }
+
     public static UserOutput from(User user) {
         if (user == null) {
             return null;

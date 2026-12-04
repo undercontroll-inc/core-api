@@ -42,11 +42,11 @@ public class AuthUserService implements AuthUserUseCase {
             return fail();
         }
 
-        String accessToken = tokenGateway.generateToken(String.valueOf(user.getId()), user.getUserType());
-        String refreshToken = refreshTokenGateway.createRefreshToken(user.getId(), user.getEmail(), user.getUserType());
+        String accessToken = tokenGateway.generateToken(String.valueOf(user.getId()), user.getUserType(), user.getSessionVersion());
+        String refreshToken = refreshTokenGateway.createRefreshToken(user.getId(), user.getEmail(), user.getUserType(), user.getSessionVersion());
         metricsGateway.increment(MetricName.LOGIN_SUCCESS);
         log.info("Login succeeded userId={} provider={}", user.getId(), request.provider());
-        return new AuthUserResult(accessToken, refreshToken, UserOutput.from(user));
+        return new AuthUserResult(accessToken, refreshToken, UserOutput.forLogin(user));
     }
 
     private boolean isAuthenticated(AuthUserCommand request, User user) {

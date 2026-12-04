@@ -50,6 +50,7 @@ public class UserJpaEntity {
 
     @Enumerated(EnumType.STRING)
     private UserType userType;
+    private long sessionVersion;
 
     public static UserJpaEntityBuilder builder() {
         return new UserJpaEntityBuilder();

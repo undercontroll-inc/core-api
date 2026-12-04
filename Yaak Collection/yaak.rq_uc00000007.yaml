@@ -10,8 +10,8 @@ authenticationType: null
 body:
   text: |-
     {
-      "newPassword": "123456",
-      "inFirstLogin": false
+      "currentPassword": "ExamplePass123",
+      "newPassword": "ChangedPass456"
     }
 bodyType: application/json
 description: ""

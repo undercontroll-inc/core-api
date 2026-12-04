@@ -1,5 +1,7 @@
 package com.undercontroll.infrastructure.config;
 
+import org.springframework.security.authorization.AuthorizationDecision;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.infrastructure.security.AuthContextFilter;
 import com.undercontroll.infrastructure.security.JsonAccessDeniedHandler;
@@ -23,7 +25,6 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.security.web.util.matcher.IpAddressMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
-
 import jakarta.servlet.DispatcherType;
 import java.util.List;
 
@@ -65,7 +66,14 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/actuator/**", "/actuator/health/**", "/actuator/prometheus").permitAll()
                         .requestMatchers(HttpMethod.POST, "/v1/api/auth", "/v1/api/auth/refresh").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/v1/api/users").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/v1/api/users").access((authentication, context) -> {
+                            if (context.getRequest().getHeader(HttpHeaders.AUTHORIZATION) == null) {
+                                return new AuthorizationDecision(true);
+                            }
+                            boolean regularSession = authentication.get().getAuthorities().stream()
+                                    .anyMatch(a -> "ROLE_CUSTOMER".equals(a.getAuthority()) || "ROLE_ADMINISTRATOR".equals(a.getAuthority()));
+                            return new AuthorizationDecision(regularSession);
+                        })
                         .requestMatchers(HttpMethod.GET, ANNOUNCEMENTS, "/v1/api/announcements/latest").permitAll()
                         .requestMatchers(HttpMethod.GET, "/p/*", "/p/assets/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/p/*/decision").permitAll()
@@ -80,13 +88,16 @@ public class SecurityConfig {
                                 "/v1/api/orders/*/photos",
                                 "/v1/api/orders/*/photos/**"
                         ).hasRole("ADMINISTRATOR")
+                        .requestMatchers(HttpMethod.PATCH, "/v1/api/users/{userId}/password")
+                            .hasAnyAuthority("ROLE_CUSTOMER", "ROLE_ADMINISTRATOR", "PASSWORD_CHANGE_REQUIRED")
+                        .requestMatchers(HttpMethod.PATCH, "/v1/api/users/{userId}/role").hasRole("ADMINISTRATOR")
                         .requestMatchers(HttpMethod.POST, "/v1/api/orders").hasAnyRole("CUSTOMER", "ADMINISTRATOR")
-                        .requestMatchers(HttpMethod.PATCH, "/v1/api/users/{userId}", "/v1/api/users/{userId}/password").hasAnyRole("CUSTOMER", "ADMINISTRATOR")
+                        .requestMatchers(HttpMethod.PATCH, "/v1/api/users/{userId}").hasAnyRole("CUSTOMER", "ADMINISTRATOR")
                         .requestMatchers(HttpMethod.GET, "/v1/api/orders", ORDER_BY_ID, ORDER_BY_ID + "/export").hasAnyRole("CUSTOMER", "ADMINISTRATOR")
                         .requestMatchers(HttpMethod.POST, "/v1/api/announcements").hasRole("ADMINISTRATOR")
                         .requestMatchers(HttpMethod.PUT, ANNOUNCEMENTS).hasRole("ADMINISTRATOR")
                         .requestMatchers(HttpMethod.DELETE, ANNOUNCEMENTS).hasRole("ADMINISTRATOR")
-                        .requestMatchers(HttpMethod.POST, "/v1/api/tickets").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/v1/api/tickets").hasAnyRole("CUSTOMER", "ADMINISTRATOR")
                         .requestMatchers("/v1/api/tickets", "/v1/api/tickets/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/v1/api/dashboard/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/v1/api/analytics/**").hasRole("ADMINISTRATOR")
@@ -103,7 +114,7 @@ public class SecurityConfig {
                         .requestMatchers("/v1/api/components/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/v1/api/stock-imports/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/v1/api/service-orders/**").hasRole("ADMINISTRATOR")
-                        .anyRequest().authenticated()
+                        .anyRequest().hasAnyRole("CUSTOMER", "ADMINISTRATOR")
                 )
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)

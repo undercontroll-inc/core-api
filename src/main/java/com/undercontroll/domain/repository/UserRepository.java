@@ -12,6 +12,8 @@ public interface UserRepository {
 
     Optional<User> findById(Integer id);
 
+    Optional<User> findByIdForUpdate(Integer id);
+
     Optional<User> findByEmail(String email);
 
     Optional<User> findByPhone(String phone);

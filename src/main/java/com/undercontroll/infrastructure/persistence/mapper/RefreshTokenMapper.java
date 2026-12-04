@@ -15,7 +15,9 @@ public interface RefreshTokenMapper {
     List<RefreshToken> toDomainList(List<RefreshTokenJpaEntity> entities);
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "sessionVersion", expression = "java(domain.sessionVersion())")
     RefreshTokenJpaEntity toEntity(RefreshToken domain);
 
+    @Mapping(target = "sessionVersion", expression = "java(domain.sessionVersion())")
     RefreshTokenJpaEntity toEntityWithId(RefreshToken domain);
 }

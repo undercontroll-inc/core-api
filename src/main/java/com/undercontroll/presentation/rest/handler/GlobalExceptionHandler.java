@@ -1,5 +1,6 @@
 package com.undercontroll.presentation.rest.handler;
 
+import com.undercontroll.domain.exception.UserAccessDeniedException;
 import com.undercontroll.application.exception.AnaUnavailableException;
 import com.undercontroll.application.exception.ConversationBusyException;
 import com.undercontroll.application.exception.InsightPayloadUnreadableException;
@@ -280,6 +281,11 @@ public class GlobalExceptionHandler extends GenericExceptionHandler {
     @ExceptionHandler(OrderNotFoundException.class)
     public ResponseEntity<ExceptionHandlerResponse> handleOrderNotFound(OrderNotFoundException ex, HttpServletRequest request) {
         return orderErrors.handleOrderNotFound(ex, request);
+    }
+
+    @ExceptionHandler(UserAccessDeniedException.class)
+    public ResponseEntity<ExceptionHandlerResponse> handleUserAccessDenied(UserAccessDeniedException ex, HttpServletRequest request) {
+        return userErrors.buildErrorResponse(HttpStatus.FORBIDDEN, ex.getMessage(), request.getRequestURI(), "ACCESS_DENIED");
     }
 
     @ExceptionHandler(UnauthorizedOrderOperationException.class)
