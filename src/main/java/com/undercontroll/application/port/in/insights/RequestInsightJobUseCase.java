@@ -1,8 +1,8 @@
 package com.undercontroll.application.port.in.insights;
 
-import com.undercontroll.domain.model.insight.InsightJob;
+import com.undercontroll.application.dto.insights.RequestInsightJobResult;
 
 public interface RequestInsightJobUseCase {
 
-    InsightJob execute();
+    RequestInsightJobResult execute();
 }

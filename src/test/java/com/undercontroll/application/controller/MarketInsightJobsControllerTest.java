@@ -5,6 +5,7 @@ import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.application.exception.InsightsDisabledException;
 import com.undercontroll.application.exception.MarketSnapshotAwaitingException;
 import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.application.dto.insights.RequestInsightJobResult;
 import com.undercontroll.domain.model.insight.InsightJob;
 import com.undercontroll.application.port.in.insights.RequestInsightJobUseCase;
 import com.undercontroll.infrastructure.config.SecurityConfig;
@@ -46,8 +47,8 @@ class MarketInsightJobsControllerTest {
     @DisplayName("POST returns 202 with the job in every profile")
     void accepted() throws Exception {
         Instant next = Instant.parse("2026-09-02T04:00:00Z");
-        when(requestInsightJobPort.execute()).thenReturn(new InsightJob(7L, 10L, "2026-08", "7", "h", "gemini", "m",
-                InsightJobStatus.PENDING, 0, null, null, next, null, next, next, null));
+        when(requestInsightJobPort.execute()).thenReturn(RequestInsightJobResult.from(new InsightJob(7L, 10L, "2026-08", "7", "h", "gemini", "m",
+                InsightJobStatus.PENDING, 0, null, null, next, null, next, next, null)));
 
         mockMvc.perform(post(PATH))
                 .andExpect(status().isAccepted())

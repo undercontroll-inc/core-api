@@ -1,6 +1,6 @@
 package com.undercontroll.presentation.rest.response.insights;
 
-import com.undercontroll.domain.model.insight.InsightJob;
+import com.undercontroll.application.dto.insights.RequestInsightJobResult;
 
 public record InsightJobResponse(
         Long jobId,
@@ -12,14 +12,14 @@ public record InsightJobResponse(
         String lastError
 ) {
 
-    public static InsightJobResponse from(InsightJob job) {
+    public static InsightJobResponse from(RequestInsightJobResult job) {
         return new InsightJobResponse(
-                job.id(),
+                job.jobId(),
                 job.snapshotId(),
                 job.bucketKey(),
-                job.status().name(),
+                job.status(),
                 job.attemptCount(),
-                job.nextRunAt() == null ? null : job.nextRunAt().toString(),
+                job.nextRunAt(),
                 job.lastError()
         );
     }

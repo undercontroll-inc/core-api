@@ -24,7 +24,7 @@ class RequestInsightJobImplTest {
         InsightJob job = mock(InsightJob.class);
         when(enqueue.execute(true)).thenReturn(new EnqueueInsightJobResult(EnqueueInsightJobStatus.ENQUEUED, job));
 
-        assertSame(job, useCase.execute());
+        assertSame(job, useCase.requestJob());
     }
 
     @Test

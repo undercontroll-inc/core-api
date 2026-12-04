@@ -6,6 +6,7 @@ import com.undercontroll.application.exception.MarketSnapshotAwaitingException;
 import com.undercontroll.application.port.in.insights.EnqueueInsightJobUseCase;
 import com.undercontroll.application.port.in.insights.RequestInsightJobUseCase;
 import com.undercontroll.domain.model.insight.InsightJob;
+import com.undercontroll.application.dto.insights.RequestInsightJobResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +17,11 @@ public class RequestInsightJobService implements RequestInsightJobUseCase {
     private final EnqueueInsightJobUseCase enqueueInsightJobPort;
 
     @Override
-    public InsightJob execute() {
+    public RequestInsightJobResult execute() {
+        return RequestInsightJobResult.from(requestJob());
+    }
+
+    InsightJob requestJob() {
         EnqueueInsightJobResult result = enqueueInsightJobPort.execute(true);
         return switch (result.status()) {
             case DISABLED -> throw new InsightsDisabledException();
