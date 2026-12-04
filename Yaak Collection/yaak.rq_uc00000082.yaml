@@ -1,0 +1,48 @@
+type: http_request
+model: http_request
+id: rq_uc00000082
+createdAt: 2026-11-25T12:00:00.000000
+updatedAt: 2026-11-25T12:00:00.000000
+workspaceId: wk_ucCoreApi1
+folderId: fl_ucTickets1
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: "Administrator. Page numbers start at zero. Enable status to filter by OPEN or CLOSED."
+headers: []
+method: GET
+name: List tickets
+sortPriority: 3000.0
+url: ${[ base_url ]}/v1/api/tickets
+urlParameters:
+- enabled: true
+  name: page
+  value: "0"
+  id: qp0000820
+- enabled: true
+  name: size
+  value: "20"
+  id: qp0000821
+- enabled: false
+  name: status
+  value: "OPEN"
+  id: qp0000822
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto

@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_uc00000050
 createdAt: 2026-09-07T17:00:00
-updatedAt: 2026-09-13T15:22:41.073682
+updatedAt: 2026-10-18T15:24:07.148850
 workspaceId: wk_ucCoreApi1
 folderId: fl_ucTransc1
 authentication: {}
@@ -10,11 +10,15 @@ authenticationType: null
 body:
   form:
   - enabled: true
-    file: ''
+    file: /Users/furqas/Downloads/Untitled.m4a
     id: sz2KFGUrft
     name: audio
+  - enabled: true
+    id: FF7HbGimFy
+    name: ''
+    value: ''
 bodyType: multipart/form-data
-description: "multipart field audio (webm/ogg/wav/mp3/m4a, max 8MB). The format is detected from the file bytes; a Content-Type that contradicts the content, unrecognized content or WAV longer than 180s returns 400. ADMINISTRATOR only."
+description: multipart field audio (webm/ogg/wav/mp3/m4a, max 8MB). The format is detected from the file bytes; a Content-Type that contradicts the content, unrecognized content or WAV longer than 180s returns 400. ADMINISTRATOR only.
 headers:
 - enabled: true
   name: Content-Type

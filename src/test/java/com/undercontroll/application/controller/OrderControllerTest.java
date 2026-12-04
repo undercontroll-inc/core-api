@@ -1,20 +1,31 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.mapper.OrderDtoMapperImpl;
-import com.undercontroll.application.mapper.UserDtoMapperImpl;
-import com.undercontroll.application.mapper.OrderItemDtoMapperImpl;
-import com.undercontroll.application.mapper.ComponentPartDtoMapperImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.application.dto.order.CreateOrderRequest;
-import com.undercontroll.application.dto.order.UpdateOrderRequest;
-import com.undercontroll.domain.usecase.user.UserOutput;
-import com.undercontroll.domain.exception.UnauthorizedOrderOperation;
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.enums.UserType;
-import com.undercontroll.domain.gateway.TokenGateway;
-import com.undercontroll.domain.usecase.order.*;
+import com.undercontroll.presentation.rest.controller.OrderController;
+import com.undercontroll.application.dto.order.CreateOrderCommand;
+import com.undercontroll.presentation.rest.request.order.CreateOrderRequest;
+import com.undercontroll.application.dto.order.GetOrdersResult;
+import com.undercontroll.application.dto.order.OrderOutput;
+import com.undercontroll.application.dto.order.UpdateOrderCommand;
+import com.undercontroll.presentation.rest.request.order.UpdateOrderRequest;
+import com.undercontroll.application.dto.user.UserOutput;
+import com.undercontroll.presentation.rest.mapper.ComponentPartDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.OrderDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.OrderItemDtoMapperImpl;
+import com.undercontroll.presentation.rest.mapper.UserDtoMapperImpl;
+import com.undercontroll.application.port.in.order.CreateOrderUseCase;
+import com.undercontroll.application.port.in.order.DeleteOrderUseCase;
+import com.undercontroll.application.port.in.order.ExportOrderUseCase;
+import com.undercontroll.application.port.in.order.GetOrderByIdUseCase;
+import com.undercontroll.application.port.in.order.GetOrdersUseCase;
+import com.undercontroll.application.port.in.order.UpdateOrderUseCase;
+import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.domain.exception.UnauthorizedOrderOperationException;
+import com.undercontroll.application.dto.user.UserType;
+import com.undercontroll.application.dto.order.OrderStatus;
 import com.undercontroll.infrastructure.config.SecurityConfig;
-import com.undercontroll.application.controller.impl.OrderController;
+import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,10 +35,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
-import java.util.List;
-import java.util.Optional;
-
 import static org.hamcrest.Matchers.nullValue;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
@@ -47,22 +54,22 @@ class OrderControllerTest {
     private ObjectMapper objectMapper;
 
     @MockitoBean
-    private CreateOrderPort createOrderPort;
+    private CreateOrderUseCase createOrderPort;
 
     @MockitoBean
-    private UpdateOrderPort updateOrderPort;
+    private UpdateOrderUseCase updateOrderPort;
 
     @MockitoBean
-    private GetOrdersPort getOrdersPort;
+    private GetOrdersUseCase getOrdersPort;
 
     @MockitoBean
-    private GetOrderByIdPort getOrderByIdPort;
+    private GetOrderByIdUseCase getOrderByIdPort;
 
     @MockitoBean
-    private DeleteOrderPort deleteOrderPort;
+    private DeleteOrderUseCase deleteOrderPort;
 
     @MockitoBean
-    private ExportOrderPort exportOrderPort;
+    private ExportOrderUseCase exportOrderPort;
 
     // Required because AuthContextFilter depends on TokenPort
     @MockitoBean
@@ -82,7 +89,7 @@ class OrderControllerTest {
                 "Compressor queimado", OrderStatus.RECEIVED, null,
                 null, null, null, null, null, null, null, null, null, null, null);
 
-        when(createOrderPort.execute(any(CreateOrderPort.Input.class))).thenReturn(response);
+        when(createOrderPort.execute(any(CreateOrderCommand.class))).thenReturn(response);
 
         mockMvc.perform(post("/v1/api/orders")
                         .with(user("admin@example.com").roles("ADMINISTRATOR"))
@@ -90,7 +97,7 @@ class OrderControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isCreated());
 
-        verify(createOrderPort, times(1)).execute(any(CreateOrderPort.Input.class));
+        verify(createOrderPort, times(1)).execute(any(CreateOrderCommand.class));
     }
 
     @Test
@@ -107,7 +114,7 @@ class OrderControllerTest {
                 "Compressor queimado", OrderStatus.RECEIVED, null,
                 null, null, null, null, null, null, null, null, null, null, null);
 
-        when(createOrderPort.execute(any(CreateOrderPort.Input.class))).thenReturn(response);
+        when(createOrderPort.execute(any(CreateOrderCommand.class))).thenReturn(response);
 
         mockMvc.perform(post("/v1/api/orders")
                         .with(user("customer@example.com").roles("CUSTOMER"))
@@ -115,7 +122,7 @@ class OrderControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isCreated());
 
-        verify(createOrderPort, times(1)).execute(any(CreateOrderPort.Input.class));
+        verify(createOrderPort, times(1)).execute(any(CreateOrderCommand.class));
     }
 
     @Test
@@ -124,7 +131,7 @@ class OrderControllerTest {
         UpdateOrderRequest request = new UpdateOrderRequest(
                 null, List.of(), List.of(), "Reparo em analise", "Aguardando peca"
         );
-        when(updateOrderPort.execute(eq(1), any(UpdateOrderPort.Input.class))).thenReturn(new OrderOutput(
+        when(updateOrderPort.execute(eq(1), any(UpdateOrderCommand.class))).thenReturn(new OrderOutput(
                 1, null, List.of(), List.of(), 0.0, 0.0, 0.0, 150.0,
                 "20/11/2025", "2025-11-25", "NF123", false, "Reparo em analise",
                 "Aguardando peca", OrderStatus.RECEIVED, null,
@@ -138,7 +145,7 @@ class OrderControllerTest {
                 .andExpect(jsonPath("$.totalValue").value(150.0))
                 .andExpect(jsonPath("$.deadline").value("2025-11-25"));
 
-        verify(updateOrderPort, times(1)).execute(eq(1), any(UpdateOrderPort.Input.class));
+        verify(updateOrderPort, times(1)).execute(eq(1), any(UpdateOrderCommand.class));
     }
 
     @Test
@@ -185,7 +192,7 @@ class OrderControllerTest {
                 null, null, null, null, null, null, null, null, null, null, null);
 
         when(getOrdersPort.execute(isNull(), anyInt(), anyInt()))
-                .thenReturn(new GetOrdersPort.Output(List.of(order), 1L, 1, 0, 10));
+                .thenReturn(new GetOrdersResult(List.of(order), 1L, 1, 0, 10));
 
         mockMvc.perform(get("/v1/api/orders")
                         .with(user("admin@example.com").roles("ADMINISTRATOR"))
@@ -206,12 +213,12 @@ class OrderControllerTest {
     @DisplayName("GET /v1/api/orders - CUSTOMER without userId should be forbidden and return 403")
     void customerShouldBeForbiddenToGetAllOrders() throws Exception {
         when(getOrdersPort.execute(isNull(), anyInt(), anyInt()))
-                .thenThrow(new UnauthorizedOrderOperation("Customers can only list their own orders"));
+                .thenThrow(new UnauthorizedOrderOperationException("Customers can only list their own orders"));
 
         mockMvc.perform(get("/v1/api/orders")
                         .with(user("customer@example.com").roles("CUSTOMER")))
                 .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.code").value(UnauthorizedOrderOperation.CODE));
+                .andExpect(jsonPath("$.code").value(UnauthorizedOrderOperationException.CODE));
     }
 
     @Test
@@ -274,7 +281,7 @@ class OrderControllerTest {
                 null, null, null, null, null, null, null, null, null, null, null);
 
         when(getOrdersPort.execute(eq(1), anyInt(), anyInt()))
-                .thenReturn(new GetOrdersPort.Output(List.of(order), 1L, 1, 0, 1));
+                .thenReturn(new GetOrdersResult(List.of(order), 1L, 1, 0, 1));
 
         mockMvc.perform(get("/v1/api/orders")
                         .with(user("1").roles("CUSTOMER"))
@@ -290,7 +297,7 @@ class OrderControllerTest {
     @DisplayName("GET /v1/api/orders?userId=X - CUSTOMER requesting another user's orders should be forbidden")
     void customerShouldBeForbiddenToGetAnotherUsersOrders() throws Exception {
         when(getOrdersPort.execute(eq(2), anyInt(), anyInt()))
-                .thenThrow(new UnauthorizedOrderOperation("Customers can only list their own orders"));
+                .thenThrow(new UnauthorizedOrderOperationException("Customers can only list their own orders"));
 
         mockMvc.perform(get("/v1/api/orders")
                         .with(user("1").roles("CUSTOMER"))
@@ -312,7 +319,7 @@ class OrderControllerTest {
                 null, null, null, null, null, null, null, null, null, null, null);
 
         when(getOrdersPort.execute(eq(1), anyInt(), anyInt()))
-                .thenReturn(new GetOrdersPort.Output(List.of(order), 1L, 1, 0, 1));
+                .thenReturn(new GetOrdersResult(List.of(order), 1L, 1, 0, 1));
 
         mockMvc.perform(get("/v1/api/orders")
                         .with(user("admin@example.com").roles("ADMINISTRATOR"))

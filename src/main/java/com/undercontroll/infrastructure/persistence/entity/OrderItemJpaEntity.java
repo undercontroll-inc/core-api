@@ -8,7 +8,6 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @NoArgsConstructor
-@Builder
 @AllArgsConstructor
 @Entity
 @Table(name = "order_item")
@@ -30,4 +29,7 @@ public class OrderItemJpaEntity {
 
     private LocalDateTime completedAt;
 
+    public static OrderItemJpaEntityBuilder builder() {
+        return new OrderItemJpaEntityBuilder();
+    }
 }

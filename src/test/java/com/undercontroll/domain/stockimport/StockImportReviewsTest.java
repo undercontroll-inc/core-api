@@ -1,25 +1,25 @@
 package com.undercontroll.domain.stockimport;
 
-import com.undercontroll.domain.enums.StockImportItemAction;
-import com.undercontroll.domain.enums.StockImportItemWarning;
-import com.undercontroll.domain.enums.StockImportStatus;
 import com.undercontroll.domain.exception.FieldViolation;
 import com.undercontroll.domain.exception.StockImportValidationException;
 import com.undercontroll.domain.model.stockimport.NewComponentSpec;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.model.stockimport.StockImportItem;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
+import com.undercontroll.domain.model.stockimport.StockImportItemWarning;
 import com.undercontroll.domain.model.stockimport.StockImportReview;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
+import com.undercontroll.domain.model.stockimport.StockImportReviewItem;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
 import java.math.BigDecimal;
 import java.util.List;
-
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.undercontroll.domain.service.stockimport.StockImportReviews;
 
 class StockImportReviewsTest {
 
@@ -41,8 +41,8 @@ class StockImportReviewsTest {
                 .build();
     }
 
-    static StockImportReview.Item item(Long id, String description, String quantity, StockImportItemAction action, Integer componentId) {
-        return new StockImportReview.Item(id, description, new BigDecimal(quantity), "UN", new BigDecimal("1.00"),
+    static StockImportReviewItem item(Long id, String description, String quantity, StockImportItemAction action, Integer componentId) {
+        return new StockImportReviewItem(id, description, new BigDecimal(quantity), "UN", new BigDecimal("1.00"),
                 action, componentId, false, null);
     }
 
@@ -117,7 +117,7 @@ class StockImportReviewsTest {
     @DisplayName("keeps newComponent only for CREATE_NEW and updatePrice only for ADD_TO_EXISTING")
     void actionSpecificFields() {
         StockImportReview review = new StockImportReview(null, null, null, null, null, List.of(
-                new StockImportReview.Item(10L, "Resistor", BigDecimal.ONE, null, null,
+                new StockImportReviewItem(10L, "Resistor", BigDecimal.ONE, null, null,
                         StockImportItemAction.CREATE_NEW, 5, true, new NewComponentSpec("Resistor 10k", " ", null, null))));
 
         StockImportItem item = StockImportReviews.apply(current(), review, false).items().getFirst();

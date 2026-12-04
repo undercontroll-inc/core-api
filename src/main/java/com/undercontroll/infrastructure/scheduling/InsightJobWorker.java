@@ -1,13 +1,12 @@
 package com.undercontroll.infrastructure.scheduling;
 
-import com.undercontroll.domain.usecase.insights.ProcessInsightJobsPort;
+import com.undercontroll.application.port.in.insights.ProcessInsightJobsUseCase;
 import com.undercontroll.infrastructure.logging.MdcKeys;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-
 import java.util.UUID;
 
 @Slf4j
@@ -15,7 +14,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class InsightJobWorker {
 
-    private final ProcessInsightJobsPort processInsightJobsPort;
+    private final ProcessInsightJobsUseCase processInsightJobsPort;
 
     @Scheduled(
             fixedDelayString = "${undercontroll.ai.insights.worker-interval:30s}",

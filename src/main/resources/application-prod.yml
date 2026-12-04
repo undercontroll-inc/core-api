@@ -54,6 +54,10 @@ undercontroll:
 
 logging:
   structured:
+    ecs:
+      service:
+        name: core-api
+        environment: prod
     format:
       console: ecs
   level:

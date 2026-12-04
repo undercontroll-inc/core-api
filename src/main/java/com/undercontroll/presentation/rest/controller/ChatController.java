@@ -1,0 +1,52 @@
+package com.undercontroll.presentation.rest.controller;
+
+import com.undercontroll.presentation.rest.sse.AnaChatSseSupport;
+import com.undercontroll.presentation.rest.response.chat.ChatSuggestionsResponse;
+import com.undercontroll.application.dto.chat.SendChatMessageCommand;
+import com.undercontroll.presentation.rest.request.chat.SendChatMessageRequest;
+import com.undercontroll.presentation.rest.response.chat.SendChatMessageResponse;
+import com.undercontroll.application.dto.chat.SendChatMessageResult;
+import com.undercontroll.application.port.in.chat.GetChatSuggestionsUseCase;
+import com.undercontroll.application.port.in.chat.SendChatMessageUseCase;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+
+@RestController
+@RequiredArgsConstructor
+public class ChatController implements ChatApi {
+
+    private final SendChatMessageUseCase sendChatMessagePort;
+    private final GetChatSuggestionsUseCase getChatSuggestionsPort;
+    private final AnaChatSseSupport anaChatSseSupport;
+
+    @Override
+    public ResponseEntity<SendChatMessageResponse> sendMessage(SendChatMessageRequest message) {
+        SendChatMessageResult output = sendChatMessagePort.execute(
+                new SendChatMessageCommand(message.content(), message.conversationId()));
+        return ResponseEntity.ok(new SendChatMessageResponse(
+                output.conversationId(),
+                output.content(),
+                output.state(),
+                output.reason(),
+                output.userMessageId(),
+                output.assistantMessageId()
+        ));
+    }
+
+    @Override
+    public ResponseEntity<SseEmitter> streamMessage(SendChatMessageRequest message) {
+        return anaChatSseSupport.open(message);
+    }
+
+    @Override
+    public ResponseEntity<ChatSuggestionsResponse> getSuggestions() {
+        return ResponseEntity.ok(new ChatSuggestionsResponse(getChatSuggestionsPort.execute(false)));
+    }
+
+    @Override
+    public ResponseEntity<ChatSuggestionsResponse> refreshSuggestions() {
+        return ResponseEntity.ok(new ChatSuggestionsResponse(getChatSuggestionsPort.execute(true)));
+    }
+}

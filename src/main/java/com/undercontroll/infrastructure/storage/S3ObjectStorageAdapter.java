@@ -1,13 +1,13 @@
 package com.undercontroll.infrastructure.storage;
 
 import com.undercontroll.domain.exception.InvalidUploadException;
-import com.undercontroll.domain.exception.StorageUnavailableException;
-import com.undercontroll.domain.gateway.ObjectStorageGateway;
-import com.undercontroll.domain.storage.PresignedUploadUrl;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.StorageBucket;
-import com.undercontroll.domain.storage.StoredObject;
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.application.exception.StorageUnavailableException;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
+import com.undercontroll.application.dto.storage.PresignedUploadUrl;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.domain.model.storage.StorageBucket;
+import com.undercontroll.application.dto.storage.StoredObject;
+import com.undercontroll.domain.model.time.ElapsedTime;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -23,7 +23,6 @@ import software.amazon.awssdk.services.s3.model.S3Exception;
 import software.amazon.awssdk.services.s3.model.ServerSideEncryption;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.s3.presigner.model.PresignedPutObjectRequest;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.util.LinkedHashMap;
@@ -150,7 +149,7 @@ public class S3ObjectStorageAdapter implements ObjectStorageGateway {
         long started = System.nanoTime();
         try {
             byte[] content = s3.getObjectAsBytes(GetObjectRequest.builder().bucket(bucket(area)).key(key).build()).asByteArray();
-            log.info("Object read area={} bytes={} durationMs={}", area, content.length, Durations.millisSince(started));
+            log.info("Object read area={} bytes={} durationMs={}", area, content.length, ElapsedTime.millisSince(started));
             return content;
         } catch (RuntimeException ex) {
             throw new StorageUnavailableException("Could not read the object", ex);

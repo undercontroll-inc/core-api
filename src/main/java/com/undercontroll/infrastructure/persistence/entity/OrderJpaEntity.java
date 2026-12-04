@@ -1,14 +1,13 @@
 package com.undercontroll.infrastructure.persistence.entity;
 
-import com.undercontroll.domain.enums.ApprovalDecision;
-import com.undercontroll.domain.enums.OrderActor;
-import com.undercontroll.domain.enums.OrderOutcome;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.ApprovalDecision;
+import com.undercontroll.domain.model.order.OrderActor;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -16,10 +15,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-
 @Getter
 @Setter
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
@@ -32,11 +29,9 @@ public class OrderJpaEntity {
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "order_id")
-    @Builder.Default
     private List<OrderItemJpaEntity> orderItems = new ArrayList<>();
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
     private List<DemandJpaEntity> demands = new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -114,5 +109,9 @@ public class OrderJpaEntity {
 
     public void removeOrderItem(OrderItemJpaEntity orderItem) {
         this.orderItems.remove(orderItem);
+    }
+
+    public static OrderJpaEntityBuilder builder() {
+        return new OrderJpaEntityBuilder();
     }
 }

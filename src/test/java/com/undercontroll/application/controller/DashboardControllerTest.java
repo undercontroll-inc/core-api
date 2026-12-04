@@ -1,18 +1,17 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.DashboardController;
-import com.undercontroll.application.mapper.DashboardDtoMapperImpl;
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.enums.PeriodFilter;
-import com.undercontroll.domain.enums.StatusFilter;
-import com.undercontroll.domain.gateway.TokenGateway;
-import com.undercontroll.domain.model.dashboard.ApplianceCount;
-import com.undercontroll.domain.model.dashboard.ComponentUsage;
-import com.undercontroll.domain.model.dashboard.CustomerTypePoint;
-import com.undercontroll.domain.model.dashboard.RevenuePoint;
-import com.undercontroll.domain.model.dashboard.StatusCount;
-import com.undercontroll.domain.usecase.dashboard.*;
-import com.undercontroll.domain.usecase.order.GetOrdersByStatusPort;
+import com.undercontroll.presentation.rest.controller.DashboardController;
+import com.undercontroll.presentation.rest.mapper.DashboardDtoMapperImpl;
+import com.undercontroll.application.dto.order.OrderStatus;
+import com.undercontroll.application.dto.dashboard.PeriodFilter;
+import com.undercontroll.application.dto.dashboard.StatusFilter;
+import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.application.dto.dashboard.ApplianceCount;
+import com.undercontroll.application.dto.dashboard.ComponentUsage;
+import com.undercontroll.application.dto.dashboard.CustomerTypePoint;
+import com.undercontroll.application.dto.dashboard.RevenuePoint;
+import com.undercontroll.application.dto.dashboard.StatusCount;
+import com.undercontroll.application.port.in.order.GetOrdersByStatusUseCase;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -22,14 +21,21 @@ import org.springframework.context.annotation.Import;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
 import java.time.LocalDate;
 import java.util.List;
-
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import com.undercontroll.application.port.in.dashboard.GetAverageRepairTimeUseCase;
+import com.undercontroll.application.port.in.dashboard.GetProfitMarginUseCase;
+import com.undercontroll.application.port.in.dashboard.GetTotalRevenueUseCase;
+import com.undercontroll.application.port.in.dashboard.GetOngoingOrdersUseCase;
+import com.undercontroll.application.port.in.dashboard.GetTopAppliancesUseCase;
+import com.undercontroll.application.port.in.dashboard.GetAverageOrderPriceUseCase;
+import com.undercontroll.application.port.in.dashboard.GetCustomerTypeEvolutionUseCase;
+import com.undercontroll.application.port.in.dashboard.GetRevenueEvolutionUseCase;
+import com.undercontroll.application.port.in.dashboard.GetTopComponentsUseCase;
 
 @WebMvcTest(DashboardController.class)
 @Import({SecurityConfig.class, DashboardDtoMapperImpl.class})
@@ -39,25 +45,25 @@ class DashboardControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private GetTotalRevenuePort getTotalRevenuePort;
+    private GetTotalRevenueUseCase getTotalRevenuePort;
     @MockitoBean
-    private GetProfitMarginPort getProfitMarginPort;
+    private GetProfitMarginUseCase getProfitMarginPort;
     @MockitoBean
-    private GetAverageOrderPricePort getAverageOrderPricePort;
+    private GetAverageOrderPriceUseCase getAverageOrderPricePort;
     @MockitoBean
-    private GetOngoingOrdersPort getOngoingOrdersPort;
+    private GetOngoingOrdersUseCase getOngoingOrdersPort;
     @MockitoBean
-    private GetAverageRepairTimePort getAverageRepairTimePort;
+    private GetAverageRepairTimeUseCase getAverageRepairTimePort;
     @MockitoBean
-    private GetRevenueEvolutionPort getRevenueEvolutionPort;
+    private GetRevenueEvolutionUseCase getRevenueEvolutionPort;
     @MockitoBean
-    private GetCustomerTypeEvolutionPort getCustomerTypeEvolutionPort;
+    private GetCustomerTypeEvolutionUseCase getCustomerTypeEvolutionPort;
     @MockitoBean
-    private GetOrdersByStatusPort getOrdersByStatusPort;
+    private GetOrdersByStatusUseCase getOrdersByStatusPort;
     @MockitoBean
-    private GetTopAppliancesPort getTopAppliancesPort;
+    private GetTopAppliancesUseCase getTopAppliancesPort;
     @MockitoBean
-    private GetTopComponentsPort getTopComponentsPort;
+    private GetTopComponentsUseCase getTopComponentsPort;
     @MockitoBean
     private TokenGateway tokenGateway;
 

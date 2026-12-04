@@ -1,0 +1,33 @@
+package com.undercontroll.infrastructure.metrics;
+
+import com.undercontroll.application.port.out.MetricName;
+
+record MeterSpec(String name, String type, String description) {
+
+    static MeterSpec of(MetricName metric) {
+        return switch (metric) {
+            case LOGIN_FAILED -> new MeterSpec("auth.login.failed", "password", "Total de tentativas de login falhadas");
+            case LOGIN_SUCCESS -> new MeterSpec("auth.login.success", "password", "Total de logins bem-sucedidos");
+            case GOOGLE_LOGIN_FAILED -> new MeterSpec("auth.login.failed", "google", "Total de tentativas de login falhadas via Google");
+            case GOOGLE_LOGIN_SUCCESS -> new MeterSpec("auth.login.success", "google", "Total de logins bem-sucedidos via Google");
+            case ACCOUNT_CREATED -> new MeterSpec("user.account.created", null, "Total de contas criadas com sucesso");
+            case ACCOUNT_CREATION_FAILED -> new MeterSpec("user.account.creation.failed", null, "Total de tentativas de criação de conta falhadas");
+            case ORDER_CREATED -> new MeterSpec("order.created", null, "Total de pedidos criados");
+            case ORDER_COMPLETED -> new MeterSpec("order.completed", null, "Total de pedidos concluídos");
+            case ORDER_CANCELLED -> new MeterSpec("order.cancelled", null, "Total de pedidos cancelados");
+            case ORDER_BUDGET_APPROVED -> new MeterSpec("order.budget.decided", "approved", "Total de orçamentos aprovados");
+            case ORDER_BUDGET_DECLINED -> new MeterSpec("order.budget.decided", "declined", "Total de orçamentos recusados");
+            case ORDER_UPDATE_FAILED -> new MeterSpec("order.update.failed", null, "Total de falhas ao atualizar pedidos");
+            case INSUFFICIENT_STOCK -> new MeterSpec("inventory.insufficient.stock", null, "Número de vezes que houve estoque insuficiente");
+            case COMPONENT_CREATED -> new MeterSpec("component.created", null, "Total de componentes criados");
+            case COMPONENT_UPDATED -> new MeterSpec("component.updated", null, "Total de componentes atualizados");
+            case STOCK_DECREASED -> new MeterSpec("inventory.stock.decreased", null, "Número de vezes que o estoque foi decrementado");
+            case DEMAND_CREATED -> new MeterSpec("demand.created", null, "Total de demandas criadas");
+            case DEMAND_REMOVED -> new MeterSpec("demand.removed", null, "Total de demandas removidas");
+            case EMAIL_SENT -> new MeterSpec("email.sent", null, "Total de emails enviados com sucesso");
+            case EMAIL_FAILED -> new MeterSpec("email.failed", null, "Total de falhas ao enviar emails");
+            case ANNOUNCEMENT_CREATED -> new MeterSpec("announcement.created", null, "Total de anúncios criados");
+            case ANNOUNCEMENT_EMAILS_SENT -> new MeterSpec("announcement.emails.sent", null, "Total de emails de anúncio enviados");
+        };
+    }
+}

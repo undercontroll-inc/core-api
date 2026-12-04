@@ -1,7 +1,11 @@
 package com.undercontroll.infrastructure.scheduling;
 
-import com.undercontroll.domain.usecase.insights.EnqueueInsightJobPort;
+import com.undercontroll.application.dto.insights.EnqueueInsightJobResult;
+import com.undercontroll.application.port.in.insights.EnqueueInsightJobUseCase;
 import com.undercontroll.infrastructure.logging.MdcKeys;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
@@ -10,10 +14,6 @@ import org.springframework.cache.CacheManager;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
-
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -21,7 +21,7 @@ public class MarketSnapshotPoller {
 
     static final List<String> MARKET_CACHES = List.of("marketAnalytics", "marketInsights");
 
-    private final EnqueueInsightJobPort enqueueInsightJobPort;
+    private final EnqueueInsightJobUseCase enqueueInsightJobPort;
     private final CacheManager cacheManager;
     private volatile Long lastSnapshotId;
 
@@ -32,7 +32,7 @@ public class MarketSnapshotPoller {
     public void poll() {
         MDC.put(MdcKeys.CORRELATION_ID, "insights-poll-" + UUID.randomUUID());
         try {
-            EnqueueInsightJobPort.Result result = enqueueInsightJobPort.execute(false);
+            EnqueueInsightJobResult result = enqueueInsightJobPort.execute(false);
             if (result.job() == null) {
                 log.debug("Market snapshot poll status={}", result.status());
                 return;

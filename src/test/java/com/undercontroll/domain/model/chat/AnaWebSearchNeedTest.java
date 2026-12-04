@@ -2,11 +2,10 @@ package com.undercontroll.domain.model.chat;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.undercontroll.domain.service.chat.AnaWebSearchNeed;
 
 class AnaWebSearchNeedTest {
 

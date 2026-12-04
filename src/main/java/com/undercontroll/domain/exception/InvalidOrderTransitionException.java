@@ -1,6 +1,6 @@
 package com.undercontroll.domain.exception;
 
-public class InvalidOrderTransitionException extends RuntimeException {
+public class InvalidOrderTransitionException extends BusinessException {
 
     public static final String CODE = "ORDER_INVALID_TRANSITION";
 

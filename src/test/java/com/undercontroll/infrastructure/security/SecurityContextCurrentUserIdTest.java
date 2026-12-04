@@ -8,9 +8,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.User;
-
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -18,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SecurityContextCurrentUserIdTest {
 
-    private final SecurityContextCurrentUserId currentUserId = new SecurityContextCurrentUserId();
+    private final SecurityContextCurrentUserAdapter currentUserId = new SecurityContextCurrentUserAdapter();
 
     @AfterEach
     void clear() {

@@ -18,6 +18,8 @@ services:
 
   rabbitmq:
     image: rabbitmq:3-alpine
+    volumes:
+      - ./observability/rabbitmq-plugins:/etc/rabbitmq/enabled_plugins:ro
     container_name: undercontroll-test-rabbit
     environment:
       RABBITMQ_DEFAULT_USER: rabbitmq
@@ -45,9 +47,8 @@ services:
       retries: 5
 
   minio:
-    image: minio/minio:latest
+    image: bitnamilegacy/minio:2025.7.23
     container_name: undercontroll-test-minio
-    command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: minioadmin
       MINIO_ROOT_PASSWORD: minioadmin
@@ -56,15 +57,15 @@ services:
       - "9000:9000"
       - "9001:9001"
     volumes:
-      - minio_data:/data
+      - minio_data:/bitnami/minio/data
     healthcheck:
-      test: ["CMD", "mc", "ready", "local"]
+      test: ["CMD", "curl", "-fs", "http://localhost:9000/minio/health/live"]
       interval: 5s
       timeout: 3s
       retries: 10
 
   minio-init:
-    image: minio/mc:latest
+    image: bitnamilegacy/minio-client:2025.7.21
     container_name: undercontroll-test-minio-init
     depends_on:
       minio:
@@ -92,8 +93,20 @@ services:
       redis:
         condition: service_healthy
     environment:
+      OTLP_TRACES_ENABLED: ${OTLP_TRACES_ENABLED:-true}
+      OTLP_TRACES_ENDPOINT: http://alloy:4318/v1/traces
+      TRACE_SAMPLING: ${TRACE_SAMPLING:-1.0}
+      LOGGING_STRUCTURED_FORMAT_CONSOLE: ecs
+      LOGGING_STRUCTURED_FORMAT_FILE: ecs
+      LOGGING_STRUCTURED_ECS_SERVICE_NAME: core-api
+      LOGGING_STRUCTURED_ECS_SERVICE_ENVIRONMENT: local
+      LOGGING_FILE_NAME: /app/logs/core-api.json
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
       SPRING_PROFILES_ACTIVE: prod
       DB_URL: jdbc:postgresql://postgres:5432/undercontroll
+      PROMETHEUS_EXPORT_ENABLED: ${PROMETHEUS_EXPORT_ENABLED:-true}
+      S3_UPLOAD_BUCKET: ${S3_UPLOAD_BUCKET:-undercontroll-uploads}
+      S3_EXPORT_BUCKET: ${S3_EXPORT_BUCKET:-undercontroll-exports}
       DB_DRIVER: org.postgresql.Driver
       DB_USERNAME: undercontroll
       DB_PASSWORD: undercontroll
@@ -104,7 +117,9 @@ services:
       RABBITMQ_USER: rabbitmq
       RABBITMQ_PASSWORD: rabbitmq
       JWT_SECRET: test-secret-only-for-local-migration-testing
-      MAIL_HOST: localhost
+      MAIL_HOST: mailpit
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: "false"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: "false"
       MAIL_PORT: "1025"
       MAIL_USERNAME: test
       MAIL_PASSWORD: test
@@ -114,32 +129,164 @@ services:
     ports:
       - "8080:8080"
     volumes:
+      - core-logs:/app/logs
       - ./src/main/resources/firebase-service-account.json:/opt/app/firebase-service-account.json:ro
+  loki:
+    image: grafana/loki:3.5.7
+    command: ["-config.file=/etc/loki/local.yml", "-config.expand-env=true"]
+    environment:
+      OBS_RETENTION: ${OBS_RETENTION:-168h}
+    volumes:
+      - ./observability/loki.yml:/etc/loki/local.yml:ro
+      - loki-data:/loki
+  tempo:
+    image: grafana/tempo:2.9.0
+    command: ["-config.file=/etc/tempo.yml", "-config.expand-env=true"]
+    environment:
+      OBS_RETENTION: ${OBS_RETENTION:-168h}
+    volumes:
+      - ./observability/tempo.yml:/etc/tempo.yml:ro
+      - tempo-data:/var/tempo
+  alloy:
+    image: grafana/alloy:v1.11.2
+    environment:
+      PROMETHEUS_SCRAPE_INTERVAL: ${PROMETHEUS_SCRAPE_INTERVAL:-15s}
+    command: ["run", "--storage.path=/var/lib/alloy", "/etc/alloy/config.alloy"]
+    ports:
+      - "127.0.0.1:${OTLP_HTTP_PORT:-4318}:4318"
+    volumes:
+      - /:/host:ro,rslave
+      - ./observability/alloy.alloy:/etc/alloy/config.alloy:ro
+      - ./target/observability:/logs/host:ro
+      - core-logs:/logs/core:ro
+      - notification-logs:/logs/notification:ro
+      - alloy-data:/var/lib/alloy
+    depends_on: [loki, tempo]
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--web.enable-remote-write-receiver"]
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    configs:
+      - source: prometheus-config
+        target: /etc/prometheus/prometheus.yml
+    volumes:
+      - prometheus-data:/prometheus
+
+  grafana:
+    image: grafana/grafana:12.3.0
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3001}:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+    configs:
+      - source: grafana-prometheus
+        target: /etc/grafana/provisioning/datasources/prometheus.yml
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./observability/grafana/tracing.yml:/etc/grafana/provisioning/datasources/tracing.yml:ro
+      - ./observability/grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/local.yml:ro
+      - ./observability/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+      - alloy
+
   notification:
     build:
       context: ../notification-api
       dockerfile: Dockerfile
     container_name: undercontroll-test-notification
     depends_on:
+      mailpit:
+        condition: service_healthy
       app:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy
     environment:
+      OTLP_TRACES_ENABLED: ${OTLP_TRACES_ENABLED:-true}
+      OTLP_TRACES_ENDPOINT: http://alloy:4318/v1/traces
+      TRACE_SAMPLING: ${TRACE_SAMPLING:-1.0}
+      LOGGING_STRUCTURED_FORMAT_CONSOLE: ecs
+      LOGGING_STRUCTURED_FORMAT_FILE: ecs
+      LOGGING_STRUCTURED_ECS_SERVICE_NAME: notification-api
+      LOGGING_STRUCTURED_ECS_SERVICE_ENVIRONMENT: local
+      LOGGING_FILE_NAME: /app/logs/notification-api.json
       SPRING_PROFILES_ACTIVE: prod
       RABBITMQ_HOST: rabbitmq
       RABBITMQ_PORT: "5672"
       RABBITMQ_USER: rabbitmq
       RABBITMQ_PASSWORD: rabbitmq
-      MAIN_SERVICE_HOST: app
-      MAIL_HOST: localhost
+      MAIN_SERVICE_HOST: app:8080
+      MAIL_HOST: mailpit
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: "false"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: "false"
       MAIL_PORT: "1025"
       MAIL_USERNAME: test
       MAIL_PASSWORD: test
+    volumes:
+      - notification-logs:/app/logs
     ports:
       - "8081:8081"
 
+configs:
+  prometheus-config:
+    content: |
+      global:
+        scrape_interval: ${PROMETHEUS_SCRAPE_INTERVAL:-15s}
+      scrape_configs:
+        - job_name: core-api
+          metrics_path: /actuator/prometheus
+          static_configs:
+            - targets: ["${PROMETHEUS_TARGET:-app:8080}"]
+        - job_name: notification-api
+          metrics_path: /actuator/prometheus
+          static_configs:
+            - targets: ["${NOTIFICATION_PROMETHEUS_TARGET:-notification:8081}"]
+        - job_name: rabbitmq
+          metric_relabel_configs:
+            - source_labels: [__name__]
+              regex: rabbitmq_global_messages_redelivered_total
+              action: keep
+          static_configs:
+            - targets: ["rabbitmq:15692"]
+        - job_name: rabbitmq-queues
+          metrics_path: /metrics/detailed
+          params:
+            family: [queue_coarse_metrics, queue_consumer_count]
+          static_configs:
+            - targets: ["rabbitmq:15692"]
+        - job_name: mac-host
+          static_configs:
+            - targets: ["${MAC_EXPORTER_TARGET:-host.docker.internal:9100}"]
+  grafana-prometheus:
+    content: |
+      apiVersion: 1
+      datasources:
+        - name: Prometheus
+          uid: prometheus
+          type: prometheus
+          access: proxy
+          url: ${GRAFANA_PROMETHEUS_URL:-http://prometheus:9090}
+          isDefault: true
+
 volumes:
+  tempo-data:
+  loki-data:
+  alloy-data:
+  core-logs:
+  notification-logs:
+  prometheus-data:
+  grafana-data:
   postgres-data:
   redis_data:
   minio_data:

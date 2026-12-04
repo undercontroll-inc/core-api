@@ -2,22 +2,21 @@ package com.undercontroll.domain.usecase.order;
 
 import com.undercontroll.domain.model.ShopProfile;
 import java.time.ZoneId;
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Demand;
-import com.undercontroll.domain.model.Order;
-import com.undercontroll.domain.model.OrderItem;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.User;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import com.undercontroll.application.dto.order.OrderOutput;
 
 class OrderOutputTest {
 
@@ -55,7 +54,7 @@ class OrderOutputTest {
 
         assertEquals("2026-01-20", output.deadline());
         assertEquals("https://loja.example/p/7Hq2xLmP9vKa3TzR8dNw4c", output.trackingUrl());
-        assertEquals(OrderStatus.AWAITING_APPROVAL, output.status());
+        assertEquals(com.undercontroll.application.dto.order.OrderStatus.AWAITING_APPROVAL, output.status());
         assertNull(output.statusHistory());
         assertNull(output.photos());
         assertEquals(output.parts().get(0).demandQuantity(), order.getDemands().get(0).getQuantity());

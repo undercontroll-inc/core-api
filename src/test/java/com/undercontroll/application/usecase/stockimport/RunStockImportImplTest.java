@@ -1,33 +1,27 @@
 package com.undercontroll.application.usecase.stockimport;
 
-import com.undercontroll.domain.enums.StockImportFailureReason;
-import com.undercontroll.domain.enums.StockImportItemAction;
-import com.undercontroll.domain.enums.StockImportItemWarning;
-import com.undercontroll.domain.enums.StockImportMatchType;
-import com.undercontroll.domain.enums.StockImportSourceType;
-import com.undercontroll.domain.enums.StockImportStage;
-import com.undercontroll.domain.enums.StockImportStatus;
-import com.undercontroll.domain.enums.StockImportWarning;
+import com.undercontroll.application.exception.InvoiceExtractionException;
+import com.undercontroll.application.port.out.InvoiceExtractionGateway;
+import com.undercontroll.application.port.out.NfeXmlGateway;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.exception.InvalidNfeXmlException;
-import com.undercontroll.domain.exception.InvoiceExtractionException;
-import com.undercontroll.domain.gateway.InvoiceExtractionGateway;
-import com.undercontroll.domain.gateway.NfeXmlGateway;
-import com.undercontroll.domain.gateway.ObjectStorageGateway;
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.gateway.StockImportGateway;
 import com.undercontroll.domain.model.insight.LlmFailure;
+import com.undercontroll.domain.model.insight.LlmFailureKind;
 import com.undercontroll.domain.model.stockimport.ComponentMatch;
+import com.undercontroll.domain.model.stockimport.ExtractedItem;
 import com.undercontroll.domain.model.stockimport.InvoiceExtraction;
 import com.undercontroll.domain.model.stockimport.StockImport;
-import com.undercontroll.domain.stockimport.ComponentMatcher;
-import com.undercontroll.domain.support.Sleeper;
-import com.undercontroll.domain.usecase.stockimport.impl.RunStockImportImpl;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
-import org.springframework.beans.factory.ObjectProvider;
-
+import com.undercontroll.domain.model.stockimport.StockImportFailureReason;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
+import com.undercontroll.domain.model.stockimport.StockImportItemWarning;
+import com.undercontroll.domain.model.stockimport.StockImportMatchType;
+import com.undercontroll.domain.model.stockimport.StockImportSourceType;
+import com.undercontroll.domain.model.stockimport.StockImportStage;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
+import com.undercontroll.domain.model.stockimport.StockImportWarning;
+import com.undercontroll.domain.repository.StockImportRepository;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.application.port.out.Sleeper;
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
@@ -36,7 +30,11 @@ import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import java.util.function.Supplier;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -55,27 +53,27 @@ class RunStockImportImplTest {
     private static final Instant NOW = Instant.parse("2026-11-06T12:00:00Z");
     private static final String OWNER = "worker-1";
 
-    private StockImportGateway gateway;
+    private StockImportRepository gateway;
     private InvoiceExtractionGateway ai;
-    private ObjectProvider<InvoiceExtractionGateway> aiProvider;
+    private Supplier<InvoiceExtractionGateway> aiProvider;
     private NfeXmlGateway xml;
     private ObjectStorageGateway storage;
-    private ComponentMatcher matcher;
+    private MatchStockComponentService matcher;
     private Sleeper sleeper;
-    private RunStockImportImpl run;
+    private RunStockImportService run;
 
     @BeforeEach
     @SuppressWarnings("unchecked")
     void setUp() {
-        gateway = mock(StockImportGateway.class);
+        gateway = mock(StockImportRepository.class);
         ai = mock(InvoiceExtractionGateway.class);
-        aiProvider = mock(ObjectProvider.class);
-        when(aiProvider.getIfAvailable()).thenReturn(ai);
+        aiProvider = mock(Supplier.class);
+        when(aiProvider.get()).thenReturn(ai);
         xml = mock(NfeXmlGateway.class);
-        matcher = mock(ComponentMatcher.class);
+        matcher = mock(MatchStockComponentService.class);
         sleeper = mock(Sleeper.class);
         storage = mock(ObjectStorageGateway.class);
-        run = new RunStockImportImpl(gateway, aiProvider, xml, storage, matcher, sleeper, new Random(1),
+        run = new RunStockImportService(gateway, aiProvider, xml, storage, matcher, sleeper, new Random(1),
                 Clock.fixed(NOW, ZoneOffset.UTC), Duration.ofSeconds(90));
         when(gateway.findLegacyContent(1L)).thenReturn(Optional.of(new byte[]{1, 2, 3}));
         when(gateway.findConfirmedDuplicate(any(), any(), any())).thenReturn(Optional.empty());
@@ -95,13 +93,13 @@ class RunStockImportImplTest {
                 .build();
     }
 
-    private static InvoiceExtraction extraction(boolean invoice, List<InvoiceExtraction.ExtractedItem> items) {
+    private static InvoiceExtraction extraction(boolean invoice, List<ExtractedItem> items) {
         return new InvoiceExtraction(invoice, "Eletro Pecas", "12.345.678/0001-95", "1234", "1", null,
                 "3526 1112 3456 7800 0195 5500 1000 0012 3410 0001 2345", new BigDecimal("100.00"), items);
     }
 
-    private static InvoiceExtraction.ExtractedItem item(String description, String quantity, String unitPrice, String total) {
-        return new InvoiceExtraction.ExtractedItem("C1", description, quantity == null ? null : new BigDecimal(quantity),
+    private static ExtractedItem item(String description, String quantity, String unitPrice, String total) {
+        return new ExtractedItem("C1", description, quantity == null ? null : new BigDecimal(quantity),
                 "UN", unitPrice == null ? null : new BigDecimal(unitPrice), total == null ? null : new BigDecimal(total), 0.95);
     }
 
@@ -174,7 +172,7 @@ class RunStockImportImplTest {
     @Test
     @DisplayName("transient AI errors are retried, then reported as AI_UNAVAILABLE")
     void retriesTransient() throws Exception {
-        when(ai.extract(any())).thenThrow(new InvoiceExtractionException(LlmFailure.of(LlmFailure.Kind.TRANSIENT), "503", null));
+        when(ai.extract(any())).thenThrow(new InvoiceExtractionException(LlmFailure.of(LlmFailureKind.TRANSIENT), "503", null));
 
         run.execute(leased(StockImportSourceType.IMAGE), OWNER);
 
@@ -186,7 +184,7 @@ class RunStockImportImplTest {
     @Test
     @DisplayName("invalid model output is not retried and fails as UNREADABLE")
     void invalidOutput() throws Exception {
-        when(ai.extract(any())).thenThrow(new InvoiceExtractionException(LlmFailure.of(LlmFailure.Kind.INVALID_OUTPUT), "bad", null));
+        when(ai.extract(any())).thenThrow(new InvoiceExtractionException(LlmFailure.of(LlmFailureKind.INVALID_OUTPUT), "bad", null));
 
         run.execute(leased(StockImportSourceType.IMAGE), OWNER);
 
@@ -198,7 +196,7 @@ class RunStockImportImplTest {
     @Test
     @DisplayName("AI disabled fails images with AI_UNAVAILABLE")
     void aiDisabled() {
-        when(aiProvider.getIfAvailable()).thenReturn(null);
+        when(aiProvider.get()).thenReturn(null);
 
         run.execute(leased(StockImportSourceType.IMAGE), OWNER);
 

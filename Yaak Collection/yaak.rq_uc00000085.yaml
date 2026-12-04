@@ -1,0 +1,36 @@
+type: http_request
+model: http_request
+id: rq_uc00000085
+createdAt: 2026-11-25T12:00:00.000000
+updatedAt: 2026-11-25T12:00:00.000000
+workspaceId: wk_ucCoreApi1
+folderId: fl_ucTickets1
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: "Administrator. Requeues a FAILED notification (202). Other delivery states return 409."
+headers: []
+method: POST
+name: Retry Slack notification
+sortPriority: 6000.0
+url: ${[ base_url ]}/v1/api/tickets/${[ ticket_id ]}/slack-retry
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto

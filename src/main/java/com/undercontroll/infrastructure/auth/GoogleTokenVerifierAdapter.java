@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.auth;
 
-import com.undercontroll.domain.gateway.GoogleAuthGateway;
+import com.undercontroll.application.port.out.GoogleAuthGateway;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthException;
 import com.google.firebase.auth.FirebaseToken;

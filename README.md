@@ -14,34 +14,26 @@ API principal do sistema Undercontroll, construída com Spring Boot 3, Java 21 e
 
 A aplicação pode ser executada em dois cenários principais:
 
-- **`dev`**: usa banco em memória **H2** e RabbitMQ local.
+- **`dev`**: usa PostgreSQL, Redis e RabbitMQ locais por padrão.
 - **`prod`**: usa banco externo e RabbitMQ configurados por variáveis de ambiente.
 
 ## 1) Rodando localmente no perfil `dev`
 
 Esse é o jeito mais simples para subir o projeto durante o desenvolvimento.
 
-### 1. Suba o RabbitMQ local
+### Dependências locais
 
-Se você já tiver RabbitMQ instalado, pode usar o serviço local. Caso prefira Docker, suba apenas o RabbitMQ:
-
-```powershell
-docker compose up -d rabbitmq
+```sh
+docker compose up -d postgres redis rabbitmq minio minio-init
 ```
 
-### 2. Inicie a aplicação
+### Iniciar a API
 
-No PowerShell:
-
-```powershell
-$env:SPRING_PROFILES_ACTIVE="dev"; .\mvnw.cmd spring-boot:run
+```sh
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-Esse perfil usa:
-
-- banco H2 em memória
-- console H2 em `http://localhost:8080/h2-console`
-- RabbitMQ em `localhost:5672`
+No PowerShell, use `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"`. O perfil usa PostgreSQL em `localhost:5432`, Redis em `localhost:6379`, RabbitMQ em `localhost:5672` e MinIO em `localhost:9000`. Para substituir os valores locais, configure as variáveis no ambiente da IDE ou do processo Maven. O Docker Compose lê o arquivo `.env` da raiz automaticamente.
 
 ## 2) Gerando o artefato e executando o `.jar`
 
@@ -96,18 +88,31 @@ docker run --rm -p 8080:8080 --env-file .env undercontroll-core
 
 ## 5) Docker Compose
 
-O `docker-compose.yml` atual sobe apenas dependências auxiliares:
+### Observabilidade local
 
-- MySQL
-- RabbitMQ
+Com os checkouts `core-api` e `notification-api` lado a lado, rode a partir do Core:
 
-Para subir tudo em segundo plano:
-
-```powershell
-docker compose up -d
+```sh
+docker compose up -d --build app notification grafana
 ```
 
-Se você estiver usando o perfil `dev`, o banco H2 já vem embutido na aplicação. Nesse caso, o Compose é útil principalmente para o RabbitMQ.
+O Grafana provisiona quatro dashboards na pasta **Undercontroll**, além de Prometheus, Loki e Tempo em **Explore**. Acesse [Grafana](http://localhost:3001), [alvos do Prometheus](http://localhost:9090/targets) e a [caixa SMTP de teste](http://localhost:8025). O primeiro acesso do Grafana usa `admin` / `admin`, salvo configuração em `.env`. Para trabalhar apenas com o Core, use `docker compose up -d --build app grafana mailpit`.
+
+**IDE/Maven.** Defina `PROMETHEUS_TARGET=host.docker.internal:8080` e `NOTIFICATION_PROMETHEUS_TARGET=host.docker.internal:8081` no `.env` do Compose. Execute `docker compose up -d postgres redis rabbitmq mailpit grafana` e inicie os serviços com perfil `dev`, a partir da raiz de cada repositório. Após mudar alvos ou intervalo, aplique com `docker compose up -d --force-recreate prometheus`. Ambos exportam traces para o Alloy em `localhost:4318` e gravam logs JSON rotativos em `core-api/target/observability`. Se alterar `OBS_LOG_DIR`, ajuste também a montagem de leitura do Alloy. Containers gravam em volumes próprios. Ao executar o mesmo serviço em dois modos, pare a outra instância, especialmente o consumidor RabbitMQ.
+
+**Investigar um cadastro.** Faça `POST /v1/api/users` para um cliente de teste, guarde o `X-Request-Id` da resposta e procure em **Explore → Loki**:
+
+```logql
+{service_name=~"core-api|notification-api", environment="local"} | json | requestId="SEU_REQUEST_ID"
+```
+
+Abra **Trace** na linha para ver os spans HTTP e AMQP. Em Tempo, use **Logs for this span** para voltar. Os eventos `notification.published`, `notification.consumed` e `smtp.accepted` identificam a publicação no broker, a conclusão do processamento e o aceite pelo SMTP. Em caso de erro, procure `smtp.failed` e `notification.processing_failed`. Se o SMTP ficar indisponível, o consumidor pode receber a mesma mensagem várias vezes em poucos segundos. Compare as reentregas do RabbitMQ e as falhas SMTP no dashboard **Filas e integrações**; as contagens medem tentativas. Um chamado usa `ticketId` para unir abertura, tentativas assíncronas de Slack e fechamento.
+
+**Hardware.** O Micrometer das duas APIs expõe CPU do processo e do sistema, disco, heap e threads em `/actuator/prometheus`. O painel **Core e Notification** usa essas séries. Para medir a VM Linux mesmo com as APIs paradas, o coletor Unix embutido no Alloy lê os recursos do host em modo somente leitura e envia as amostras ao Prometheus por remote write. Para incluir o Mac físico, instale o coletor nativo com `brew install node_exporter` e execute `node_exporter --web.listen-address=127.0.0.1:9100`. Consulte `up{job=~"mac-host|docker-vm"}` no Prometheus. O scrape da VM é executado pelo Alloy. O painel distingue a memória livre + inativa no macOS da memória disponível reportada pelo Linux.
+
+**Leitura dos painéis.** Disponibilidade zero significa falha no scrape. Uma série de negócio pode ainda não existir antes do primeiro evento. Taxas, médias e percentis precisam de amostras no intervalo. A resolução conta uma vez por chamado fechado. Os painéis de negócio usam contadores do processo e representam o tráfego observado pelo Prometheus.
+
+**Configuração.** O perfil dev e o Compose usam amostragem de traces de 100%. `TRACE_SAMPLING`, `OTLP_TRACES_ENABLED` e `OTLP_TRACES_ENDPOINT` controlam o envio. A configuração base deixa o exportador desligado. Loki e Tempo usam volumes locais e sete dias de retenção por padrão (`OBS_RETENTION`). Para pausar a coleta local, use `docker compose stop grafana prometheus alloy tempo loki`.
 
 ## Variáveis de ambiente mais importantes
 
@@ -141,7 +146,6 @@ Com a aplicação rodando em `localhost:8080`:
 - OpenAPI JSON: `http://localhost:8080/v3/api-docs`
 - Health check: `http://localhost:8080/actuator/health`
 - Métricas Prometheus: `http://localhost:8080/actuator/prometheus`
-- Console H2 no perfil `dev`: `http://localhost:8080/h2-console`
 
 ## Comandos rápidos
 
@@ -157,3 +161,25 @@ Com a aplicação rodando em `localhost:8080`:
 - O Maven Wrapper (`mvnw` / `mvnw.cmd`) já vem incluso, então não é necessário instalar Maven globalmente.
 - Se você mudar de banco no perfil `prod`, ajuste `DB_URL` e `DB_DRIVER` conforme o driver escolhido.
 
+
+### Chamados do mobile
+
+Com uma sessão ativa, envie `POST /v1/api/tickets` com o token Bearer. Gere um UUID por ocorrência e reutilize o mesmo `clientReportId` se a resposta se perder. O primeiro envio retorna HTTP 201 com `id`, `status` e `openedAt` em UTC. Um reenvio retorna HTTP 200 com o mesmo protocolo. Sem a chave, cada envio abre um chamado. O cadastro precisa ter telefone ou e-mail.
+
+```json
+{
+  "clientReportId": "8b34e519-d2a0-4606-a2c9-29b52ae84b51",
+  "origin": "MANUAL",
+  "content": "Ao tocar em Salvar, o pedido continua aberto.",
+  "screenOpened": "Pedido",
+  "os": "Android",
+  "deviceModel": "Pixel 8",
+  "appVersion": "2.4.0"
+}
+```
+
+Em relatos manuais, envie a descrição (até 4.000 caracteres). Em falhas automáticas, use `AUTOMATIC` e envie descrição ou `stackTrace` (até 16.000 caracteres). Os quatro campos de contexto aceitam até 255 caracteres cada. Omita segredos no diagnóstico na origem.
+
+Configure `SLACK_WEBHOOK_URL` para o canal privado de suporte. O deploy usa o secret de mesmo nome no GitHub Actions. A entrega acontece após o commit e usa o protocolo para correlacionar mensagens repetidas. Consulte `ticket.delivery.pending`, `ticket.delivery.oldest.seconds` e `ticket.delivery.failed` no Micrometer para acompanhar acúmulo e falhas definitivas. A duração e a contagem das tentativas estão em `ticket.delivery.attempt`, por resultado. A abertura expõe `ticket.open.duration` e `ticket.opened` por origem.
+
+Com o papel ADMINISTRATOR, liste chamados em `GET /v1/api/tickets?status=OPEN&page=0&size=20` (até 100 por página) e consulte o protocolo em `GET /v1/api/tickets/{id}`. Se a entrega estiver em `FAILED`, corrija a causa e use `POST /v1/api/tickets/{id}/slack-retry`. Para fechar, envie `{"resolution":"Descrição da solução"}` a `POST /v1/api/tickets/{id}/close`. A primeira resolução fica registrada com o administrador e o horário. O suporte faz o retorno pelo telefone ou e-mail registrado no chamado.

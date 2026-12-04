@@ -1,9 +1,9 @@
 package com.undercontroll.infrastructure.security;
 
 import com.undercontroll.domain.exception.InvalidTokenException;
-import com.undercontroll.domain.model.AccessTokenClaims;
+import com.undercontroll.application.dto.auth.AccessTokenClaims;
 import com.undercontroll.infrastructure.logging.MdcKeys;
-import com.undercontroll.domain.gateway.TokenGateway;
+import com.undercontroll.application.port.out.TokenGateway;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -16,7 +16,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-
 import java.io.IOException;
 import java.util.List;
 
@@ -71,7 +70,7 @@ public class AuthContextFilter extends OncePerRequestFilter {
             SecurityContextHolder.clearContext();
             request.setAttribute(JsonAuthenticationEntryPoint.FAILURE_CODE_ATTRIBUTE, e.getErrorCode());
             request.setAttribute(JsonAuthenticationEntryPoint.FAILURE_MESSAGE_ATTRIBUTE, e.getMessage());
-            log.debug("JWT rejected for {}: {}", request.getRequestURI(), e.getMessage());
+            log.debug("Request authorization failed");
         }
 
         filterChain.doFilter(request, response);

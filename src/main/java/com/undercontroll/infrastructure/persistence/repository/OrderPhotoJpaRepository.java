@@ -1,10 +1,9 @@
 package com.undercontroll.infrastructure.persistence.repository;
 
-import com.undercontroll.domain.enums.OrderPhotoKind;
+import com.undercontroll.domain.model.order.OrderPhotoKind;
 import com.undercontroll.infrastructure.persistence.entity.OrderPhotoJpaEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-
 import java.util.List;
 import java.util.Optional;
 

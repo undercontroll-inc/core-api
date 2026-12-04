@@ -2,14 +2,13 @@ package com.undercontroll.infrastructure.pdf;
 
 import com.itextpdf.html2pdf.ConverterProperties;
 import com.itextpdf.html2pdf.HtmlConverter;
-import com.undercontroll.domain.model.ServiceOrderDocument;
-import com.undercontroll.domain.exception.PdfGenerationException;
-import com.undercontroll.domain.exception.TempFileException;
-import com.undercontroll.domain.exception.TemplateLoadException;
-import com.undercontroll.domain.gateway.PdfExportGateway;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
-
+import com.undercontroll.application.exception.PdfGenerationException;
+import com.undercontroll.application.exception.TempFileException;
+import com.undercontroll.application.exception.TemplateLoadException;
+import com.undercontroll.application.port.out.PdfExportGateway;
+import com.undercontroll.application.dto.order.ServiceOrderDocument;
+import com.undercontroll.application.dto.order.ServiceOrderPartInfo;
+import com.undercontroll.application.dto.order.ServiceOrderProductInfo;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -17,6 +16,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
 
 @Slf4j
 @Component
@@ -126,13 +127,13 @@ public class ITextPdfExportAdapter implements PdfExportGateway {
         }
     }
 
-    private String generateProductsHtml(List<ServiceOrderDocument.ProductInfo> produtos) {
+    private String generateProductsHtml(List<ServiceOrderProductInfo> produtos) {
         if (produtos == null || produtos.isEmpty()) {
             return "<tr><td colspan=\"3\" style=\"text-align: center;\">Nenhum produto cadastrado</td></tr>";
         }
 
         StringBuilder html = new StringBuilder();
-        for (ServiceOrderDocument.ProductInfo produto : produtos) {
+        for (ServiceOrderProductInfo produto : produtos) {
             html.append("<tr>")
                 .append("<td>").append(nullSafe(produto.produto())).append("</td>")
                 .append("<td>").append(nullSafe(produto.volt())).append("</td>")
@@ -142,13 +143,13 @@ public class ITextPdfExportAdapter implements PdfExportGateway {
         return html.toString();
     }
 
-    private String generatePartsTableHtml(List<ServiceOrderDocument.PartInfo> pecas) {
+    private String generatePartsTableHtml(List<ServiceOrderPartInfo> pecas) {
         if (pecas == null || pecas.isEmpty()) {
             return "<tr><td colspan=\"3\" style=\"text-align: center;\">Nenhuma peça aplicada</td></tr>";
         }
 
         StringBuilder html = new StringBuilder();
-        for (ServiceOrderDocument.PartInfo peca : pecas) {
+        for (ServiceOrderPartInfo peca : pecas) {
             html.append("<tr>")
                 .append("<td>").append(peca.quantidade() != null ? peca.quantidade() : 0).append("</td>")
                 .append("<td>").append(nullSafe(peca.peca())).append("</td>")

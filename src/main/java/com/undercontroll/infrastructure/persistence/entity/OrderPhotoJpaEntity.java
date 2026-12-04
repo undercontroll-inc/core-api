@@ -1,18 +1,15 @@
 package com.undercontroll.infrastructure.persistence.entity;
 
-import com.undercontroll.domain.enums.OrderPhotoKind;
+import com.undercontroll.domain.model.order.OrderPhotoKind;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
 import java.time.Instant;
 
 @Getter
 @Setter
-@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
@@ -41,4 +38,8 @@ public class OrderPhotoJpaEntity {
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
+
+    public static OrderPhotoJpaEntityBuilder builder() {
+        return new OrderPhotoJpaEntityBuilder();
+    }
 }

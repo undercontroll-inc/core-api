@@ -1,7 +1,7 @@
 package com.undercontroll.infrastructure.ai;
 
 import com.undercontroll.infrastructure.metrics.TestMetrics;
-import com.undercontroll.domain.exception.TranscriptionUnavailableException;
+import com.undercontroll.application.exception.TranscriptionUnavailableException;
 import com.undercontroll.domain.model.AudioClip;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -12,7 +12,6 @@ import org.springframework.ai.audio.transcription.AudioTranscription;
 import org.springframework.ai.audio.transcription.AudioTranscriptionPrompt;
 import org.springframework.ai.audio.transcription.AudioTranscriptionResponse;
 import org.springframework.ai.audio.transcription.TranscriptionModel;
-
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;

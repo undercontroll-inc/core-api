@@ -2,7 +2,7 @@ package com.undercontroll.domain.exception;
 
 import java.util.List;
 
-public class StockImportComponentNotFoundException extends RuntimeException {
+public class StockImportComponentNotFoundException extends BusinessException {
 
     public static final String CODE = "COMPONENT_NOT_FOUND";
 

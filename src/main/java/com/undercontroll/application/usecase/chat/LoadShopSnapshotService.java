@@ -1,0 +1,46 @@
+package com.undercontroll.application.usecase.chat;
+
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.repository.AnnouncementRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.DemandRepository;
+import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.application.port.in.chat.LoadShopSnapshotUseCase;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.chat.ShopSnapshot;
+import com.undercontroll.domain.service.chat.ShopSnapshotFactory;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class LoadShopSnapshotService implements LoadShopSnapshotUseCase {
+
+    private final OrderRepository orderGateway;
+    private final ComponentPartRepository componentGateway;
+    private final DemandRepository demandGateway;
+    private final AnnouncementRepository announcementGateway;
+
+    @Override
+    public ShopSnapshot load() {
+        List<Order> orders = new ArrayList<>();
+        orders.addAll(orderGateway.findOpenRepairs(ShopSnapshotFactory.OPEN_LIMIT));
+        orders.addAll(orderGateway.findReadyForPickup(ShopSnapshotFactory.PICKUP_LIMIT));
+        return ShopSnapshotFactory.from(
+                orders,
+                componentGateway.findLowStock(
+                        ShopSnapshotFactory.LOW_STOCK_MAX,
+                        ShopSnapshotFactory.STOCK_LIMIT
+                ),
+                demandGateway.findRecent(ShopSnapshotFactory.DEMAND_LIMIT),
+                announcementGateway.findLastAnnouncement().orElse(null),
+                orderGateway.countByStatusIn(OrderStatus.ONGOING),
+                orderGateway.countByStatusIn(List.of(OrderStatus.READY_FOR_PICKUP)),
+                LocalDateTime.now(ZoneOffset.UTC)
+        );
+    }
+}

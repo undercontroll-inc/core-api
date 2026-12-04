@@ -3,6 +3,10 @@ package com.undercontroll.infrastructure.ai;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.infrastructure.metrics.FeatureMetrics;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.AssistantMessage.ToolCall;
@@ -16,11 +20,6 @@ import org.springframework.ai.model.tool.ToolCallingChatOptions;
 import org.springframework.ai.model.tool.ToolCallingManager;
 import org.springframework.ai.model.tool.ToolExecutionResult;
 import org.springframework.ai.tool.definition.ToolDefinition;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 @Slf4j
 public class BudgetedToolCallingManager implements ToolCallingManager {
@@ -146,10 +145,4 @@ public class BudgetedToolCallingManager implements ToolCallingManager {
         }
     }
 
-    static final class ToolBudgetExceededException extends RuntimeException {
-
-        ToolBudgetExceededException(int rounds) {
-            super("Ana kept calling tools after " + rounds + " rounds");
-        }
-    }
 }

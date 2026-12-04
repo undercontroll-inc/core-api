@@ -1,15 +1,19 @@
 type: workspace
 model: workspace
 id: wk_ucCoreApi1
-createdAt: 2026-09-06T22:00:00.000000
-updatedAt: 2026-09-06T22:00:00.000000
+createdAt: 2026-09-06T22:00:00
+updatedAt: 2026-10-18T15:06:20.854269
 authentication: {}
 authenticationType: null
 description: Undercontroll Core API
 headers: []
-name: Yaak Collection
+name: Undercontrol
+encryptionKeyChallenge: null
 settingValidateCertificates: true
 settingFollowRedirects: true
 settingRequestTimeout: 0
+settingRequestMessageSize: 67108864
+settingDnsOverrides: []
 settingSendCookies: true
 settingStoreCookies: true
+settingHttpVersion: auto

@@ -5,14 +5,14 @@ import java.time.Instant;
 public record StoredChatMessage(
         Long id,
         int seq,
-        ChatMessage.Role role,
+        ChatMessageRole role,
         String content,
-        AnaReply.State state,
+        AnaReplyState state,
         String reason,
         Instant createdAt
 ) {
 
     public boolean completed() {
-        return state == AnaReply.State.COMPLETED;
+        return state == AnaReplyState.COMPLETED;
     }
 }

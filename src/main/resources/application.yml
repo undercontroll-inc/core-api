@@ -82,6 +82,19 @@ spring:
       order-status-changed: "order.status.changed"
       order-budget-decided: "order.budget.decided"
 management:
+  tracing:
+    sampling:
+      probability: ${TRACE_SAMPLING:0.1}
+    propagation:
+      type: w3c
+  otlp:
+    tracing:
+      export:
+        enabled: ${OTLP_TRACES_ENABLED:false}
+      endpoint: ${OTLP_TRACES_ENDPOINT:http://localhost:4318/v1/traces}
+  opentelemetry:
+    resource-attributes:
+      "[service.name]": core-api
   endpoint:
     health:
       show-details: always
@@ -103,9 +116,11 @@ management:
   prometheus:
     metrics:
       export:
-        enabled: true
+        enabled: ${PROMETHEUS_EXPORT_ENABLED:true}
 
 logging:
+  level:
+    org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration: ERROR
   pattern:
     console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} [%thread] %-5level [%X{correlationId:-}] [%X{userId:-}] %logger{36} - %msg%n"
 
@@ -133,6 +148,8 @@ rate-limit:
   public-requests-per-minute: ${RATE_LIMIT_PUBLIC_RPM:30}
 
 undercontroll:
+  ticket:
+    webhook-url: ${SLACK_WEBHOOK_URL:}
   ai:
     gemini:
       api-key: ${GEMINI_API_KEY:${GOOGLE_API_KEY:}}

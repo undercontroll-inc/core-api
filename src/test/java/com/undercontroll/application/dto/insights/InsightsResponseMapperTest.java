@@ -1,21 +1,26 @@
 package com.undercontroll.application.dto.insights;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.model.insight.InsightsPayload;
+import com.undercontroll.domain.model.insight.CoberturaMatch;
+import com.undercontroll.domain.model.insight.Evidencia;
+import com.undercontroll.domain.model.insight.InsightItem;
 import com.undercontroll.domain.model.insight.InsightReadState;
-import com.undercontroll.domain.usecase.insights.GetMarketInsightsPort;
-import com.undercontroll.infrastructure.mapper.InsightsPayloadCodec;
-import com.undercontroll.infrastructure.mapper.InsightsPayloadJsonMapperImpl;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
+import com.undercontroll.domain.model.insight.InsightsPayload;
+import com.undercontroll.domain.model.insight.Periodo;
+import com.undercontroll.domain.model.insight.ProdutoEmAlta;
+import com.undercontroll.infrastructure.persistence.mapper.InsightsPayloadCodec;
+import com.undercontroll.infrastructure.persistence.mapper.InsightsPayloadJsonMapperImpl;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
-
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.undercontroll.presentation.rest.response.insights.MarketInsightsResponse;
+import com.undercontroll.presentation.rest.mapper.InsightsResponseMapper;
+import com.undercontroll.presentation.rest.response.insights.MatchCoverageResponse;
 
 class InsightsResponseMapperTest {
 
@@ -25,20 +30,20 @@ class InsightsResponseMapperTest {
     @DisplayName("maps a full AI payload to the API response")
     void mapsPayload() {
         InsightsPayload payload = new InsightsPayload(
-                new InsightsPayload.Periodo("2026-08", "2026-07"),
-                new InsightsPayload.CoberturaMatch(1, 2, 3, 4),
-                List.of(new InsightsPayload.InsightItem(
+                new Periodo("2026-08", "2026-07"),
+                new CoberturaMatch(1, 2, 3, 4),
+                List.of(new InsightItem(
                         "ALERTA_PRECO:MLB-MICROWAVES",
                         "Texto",
                         "ALERTA_PRECO",
                         "MLB-MICROWAVES",
                         "Micro-ondas",
-                        new InsightsPayload.Evidencia("vw_market_price_movement", Map.of("price_delta_pct", 11.11)),
+                        new Evidencia("vw_market_price_movement", Map.of("price_delta_pct", 11.11)),
                         "HIGH",
                         "NIVEL_1_EXATO",
                         "Reajustar"
                 )),
-                List.of(new InsightsPayload.ProdutoEmAlta(
+                List.of(new ProdutoEmAlta(
                         "Micro-ondas Electrolux",
                         "Electrolux",
                         "ME23S",
@@ -54,7 +59,7 @@ class InsightsResponseMapperTest {
                 List.of("limitação")
         );
 
-        MarketInsightsResponse response = InsightsResponseMapper.from(new GetMarketInsightsPort.Output(
+        MarketInsightsResponse response = InsightsResponseMapper.from(new GetMarketInsightsResult(
                 InsightReadState.STALE, "2026-09", Instant.parse("2026-10-01T03:00:00Z"), "2026-08",
                 Instant.parse("2026-09-01T04:00:00Z"), null, payload));
 
@@ -127,7 +132,7 @@ class InsightsResponseMapperTest {
     @Test
     @DisplayName("awaiting data has a state, no months and empty lists")
     void awaitingData() {
-        MarketInsightsResponse response = InsightsResponseMapper.from(GetMarketInsightsPort.Output.awaitingData());
+        MarketInsightsResponse response = InsightsResponseMapper.from(GetMarketInsightsResult.awaitingData());
 
         assertEquals("AWAITING_DATA", response.state());
         assertNull(response.requestedBucketKey());
@@ -136,7 +141,7 @@ class InsightsResponseMapperTest {
         assertNull(response.generatedAt());
         assertNull(response.comparisonBucketKey());
         assertTrue(response.insights().isEmpty());
-        assertEquals(MarketInsightsResponse.MatchCoverageResponse.empty(), response.matchCoverage());
+        assertEquals(MatchCoverageResponse.empty(), response.matchCoverage());
     }
 
     @Test
@@ -157,7 +162,7 @@ class InsightsResponseMapperTest {
         assertTrue(response.limitations().isEmpty());
     }
 
-    private static GetMarketInsightsPort.Output ready(InsightsPayload payload) {
-        return new GetMarketInsightsPort.Output(InsightReadState.READY, "2026-08", null, "2026-08", null, null, payload);
+    private static GetMarketInsightsResult ready(InsightsPayload payload) {
+        return new GetMarketInsightsResult(InsightReadState.READY, "2026-08", null, "2026-08", null, null, payload);
     }
 }

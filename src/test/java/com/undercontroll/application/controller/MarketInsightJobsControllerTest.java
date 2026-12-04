@@ -1,12 +1,13 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.MarketInsightJobsController;
-import com.undercontroll.domain.enums.InsightJobStatus;
-import com.undercontroll.domain.exception.InsightsDisabledException;
-import com.undercontroll.domain.exception.MarketSnapshotAwaitingException;
-import com.undercontroll.domain.gateway.TokenGateway;
+import com.undercontroll.presentation.rest.controller.MarketInsightJobsController;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
+import com.undercontroll.application.exception.InsightsDisabledException;
+import com.undercontroll.application.exception.MarketSnapshotAwaitingException;
+import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.application.dto.insights.RequestInsightJobResult;
 import com.undercontroll.domain.model.insight.InsightJob;
-import com.undercontroll.domain.usecase.insights.RequestInsightJobPort;
+import com.undercontroll.application.port.in.insights.RequestInsightJobUseCase;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -17,9 +18,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
 import java.time.Instant;
-
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -38,7 +37,7 @@ class MarketInsightJobsControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private RequestInsightJobPort requestInsightJobPort;
+    private RequestInsightJobUseCase requestInsightJobPort;
 
     @MockitoBean
     private TokenGateway tokenGateway;
@@ -48,8 +47,8 @@ class MarketInsightJobsControllerTest {
     @DisplayName("POST returns 202 with the job in every profile")
     void accepted() throws Exception {
         Instant next = Instant.parse("2026-09-02T04:00:00Z");
-        when(requestInsightJobPort.execute()).thenReturn(new InsightJob(7L, 10L, "2026-08", "7", "h", "gemini", "m",
-                InsightJobStatus.PENDING, 0, null, null, next, null, next, next, null));
+        when(requestInsightJobPort.execute()).thenReturn(RequestInsightJobResult.from(new InsightJob(7L, 10L, "2026-08", "7", "h", "gemini", "m",
+                InsightJobStatus.PENDING, 0, null, null, next, null, next, next, null)));
 
         mockMvc.perform(post(PATH))
                 .andExpect(status().isAccepted())

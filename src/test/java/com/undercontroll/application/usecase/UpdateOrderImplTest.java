@@ -1,23 +1,28 @@
 package com.undercontroll.application.usecase;
 
-import com.undercontroll.domain.gateway.DemandGateway;
-import com.undercontroll.domain.model.ComponentPart;
-import com.undercontroll.domain.model.Demand;
-import com.undercontroll.domain.usecase.demand.CreateDemandPort;
-import com.undercontroll.domain.usecase.order.OrderPartInput;
-import com.undercontroll.domain.usecase.order.UpdateOrderPort;
-import com.undercontroll.domain.usecase.order_item.UpdateOrderItemPort;
-import com.undercontroll.domain.usecase.order.impl.OrderDetailsAssembler;
-import com.undercontroll.domain.usecase.order.impl.UpdateOrderImpl;
-import com.undercontroll.domain.model.OrderItem;
-import com.undercontroll.domain.usecase.order.OrderOutput;
+import com.undercontroll.application.dto.demand.CreateDemandCommand;
+import com.undercontroll.application.dto.order.OrderOutput;
+import com.undercontroll.application.dto.order.OrderPartInput;
+import com.undercontroll.application.dto.order.UpdateOrderAppliance;
+import com.undercontroll.application.dto.order.UpdateOrderCommand;
+import com.undercontroll.application.dto.orderitem.UpdateOrderItemCommand;
+import com.undercontroll.application.port.in.demand.CreateDemandUseCase;
+import com.undercontroll.application.port.in.orderitem.UpdateOrderItemUseCase;
+import com.undercontroll.application.port.out.MetricName;
+import com.undercontroll.application.port.out.MetricsGateway;
+import com.undercontroll.application.usecase.order.OrderDetailsAssembler;
+import com.undercontroll.application.usecase.order.UpdateOrderService;
 import com.undercontroll.domain.exception.InvalidUpdateOrderException;
 import com.undercontroll.domain.exception.OrderNotFoundException;
-import com.undercontroll.domain.model.Order;
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.gateway.MetricName;
-import com.undercontroll.domain.gateway.MetricsGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.model.ComponentPart;
+import com.undercontroll.domain.model.Demand;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderItem;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.repository.DemandRepository;
+import com.undercontroll.domain.repository.OrderRepository;
+import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -25,10 +30,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import java.util.List;
-import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -38,25 +39,25 @@ import static org.mockito.Mockito.*;
 class UpdateOrderImplTest {
 
     @Mock
-    private OrderGateway orderGateway;
+    private OrderRepository orderGateway;
 
     @Mock
     private MetricsGateway metricsGateway;
 
     @Mock
-    private UpdateOrderItemPort updateOrderItemPort;
+    private UpdateOrderItemUseCase updateOrderItemPort;
 
     @Mock
-    private DemandGateway demandGateway;
+    private DemandRepository demandGateway;
 
     @Mock
-    private CreateDemandPort createDemandPort;
+    private CreateDemandUseCase createDemandPort;
 
     @Mock
     private OrderDetailsAssembler orderDetailsAssembler;
 
     @InjectMocks
-    private UpdateOrderImpl updateOrderImpl;
+    private UpdateOrderService updateOrderImpl;
 
     private Order existingOrder;
 
@@ -79,7 +80,7 @@ class UpdateOrderImplTest {
         when(orderGateway.findById(1)).thenReturn(Optional.of(existingOrder));
         when(orderGateway.save(any(Order.class))).thenReturn(existingOrder);
 
-        UpdateOrderPort.Input request = new UpdateOrderPort.Input(
+        UpdateOrderCommand request = new UpdateOrderCommand(
                 List.of(), List.of(), "Updated customer", "Updated technical"
         );
 
@@ -97,7 +98,7 @@ class UpdateOrderImplTest {
         when(orderGateway.findById(1)).thenReturn(Optional.of(existingOrder));
         when(orderGateway.save(any(Order.class))).thenReturn(existingOrder);
 
-        UpdateOrderPort.Input request = new UpdateOrderPort.Input(
+        UpdateOrderCommand request = new UpdateOrderCommand(
                 null, null, "Cliente: não gela", "Compressor queimado"
         );
 
@@ -115,7 +116,7 @@ class UpdateOrderImplTest {
         when(orderGateway.findById(1)).thenReturn(Optional.of(existingOrder));
         when(orderGateway.save(any(Order.class))).thenReturn(existingOrder);
 
-        UpdateOrderPort.Input request = new UpdateOrderPort.Input(
+        UpdateOrderCommand request = new UpdateOrderCommand(
                 List.of(), List.of(), null, null
         );
 
@@ -131,7 +132,7 @@ class UpdateOrderImplTest {
         when(orderGateway.findById(999)).thenReturn(Optional.empty());
         doNothing().when(metricsGateway).increment(MetricName.ORDER_UPDATE_FAILED);
 
-        UpdateOrderPort.Input request = new UpdateOrderPort.Input(
+        UpdateOrderCommand request = new UpdateOrderCommand(
                 List.of(), List.of(), null, null
         );
 
@@ -145,7 +146,7 @@ class UpdateOrderImplTest {
     @Test
     @DisplayName("Should throw InvalidUpdateOrderException when orderId is null")
     void testUpdateOrder_ShouldThrowException_WhenOrderIdIsNull() {
-        UpdateOrderPort.Input request = new UpdateOrderPort.Input(
+        UpdateOrderCommand request = new UpdateOrderCommand(
                 List.of(), List.of(), null, null
         );
 
@@ -157,7 +158,7 @@ class UpdateOrderImplTest {
     @Test
     @DisplayName("Should throw InvalidUpdateOrderException when orderId is zero or negative")
     void testUpdateOrder_ShouldThrowException_WhenOrderIdIsInvalid() {
-        UpdateOrderPort.Input request = new UpdateOrderPort.Input(
+        UpdateOrderCommand request = new UpdateOrderCommand(
                 List.of(), List.of(), null, null
         );
 
@@ -172,7 +173,7 @@ class UpdateOrderImplTest {
         when(orderGateway.findById(1)).thenReturn(Optional.of(existingOrder));
         when(orderGateway.save(any(Order.class))).thenReturn(existingOrder);
 
-        UpdateOrderPort.Input request = new UpdateOrderPort.Input(
+        UpdateOrderCommand request = new UpdateOrderCommand(
                 List.of(), List.of(), "New customer description", null
         );
 
@@ -189,10 +190,10 @@ class UpdateOrderImplTest {
     void appliesAppliances() {
         when(orderGateway.findById(1)).thenReturn(Optional.of(existingOrder));
 
-        UpdateOrderPort.Input request = new UpdateOrderPort.Input(
+        UpdateOrderCommand request = new UpdateOrderCommand(
                 List.of(
-                        new UpdateOrderPort.Appliance(7, "TV", "LG", "X1", "220V", "SN1", 80.0),
-                        new UpdateOrderPort.Appliance(null, "Fogão", "Brastemp", "B2", "110V", "SN2", null)
+                        new UpdateOrderAppliance(7, "TV", "LG", "X1", "220V", "SN1", 80.0),
+                        new UpdateOrderAppliance(null, "Fogão", "Brastemp", "B2", "110V", "SN2", null)
                 ),
                 null,
                 null,
@@ -201,7 +202,7 @@ class UpdateOrderImplTest {
 
         updateOrderImpl.execute(1, request);
 
-        verify(updateOrderItemPort).execute(1, 7, new UpdateOrderItemPort.Input(
+        verify(updateOrderItemPort).execute(1, 7, new UpdateOrderItemCommand(
                 null, 80.0, "220V", "SN1", "TV", "LG", "X1", null
         ));
         assertEquals(1, existingOrder.getOrderItems().size());
@@ -219,7 +220,7 @@ class UpdateOrderImplTest {
         when(demandGateway.findByOrderAndComponentId(existingOrder, 2)).thenReturn(Optional.of(removed));
         when(demandGateway.findByOrderAndComponentId(existingOrder, 3)).thenReturn(Optional.empty());
 
-        UpdateOrderPort.Input request = new UpdateOrderPort.Input(
+        UpdateOrderCommand request = new UpdateOrderCommand(
                 null,
                 List.of(
                         new OrderPartInput(1, 4),
@@ -236,7 +237,7 @@ class UpdateOrderImplTest {
         assertEquals(4L, kept.getQuantity());
         verify(demandGateway).save(kept);
         verify(demandGateway).deleteById(11);
-        verify(createDemandPort).execute(eq(1), eq(new CreateDemandPort.Input(3, 2L)));
+        verify(createDemandPort).execute(eq(1), eq(new CreateDemandCommand(3, 2L)));
     }
 
     @Test
@@ -254,7 +255,7 @@ class UpdateOrderImplTest {
         when(orderGateway.save(any(Order.class))).thenAnswer(invocation -> invocation.getArgument(0));
         when(orderDetailsAssembler.detail(reloaded, true)).thenReturn(output);
 
-        OrderOutput result = updateOrderImpl.execute(1, new UpdateOrderPort.Input(List.of(), List.of(), null, null));
+        OrderOutput result = updateOrderImpl.execute(1, new UpdateOrderCommand(List.of(), List.of(), null, null));
 
         assertEquals(140.0, reloaded.getTotal());
         assertSame(output, result);

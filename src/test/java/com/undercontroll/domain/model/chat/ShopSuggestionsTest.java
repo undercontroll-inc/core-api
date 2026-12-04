@@ -1,20 +1,22 @@
 package com.undercontroll.domain.model.chat;
 
-import com.undercontroll.domain.enums.OrderStatus;
+import com.undercontroll.domain.model.order.OrderStatus;
 import com.undercontroll.domain.model.Announcement;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.Demand;
-import com.undercontroll.domain.model.Order;
-import com.undercontroll.domain.model.OrderItem;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.User;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.undercontroll.domain.service.chat.ShopSnapshotFactory;
+import com.undercontroll.domain.service.chat.ShopBriefingWriter;
+import com.undercontroll.domain.service.chat.GroundedQuestionGenerator;
+import com.undercontroll.domain.service.chat.QuestionSimilarity;
 
 class ShopSuggestionsTest {
 

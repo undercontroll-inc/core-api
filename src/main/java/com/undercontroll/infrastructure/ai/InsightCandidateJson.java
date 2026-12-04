@@ -1,11 +1,10 @@
 package com.undercontroll.infrastructure.ai;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.undercontroll.domain.insight.InsightContract;
-import com.undercontroll.domain.insight.InsightNarrativeRenderer;
+import com.undercontroll.domain.model.insight.InsightContract;
+import com.undercontroll.domain.service.insight.InsightNarrativeRenderer;
 import com.undercontroll.domain.model.insight.InsightCandidate;
 import com.undercontroll.domain.model.insight.InsightMetric;
-
 import java.util.LinkedHashMap;
 import java.util.Map;
 

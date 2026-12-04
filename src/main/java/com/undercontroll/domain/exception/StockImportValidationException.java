@@ -2,7 +2,7 @@ package com.undercontroll.domain.exception;
 
 import java.util.List;
 
-public class StockImportValidationException extends RuntimeException {
+public class StockImportValidationException extends BusinessException {
 
     private final List<FieldViolation> violations;
 

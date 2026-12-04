@@ -1,6 +1,6 @@
 package com.undercontroll.domain.exception;
 
-public class OrderPhotoNotFoundException extends RuntimeException {
+public class OrderPhotoNotFoundException extends BusinessException {
 
     public static final String CODE = "ORDER_PHOTO_NOT_FOUND";
 

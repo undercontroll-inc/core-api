@@ -1,11 +1,10 @@
 package com.undercontroll.infrastructure.persistence.entity;
 
-import com.undercontroll.domain.enums.UserType;
+import com.undercontroll.domain.model.auth.UserType;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.validator.constraints.Length;
-
 import java.time.LocalDateTime;
 
 @ToString
@@ -13,7 +12,6 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @AllArgsConstructor
-@Builder
 @NoArgsConstructor
 @Table(name = "`user`")
 public class UserJpaEntity {
@@ -53,4 +51,7 @@ public class UserJpaEntity {
     @Enumerated(EnumType.STRING)
     private UserType userType;
 
+    public static UserJpaEntityBuilder builder() {
+        return new UserJpaEntityBuilder();
+    }
 }

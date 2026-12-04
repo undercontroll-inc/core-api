@@ -20,6 +20,44 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RequestMdcFilterTest {
 
+    @Test
+    void rejectsUnsafeIdsAndKeepsTokensOutOfRouteNames() throws Exception {
+        var request = new MockHttpServletRequest("GET", "/p/private-value");
+        request.addHeader(RequestMdcFilter.REQUEST_ID_HEADER, "invalid\nvalue");
+        var response = new MockHttpServletResponse();
+        new RequestMdcFilter().doFilter(request, response, (req, res) -> {
+            assertEquals("unmatched", RequestMdcFilter.routePattern(request));
+            request.setAttribute(org.springframework.web.servlet.HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE, "/p/{token}");
+            assertEquals("/p/{token}", RequestMdcFilter.routePattern(request));
+            java.util.UUID.fromString(MDC.get(MdcKeys.REQUEST_ID));
+        });
+        assertNull(MDC.get(MdcKeys.REQUEST_ID));
+    }
+
+    @Test
+    void logsAsyncRequestOnlyAfterCompletion() throws Exception {
+        var logger = (ch.qos.logback.classic.Logger) org.slf4j.LoggerFactory.getLogger(RequestMdcFilter.class);
+        var events = new ch.qos.logback.core.read.ListAppender<ch.qos.logback.classic.spi.ILoggingEvent>();
+        var previousLevel = logger.getLevel();
+        events.start();
+        logger.setLevel(ch.qos.logback.classic.Level.INFO);
+        logger.addAppender(events);
+        try {
+            var request = new MockHttpServletRequest("GET", "/stream");
+            request.setAsyncSupported(true);
+            var response = new MockHttpServletResponse();
+            new RequestMdcFilter().doFilter(request, response, (req, res) -> req.startAsync(req, res));
+            assertTrue(events.list.isEmpty());
+            request.getAsyncContext().complete();
+            assertEquals(1, events.list.size());
+            assertNull(MDC.get(MdcKeys.REQUEST_ID));
+        } finally {
+            logger.detachAppender(events);
+            logger.setLevel(previousLevel);
+            events.stop();
+        }
+    }
+
     @AfterEach
     void clearMdc() {
         MDC.clear();

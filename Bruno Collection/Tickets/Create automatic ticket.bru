@@ -1,0 +1,26 @@
+meta {
+  name: Create automatic ticket
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/v1/api/tickets
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "origin": "AUTOMATIC",
+    "clientReportId": "8b34e519-d2a0-4606-a2c9-29b52ae84b51",
+    "stackTrace": "TimeoutException: loading orders",
+    "screenOpened": "Orders",
+    "os": "Android",
+    "appVersion": "2.4.0"
+  }
+}
+
+docs {
+  Use a new clientReportId for each occurrence. Reuse it on retry to receive the original ticket (200 instead of 201).
+}

@@ -1,0 +1,84 @@
+// The two directories distinguish JVMs launched by Maven from container JVMs.
+local.file_match "services" {
+  path_targets = [
+    { __path__ = "/logs/host/core-api.json", service_name = "core-api", environment = "local" },
+    { __path__ = "/logs/host/notification-api.json", service_name = "notification-api", environment = "local" },
+    { __path__ = "/logs/core/core-api.json", service_name = "core-api", environment = "local" },
+    { __path__ = "/logs/notification/notification-api.json", service_name = "notification-api", environment = "local" },
+  ]
+}
+loki.source.file "services" {
+  targets    = local.file_match.services.targets
+  forward_to = [loki.process.services.receiver]
+}
+loki.process "services" {
+  stage.json {
+    expressions = { timestamp = "\"@timestamp\"" }
+  }
+  stage.timestamp {
+    source = "timestamp"
+    format = "RFC3339Nano"
+  }
+  stage.label_drop {
+    values = ["filename"]
+  }
+  forward_to = [loki.write.local.receiver]
+}
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
+otelcol.receiver.otlp "local" {
+  http {
+    endpoint = "0.0.0.0:4318"
+  }
+  output {
+    traces = [otelcol.processor.batch.local.input]
+  }
+}
+otelcol.processor.batch "local" {
+  output {
+    traces = [otelcol.exporter.otlp.tempo.input]
+  }
+}
+otelcol.exporter.otlp "tempo" {
+  client {
+    endpoint = "tempo:4317"
+    tls {
+      insecure = true
+    }
+  }
+}
+
+// System metrics belong to the Linux VM that runs Docker.
+prometheus.exporter.unix "docker_vm" {
+  rootfs_path = "/host"
+  procfs_path = "/host/proc"
+  sysfs_path  = "/host/sys"
+  set_collectors = ["cpu", "meminfo", "diskstats", "filesystem"]
+}
+
+discovery.relabel "docker_vm" {
+  targets = prometheus.exporter.unix.docker_vm.targets
+  rule {
+    target_label = "instance"
+    replacement  = "docker-vm"
+  }
+  rule {
+    target_label = "job"
+    replacement  = "docker-vm"
+  }
+}
+
+prometheus.scrape "docker_vm" {
+  targets         = discovery.relabel.docker_vm.output
+  scrape_interval = sys.env("PROMETHEUS_SCRAPE_INTERVAL")
+  forward_to      = [prometheus.remote_write.local.receiver]
+}
+
+prometheus.remote_write "local" {
+  endpoint {
+    url = "http://prometheus:9090/api/v1/write"
+  }
+}

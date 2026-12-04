@@ -1,17 +1,12 @@
 package com.undercontroll.domain.model.chat;
 
-public record ChatMessage(Role role, String text) {
-
-    public enum Role {
-        USER,
-        ASSISTANT
-    }
+public record ChatMessage(ChatMessageRole role, String text) {
 
     public static ChatMessage user(String text) {
-        return new ChatMessage(Role.USER, text);
+        return new ChatMessage(ChatMessageRole.USER, text);
     }
 
     public static ChatMessage assistant(String text) {
-        return new ChatMessage(Role.ASSISTANT, text);
+        return new ChatMessage(ChatMessageRole.ASSISTANT, text);
     }
 }

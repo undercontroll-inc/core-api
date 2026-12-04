@@ -1,0 +1,21 @@
+meta {
+  name: Close ticket
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/v1/api/tickets/{{ticketId}}/close
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "resolution": "Correção aplicada e validada pela equipe de suporte."
+  }
+}
+
+docs {
+  Administrator. Records the resolution and preserves the first closure on retry.
+}

@@ -1,14 +1,8 @@
 package com.undercontroll.domain.model.stockimport;
 
-import com.undercontroll.domain.enums.StockImportItemAction;
-import com.undercontroll.domain.enums.StockImportItemWarning;
-import com.undercontroll.domain.enums.StockImportMatchType;
-import lombok.Builder;
-
 import java.math.BigDecimal;
 import java.util.List;
 
-@Builder(toBuilder = true)
 public record StockImportItem(
         Long id,
         int lineNumber,
@@ -35,5 +29,32 @@ public record StockImportItem(
         warnings = warnings == null ? List.of() : List.copyOf(warnings);
         candidates = candidates == null ? List.of() : List.copyOf(candidates);
         matchType = matchType == null ? StockImportMatchType.NONE : matchType;
+    }
+
+    public static StockImportItemBuilder builder() {
+        return new StockImportItemBuilder();
+    }
+
+    public StockImportItemBuilder toBuilder() {
+        return new StockImportItemBuilder()
+                .id(this.id)
+                .lineNumber(this.lineNumber)
+                .supplierCode(this.supplierCode)
+                .description(this.description)
+                .quantity(this.quantity)
+                .unit(this.unit)
+                .unitPrice(this.unitPrice)
+                .total(this.total)
+                .confidence(this.confidence)
+                .warnings(this.warnings)
+                .matchType(this.matchType)
+                .matchedComponentId(this.matchedComponentId)
+                .matchConfidence(this.matchConfidence)
+                .candidates(this.candidates)
+                .action(this.action)
+                .componentId(this.componentId)
+                .updatePrice(this.updatePrice)
+                .newComponent(this.newComponent)
+                .result(this.result);
     }
 }

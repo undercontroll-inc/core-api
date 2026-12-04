@@ -1,0 +1,201 @@
+{
+  "uid": "uc-business",
+  "title": "Operação do negócio",
+  "tags": [
+    "undercontroll"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "title": "Pedidos no período",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (job) (increase(order_created_total[$__range]))",
+          "legendFormat": "Criados"
+        },
+        {
+          "refId": "B",
+          "expr": "sum by (job) (increase(order_completed_total[$__range]))",
+          "legendFormat": "Concluídos"
+        },
+        {
+          "refId": "C",
+          "expr": "sum by (job) (increase(order_cancelled_total[$__range]))",
+          "legendFormat": "Cancelados"
+        }
+      ],
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "h": 8,
+        "w": 12
+      }
+    },
+    {
+      "title": "Decisões sobre orçamento no período",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (type) (increase(order_budget_decided_total[$__range]))",
+          "legendFormat": "{{type}}"
+        }
+      ],
+      "id": 2,
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "h": 8,
+        "w": 12
+      }
+    },
+    {
+      "title": "Aprovações / decisões de orçamento",
+      "description": "Denominador: todas as decisões de orçamento no intervalo. Sem decisões, a razão é indefinida.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(order_budget_decided_total{type=\"approved\"}[$__range])) / sum(increase(order_budget_decided_total[$__range]))",
+          "legendFormat": "Aprovação"
+        }
+      ],
+      "id": 3,
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "h": 8,
+        "w": 12
+      }
+    },
+    {
+      "title": "Chamados abertos no período",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (origin) (increase(ticket_opened_total[$__range]))",
+          "legendFormat": "{{origin}}"
+        }
+      ],
+      "id": 4,
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "h": 8,
+        "w": 12
+      }
+    },
+    {
+      "title": "Chamados fechados no período",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (job) (increase(ticket_resolution_seconds_count[$__range]))",
+          "legendFormat": "Fechados"
+        }
+      ],
+      "id": 5,
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "h": 8,
+        "w": 12
+      }
+    },
+    {
+      "title": "Tempo médio entre abertura e fechamento",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(ticket_resolution_seconds_sum[$__range])) / sum(increase(ticket_resolution_seconds_count[$__range]))",
+          "legendFormat": "Resolução"
+        }
+      ],
+      "id": 6,
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "h": 8,
+        "w": 12
+      }
+    }
+  ]
+}

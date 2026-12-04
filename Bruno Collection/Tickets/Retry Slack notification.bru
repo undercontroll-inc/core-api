@@ -1,0 +1,15 @@
+meta {
+  name: Retry Slack notification
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/v1/api/tickets/{{ticketId}}/slack-retry
+  body: none
+  auth: inherit
+}
+
+docs {
+  Administrator. Requeues a FAILED notification (202). Other delivery states return 409.
+}

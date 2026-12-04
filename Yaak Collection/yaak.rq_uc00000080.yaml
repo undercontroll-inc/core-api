@@ -1,0 +1,49 @@
+type: http_request
+model: http_request
+id: rq_uc00000080
+createdAt: 2026-11-25T12:00:00
+updatedAt: 2026-11-25T14:44:08.784765
+workspaceId: wk_ucCoreApi1
+folderId: fl_ucTickets1
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "origin": "MANUAL",
+      "content": "Problema no app, gsotaria que esse botao trocasse de cor.",
+      "screenOpened": "OrderDetails",
+      "os": "Android",
+      "deviceModel": "Pixel 8",
+      "appVersion": "2.4.0"
+    }
+bodyType: application/json
+description: Authenticated user with an email or phone. Copy the returned id to the ticket ID environment variable.
+headers:
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: ct000080
+method: POST
+name: Create manual ticket
+sortPriority: 1000.0
+url: ${[ base_url ]}/v1/api/tickets
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto

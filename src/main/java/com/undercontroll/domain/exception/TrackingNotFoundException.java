@@ -1,6 +1,6 @@
 package com.undercontroll.domain.exception;
 
-public class TrackingNotFoundException extends RuntimeException {
+public class TrackingNotFoundException extends BusinessException {
 
     public static final String CODE = "TRACKING_NOT_FOUND";
 

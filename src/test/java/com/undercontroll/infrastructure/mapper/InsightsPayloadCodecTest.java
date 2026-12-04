@@ -1,18 +1,20 @@
 package com.undercontroll.infrastructure.mapper;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.exception.InsightPayloadUnreadableException;
-import com.undercontroll.domain.model.insight.InsightsPayload;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import com.undercontroll.infrastructure.persistence.mapper.InsightsPayloadJsonMapperImpl;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.undercontroll.application.exception.InsightPayloadUnreadableException;
+import com.undercontroll.domain.model.insight.CoberturaMatch;
+import com.undercontroll.domain.model.insight.InsightsPayload;
 import java.util.List;
 import java.util.Map;
-
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.undercontroll.infrastructure.persistence.mapper.InsightsPayloadCodec;
 
 class InsightsPayloadCodecTest {
 
@@ -39,7 +41,7 @@ class InsightsPayloadCodecTest {
         InsightsPayload payload = codec.decode(STORED);
 
         assertEquals("2026-08", payload.periodo().bucketAtual());
-        assertEquals(new InsightsPayload.CoberturaMatch(1, 2, 3, 4), payload.coberturaMatch());
+        assertEquals(new CoberturaMatch(1, 2, 3, 4), payload.coberturaMatch());
         assertEquals("Micro-ondas", payload.insights().get(0).categoriaNome());
         assertEquals(Map.of("rising", 3), payload.insights().get(0).evidencia().campos());
         assertEquals("estocar", payload.insights().get(0).acaoSugerida());

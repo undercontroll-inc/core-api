@@ -1,11 +1,11 @@
 package com.undercontroll.application.usecase;
 
-import com.undercontroll.domain.usecase.order.impl.DeleteOrderImpl;
+import com.undercontroll.application.usecase.order.DeleteOrderService;
 import com.undercontroll.domain.exception.InvalidDeleteOrderException;
 import com.undercontroll.domain.exception.OrderNotFoundException;
-import com.undercontroll.domain.model.Order;
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.repository.OrderRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -13,9 +13,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -23,10 +21,10 @@ import static org.mockito.Mockito.*;
 class DeleteOrderImplTest {
 
     @Mock
-    private OrderGateway orderGateway;
+    private OrderRepository orderGateway;
 
     @InjectMocks
-    private DeleteOrderImpl deleteOrderImpl;
+    private DeleteOrderService deleteOrderImpl;
 
     private Order order;
 

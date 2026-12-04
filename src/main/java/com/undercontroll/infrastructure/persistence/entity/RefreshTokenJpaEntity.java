@@ -8,7 +8,6 @@ import java.time.Instant;
 @Entity
 @Getter
 @Setter
-@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "refresh_token")
@@ -35,5 +34,8 @@ public class RefreshTokenJpaEntity {
 
     @Column(nullable = false)
     private boolean revoked;
-}
 
+    public static RefreshTokenJpaEntityBuilder builder() {
+        return new RefreshTokenJpaEntityBuilder();
+    }
+}

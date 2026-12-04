@@ -3,7 +3,7 @@ model: environment
 id: ev_ucGlobal01
 workspaceId: wk_ucCoreApi1
 createdAt: 2026-09-06T22:00:00
-updatedAt: 2026-09-07T23:24:10.950029
+updatedAt: 2026-11-25T14:45:00.555244
 name: Global
 public: true
 base: true
@@ -68,11 +68,11 @@ variables:
   id: vg00000009
 - enabled: true
   name: chat_content
-  value: Quais consertos estao em andamento?
+  value: Qual o lucro estimado para esse mes?
   id: vg00000010
 - enabled: true
   name: conversation_id
-  value: default
+  value: app-mw6g3nrl-m0cn1p
   id: vg00000099
 - enabled: true
   name: chat_cursor
@@ -82,5 +82,9 @@ variables:
   name: base_url
   value: http://localhost:8080
   id: vg00000011
+- enabled: true
+  name: ticket_id
+  value: b49d7b24-a2cb-4068-a87e-54fd2332cf19
+  id: vgTicket001
 color: null
 sortPriority: 0.0

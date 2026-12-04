@@ -4,7 +4,6 @@ import com.google.auth.oauth2.GoogleCredentials;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.FirebaseOptions;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,11 +16,14 @@ import java.io.InputStream;
 @Configuration
 public class FirebaseConfig {
 
-    @Value("${firebase.config.path:classpath:firebase-service-account.json}")
-    private String firebaseConfigPath;
+    private final String firebaseConfigPath;
+    private final ResourceLoader resourceLoader;
 
-    @Autowired
-    private ResourceLoader resourceLoader;
+    public FirebaseConfig(@Value("${firebase.config.path:classpath:firebase-service-account.json}") String firebaseConfigPath,
+                          ResourceLoader resourceLoader) {
+        this.firebaseConfigPath = firebaseConfigPath;
+        this.resourceLoader = resourceLoader;
+    }
 
     @Bean
     public FirebaseApp initializeFirebase() throws IOException {

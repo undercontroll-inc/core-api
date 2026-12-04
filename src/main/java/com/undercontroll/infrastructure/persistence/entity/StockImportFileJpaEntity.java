@@ -2,7 +2,6 @@ package com.undercontroll.infrastructure.persistence.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -11,7 +10,6 @@ import org.hibernate.type.SqlTypes;
 
 @Getter
 @Setter
-@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
@@ -25,4 +23,8 @@ public class StockImportFileJpaEntity {
     @JdbcTypeCode(SqlTypes.VARBINARY)
     @Column(nullable = false, length = 11_000_000)
     private byte[] content;
+
+    public static StockImportFileJpaEntityBuilder builder() {
+        return new StockImportFileJpaEntityBuilder();
+    }
 }

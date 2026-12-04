@@ -1,6 +1,8 @@
 package com.undercontroll.infrastructure.persistence.repository;
 
 import com.undercontroll.infrastructure.persistence.entity.UserJpaEntity;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -12,6 +14,10 @@ import java.util.Optional;
 
 @Repository
 public interface UserJpaRepository extends JpaRepository<UserJpaEntity, Integer> {
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select u from UserJpaEntity u where u.id = :id")
+    Optional<UserJpaEntity> findByIdForUpdate(Integer id);
 
     Optional<UserJpaEntity> findUserByEmail(String email);
     Optional<UserJpaEntity> findUserByPhone(String phone);

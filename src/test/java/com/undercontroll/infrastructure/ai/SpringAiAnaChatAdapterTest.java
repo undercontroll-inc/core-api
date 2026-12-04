@@ -1,18 +1,25 @@
 package com.undercontroll.infrastructure.ai;
 
-import com.undercontroll.infrastructure.metrics.AiMetrics;
+import com.undercontroll.application.exception.AnaUnavailableException;
+import com.undercontroll.domain.model.chat.AnaReply;
+import com.undercontroll.domain.model.chat.AnaReplyState;
+import com.undercontroll.domain.model.chat.AnaTurnRequest;
+import com.undercontroll.domain.model.chat.ChatMessage;
+import com.undercontroll.domain.model.time.Deadline;
+import com.undercontroll.infrastructure.metrics.AiMetricsAdapter;
 import com.undercontroll.infrastructure.metrics.TestMetrics;
 import io.micrometer.core.instrument.Tag;
 import io.micrometer.core.instrument.Timer;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
-import com.undercontroll.domain.exception.AnaUnavailableException;
-import com.undercontroll.domain.gateway.ChatStreamSink;
-import com.undercontroll.domain.model.chat.AnaReply;
-import com.undercontroll.domain.model.chat.AnaTurnRequest;
-import com.undercontroll.domain.support.Deadline;
-import com.undercontroll.domain.model.chat.ChatMessage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -23,7 +30,6 @@ import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.MessageType;
 import org.springframework.ai.chat.model.ChatModel;
-import org.springframework.ai.chat.metadata.ChatGenerationMetadata;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.Prompt;
@@ -31,15 +37,6 @@ import org.springframework.ai.model.tool.ToolCallingChatOptions;
 import reactor.core.publisher.Flux;
 import reactor.test.StepVerifier;
 import reactor.test.scheduler.VirtualTimeScheduler;
-
-import java.time.Duration;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
-import java.util.concurrent.atomic.AtomicBoolean;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -62,7 +59,7 @@ class SpringAiAnaChatAdapterTest {
     @DisplayName("history becomes user and assistant messages between the system prompt and the new question")
     void historyGoesIntoPrompt() {
         List<Prompt> prompts = new ArrayList<>();
-        ChatModel model = new StubChatModel(List.of("ok"), "STOP", null) {
+        ChatModel model = new SpringAiAnaChatAdapterTestStubChatModel(List.of("ok"), "STOP", null) {
             @Override
             public Flux<ChatResponse> stream(Prompt prompt) {
                 prompts.add(prompt);
@@ -87,7 +84,7 @@ class SpringAiAnaChatAdapterTest {
     @Test
     @DisplayName("streams token deltas and completes when the provider reports STOP")
     void streamReply() throws InterruptedException {
-        RecordingSink sink = stream(new StubChatModel(List.of("Tem ", "2."), "STOP", null));
+        SpringAiAnaChatAdapterTestRecordingSink sink = stream(new SpringAiAnaChatAdapterTestStubChatModel(List.of("Tem ", "2."), "STOP", null));
 
         assertEquals(List.of("delta:Tem ", "delta:2.", "done:Tem 2."), sink.events);
     }
@@ -95,7 +92,7 @@ class SpringAiAnaChatAdapterTest {
     @Test
     @DisplayName("emits an error event when the streamed reply is blank")
     void streamBlank() throws InterruptedException {
-        RecordingSink sink = stream(new StubChatModel(List.of(), "STOP", null));
+        SpringAiAnaChatAdapterTestRecordingSink sink = stream(new SpringAiAnaChatAdapterTestStubChatModel(List.of(), "STOP", null));
 
         assertEquals(List.of("error:" + AnaUnavailableException.CODE), sink.events);
     }
@@ -103,7 +100,7 @@ class SpringAiAnaChatAdapterTest {
     @Test
     @DisplayName("emits an error event when the stream fails before any text")
     void streamFails() throws InterruptedException {
-        RecordingSink sink = stream(new StubChatModel(List.of(), null, new IllegalStateException("down")));
+        SpringAiAnaChatAdapterTestRecordingSink sink = stream(new SpringAiAnaChatAdapterTestStubChatModel(List.of(), null, new IllegalStateException("down")));
 
         assertEquals(List.of("error:" + AnaUnavailableException.CODE), sink.events);
     }
@@ -111,7 +108,7 @@ class SpringAiAnaChatAdapterTest {
     @Test
     @DisplayName("a failure after deltas ends as partial, never as done")
     void streamFailsAfterDeltas() throws InterruptedException {
-        RecordingSink sink = stream(new StubChatModel(
+        SpringAiAnaChatAdapterTestRecordingSink sink = stream(new SpringAiAnaChatAdapterTestStubChatModel(
                 List.of("Tem ", "2."),
                 null,
                 new IllegalStateException("Failed to parse the JSON string.")
@@ -123,7 +120,7 @@ class SpringAiAnaChatAdapterTest {
     @Test
     @DisplayName("MAX_TOKENS finish reason ends as partial")
     void streamTruncated() throws InterruptedException {
-        RecordingSink sink = stream(new StubChatModel(List.of("Tem "), "MAX_TOKENS", null));
+        SpringAiAnaChatAdapterTestRecordingSink sink = stream(new SpringAiAnaChatAdapterTestStubChatModel(List.of("Tem "), "MAX_TOKENS", null));
 
         assertEquals(List.of("delta:Tem ", "partial:max_tokens:Tem "), sink.events);
     }
@@ -133,7 +130,7 @@ class SpringAiAnaChatAdapterTest {
     void cancelBeforeSubscribe() {
         AtomicBoolean upstreamCancelled = new AtomicBoolean();
         CountDownLatch subscribed = new CountDownLatch(1);
-        ChatModel model = new StubChatModel(List.of(), null, null) {
+        ChatModel model = new SpringAiAnaChatAdapterTestStubChatModel(List.of(), null, null) {
             @Override
             public Flux<ChatResponse> stream(Prompt prompt) {
                 return Flux.<ChatResponse>never()
@@ -141,7 +138,7 @@ class SpringAiAnaChatAdapterTest {
                         .doOnCancel(() -> upstreamCancelled.set(true));
             }
         };
-        RecordingSink sink = new RecordingSink() {
+        SpringAiAnaChatAdapterTestRecordingSink sink = new SpringAiAnaChatAdapterTestRecordingSink() {
             @Override
             public void onCancel(Runnable cancel) {
                 cancel.run();
@@ -158,40 +155,40 @@ class SpringAiAnaChatAdapterTest {
     @DisplayName("sync reply reports completed or partial from the finish reason")
     void replyStates() {
 
-        AnaReply completed = adapter(new StubChatModel(List.of("Tem 2."), "STOP", null)).reply(TURN);
-        AnaReply partial = adapter(new StubChatModel(List.of("Tem"), "LENGTH", null)).reply(TURN);
+        AnaReply completed = adapter(new SpringAiAnaChatAdapterTestStubChatModel(List.of("Tem 2."), "STOP", null)).reply(TURN);
+        AnaReply partial = adapter(new SpringAiAnaChatAdapterTestStubChatModel(List.of("Tem"), "LENGTH", null)).reply(TURN);
 
         assertTrue(completed.isCompleted());
         assertEquals("Tem 2.", completed.content());
-        assertEquals(AnaReply.State.PARTIAL, partial.state());
+        assertEquals(AnaReplyState.PARTIAL, partial.state());
         assertEquals("max_tokens", partial.reason());
-        Timer done = registry.find(AiMetrics.CALL).tags("outcome", "completed", "finish_reason", "stop").timer();
+        Timer done = registry.find(AiMetricsAdapter.CALL).tags("outcome", "completed", "finish_reason", "stop").timer();
         assertEquals(1, done.count());
         assertEquals(Set.of("feature", "provider", "model", "outcome", "finish_reason"),
                 done.getId().getTags().stream().map(Tag::getKey).collect(Collectors.toSet()));
-        assertEquals(1, registry.find(AiMetrics.CALL).tags("outcome", "partial", "finish_reason", "length").timer().count());
+        assertEquals(1, registry.find(AiMetricsAdapter.CALL).tags("outcome", "partial", "finish_reason", "length").timer().count());
     }
 
     @Test
     @DisplayName("sync reply turns blank text and provider errors into unavailable")
     void replyFailures() {
-        SpringAiAnaChatAdapter blank = adapter(new StubChatModel(List.of(" "), "STOP", null));
-        SpringAiAnaChatAdapter failing = adapter(new StubChatModel(List.of(), null, new IllegalStateException("down")));
+        SpringAiAnaChatAdapter blank = adapter(new SpringAiAnaChatAdapterTestStubChatModel(List.of(" "), "STOP", null));
+        SpringAiAnaChatAdapter failing = adapter(new SpringAiAnaChatAdapterTestStubChatModel(List.of(), null, new IllegalStateException("down")));
 
         assertThrows(AnaUnavailableException.class, () -> blank.reply(TURN));
         assertThrows(AnaUnavailableException.class, () -> failing.reply(TURN));
-        assertEquals(1, registry.find(AiMetrics.CALL).tag("outcome", "empty").timer().count());
-        assertEquals(1, registry.find(AiMetrics.CALL).tag("outcome", "unknown").timer().count());
+        assertEquals(1, registry.find(AiMetricsAdapter.CALL).tag("outcome", "empty").timer().count());
+        assertEquals(1, registry.find(AiMetricsAdapter.CALL).tag("outcome", "unknown").timer().count());
     }
 
     @Test
     @DisplayName("sync reply keeps text received before a failure as partial")
     void replyInterrupted() {
 
-        AnaReply reply = adapter(new StubChatModel(List.of("Tem "), null, new IllegalStateException("reset")))
+        AnaReply reply = adapter(new SpringAiAnaChatAdapterTestStubChatModel(List.of("Tem "), null, new IllegalStateException("reset")))
                 .reply(TURN);
 
-        assertEquals(AnaReply.State.PARTIAL, reply.state());
+        assertEquals(AnaReplyState.PARTIAL, reply.state());
         assertEquals("interrupted", reply.reason());
         assertEquals("Tem ", reply.content());
     }
@@ -200,7 +197,7 @@ class SpringAiAnaChatAdapterTest {
     @DisplayName("web search tool is offered only when the turn asks for it")
     void toolsFollowTurnDecision() {
         List<Prompt> prompts = new ArrayList<>();
-        ChatModel model = new StubChatModel(List.of("ok"), "STOP", null) {
+        ChatModel model = new SpringAiAnaChatAdapterTestStubChatModel(List.of("ok"), "STOP", null) {
             @Override
             public Flux<ChatResponse> stream(Prompt prompt) {
                 prompts.add(prompt);
@@ -220,14 +217,14 @@ class SpringAiAnaChatAdapterTest {
     @DisplayName("a provider that never answers ends within the turn budget as CHAT_TIMEOUT and is cancelled")
     void neverAnswering() throws InterruptedException {
         AtomicBoolean upstreamCancelled = new AtomicBoolean();
-        ChatModel silent = new StubChatModel(List.of(), null, null) {
+        ChatModel silent = new SpringAiAnaChatAdapterTestStubChatModel(List.of(), null, null) {
             @Override
             public Flux<ChatResponse> stream(Prompt prompt) {
                 return Flux.<ChatResponse>never().doOnCancel(() -> upstreamCancelled.set(true));
             }
         };
         AnaTurnRequest shortTurn = new AnaTurnRequest("7", "Oi", "b", List.of(), false, Deadline.after(Duration.ofMillis(150)));
-        RecordingSink sink = new RecordingSink();
+        SpringAiAnaChatAdapterTestRecordingSink sink = new SpringAiAnaChatAdapterTestRecordingSink();
         long started = System.nanoTime();
 
         adapter(silent).streamReply(shortTurn, sink);
@@ -241,14 +238,14 @@ class SpringAiAnaChatAdapterTest {
     @Test
     @DisplayName("text received before the deadline is kept as partial timeout in both paths")
     void timeoutAfterText() throws InterruptedException {
-        ChatModel stalls = new StubChatModel(List.of(), null, null) {
+        ChatModel stalls = new SpringAiAnaChatAdapterTestStubChatModel(List.of(), null, null) {
             @Override
             public Flux<ChatResponse> stream(Prompt prompt) {
                 return Flux.just(new ChatResponse(List.of(new Generation(new AssistantMessage("Tem ")))))
                         .concatWith(Flux.never());
             }
         };
-        RecordingSink sink = new RecordingSink();
+        SpringAiAnaChatAdapterTestRecordingSink sink = new SpringAiAnaChatAdapterTestRecordingSink();
 
         adapter(stalls).streamReply(new AnaTurnRequest("7", "Oi", "b", List.of(), false, Deadline.after(Duration.ofMillis(150))), sink);
         AnaReply reply = adapter(stalls).reply(new AnaTurnRequest("7", "Oi", "b", List.of(), false, Deadline.after(Duration.ofMillis(150))));
@@ -300,8 +297,8 @@ class SpringAiAnaChatAdapterTest {
                 .toList();
     }
 
-    private RecordingSink stream(ChatModel model) throws InterruptedException {
-        RecordingSink sink = new RecordingSink();
+    private SpringAiAnaChatAdapterTestRecordingSink stream(ChatModel model) throws InterruptedException {
+        SpringAiAnaChatAdapterTestRecordingSink sink = new SpringAiAnaChatAdapterTestRecordingSink();
         adapter(model).streamReply(TURN, sink);
         assertTrue(sink.await());
         return sink;
@@ -318,87 +315,4 @@ class SpringAiAnaChatAdapterTest {
         );
     }
 
-    private static class StubChatModel implements ChatModel {
-
-        private final List<String> chunks;
-        private final String finishReason;
-        private final RuntimeException error;
-
-        private StubChatModel(List<String> chunks, String finishReason, RuntimeException error) {
-            this.chunks = chunks;
-            this.finishReason = finishReason;
-            this.error = error;
-        }
-
-        @Override
-        public ChatResponse call(Prompt prompt) {
-            if (error != null) {
-                throw error;
-            }
-            return response(String.join("", chunks), finishReason);
-        }
-
-        @Override
-        public Flux<ChatResponse> stream(Prompt prompt) {
-            List<ChatResponse> responses = new ArrayList<>();
-            for (int i = 0; i < chunks.size(); i++) {
-                responses.add(response(chunks.get(i), i == chunks.size() - 1 ? finishReason : null));
-            }
-            Flux<ChatResponse> body = Flux.fromIterable(responses);
-            if (error == null) {
-                return body;
-            }
-            return body.concatWith(Flux.error(error));
-        }
-
-        private static ChatResponse response(String text, String finishReason) {
-            ChatGenerationMetadata metadata = finishReason == null
-                    ? ChatGenerationMetadata.NULL
-                    : ChatGenerationMetadata.builder().finishReason(finishReason).build();
-            return new ChatResponse(List.of(new Generation(new AssistantMessage(text), metadata)));
-        }
-    }
-
-    private static class RecordingSink implements ChatStreamSink {
-
-        private final List<String> events = new ArrayList<>();
-        private final CountDownLatch done = new CountDownLatch(1);
-
-        @Override
-        public void start(String conversationId) {
-            events.add("start:" + conversationId);
-        }
-
-        @Override
-        public void status(String phase) {
-            events.add("status:" + phase);
-        }
-
-        @Override
-        public void delta(String chunk) {
-            events.add("delta:" + chunk);
-        }
-
-        @Override
-        public void complete(String fullContent) {
-            events.add("done:" + fullContent);
-            done.countDown();
-        }
-
-        @Override
-        public void partial(String content, String reason) {
-            events.add("partial:" + reason + ":" + content);
-            done.countDown();
-        }
-
-        @Override
-        public void error(String code, String message) {
-            events.add("error:" + code);
-            done.countDown();
-        }
-
-        boolean await() throws InterruptedException {
-            return done.await(3, TimeUnit.SECONDS);
-        }
-    }
 }

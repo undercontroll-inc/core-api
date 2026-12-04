@@ -8,20 +8,20 @@ import com.google.genai.types.GenerateContentResponse;
 import com.google.genai.types.Part;
 import com.google.genai.types.ThinkingConfig;
 import com.google.genai.types.ThinkingLevel;
-import com.undercontroll.domain.exception.TranscriptionUnavailableException;
-import com.undercontroll.domain.gateway.AudioTranscriptionGateway;
+import com.undercontroll.application.exception.TranscriptionUnavailableException;
+import com.undercontroll.application.port.out.AudioTranscriptionGateway;
 import com.undercontroll.domain.model.AudioClip;
 import com.undercontroll.domain.model.AudioFormat;
-import com.undercontroll.domain.support.Durations;
+import com.undercontroll.domain.model.time.ElapsedTime;
+import com.undercontroll.infrastructure.config.ai.AiFeatureSettings;
+import com.undercontroll.infrastructure.config.ai.ModelCapabilities;
+import com.undercontroll.infrastructure.config.ai.ThinkingControl;
+import com.undercontroll.infrastructure.config.ai.ThinkingPolicy;
 import com.undercontroll.infrastructure.metrics.FeatureMetrics;
-import com.undercontroll.infrastructure.ai.config.AiFeatureSettings;
-import com.undercontroll.infrastructure.ai.config.ModelCapabilities;
-import com.undercontroll.infrastructure.ai.config.ThinkingPolicy;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.util.StringUtils;
-
 import java.util.EnumSet;
 import java.util.Set;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.util.StringUtils;
 
 @Slf4j
 public class GeminiAudioTranscriptionAdapter implements AudioTranscriptionGateway {
@@ -74,7 +74,7 @@ public class GeminiAudioTranscriptionAdapter implements AudioTranscriptionGatewa
                         model,
                         mimeType,
                         bytes.length,
-                        Durations.millisSince(started)
+                        ElapsedTime.millisSince(started)
                 );
                 metrics.record("empty", null, started);
                 throw new TranscriptionUnavailableException();
@@ -85,7 +85,7 @@ public class GeminiAudioTranscriptionAdapter implements AudioTranscriptionGatewa
                     mimeType,
                     bytes.length,
                     text.trim().length(),
-                    Durations.millisSince(started)
+                    ElapsedTime.millisSince(started)
             );
             metrics.record("success", null, started);
             return text.trim();
@@ -95,7 +95,7 @@ public class GeminiAudioTranscriptionAdapter implements AudioTranscriptionGatewa
             log.warn(
                     "Gemini transcription failed model={} durationMs={} cause={}",
                     model,
-                    Durations.millisSince(started),
+                    ElapsedTime.millisSince(started),
                     ex.toString()
             );
             metrics.record(LlmErrorClassifier.classify(ex).kind().name(), null, started);
@@ -109,7 +109,7 @@ public class GeminiAudioTranscriptionAdapter implements AudioTranscriptionGatewa
             return builder.build();
         }
         ThinkingConfig.Builder thinkingConfig = ThinkingConfig.builder().includeThoughts(false);
-        if (capabilities.thinkingControl() == ModelCapabilities.ThinkingControl.BUDGET) {
+        if (capabilities.thinkingControl() == ThinkingControl.BUDGET) {
             thinkingConfig.thinkingBudget(thinking.budgetTokens());
         } else {
             thinkingConfig.thinkingLevel(new ThinkingLevel(thinking.name()));

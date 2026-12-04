@@ -1,18 +1,10 @@
 package com.undercontroll.domain.model.stockimport;
 
-import com.undercontroll.domain.enums.StockImportFailureReason;
-import com.undercontroll.domain.enums.StockImportSourceType;
-import com.undercontroll.domain.enums.StockImportStage;
-import com.undercontroll.domain.enums.StockImportStatus;
-import com.undercontroll.domain.enums.StockImportWarning;
-import lombok.Builder;
-
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.List;
 
-@Builder(toBuilder = true)
 public record StockImport(
         Long id,
         Integer createdBy,
@@ -55,5 +47,39 @@ public record StockImport(
             }
         }
         return sum;
+    }
+
+    public static StockImportBuilder builder() {
+        return new StockImportBuilder();
+    }
+
+    public StockImportBuilder toBuilder() {
+        return new StockImportBuilder()
+                .id(this.id)
+                .createdBy(this.createdBy)
+                .status(this.status)
+                .stage(this.stage)
+                .sourceType(this.sourceType)
+                .fileName(this.fileName)
+                .mimeType(this.mimeType)
+                .fileSha256(this.fileSha256)
+                .storageKey(this.storageKey)
+                .failureReason(this.failureReason)
+                .failureMessage(this.failureMessage)
+                .supplierName(this.supplierName)
+                .supplierCnpj(this.supplierCnpj)
+                .invoiceNumber(this.invoiceNumber)
+                .invoiceSeries(this.invoiceSeries)
+                .issuedAt(this.issuedAt)
+                .accessKey(this.accessKey)
+                .total(this.total)
+                .warnings(this.warnings)
+                .duplicateOfImportId(this.duplicateOfImportId)
+                .itemCount(this.itemCount)
+                .attemptCount(this.attemptCount)
+                .items(this.items)
+                .createdAt(this.createdAt)
+                .updatedAt(this.updatedAt)
+                .confirmedAt(this.confirmedAt);
     }
 }
