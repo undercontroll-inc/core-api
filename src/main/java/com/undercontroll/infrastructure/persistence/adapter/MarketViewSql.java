@@ -1,7 +1,5 @@
 package com.undercontroll.infrastructure.persistence.adapter;
 
-
-
 final class MarketViewSql {
 
     static final String PARAM_BUCKET = "bucket";

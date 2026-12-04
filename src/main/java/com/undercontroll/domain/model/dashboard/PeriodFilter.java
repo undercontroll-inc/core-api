@@ -1,7 +1,5 @@
 package com.undercontroll.domain.model.dashboard;
 
-
-
 public enum PeriodFilter {
     SEVEN_DAYS(7),
     THIRTY_DAYS(30),

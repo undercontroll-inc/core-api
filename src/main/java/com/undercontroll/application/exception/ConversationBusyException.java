@@ -1,7 +1,5 @@
 package com.undercontroll.application.exception;
 
-
-
 public class ConversationBusyException extends RuntimeException {
 
     public static final String CODE = "CHAT_CONVERSATION_BUSY";

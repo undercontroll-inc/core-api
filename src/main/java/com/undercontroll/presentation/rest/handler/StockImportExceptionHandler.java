@@ -1,6 +1,5 @@
 package com.undercontroll.presentation.rest.handler;
 
-import com.undercontroll.presentation.rest.controller.StockImportController;
 import com.undercontroll.presentation.rest.response.common.ExceptionHandlerResponse;
 import com.undercontroll.presentation.rest.response.common.ExceptionHandlerResponseFieldError;
 import com.undercontroll.application.exception.StockImportUnavailableException;
@@ -12,14 +11,9 @@ import com.undercontroll.domain.exception.StockImportNotFoundException;
 import com.undercontroll.domain.exception.StockImportValidationException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
-import org.springframework.core.Ordered;
-import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 public class StockImportExceptionHandler extends GenericExceptionHandler {

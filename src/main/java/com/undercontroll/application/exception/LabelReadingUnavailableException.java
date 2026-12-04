@@ -1,7 +1,5 @@
 package com.undercontroll.application.exception;
 
-
-
 public class LabelReadingUnavailableException extends RuntimeException {
 
     public static final String CODE = "LABEL_READING_UNAVAILABLE";

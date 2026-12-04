@@ -1,7 +1,5 @@
 package com.undercontroll.application.exception;
 
-
-
 public class TranscriptionUnavailableException extends RuntimeException {
 
     public static final String CODE = "TRANSCRIPTION_UNAVAILABLE";

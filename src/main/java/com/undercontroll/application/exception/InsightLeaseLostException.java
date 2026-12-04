@@ -1,7 +1,5 @@
 package com.undercontroll.application.exception;
 
-
-
 public class InsightLeaseLostException extends RuntimeException {
 
     public InsightLeaseLostException(long jobId) {

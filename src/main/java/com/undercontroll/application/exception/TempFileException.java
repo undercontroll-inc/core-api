@@ -1,7 +1,5 @@
 package com.undercontroll.application.exception;
 
-
-
 public class TempFileException extends RuntimeException {
 
     public static final String CODE = "ORDER_EXPORT_TEMP_FILE_FAILED";

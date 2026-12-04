@@ -1,7 +1,5 @@
 package com.undercontroll.application.exception;
 
-
-
 public class InsightsDisabledException extends RuntimeException {
 
     public static final String CODE = "INSIGHTS_DISABLED";

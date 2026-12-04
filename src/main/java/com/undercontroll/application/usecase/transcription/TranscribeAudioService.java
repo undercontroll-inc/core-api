@@ -4,17 +4,13 @@ import com.undercontroll.domain.exception.InvalidTranscriptionException;
 import com.undercontroll.application.exception.TranscriptionUnavailableException;
 import com.undercontroll.application.port.out.AudioTranscriptionGateway;
 import com.undercontroll.domain.model.AudioClip;
-import com.undercontroll.domain.model.AudioFormat;
 import com.undercontroll.domain.service.transcription.AudioClipValidator;
 import com.undercontroll.application.dto.transcription.TranscribeAudioCommand;
 import com.undercontroll.domain.support.Durations;
 import com.undercontroll.application.port.in.transcription.TranscribeAudioUseCase;
 import lombok.extern.slf4j.Slf4j;
 import java.util.function.Supplier;
-import org.springframework.stereotype.Service;
 import java.time.Duration;
-import java.util.Locale;
-import java.util.Optional;
 
 @Slf4j
 public class TranscribeAudioService implements TranscribeAudioUseCase {

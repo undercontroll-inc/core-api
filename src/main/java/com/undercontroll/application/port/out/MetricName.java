@@ -1,7 +1,5 @@
 package com.undercontroll.application.port.out;
 
-
-
 public enum MetricName {
     LOGIN_FAILED,
     LOGIN_SUCCESS,

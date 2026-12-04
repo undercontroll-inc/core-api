@@ -5,7 +5,6 @@ import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.application.port.in.chat.LoadShopSnapshotUseCase;
 import com.undercontroll.domain.service.chat.GroundedQuestionGenerator;
 import com.undercontroll.application.port.in.chat.GetChatSuggestionsUseCase;
-import org.springframework.stereotype.Service;
 import java.util.List;
 
 public class GetChatSuggestionsService implements GetChatSuggestionsUseCase {

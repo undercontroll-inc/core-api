@@ -1,7 +1,5 @@
 package com.undercontroll.application.port.out;
 
-
-
 public interface ConversationListVersionGateway {
 
     long UNAVAILABLE = -1L;

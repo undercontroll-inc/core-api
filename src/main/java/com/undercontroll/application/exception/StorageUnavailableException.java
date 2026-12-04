@@ -1,7 +1,5 @@
 package com.undercontroll.application.exception;
 
-
-
 public class StorageUnavailableException extends RuntimeException {
 
     public static final String CODE = "STORAGE_UNAVAILABLE";

@@ -1,7 +1,5 @@
 package com.undercontroll.presentation.rest.sse;
 
-
-
 public record ChatStreamPartialEvent(String state, String content, String reason, boolean retryable, Long messageId) {
 
     public static ChatStreamPartialEvent of(String content, String reason) {

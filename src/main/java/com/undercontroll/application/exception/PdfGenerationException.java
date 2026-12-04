@@ -1,7 +1,5 @@
 package com.undercontroll.application.exception;
 
-
-
 public class PdfGenerationException extends RuntimeException {
 
     public static final String CODE = "ORDER_EXPORT_PDF_FAILED";

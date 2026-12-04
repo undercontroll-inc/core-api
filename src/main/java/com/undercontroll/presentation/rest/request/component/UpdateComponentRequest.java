@@ -1,7 +1,5 @@
 package com.undercontroll.presentation.rest.request.component;
 
-
-
 public record UpdateComponentRequest(
         String item,
         String description,

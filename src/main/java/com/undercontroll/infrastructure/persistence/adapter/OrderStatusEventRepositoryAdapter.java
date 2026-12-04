@@ -3,7 +3,6 @@ package com.undercontroll.infrastructure.persistence.adapter;
 import com.undercontroll.domain.repository.OrderStatusEventRepository;
 import com.undercontroll.domain.model.OrderStatusEvent;
 import com.undercontroll.infrastructure.persistence.entity.OrderStatusEventJpaEntity;
-import com.undercontroll.infrastructure.persistence.repository.OrderPhotoJpaRepository;
 import com.undercontroll.infrastructure.persistence.repository.OrderStatusEventJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;

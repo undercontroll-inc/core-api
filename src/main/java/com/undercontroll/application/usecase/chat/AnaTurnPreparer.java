@@ -29,7 +29,6 @@ import java.util.List;
 import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
 import java.util.function.Supplier;
-import org.springframework.stereotype.Component;
 
 @Slf4j
 public class AnaTurnPreparer {

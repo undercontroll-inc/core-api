@@ -1,7 +1,5 @@
 package com.undercontroll.application.exception;
 
-
-
 public class AnaUnavailableException extends RuntimeException {
 
     public static final String CODE = "CHAT_UNAVAILABLE";

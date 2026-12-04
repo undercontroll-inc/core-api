@@ -1,7 +1,5 @@
 package com.undercontroll.domain.service.chat;
 
-
-
 public final class ConversationTitles {
 
     public static final int MAX_TITLE = 120;

@@ -1,7 +1,5 @@
 package com.undercontroll.presentation.rest.response.insights;
 
-
-
 public record MatchCoverageResponse(
         int exact,
         int brandCategory,

@@ -1,23 +1,19 @@
 package com.undercontroll.application.usecase.stockimport;
 
-import com.undercontroll.domain.model.stockimport.StockImportMatchType;
 import com.undercontroll.domain.repository.ComponentAliasRepository;
 import com.undercontroll.domain.repository.ComponentPartRepository;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.stockimport.ComponentMatch;
 import com.undercontroll.domain.model.stockimport.MatchCandidate;
-import com.undercontroll.domain.support.Texts;
 import com.undercontroll.domain.service.stockimport.ComponentMatcher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 import com.undercontroll.domain.model.stockimport.StockImportKeys;
 
 @Service

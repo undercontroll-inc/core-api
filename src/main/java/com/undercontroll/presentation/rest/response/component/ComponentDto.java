@@ -1,7 +1,5 @@
 package com.undercontroll.presentation.rest.response.component;
 
-
-
 public record ComponentDto(
         Integer id,
         String item,

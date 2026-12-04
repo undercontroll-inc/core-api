@@ -3,7 +3,6 @@ package com.undercontroll.domain.repository;
 import com.undercontroll.domain.model.chat.AnaReplyState;
 import com.undercontroll.domain.model.chat.AppendedMessage;
 import com.undercontroll.domain.model.chat.Conversation;
-import com.undercontroll.domain.model.chat.ConversationKey;
 import com.undercontroll.domain.model.chat.ConversationPosition;
 import com.undercontroll.domain.model.chat.StoredChatMessage;
 import java.time.Instant;

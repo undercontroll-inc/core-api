@@ -5,14 +5,8 @@ import com.undercontroll.domain.exception.DeliveryStateConflictException;
 import com.undercontroll.domain.exception.InvalidTicketException;
 import com.undercontroll.domain.exception.TicketNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.core.Ordered;
-import org.springframework.core.annotation.Order;
 import org.springframework.http.*;
-import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
-import com.undercontroll.presentation.rest.controller.TicketAdminController;
-import com.undercontroll.presentation.rest.controller.TicketController;
 
 public class TicketExceptionHandler extends GenericExceptionHandler {
     ResponseEntity<ExceptionHandlerResponse> malformed(Exception ex, HttpServletRequest request) {

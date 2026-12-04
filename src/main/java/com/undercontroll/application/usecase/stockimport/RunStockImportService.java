@@ -37,7 +37,6 @@ import java.util.Optional;
 import java.util.random.RandomGenerator;
 import lombok.extern.slf4j.Slf4j;
 import java.util.function.Supplier;
-import org.springframework.stereotype.Service;
 
 @Slf4j
 public class RunStockImportService implements RunStockImportUseCase {

@@ -1,7 +1,5 @@
 package com.undercontroll.application.port.in.chat;
 
-
-
 public interface ChatStreamSink {
 
     void start(String conversationId);

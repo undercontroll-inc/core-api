@@ -1,7 +1,5 @@
 package com.undercontroll.domain.model.stockimport;
 
-
-
 public enum StockImportSourceType {
     IMAGE,
     PDF,

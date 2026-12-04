@@ -19,7 +19,6 @@ import com.undercontroll.domain.exception.AnnouncementNotFoundException;
 import com.undercontroll.domain.exception.ComponentNotFoundException;
 import com.undercontroll.domain.exception.ConversationNotFoundException;
 import com.undercontroll.domain.exception.DeliveryStateConflictException;
-import com.undercontroll.domain.exception.FieldViolation;
 import com.undercontroll.domain.exception.ImmutableOrderException;
 import com.undercontroll.domain.exception.InsufficientComponentException;
 import com.undercontroll.domain.exception.InvalidAnnouncementException;

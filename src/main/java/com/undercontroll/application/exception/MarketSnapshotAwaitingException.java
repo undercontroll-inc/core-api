@@ -1,7 +1,5 @@
 package com.undercontroll.application.exception;
 
-
-
 public class MarketSnapshotAwaitingException extends RuntimeException {
 
     public static final String CODE = "AWAITING_DATA";
