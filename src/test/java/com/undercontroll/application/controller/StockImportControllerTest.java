@@ -1,41 +1,44 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.StockImportController;
-import com.undercontroll.application.mapper.StockImportDtoMapper;
-import com.undercontroll.application.mapper.UploadDtoMapper;
-import com.undercontroll.domain.storage.PresignedUploadUrl;
-import com.undercontroll.domain.storage.UploadTicket;
-import com.undercontroll.domain.usecase.stockimport.RequestStockImportUploadPort;
-import java.util.Map;
-import java.util.UUID;
-import com.undercontroll.domain.enums.StockImportItemAction;
-import com.undercontroll.domain.enums.StockImportMatchType;
-import com.undercontroll.domain.enums.StockImportSourceType;
-import com.undercontroll.domain.enums.StockImportStage;
-import com.undercontroll.domain.enums.StockImportStatus;
+import com.undercontroll.presentation.rest.controller.StockImportController;
+import com.undercontroll.application.dto.stockimport.RequestStockImportUploadCommand;
+import com.undercontroll.application.exception.StockImportUnavailableException;
+import com.undercontroll.presentation.rest.mapper.StockImportDtoMapper;
+import com.undercontroll.presentation.rest.mapper.UploadDtoMapper;
+import com.undercontroll.application.port.in.stockimport.CancelStockImportUseCase;
+import com.undercontroll.application.port.in.stockimport.ConfirmStockImportUseCase;
+import com.undercontroll.application.port.in.stockimport.CreateStockImportUseCase;
+import com.undercontroll.application.port.in.stockimport.GetStockImportUseCase;
+import com.undercontroll.application.port.in.stockimport.ListStockImportsUseCase;
+import com.undercontroll.application.port.in.stockimport.RequestStockImportUploadUseCase;
+import com.undercontroll.application.port.in.stockimport.RetryStockImportUseCase;
+import com.undercontroll.application.port.in.stockimport.UpdateStockImportUseCase;
+import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.domain.exception.FieldViolation;
 import com.undercontroll.domain.exception.InvalidStockImportException;
 import com.undercontroll.domain.exception.StockImportComponentNotFoundException;
 import com.undercontroll.domain.exception.StockImportInvalidStateException;
 import com.undercontroll.domain.exception.StockImportNotFoundException;
-import com.undercontroll.domain.exception.StockImportUnavailableException;
 import com.undercontroll.domain.exception.StockImportValidationException;
-import com.undercontroll.domain.gateway.TokenGateway;
 import com.undercontroll.domain.model.stockimport.MatchCandidate;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.model.stockimport.StockImportItem;
-import com.undercontroll.domain.model.stockimport.StockImportReview;
-import com.undercontroll.domain.usecase.stockimport.CancelStockImportPort;
-import com.undercontroll.domain.usecase.stockimport.ConfirmStockImportPort;
-import com.undercontroll.domain.usecase.stockimport.CreateStockImportPort;
-import com.undercontroll.domain.usecase.stockimport.GetStockImportPort;
-import com.undercontroll.domain.usecase.stockimport.ListStockImportsPort;
-import com.undercontroll.domain.usecase.stockimport.RetryStockImportPort;
-import com.undercontroll.domain.usecase.stockimport.UpdateStockImportPort;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
+import com.undercontroll.domain.model.stockimport.StockImportMatchType;
+import com.undercontroll.application.dto.stockimport.ReviewStockImportCommand;
+import com.undercontroll.application.dto.stockimport.StockImportResult;
+import com.undercontroll.domain.model.stockimport.StockImportSourceType;
+import com.undercontroll.domain.model.stockimport.StockImportStage;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
+import com.undercontroll.application.dto.storage.PresignedUploadUrl;
+import com.undercontroll.application.dto.storage.UploadTicket;
 import com.undercontroll.infrastructure.config.SecurityConfig;
-import com.undercontroll.infrastructure.handler.GlobalExceptionHandler;
-import com.undercontroll.infrastructure.handler.StockImportExceptionHandler;
-import com.undercontroll.infrastructure.handler.TranscriptionExceptionHandler;
+import com.undercontroll.presentation.rest.handler.GlobalExceptionHandler;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -47,11 +50,6 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
-import java.math.BigDecimal;
-import java.time.Instant;
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -69,8 +67,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @Import({
         SecurityConfig.class,
-        StockImportExceptionHandler.class,
-        TranscriptionExceptionHandler.class,
         GlobalExceptionHandler.class,
         StockImportDtoMapper.class,
         UploadDtoMapper.class
@@ -97,21 +93,21 @@ class StockImportControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private CreateStockImportPort createStockImportPort;
+    private CreateStockImportUseCase createStockImportPort;
     @MockitoBean
-    private RequestStockImportUploadPort requestStockImportUploadPort;
+    private RequestStockImportUploadUseCase requestStockImportUploadPort;
     @MockitoBean
-    private ListStockImportsPort listStockImportsPort;
+    private ListStockImportsUseCase listStockImportsPort;
     @MockitoBean
-    private GetStockImportPort getStockImportPort;
+    private GetStockImportUseCase getStockImportPort;
     @MockitoBean
-    private UpdateStockImportPort updateStockImportPort;
+    private UpdateStockImportUseCase updateStockImportPort;
     @MockitoBean
-    private ConfirmStockImportPort confirmStockImportPort;
+    private ConfirmStockImportUseCase confirmStockImportPort;
     @MockitoBean
-    private RetryStockImportPort retryStockImportPort;
+    private RetryStockImportUseCase retryStockImportPort;
     @MockitoBean
-    private CancelStockImportPort cancelStockImportPort;
+    private CancelStockImportUseCase cancelStockImportPort;
     @MockitoBean
     private TokenGateway tokenGateway;
 
@@ -149,13 +145,13 @@ class StockImportControllerTest {
     @WithMockUser(username = "12", roles = "ADMINISTRATOR")
     @DisplayName("upload ticket, then POST with the uploadId returns 202 with PROCESSING and stage")
     void create() throws Exception {
-        when(requestStockImportUploadPort.execute(new RequestStockImportUploadPort.Input("application/pdf", 52000L, "nota.pdf")))
+        when(requestStockImportUploadPort.execute(new RequestStockImportUploadCommand("application/pdf", 52000L, "nota.pdf")))
                 .thenReturn(new UploadTicket(UPLOAD, new PresignedUploadUrl("http://minio:9000/undercontroll-uploads/stock-imports/12/a.pdf?sig",
                         "PUT", Map.of("Content-Type", "application/pdf", "Content-Length", "52000"), "stock-imports/12/a.pdf",
                         Instant.parse("2026-11-08T12:05:00Z"))));
-        when(createStockImportPort.execute(UPLOAD)).thenReturn(StockImport.builder()
+        when(createStockImportPort.execute(UPLOAD)).thenReturn(StockImportResult.fromDomain(StockImport.builder()
                 .id(1L).status(StockImportStatus.PROCESSING).stage(StockImportStage.RECEIVED)
-                .sourceType(StockImportSourceType.PDF).build());
+                .sourceType(StockImportSourceType.PDF).build()));
 
         mockMvc.perform(post(BASE + "/uploads").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"contentType\":\"application/pdf\",\"sizeBytes\":52000,\"fileName\":\"nota.pdf\"}"))
@@ -216,7 +212,7 @@ class StockImportControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("GET returns the import with nested supplier, invoice, match and item choices")
     void getImport() throws Exception {
-        when(getStockImportPort.execute(1L)).thenReturn(ready());
+        when(getStockImportPort.execute(1L)).thenReturn(StockImportResult.fromDomain(ready()));
 
         mockMvc.perform(get(BASE + "/1"))
                 .andExpect(status().isOk())
@@ -251,7 +247,7 @@ class StockImportControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("list passes status and limit and returns summaries")
     void list() throws Exception {
-        when(listStockImportsPort.execute(StockImportStatus.READY, 5)).thenReturn(List.of(ready()));
+        when(listStockImportsPort.execute(com.undercontroll.application.dto.stockimport.StockImportStatus.READY, 5)).thenReturn(List.of(StockImportResult.fromDomain(ready())));
 
         mockMvc.perform(get(BASE).param("status", "READY").param("limit", "5"))
                 .andExpect(status().isOk())
@@ -264,14 +260,14 @@ class StockImportControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("PUT maps the review request to the domain review")
     void update() throws Exception {
-        when(updateStockImportPort.execute(eq(1L), any())).thenReturn(ready());
+        when(updateStockImportPort.execute(eq(1L), any())).thenReturn(StockImportResult.fromDomain(ready()));
 
         mockMvc.perform(put(BASE + "/1").contentType(MediaType.APPLICATION_JSON).content(REVIEW))
                 .andExpect(status().isOk());
 
-        ArgumentCaptor<StockImportReview> captor = ArgumentCaptor.forClass(StockImportReview.class);
+        ArgumentCaptor<ReviewStockImportCommand> captor = ArgumentCaptor.forClass(ReviewStockImportCommand.class);
         verify(updateStockImportPort).execute(eq(1L), captor.capture());
-        StockImportReview review = captor.getValue();
+        ReviewStockImportCommand review = captor.getValue();
         assertEquals("12345678000195", review.supplierCnpj());
         assertEquals("1234", review.invoiceNumber());
         assertEquals(2, review.items().size());
@@ -313,7 +309,7 @@ class StockImportControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("retry is 202 and cancel is 204, 409 when confirmed")
     void retryAndCancel() throws Exception {
-        when(retryStockImportPort.execute(1L)).thenReturn(ready().toBuilder().status(StockImportStatus.PROCESSING).build());
+        when(retryStockImportPort.execute(1L)).thenReturn(StockImportResult.fromDomain(ready().toBuilder().status(StockImportStatus.PROCESSING).build()));
         mockMvc.perform(post(BASE + "/1/retry"))
                 .andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.status").value("PROCESSING"));

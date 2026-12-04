@@ -1,18 +1,18 @@
 package com.undercontroll.domain.order;
 
-import com.undercontroll.domain.enums.OrderOutcome;
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.model.Order;
-import com.undercontroll.domain.model.OrderItem;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.User;
+import com.undercontroll.domain.model.order.OrderMessages;
+import com.undercontroll.domain.model.order.TrackingTokens;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;

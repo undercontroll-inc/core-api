@@ -1,20 +1,19 @@
 package com.undercontroll.domain.insight;
 
-import com.undercontroll.domain.gateway.MarketViewGateway;
-import com.undercontroll.domain.gateway.OrderGateway;
+import com.undercontroll.domain.repository.MarketViewRepository;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.model.insight.InsightMarketData;
+import com.undercontroll.application.usecase.insights.InsightMarketDataLoader;
 import com.undercontroll.domain.model.market.MarketCategorySummary;
 import com.undercontroll.domain.model.market.RepairCatalogRow;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Set;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -22,8 +21,8 @@ import static org.mockito.Mockito.when;
 
 class InsightMarketDataLoaderTest {
 
-    private final MarketViewGateway marketViewGateway = mock(MarketViewGateway.class);
-    private final OrderGateway orderGateway = mock(OrderGateway.class);
+    private final MarketViewRepository marketViewGateway = mock(MarketViewRepository.class);
+    private final OrderRepository orderGateway = mock(OrderRepository.class);
     private final Clock clock = Clock.fixed(Instant.parse("2026-09-02T10:00:00Z"), ZoneOffset.UTC);
     private final InsightMarketDataLoader loader = new InsightMarketDataLoader(marketViewGateway, orderGateway, clock);
 

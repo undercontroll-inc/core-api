@@ -1,5 +1,6 @@
 package com.undercontroll.infrastructure.config;
 
+import com.undercontroll.application.dto.order.PublicShopDetails;
 import com.undercontroll.domain.model.ShopProfile;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -9,6 +10,11 @@ import java.time.ZoneId;
 
 @Configuration
 public class ShopProfileConfig {
+
+    @Bean
+    PublicShopDetails publicShopDetails(ShopProfile shop) {
+        return new PublicShopDetails(shop.name(), shop.zone());
+    }
 
     @Bean
     ShopProfile shopProfile(

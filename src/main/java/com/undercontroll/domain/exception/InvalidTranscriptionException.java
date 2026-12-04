@@ -1,6 +1,6 @@
 package com.undercontroll.domain.exception;
 
-public class InvalidTranscriptionException extends RuntimeException {
+public class InvalidTranscriptionException extends BusinessException {
 
     public static final String CODE = "TRANSCRIPTION_INVALID";
 

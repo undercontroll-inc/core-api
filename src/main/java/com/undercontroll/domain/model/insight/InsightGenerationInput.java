@@ -1,7 +1,6 @@
 package com.undercontroll.domain.model.insight;
 
 import com.undercontroll.domain.model.market.MatchCoverage;
-
 import java.util.List;
 import java.util.Optional;
 
@@ -10,7 +9,7 @@ public record InsightGenerationInput(
         String comparisonBucketKey,
         MatchCoverage coverage,
         List<InsightCandidate> candidates,
-        List<InsightsPayload.ProdutoEmAlta> risingProducts,
+        List<ProdutoEmAlta> risingProducts,
         List<String> limitations
 ) {
     public InsightGenerationInput {

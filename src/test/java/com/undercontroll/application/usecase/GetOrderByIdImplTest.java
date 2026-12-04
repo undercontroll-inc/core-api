@@ -1,27 +1,25 @@
 package com.undercontroll.application.usecase;
 
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.gateway.CurrentUserAdminPort;
-import com.undercontroll.domain.gateway.CurrentUserIdPort;
-import com.undercontroll.domain.gateway.OrderGateway;
-import com.undercontroll.domain.gateway.OrderPhotoGateway;
-import com.undercontroll.domain.gateway.OrderStatusEventGateway;
-import com.undercontroll.domain.gateway.ObjectStorageGateway;
-import com.undercontroll.domain.model.Order;
+import com.undercontroll.domain.model.order.OrderStatus;
+import com.undercontroll.application.port.out.CurrentUserAdminGateway;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
+import com.undercontroll.domain.repository.OrderRepository;
+import com.undercontroll.domain.repository.OrderPhotoRepository;
+import com.undercontroll.domain.repository.OrderStatusEventRepository;
+import com.undercontroll.application.port.out.ObjectStorageGateway;
+import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.domain.model.User;
-import com.undercontroll.domain.usecase.order.OrderOutput;
-import com.undercontroll.domain.usecase.order.impl.GetOrderByIdImpl;
-import com.undercontroll.domain.usecase.order.impl.OrderAccess;
-import com.undercontroll.domain.usecase.order.impl.OrderDetailsAssembler;
+import com.undercontroll.application.dto.order.OrderOutput;
+import com.undercontroll.application.usecase.order.GetOrderByIdService;
+import com.undercontroll.application.usecase.order.OrderAccess;
+import com.undercontroll.application.usecase.order.OrderDetailsAssembler;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.time.ZoneId;
 import java.util.List;
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -30,25 +28,25 @@ import static org.mockito.Mockito.when;
 
 class GetOrderByIdImplTest {
 
-    private OrderGateway orderGateway;
-    private CurrentUserAdminPort admin;
-    private CurrentUserIdPort currentUser;
-    private OrderStatusEventGateway events;
-    private OrderPhotoGateway photos;
-    private GetOrderByIdImpl getOrderByIdImpl;
+    private OrderRepository orderGateway;
+    private CurrentUserAdminGateway admin;
+    private CurrentUserIdGateway currentUser;
+    private OrderStatusEventRepository events;
+    private OrderPhotoRepository photos;
+    private GetOrderByIdService getOrderByIdImpl;
     private Order order;
 
     @BeforeEach
     void setUp() {
-        orderGateway = mock(OrderGateway.class);
-        admin = mock(CurrentUserAdminPort.class);
-        currentUser = mock(CurrentUserIdPort.class);
-        events = mock(OrderStatusEventGateway.class);
-        photos = mock(OrderPhotoGateway.class);
+        orderGateway = mock(OrderRepository.class);
+        admin = mock(CurrentUserAdminGateway.class);
+        currentUser = mock(CurrentUserIdGateway.class);
+        events = mock(OrderStatusEventRepository.class);
+        photos = mock(OrderPhotoRepository.class);
         ShopProfile shop = new ShopProfile("Loja", null, null, null, null, 90, ZoneId.of("America/Sao_Paulo"), "http://localhost");
         OrderAccess access = new OrderAccess(orderGateway, currentUser, admin);
         OrderDetailsAssembler assembler = new OrderDetailsAssembler(events, photos, mock(ObjectStorageGateway.class), shop);
-        getOrderByIdImpl = new GetOrderByIdImpl(access, assembler);
+        getOrderByIdImpl = new GetOrderByIdService(access, assembler);
         order = Order.builder()
                 .id(1)
                 .user(User.builder().id(7).name("Maria").build())
@@ -73,7 +71,7 @@ class GetOrderByIdImplTest {
         Optional<OrderOutput> output = getOrderByIdImpl.execute(1);
 
         assertTrue(output.isPresent());
-        assertEquals(OrderStatus.RECEIVED, output.get().status());
+        assertEquals(com.undercontroll.application.dto.order.OrderStatus.RECEIVED, output.get().status());
         assertNull(output.get().technicalDescription());
         assertEquals(List.of(), output.get().statusHistory());
         assertEquals(List.of(), output.get().photos());

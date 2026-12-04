@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.persistence.repository;
 
-import com.undercontroll.domain.enums.InsightJobStatus;
+import com.undercontroll.domain.model.insight.InsightJobStatus;
 import com.undercontroll.infrastructure.persistence.entity.InsightJobJpaEntity;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -8,7 +8,6 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
-
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;

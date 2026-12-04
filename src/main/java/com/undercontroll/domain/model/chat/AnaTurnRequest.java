@@ -1,6 +1,6 @@
 package com.undercontroll.domain.model.chat;
 
-import com.undercontroll.domain.support.Deadline;
+import com.undercontroll.domain.model.time.Deadline;
 
 import java.util.List;
 

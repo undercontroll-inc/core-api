@@ -1,21 +1,20 @@
 package com.undercontroll.application.mapper;
 
-import com.undercontroll.application.dto.transcription.TranscribeAudioResponse;
-import com.undercontroll.domain.exception.TranscriptionUnavailableException;
-import com.undercontroll.domain.model.AudioClip;
+import com.undercontroll.presentation.rest.response.transcription.TranscribeAudioResponse;
+import com.undercontroll.application.exception.TranscriptionUnavailableException;
+import com.undercontroll.application.dto.transcription.TranscribeAudioCommand;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.io.IOException;
-
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+import com.undercontroll.presentation.rest.mapper.TranscriptionDtoMapper;
 
 class TranscriptionDtoMapperTest {
 
@@ -28,7 +27,7 @@ class TranscriptionDtoMapperTest {
                 "audio", "note.webm", "audio/webm", "voice".getBytes()
         );
 
-        AudioClip clip = mapper.toClip(audio);
+        TranscribeAudioCommand clip = mapper.toClip(audio);
 
         assertArrayEquals("voice".getBytes(), clip.content());
         assertEquals("audio/webm", clip.contentType());

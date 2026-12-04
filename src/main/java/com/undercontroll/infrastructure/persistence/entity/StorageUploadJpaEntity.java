@@ -1,20 +1,17 @@
 package com.undercontroll.infrastructure.persistence.entity;
 
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.UploadIntent;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.domain.model.storage.UploadIntentStatus;
 import jakarta.persistence.*;
+import java.time.Instant;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.Instant;
-import java.util.UUID;
-
 @Getter
 @Setter
-@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
@@ -58,7 +55,7 @@ public class StorageUploadJpaEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    private UploadIntent.Status status;
+    private UploadIntentStatus status;
 
     @Column(name = "expires_at", nullable = false)
     private Instant expiresAt;
@@ -68,4 +65,8 @@ public class StorageUploadJpaEntity {
 
     @Column(name = "completed_at")
     private Instant completedAt;
+
+    public static StorageUploadJpaEntityBuilder builder() {
+        return new StorageUploadJpaEntityBuilder();
+    }
 }

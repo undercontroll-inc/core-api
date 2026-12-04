@@ -1,6 +1,6 @@
 package com.undercontroll.infrastructure.metrics;
 
-import com.undercontroll.domain.event.TicketClosedEvent;
+import com.undercontroll.domain.model.event.TicketClosedEvent;
 import io.micrometer.core.instrument.MeterRegistry;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

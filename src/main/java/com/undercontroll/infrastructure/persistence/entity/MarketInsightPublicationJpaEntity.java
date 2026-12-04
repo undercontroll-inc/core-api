@@ -2,14 +2,12 @@ package com.undercontroll.infrastructure.persistence.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 
 @Data
-@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
@@ -49,4 +47,8 @@ public class MarketInsightPublicationJpaEntity {
 
     @Column(name = "published_at", nullable = false)
     private Instant publishedAt;
+
+    public static MarketInsightPublicationJpaEntityBuilder builder() {
+        return new MarketInsightPublicationJpaEntityBuilder();
+    }
 }

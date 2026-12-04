@@ -1,19 +1,17 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.*;
 import com.undercontroll.domain.exception.DeliveryStateConflictException;
 import com.undercontroll.domain.exception.InvalidTicketException;
 import com.undercontroll.domain.exception.TicketNotFoundException;
-import com.undercontroll.domain.gateway.*;
 import com.undercontroll.domain.model.Ticket;
-import com.undercontroll.domain.model.ticket.CreateTicketResult;
-import com.undercontroll.domain.model.ticket.TicketReceipt;
-import com.undercontroll.domain.model.ticket.TicketStatus;
-import com.undercontroll.domain.usecase.ticket.CreateTicketUseCase;
-import com.undercontroll.domain.usecase.ticket.impl.CloseTicketUseCaseImpl;
-import com.undercontroll.domain.usecase.ticket.impl.GetTicketUseCaseImpl;
-import com.undercontroll.domain.usecase.ticket.impl.ListTicketsUseCaseImpl;
-import com.undercontroll.domain.usecase.ticket.impl.RetryTicketNotificationUseCaseImpl;
+import com.undercontroll.application.dto.ticket.CreateTicketResult;
+import com.undercontroll.application.dto.ticket.TicketReceipt;
+import com.undercontroll.application.dto.ticket.TicketStatus;
+import com.undercontroll.application.port.in.ticket.CreateTicketUseCase;
+import com.undercontroll.application.usecase.ticket.CloseTicketService;
+import com.undercontroll.application.usecase.ticket.GetTicketService;
+import com.undercontroll.application.usecase.ticket.ListTicketsService;
+import com.undercontroll.application.usecase.ticket.RetryTicketNotificationService;
 import com.undercontroll.infrastructure.config.SecurityConfig;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.Test;
@@ -28,16 +26,45 @@ import java.util.UUID;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import com.undercontroll.presentation.rest.controller.TicketAdminController;
+import com.undercontroll.presentation.rest.controller.TicketController;
+import com.undercontroll.application.port.out.TokenGateway;
+import com.undercontroll.application.port.out.CurrentUserIdGateway;
+import com.undercontroll.domain.repository.TicketRepository;
 
 @WebMvcTest({TicketController.class, TicketAdminController.class})
-@Import({SecurityConfig.class, ListTicketsUseCaseImpl.class, GetTicketUseCaseImpl.class, CloseTicketUseCaseImpl.class, RetryTicketNotificationUseCaseImpl.class, SimpleMeterRegistry.class})
+@Import({SecurityConfig.class, ListTicketsService.class, GetTicketService.class, CloseTicketService.class, RetryTicketNotificationService.class, SimpleMeterRegistry.class})
 class TicketHttpTest {
     @Autowired MockMvc mvc;
     @MockitoBean TokenGateway tokens;
-    @MockitoBean TicketGateway ticketGateway;
+    @MockitoBean TicketRepository ticketGateway;
     @MockitoBean CreateTicketUseCase create;
-    @MockitoBean CurrentUserIdPort currentUser;
+    @MockitoBean CurrentUserIdGateway currentUser;
     @MockitoBean Clock clock;
+
+    @Test
+    @WithMockUser(roles = "ADMINISTRATOR")
+    void adminReadsTicketSnapshotAndFilteredSummaries() throws Exception {
+        UUID id = UUID.randomUUID();
+        var opened = Instant.parse("2026-01-10T10:30:00Z");
+        var origin = com.undercontroll.domain.model.ticket.TicketOrigin.AUTOMATIC;
+        var status = com.undercontroll.domain.model.ticket.TicketStatus.OPEN;
+        var ticket = Ticket.builder().id(id).userId(8).origin(origin).status(status)
+                .content("Report").openedAt(opened).build();
+        when(ticketGateway.detail(id)).thenReturn(new com.undercontroll.domain.model.ticket.TicketDetail(ticket, "PENDING"));
+        when(ticketGateway.list(status, 0, 20)).thenReturn(java.util.List.of(
+                new com.undercontroll.domain.model.ticket.TicketSummary(id, origin, status, opened)));
+
+        mvc.perform(get("/v1/api/tickets/" + id)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.deliveryStatus").value("PENDING"))
+                .andExpect(jsonPath("$.ticket.id").value(id.toString()))
+                .andExpect(jsonPath("$.ticket.userId").value(8))
+                .andExpect(jsonPath("$.ticket.content").value("Report"));
+        mvc.perform(get("/v1/api/tickets").param("status", "OPEN")).andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(id.toString()))
+                .andExpect(jsonPath("$[0].status").value("OPEN"))
+                .andExpect(jsonPath("$[0].origin").value("AUTOMATIC"));
+    }
 
     @Test
     @WithMockUser(roles = "ADMINISTRATOR")

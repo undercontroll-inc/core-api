@@ -1,23 +1,27 @@
 package com.undercontroll.domain.insight;
 
-import com.undercontroll.domain.model.insight.InsightDraft;
-import com.undercontroll.domain.model.insight.InsightGenerationInput;
-import com.undercontroll.domain.model.insight.InsightMetric;
-import com.undercontroll.domain.model.insight.InsightsPayload;
-import com.undercontroll.domain.model.insight.MetricUnit;
+import com.undercontroll.domain.model.insight.CoberturaMatch;
+import com.undercontroll.domain.model.insight.Evidencia;
+import com.undercontroll.domain.model.insight.InsightDraftItem;
+import com.undercontroll.domain.model.insight.InsightItem;
+import com.undercontroll.domain.model.insight.Periodo;
 import com.undercontroll.domain.model.market.MatchCoverage;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
 import java.util.List;
 import java.util.Map;
-
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import static com.undercontroll.domain.insight.InsightCandidates.BRAND;
 import static com.undercontroll.domain.insight.InsightCandidates.PRICE;
 import static com.undercontroll.domain.insight.InsightCandidates.RISING;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import com.undercontroll.domain.service.insight.InsightNarrativeRenderer;
+import com.undercontroll.domain.model.insight.InsightGenerationInput;
+import com.undercontroll.domain.model.insight.InsightsPayload;
+import com.undercontroll.domain.model.insight.InsightMetric;
+import com.undercontroll.domain.model.insight.InsightDraft;
+import com.undercontroll.domain.model.insight.MetricUnit;
 
 class InsightNarrativeRendererTest {
 
@@ -57,18 +61,18 @@ class InsightNarrativeRendererTest {
         InsightGenerationInput input = new InsightGenerationInput("2026-08", "2026-07", new MatchCoverage(1, 2, 3, 4),
                 List.of(PRICE, RISING, BRAND), List.of(), List.of("limitação"));
         InsightDraft draft = new InsightDraft(List.of(
-                new InsightDraft.Item(BRAND.id(), "{{assunto}} tem {{produtos_em_alta}} produtos em alta.", "Avaliar peças.")));
+                new InsightDraftItem(BRAND.id(), "{{assunto}} tem {{produtos_em_alta}} produtos em alta.", "Avaliar peças.")));
 
         InsightsPayload payload = InsightNarrativeRenderer.renderPayload(draft, input);
 
-        assertEquals(new InsightsPayload.Periodo("2026-08", "2026-07"), payload.periodo());
-        assertEquals(new InsightsPayload.CoberturaMatch(1, 2, 3, 4), payload.coberturaMatch());
+        assertEquals(new Periodo("2026-08", "2026-07"), payload.periodo());
+        assertEquals(new CoberturaMatch(1, 2, 3, 4), payload.coberturaMatch());
         assertEquals(List.of("limitação"), payload.limitacoes());
-        InsightsPayload.InsightItem item = payload.insights().getFirst();
-        assertEquals(new InsightsPayload.InsightItem(BRAND.id(), "Mondial tem 3 produtos em alta.", "DESTAQUE_MARCA",
-                null, null, new InsightsPayload.Evidencia("vw_market_brand_summary", Map.of("produtos_em_alta", 3.0)),
+        InsightItem item = payload.insights().getFirst();
+        assertEquals(new InsightItem(BRAND.id(), "Mondial tem 3 produtos em alta.", "DESTAQUE_MARCA",
+                null, null, new Evidencia("vw_market_brand_summary", Map.of("produtos_em_alta", 3.0)),
                 "HIGH", "SEM_MATCH", "Avaliar peças."), item);
         assertThrows(IllegalArgumentException.class, () -> InsightNarrativeRenderer.renderPayload(
-                new InsightDraft(List.of(new InsightDraft.Item("X", "t", "a"))), input));
+                new InsightDraft(List.of(new InsightDraftItem("X", "t", "a"))), input));
     }
 }

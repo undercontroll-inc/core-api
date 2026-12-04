@@ -1,6 +1,6 @@
 package com.undercontroll.domain.exception;
 
-public class InvalidUploadException extends RuntimeException {
+public class InvalidUploadException extends BusinessException {
 
     public static final String CODE = "UPLOAD_INVALID";
 

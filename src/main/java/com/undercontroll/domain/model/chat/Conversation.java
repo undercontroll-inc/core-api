@@ -16,8 +16,4 @@ public record Conversation(
         Instant lastMessageAt
 ) {
 
-    public enum TitleSource {
-        AUTO,
-        USER
-    }
 }

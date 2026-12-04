@@ -6,9 +6,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.logging.DeferredLogs;
 import org.springframework.context.ConfigurableApplicationContext;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.mock.env.MockEnvironment;
-
 import static org.assertj.core.api.Assertions.assertThat;
 
 class LanStorageEndpointPostProcessorTest {
@@ -54,7 +52,7 @@ class LanStorageEndpointPostProcessorTest {
     @Test
     @DisplayName("is registered in spring.factories and applied on a real startup")
     void registeredOnStartup() {
-        SpringApplication application = new SpringApplication(Empty.class);
+        SpringApplication application = new SpringApplication(LanStorageEndpointPostProcessorTestEmpty.class);
         application.setWebApplicationType(WebApplicationType.NONE);
         try (ConfigurableApplicationContext context = application.run(
                 "--spring.config.location=optional:classpath:/none/",
@@ -67,7 +65,4 @@ class LanStorageEndpointPostProcessorTest {
         }
     }
 
-    @Configuration
-    static class Empty {
-    }
 }

@@ -1,32 +1,40 @@
 package com.undercontroll.application.mapper;
 
-import com.undercontroll.application.dto.order.CreateOrderRequest;
-import com.undercontroll.application.dto.order.GetAllOrdersResponse;
-import com.undercontroll.application.dto.order.OrderEnrichedDto;
-import com.undercontroll.application.dto.order.PartDto;
-import com.undercontroll.application.dto.order.UpdateOrderRequest;
-import com.undercontroll.application.dto.orderitem.OrderItemCreateOrderRequest;
-import com.undercontroll.application.dto.orderitem.UpdateOrderItemDto;
-import com.undercontroll.domain.enums.OrderStatus;
-import com.undercontroll.domain.enums.UserType;
-import com.undercontroll.domain.usecase.component.ComponentOutput;
-import com.undercontroll.domain.usecase.order.CreateOrderPort;
-import com.undercontroll.domain.usecase.order.GetOrdersPort;
-import com.undercontroll.domain.usecase.order.OrderOutput;
-import com.undercontroll.domain.usecase.order.OrderPartOutput;
-import com.undercontroll.domain.usecase.order.OrderPartInput;
-import com.undercontroll.domain.usecase.order.UpdateOrderPort;
-import com.undercontroll.domain.usecase.order_item.OrderItemOutput;
-import com.undercontroll.domain.usecase.user.UserOutput;
+import com.undercontroll.presentation.rest.mapper.OrderDtoMapperImpl;
+
+import com.undercontroll.presentation.rest.mapper.UserDtoMapperImpl;
+
+import com.undercontroll.presentation.rest.mapper.ComponentPartDtoMapperImpl;
+
+import com.undercontroll.presentation.rest.mapper.OrderItemDtoMapperImpl;
+
+import com.undercontroll.application.dto.order.CreateOrderAppliance;
+import com.undercontroll.application.dto.order.CreateOrderCommand;
+import com.undercontroll.presentation.rest.request.order.CreateOrderRequest;
+import com.undercontroll.presentation.rest.response.order.GetAllOrdersResponse;
+import com.undercontroll.application.dto.order.GetOrdersResult;
+import com.undercontroll.presentation.rest.response.order.OrderEnrichedDto;
+import com.undercontroll.application.dto.order.OrderOutput;
+import com.undercontroll.application.dto.order.OrderPartInput;
+import com.undercontroll.application.dto.order.OrderPartOutput;
+import com.undercontroll.presentation.rest.request.order.PartDto;
+import com.undercontroll.application.dto.order.UpdateOrderAppliance;
+import com.undercontroll.application.dto.order.UpdateOrderCommand;
+import com.undercontroll.presentation.rest.request.order.UpdateOrderRequest;
+import com.undercontroll.presentation.rest.request.orderitem.OrderItemCreateOrderRequest;
+import com.undercontroll.application.dto.orderitem.OrderItemOutput;
+import com.undercontroll.presentation.rest.request.orderitem.UpdateOrderItemDto;
+import com.undercontroll.application.dto.user.UserOutput;
+import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.application.dto.order.OrderStatus;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
-
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import com.undercontroll.presentation.rest.mapper.OrderDtoMapper;
 
 @SpringJUnitConfig(classes = {
         OrderDtoMapperImpl.class,
@@ -42,7 +50,7 @@ class OrderDtoMapperTest {
     private static OrderOutput order() {
         return new OrderOutput(
                 7,
-                new UserOutput(3, "Ana", "ana@x.com", "Souza", "Rua 1", "123", "01000-000", "1199", null, true, false, false, UserType.CUSTOMER),
+                new UserOutput(3, "Ana", "ana@x.com", "Souza", "Rua 1", "123", "01000-000", "1199", null, true, false, false, com.undercontroll.application.dto.user.UserType.CUSTOMER),
                 List.of(new OrderItemOutput(1, null, "X1", "TV", "LG", "220V", "SN1", 80.0, null)),
                 List.of(new OrderPartOutput(5, "Capacitor", "desc", "Epcos", 2.5, 10L, "Loja", "Elétrica", 1L)),
                 2.5,
@@ -79,7 +87,7 @@ class OrderDtoMapperTest {
     @Test
     @DisplayName("maps paginated orders")
     void toResponse() {
-        GetAllOrdersResponse response = mapper.toResponse(new GetOrdersPort.Output(List.of(order()), 1L, 1, 0, 10));
+        GetAllOrdersResponse response = mapper.toResponse(new GetOrdersResult(List.of(order()), 1L, 1, 0, 10));
 
         assertEquals(1, response.data().size());
         assertEquals(1L, response.totalElements());
@@ -89,13 +97,13 @@ class OrderDtoMapperTest {
     @Test
     @DisplayName("maps create and update requests to port inputs")
     void toInput() {
-        CreateOrderPort.Input create = mapper.toInput(new CreateOrderRequest(
+        CreateOrderCommand create = mapper.toInput(new CreateOrderRequest(
                 1,
                 List.of(new OrderItemCreateOrderRequest("TV", "LG", "X1", "220V", "SN1", 50.0)),
                 List.of(new PartDto(5, 2)),
                 0.0, "10/01/2026", null, "Não gela", "Compressor", "PENDING", true, false, "NF-1"
         ));
-        UpdateOrderPort.Input update = mapper.toInput(new UpdateOrderRequest(
+        UpdateOrderCommand update = mapper.toInput(new UpdateOrderRequest(
                 null,
                 List.of(new UpdateOrderItemDto(9, "TV", "LG", "X1", "220V", "SN1", 70.0)),
                 List.of(new PartDto(5, 0)),
@@ -103,10 +111,10 @@ class OrderDtoMapperTest {
                 "Trocado"
         ));
 
-        assertEquals(new CreateOrderPort.Appliance("TV", "LG", "X1", "220V", "SN1", 50.0), create.appliances().get(0));
+        assertEquals(new CreateOrderAppliance("TV", "LG", "X1", "220V", "SN1", 50.0), create.appliances().get(0));
         assertEquals(new OrderPartInput(5, 2), create.parts().get(0));
         assertEquals("NF-1", create.nf());
-        assertEquals(new UpdateOrderPort.Appliance(9, "TV", "LG", "X1", "220V", "SN1", 70.0), update.appliances().get(0));
+        assertEquals(new UpdateOrderAppliance(9, "TV", "LG", "X1", "220V", "SN1", 70.0), update.appliances().get(0));
         assertEquals("Trocado", update.technicalDescription());
     }
 }

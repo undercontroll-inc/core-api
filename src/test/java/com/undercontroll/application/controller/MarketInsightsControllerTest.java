@@ -1,11 +1,12 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.MarketInsightsController;
-import com.undercontroll.domain.usecase.insights.GetMarketInsightsPort;
+import com.undercontroll.presentation.rest.controller.MarketInsightsController;
+import com.undercontroll.application.dto.insights.GetMarketInsightsResult;
+import com.undercontroll.application.exception.InsightPayloadUnreadableException;
+import com.undercontroll.application.exception.MarketDataUnavailableException;
+import com.undercontroll.application.port.in.insights.GetMarketInsightsUseCase;
+import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.infrastructure.config.SecurityConfig;
-import com.undercontroll.domain.gateway.TokenGateway;
-import com.undercontroll.domain.exception.InsightPayloadUnreadableException;
-import com.undercontroll.domain.exception.MarketDataUnavailableException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,7 +16,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -30,7 +30,7 @@ class MarketInsightsControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private GetMarketInsightsPort getMarketInsightsPort;
+    private GetMarketInsightsUseCase getMarketInsightsPort;
 
     @MockitoBean
     private TokenGateway tokenGateway;
@@ -39,7 +39,7 @@ class MarketInsightsControllerTest {
     @WithMockUser(roles = "ADMINISTRATOR")
     @DisplayName("GET /v1/api/insights returns 200 AWAITING_DATA with empty lists before the first snapshot")
     void emptyInsights() throws Exception {
-        when(getMarketInsightsPort.execute()).thenReturn(GetMarketInsightsPort.Output.awaitingData());
+        when(getMarketInsightsPort.execute()).thenReturn(GetMarketInsightsResult.awaitingData());
 
         mockMvc.perform(get("/v1/api/insights"))
                 .andExpect(status().isOk())

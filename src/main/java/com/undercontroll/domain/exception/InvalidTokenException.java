@@ -1,6 +1,6 @@
 package com.undercontroll.domain.exception;
 
-public class InvalidTokenException extends RuntimeException {
+public class InvalidTokenException extends BusinessException {
     public static final String INVALID_TOKEN = "INVALID_TOKEN";
     public static final String TOKEN_EXPIRED = "TOKEN_EXPIRED";
     public static final String REFRESH_TOKEN_REUSED = "REFRESH_TOKEN_REUSED";

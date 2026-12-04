@@ -1,0 +1,49 @@
+package com.undercontroll.application.usecase.order;
+
+import com.undercontroll.application.dto.order.GetOrdersResult;
+import com.undercontroll.application.dto.order.OrderOutput;
+import com.undercontroll.domain.model.PaginatedResult;
+import com.undercontroll.domain.model.ShopProfile;
+import com.undercontroll.domain.model.order.Order;
+import com.undercontroll.domain.repository.OrderRepository;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class OrderListingQuery {
+
+    private final OrderRepository orderGateway;
+    private final ShopProfile shopProfile;
+
+    public GetOrdersResult list(Integer userId, Integer page, Integer size, boolean includeTechnical) {
+        if (userId != null) {
+            log.debug("Fetching orders for userId: {}", userId);
+
+            List<OrderOutput> orders = orderGateway.findByUserId(userId).stream()
+                    .map(order -> OrderOutput.from(order, includeTechnical, shopProfile))
+                    .collect(Collectors.toCollection(ArrayList::new));
+
+            return new GetOrdersResult(orders, orders.size(), 1, 0, orders.size());
+        }
+
+        log.debug("Fetching all orders");
+
+        PaginatedResult<Order> result = orderGateway.findAllPaginated(page, size);
+
+        List<OrderOutput> enrichedOrders = result.content().stream()
+                .map(order -> OrderOutput.from(order, includeTechnical, shopProfile))
+                .collect(Collectors.toCollection(ArrayList::new));
+
+        int totalPages = size > 0
+                ? (int) Math.ceil((double) result.totalElements() / size)
+                : 0;
+
+        return new GetOrdersResult(enrichedOrders, result.totalElements(), totalPages, page, size);
+    }
+}

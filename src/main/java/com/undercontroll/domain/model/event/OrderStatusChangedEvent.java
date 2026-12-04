@@ -1,0 +1,16 @@
+package com.undercontroll.domain.model.event;
+
+import com.undercontroll.domain.model.order.OrderActor;
+import com.undercontroll.domain.model.order.OrderOutcome;
+import com.undercontroll.domain.model.order.OrderStatus;
+import java.time.Instant;
+
+public record OrderStatusChangedEvent(
+        Integer orderId,
+        OrderStatus from,
+        OrderStatus to,
+        OrderOutcome outcome,
+        OrderActor actor,
+        Instant occurredAt
+) {
+}

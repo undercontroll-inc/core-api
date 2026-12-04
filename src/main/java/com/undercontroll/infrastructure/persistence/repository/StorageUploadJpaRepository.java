@@ -1,18 +1,17 @@
 package com.undercontroll.infrastructure.persistence.repository;
 
-import com.undercontroll.domain.storage.StorageArea;
-import com.undercontroll.domain.storage.UploadIntent;
+import com.undercontroll.domain.model.storage.StorageArea;
+import com.undercontroll.domain.model.storage.UploadIntentStatus;
 import com.undercontroll.infrastructure.persistence.entity.StorageUploadJpaEntity;
+import java.time.Instant;
+import java.util.List;
+import java.util.UUID;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
-
-import java.time.Instant;
-import java.util.List;
-import java.util.UUID;
 
 @Repository
 public interface StorageUploadJpaRepository extends JpaRepository<StorageUploadJpaEntity, UUID> {
@@ -24,9 +23,9 @@ public interface StorageUploadJpaRepository extends JpaRepository<StorageUploadJ
             """)
     int transition(
             @Param("id") UUID id,
-            @Param("status") UploadIntent.Status status,
+            @Param("status") UploadIntentStatus status,
             @Param("now") Instant now,
-            @Param("pending") UploadIntent.Status pending
+            @Param("pending") UploadIntentStatus pending
     );
 
     @Query("""
@@ -37,12 +36,12 @@ public interface StorageUploadJpaRepository extends JpaRepository<StorageUploadJ
             @Param("area") StorageArea area,
             @Param("reference") String reference,
             @Param("now") Instant now,
-            @Param("pending") UploadIntent.Status pending
+            @Param("pending") UploadIntentStatus pending
     );
 
     @Query("SELECT u FROM StorageUploadJpaEntity u WHERE u.status = :pending AND u.expiresAt < :before ORDER BY u.expiresAt")
     List<StorageUploadJpaEntity> findExpired(
-            @Param("pending") UploadIntent.Status pending,
+            @Param("pending") UploadIntentStatus pending,
             @Param("before") Instant before,
             Pageable page
     );

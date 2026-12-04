@@ -1,29 +1,30 @@
 package com.undercontroll.infrastructure.ai;
 
-import com.undercontroll.infrastructure.metrics.AiMetrics;
+import com.undercontroll.infrastructure.metrics.AiMetricsAdapter;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import java.time.Clock;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.gateway.AnaChatGateway;
-import com.undercontroll.domain.gateway.AudioTranscriptionGateway;
-import com.undercontroll.domain.gateway.InsightsLlmGateway;
+import com.undercontroll.application.port.out.AnaChatGateway;
+import com.undercontroll.application.port.out.AudioTranscriptionGateway;
+import com.undercontroll.application.port.out.InsightsLlmGateway;
 import com.undercontroll.domain.model.insight.InsightGenerationSettings;
 import com.undercontroll.domain.model.insight.InsightJobSettings;
-import com.undercontroll.infrastructure.ai.config.AiFeatureSettings;
-import com.undercontroll.infrastructure.ai.config.AiProvider;
-import com.undercontroll.infrastructure.ai.config.ChatModelFactory;
-import com.undercontroll.infrastructure.mapper.InsightsPayloadJsonMapper;
+import com.undercontroll.infrastructure.config.ai.AiFeatureSettings;
+import com.undercontroll.infrastructure.config.ai.AiProvider;
+import com.undercontroll.infrastructure.config.ai.ChatModelFactory;
+import com.undercontroll.infrastructure.persistence.mapper.InsightsPayloadJsonMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.convert.ApplicationConversionService;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.web.client.RestClient;
-
 import java.time.Duration;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
+import com.undercontroll.infrastructure.config.ai.InsightsAiConfig;
+import com.undercontroll.infrastructure.config.ai.TranscriptionAiConfig;
+import com.undercontroll.infrastructure.config.ai.AnaAiConfig;
 
 class AiConfigurationMatrixTest {
 
@@ -34,7 +35,7 @@ class AiConfigurationMatrixTest {
             .withBean(RestClient.Builder.class, RestClient::builder)
             .withBean(AnaShopTools.class, () -> mock(AnaShopTools.class))
             .withBean(ObjectMapper.class, ObjectMapper::new)
-            .withBean(AiMetrics.class, () -> new AiMetrics(new SimpleMeterRegistry(), Clock.systemUTC()))
+            .withBean(AiMetricsAdapter.class, () -> new AiMetricsAdapter(new SimpleMeterRegistry(), Clock.systemUTC()))
             .withBean(InsightsPayloadJsonMapper.class, () -> mock(InsightsPayloadJsonMapper.class))
             .withPropertyValues(
                     "undercontroll.ai.gemini.api-key=test-gemini",
@@ -129,7 +130,7 @@ class AiConfigurationMatrixTest {
                 .withInitializer(AiConfigurationMatrixTest::bootConversions)
                 .withUserConfiguration(TranscriptionAiConfig.class)
                 .withBean(ChatModelFactory.class)
-                .withBean(AiMetrics.class, () -> new AiMetrics(new SimpleMeterRegistry(), Clock.systemUTC()))
+                .withBean(AiMetricsAdapter.class, () -> new AiMetricsAdapter(new SimpleMeterRegistry(), Clock.systemUTC()))
                 .withPropertyValues("undercontroll.ai.transcription.provider=openai")
                 .run(context -> {
                     assertThat(context).hasFailed();

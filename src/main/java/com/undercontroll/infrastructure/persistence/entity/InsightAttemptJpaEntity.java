@@ -1,16 +1,13 @@
 package com.undercontroll.infrastructure.persistence.entity;
 
-import com.undercontroll.domain.enums.InsightAttemptStatus;
+import com.undercontroll.domain.model.insight.InsightAttemptStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
 import java.time.Instant;
 
 @Data
-@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
@@ -57,4 +54,8 @@ public class InsightAttemptJpaEntity {
 
     @Column(name = "finished_at")
     private Instant finishedAt;
+
+    public static InsightAttemptJpaEntityBuilder builder() {
+        return new InsightAttemptJpaEntityBuilder();
+    }
 }

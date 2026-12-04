@@ -1,0 +1,1037 @@
+Classe anterior	Destino	Responsabilidade ou decisão
+Main	Main	Suporte ao módulo
+application.controller.AnnouncementApi	presentation.rest.controller.AnnouncementApi	Contrato ou entrada HTTP
+application.controller.AuthApi	presentation.rest.controller.AuthApi	Contrato ou entrada HTTP
+application.controller.ChatApi	presentation.rest.controller.ChatApi	Contrato ou entrada HTTP
+application.controller.ChatConversationApi	presentation.rest.controller.ChatConversationApi	Contrato ou entrada HTTP
+application.controller.ComponentApi	presentation.rest.controller.ComponentApi	Contrato ou entrada HTTP
+application.controller.DashboardApi	presentation.rest.controller.DashboardApi	Contrato ou entrada HTTP
+application.controller.DemandApi	presentation.rest.controller.DemandApi	Contrato ou entrada HTTP
+application.controller.MarketAnalyticsApi	presentation.rest.controller.MarketAnalyticsApi	Contrato ou entrada HTTP
+application.controller.MarketInsightJobsApi	presentation.rest.controller.MarketInsightJobsApi	Contrato ou entrada HTTP
+application.controller.MarketInsightsApi	presentation.rest.controller.MarketInsightsApi	Contrato ou entrada HTTP
+application.controller.OrderApi	presentation.rest.controller.OrderApi	Contrato ou entrada HTTP
+application.controller.OrderItemApi	presentation.rest.controller.OrderItemApi	Contrato ou entrada HTTP
+application.controller.OrderLifecycleApi	presentation.rest.controller.OrderLifecycleApi	Contrato ou entrada HTTP
+application.controller.PublicOrderApi	presentation.rest.controller.PublicOrderApi	Contrato ou entrada HTTP
+application.controller.StockImportApi	presentation.rest.controller.StockImportApi	Contrato ou entrada HTTP
+application.controller.TicketApi	presentation.rest.controller.TicketApi	Contrato ou entrada HTTP
+application.controller.TranscriptionApi	presentation.rest.controller.TranscriptionApi	Contrato ou entrada HTTP
+application.controller.UserApi	presentation.rest.controller.UserApi	Contrato ou entrada HTTP
+application.controller.doc.ApiResponseDocumentation		Responsabilidade redistribuída durante a migração
+application.controller.doc.ApiResponseDocumentation.DeleteApiResponses	presentation.rest.controller.doc.DeleteApiResponses	Tipo extraído em arquivo próprio
+application.controller.doc.ApiResponseDocumentation.ErrorResponse	presentation.rest.controller.doc.DocumentedErrorResponse	Tipo extraído em arquivo próprio
+application.controller.doc.ApiResponseDocumentation.ErrorResponse.FieldError	presentation.rest.controller.doc.DocumentedFieldError	Tipo extraído em arquivo próprio
+application.controller.doc.ApiResponseDocumentation.GetApiResponses	presentation.rest.controller.doc.GetApiResponses	Tipo extraído em arquivo próprio
+application.controller.doc.ApiResponseDocumentation.PatchApiResponses	presentation.rest.controller.doc.PatchApiResponses	Tipo extraído em arquivo próprio
+application.controller.doc.ApiResponseDocumentation.PostApiResponses	presentation.rest.controller.doc.PostApiResponses	Tipo extraído em arquivo próprio
+application.controller.doc.ApiResponseDocumentation.PutApiResponses	presentation.rest.controller.doc.PutApiResponses	Tipo extraído em arquivo próprio
+application.controller.impl.AnnouncementController	presentation.rest.controller.AnnouncementController	Contrato ou entrada HTTP
+application.controller.impl.AuthController	presentation.rest.controller.AuthController	Contrato ou entrada HTTP
+application.controller.impl.ChatController	presentation.rest.controller.ChatController	Contrato ou entrada HTTP
+application.controller.impl.ChatConversationController	presentation.rest.controller.ChatConversationController	Contrato ou entrada HTTP
+application.controller.impl.ComponentController	presentation.rest.controller.ComponentController	Contrato ou entrada HTTP
+application.controller.impl.DashboardController	presentation.rest.controller.DashboardController	Contrato ou entrada HTTP
+application.controller.impl.DemandController	presentation.rest.controller.DemandController	Contrato ou entrada HTTP
+application.controller.impl.MarketAnalyticsController	presentation.rest.controller.MarketAnalyticsController	Contrato ou entrada HTTP
+application.controller.impl.MarketInsightJobsController	presentation.rest.controller.MarketInsightJobsController	Contrato ou entrada HTTP
+application.controller.impl.MarketInsightsController	presentation.rest.controller.MarketInsightsController	Contrato ou entrada HTTP
+application.controller.impl.OrderController	presentation.rest.controller.OrderController	Contrato ou entrada HTTP
+application.controller.impl.OrderItemController	presentation.rest.controller.OrderItemController	Contrato ou entrada HTTP
+application.controller.impl.OrderLifecycleController	presentation.rest.controller.OrderLifecycleController	Contrato ou entrada HTTP
+application.controller.impl.PublicOrderRestController	presentation.rest.controller.PublicOrderRestController	Contrato ou entrada HTTP
+application.controller.impl.StockImportController	presentation.rest.controller.StockImportController	Contrato ou entrada HTTP
+application.controller.impl.TicketAdminController	presentation.rest.controller.TicketAdminController	Contrato ou entrada HTTP
+application.controller.impl.TicketController	presentation.rest.controller.TicketController	Contrato ou entrada HTTP
+application.controller.impl.TranscriptionController	presentation.rest.controller.TranscriptionController	Contrato ou entrada HTTP
+application.controller.impl.UserController	presentation.rest.controller.UserController	Contrato ou entrada HTTP
+application.controller.publicpage.PublicOrderController	presentation.web.controller.PublicOrderController	Página pública
+application.controller.publicpage.PublicOrderPage	presentation.web.view.PublicOrderPage	Página pública
+application.controller.publicpage.PublicOrderPage.Step	presentation.web.controller.PublicOrderPageStep	Tipo extraído em arquivo próprio
+application.controller.sse.AnaChatSseSupport	presentation.rest.sse.AnaChatSseSupport	Suporte ao módulo
+application.controller.sse.SseChatStreamSink	presentation.rest.sse.SseChatStreamSink	Suporte ao módulo
+application.dto.analytics.MarketAnalyticsResponse	presentation.rest.response.analytics.MarketAnalyticsResponse	Saída HTTP
+application.dto.analytics.MarketAnalyticsResponse.BrandHighlight	presentation.rest.response.analytics.MarketAnalyticsResponseBrandHighlight	Tipo extraído em arquivo próprio
+application.dto.analytics.MarketAnalyticsResponse.CategoryHighlight	presentation.rest.response.analytics.MarketAnalyticsResponseCategoryHighlight	Tipo extraído em arquivo próprio
+application.dto.announcement.AnnouncementDto	presentation.rest.response.announcement.AnnouncementDto	Saída HTTP
+application.dto.announcement.AnnouncementImageUploadDto	presentation.rest.request.announcement.AnnouncementImageUploadDto	Entrada HTTP
+application.dto.announcement.CreateAnnouncementRequest	presentation.rest.request.announcement.CreateAnnouncementRequest	Entrada HTTP
+application.dto.announcement.CreateAnnouncementResponse	presentation.rest.response.announcement.CreateAnnouncementResponse	Saída HTTP
+application.dto.announcement.GenerateUploadUrlResponse	presentation.rest.response.announcement.GenerateUploadUrlResponse	Saída HTTP
+application.dto.announcement.GetPaginatedAnnouncementResponse	presentation.rest.response.announcement.GetPaginatedAnnouncementResponse	Saída HTTP
+application.dto.announcement.UpdateAnnouncementRequest	presentation.rest.request.announcement.UpdateAnnouncementRequest	Entrada HTTP
+application.dto.announcement.UpdateAnnouncementResponse	presentation.rest.response.announcement.UpdateAnnouncementResponse	Saída HTTP
+application.dto.auth.AuthUserRequest	presentation.rest.request.auth.AuthUserRequest	Entrada HTTP
+application.dto.auth.AuthUserResponse	presentation.rest.response.auth.AuthUserResponse	Saída HTTP
+application.dto.auth.RefreshTokenRequest	presentation.rest.request.auth.RefreshTokenRequest	Entrada HTTP
+application.dto.auth.RefreshTokenResponse	presentation.rest.response.auth.RefreshTokenResponse	Saída HTTP
+application.dto.auth.ResetPasswordRequest	presentation.rest.request.auth.ResetPasswordRequest	Entrada HTTP
+application.dto.chat.ChatMessageDto	presentation.rest.response.chat.ChatMessageDto	Saída HTTP
+application.dto.chat.ChatStreamDeltaEvent	presentation.rest.sse.ChatStreamDeltaEvent	Suporte ao módulo
+application.dto.chat.ChatStreamDoneEvent	presentation.rest.sse.ChatStreamDoneEvent	Suporte ao módulo
+application.dto.chat.ChatStreamErrorEvent	presentation.rest.sse.ChatStreamErrorEvent	Suporte ao módulo
+application.dto.chat.ChatStreamPartialEvent	presentation.rest.sse.ChatStreamPartialEvent	Suporte ao módulo
+application.dto.chat.ChatStreamStartEvent	presentation.rest.sse.ChatStreamStartEvent	Suporte ao módulo
+application.dto.chat.ChatStreamStatusEvent	presentation.rest.sse.ChatStreamStatusEvent	Suporte ao módulo
+application.dto.chat.ChatSuggestionsResponse	presentation.rest.response.chat.ChatSuggestionsResponse	Saída HTTP
+application.dto.chat.ConversationMessagesDto	presentation.rest.response.chat.ConversationMessagesDto	Saída HTTP
+application.dto.chat.ConversationPageDto	presentation.rest.response.chat.ConversationPageDto	Saída HTTP
+application.dto.chat.ConversationSummaryDto	presentation.rest.response.chat.ConversationSummaryDto	Saída HTTP
+application.dto.chat.RenameConversationRequest	presentation.rest.request.chat.RenameConversationRequest	Entrada HTTP
+application.dto.chat.SendChatMessageRequest	presentation.rest.request.chat.SendChatMessageRequest	Entrada HTTP
+application.dto.chat.SendChatMessageResponse	presentation.rest.response.chat.SendChatMessageResponse	Saída HTTP
+application.dto.common.ExceptionHandlerResponse	presentation.rest.response.common.ExceptionHandlerResponse	Saída HTTP
+application.dto.common.ExceptionHandlerResponse.FieldError	presentation.rest.response.common.ExceptionHandlerResponseFieldError	Tipo extraído em arquivo próprio
+application.dto.component.ComponentDto	presentation.rest.response.component.ComponentDto	Saída HTTP
+application.dto.component.RegisterComponentRequest	presentation.rest.request.component.RegisterComponentRequest	Entrada HTTP
+application.dto.component.UpdateComponentRequest	presentation.rest.request.component.UpdateComponentRequest	Entrada HTTP
+application.dto.dashboard.CustomerTypeResponse	presentation.rest.response.dashboard.CustomerTypeResponse	Saída HTTP
+application.dto.dashboard.CustomerTypeResponse.DataPoint	presentation.rest.response.dashboard.CustomerTypeResponseDataPoint	Tipo extraído em arquivo próprio
+application.dto.dashboard.DashboardMetricsResponse	presentation.rest.response.dashboard.DashboardMetricsResponse	Saída HTTP
+application.dto.dashboard.OrdersByStatusResponse	presentation.rest.response.dashboard.OrdersByStatusResponse	Saída HTTP
+application.dto.dashboard.OrdersByStatusResponse.StatusCount	presentation.rest.response.dashboard.OrdersByStatusResponseStatusCount	Tipo extraído em arquivo próprio
+application.dto.dashboard.RevenueEvolutionResponse	presentation.rest.response.dashboard.RevenueEvolutionResponse	Saída HTTP
+application.dto.dashboard.RevenueEvolutionResponse.DataPoint	presentation.rest.response.dashboard.RevenueEvolutionResponseDataPoint	Tipo extraído em arquivo próprio
+application.dto.dashboard.TopAppliancesResponse	presentation.rest.response.dashboard.TopAppliancesResponse	Saída HTTP
+application.dto.dashboard.TopAppliancesResponse.ApplianceCount	presentation.rest.response.dashboard.TopAppliancesResponseApplianceCount	Tipo extraído em arquivo próprio
+application.dto.dashboard.TopComponentsResponse	presentation.rest.response.dashboard.TopComponentsResponse	Saída HTTP
+application.dto.dashboard.TopComponentsResponse.ComponentUsage	presentation.rest.response.dashboard.TopComponentsResponseComponentUsage	Tipo extraído em arquivo próprio
+application.dto.demand.CreateDemandRequest	presentation.rest.request.demand.CreateDemandRequest	Entrada HTTP
+application.dto.demand.DemandDto	presentation.rest.response.demand.DemandDto	Saída HTTP
+application.dto.insights.InsightJobResponse	presentation.rest.response.insights.InsightJobResponse	Saída HTTP
+application.dto.insights.InsightsResponseMapper	presentation.rest.mapper.InsightsResponseMapper	Suporte ao módulo
+application.dto.insights.MarketInsightsResponse	presentation.rest.response.insights.MarketInsightsResponse	Saída HTTP
+application.dto.insights.MarketInsightsResponse.EvidenceResponse	presentation.rest.response.insights.EvidenceResponse	Tipo extraído em arquivo próprio
+application.dto.insights.MarketInsightsResponse.InsightItemResponse	presentation.rest.response.insights.InsightItemResponse	Tipo extraído em arquivo próprio
+application.dto.insights.MarketInsightsResponse.MatchCoverageResponse	presentation.rest.response.insights.MatchCoverageResponse	Tipo extraído em arquivo próprio
+application.dto.insights.MarketInsightsResponse.RisingProductResponse	presentation.rest.response.insights.RisingProductResponse	Tipo extraído em arquivo próprio
+application.dto.order.BudgetDecisionRequest	presentation.rest.request.order.BudgetDecisionRequest	Entrada HTTP
+application.dto.order.CreateOrderRequest	presentation.rest.request.order.CreateOrderRequest	Entrada HTTP
+application.dto.order.GetAllOrdersResponse	presentation.rest.response.order.GetAllOrdersResponse	Saída HTTP
+application.dto.order.GetOrderByDateRequest		Removido após verificação de referências
+application.dto.order.GetOrderByIdResponse	presentation.rest.response.order.GetOrderByIdResponse	Saída HTTP
+application.dto.order.LabelReadingResponse	presentation.rest.response.order.LabelReadingResponse	Saída HTTP
+application.dto.order.OrderEnrichedDto	presentation.rest.response.order.OrderEnrichedDto	Saída HTTP
+application.dto.order.OrderLookupResponse	presentation.rest.response.order.OrderLookupResponse	Saída HTTP
+application.dto.order.OrderPartDto	presentation.rest.response.order.OrderPartDto	Saída HTTP
+application.dto.order.OrderPhotoDto	presentation.rest.response.order.OrderPhotoDto	Saída HTTP
+application.dto.order.OrderStatusEventDto	presentation.rest.response.order.OrderStatusEventDto	Saída HTTP
+application.dto.order.PartDto	presentation.rest.request.order.PartDto	Entrada HTTP
+application.dto.order.PhotoUploadRequest	presentation.rest.request.order.PhotoUploadRequest	Entrada HTTP
+application.dto.order.PublicOrderDto	presentation.rest.response.order.PublicOrderDto	Saída HTTP
+application.dto.order.PublicOrderDto.Budget	presentation.rest.response.order.PublicOrderDtoBudget	Tipo extraído em arquivo próprio
+application.dto.order.PublicOrderDto.Device	presentation.rest.response.order.PublicOrderDtoDevice	Tipo extraído em arquivo próprio
+application.dto.order.PublicOrderDto.Shop	presentation.rest.response.order.PublicOrderDtoShop	Tipo extraído em arquivo próprio
+application.dto.order.PublicOrderDto.TimelineEntry	presentation.rest.response.order.PublicOrderDtoTimelineEntry	Tipo extraído em arquivo próprio
+application.dto.order.SendBudgetResponse	presentation.rest.response.order.SendBudgetResponse	Saída HTTP
+application.dto.order.TrackingLinkResponse	presentation.rest.response.order.TrackingLinkResponse	Saída HTTP
+application.dto.order.TransitionOrderRequest	presentation.rest.request.order.TransitionOrderRequest	Entrada HTTP
+application.dto.order.UpdateOrderRequest	presentation.rest.request.order.UpdateOrderRequest	Entrada HTTP
+application.dto.orderitem.CreateOrderItemRequest	presentation.rest.request.orderitem.CreateOrderItemRequest	Entrada HTTP
+application.dto.orderitem.OrderItemCreateOrderRequest	presentation.rest.request.orderitem.OrderItemCreateOrderRequest	Entrada HTTP
+application.dto.orderitem.OrderItemDto	presentation.rest.response.orderitem.OrderItemDto	Saída HTTP
+application.dto.orderitem.UpdateOrderItemDto	presentation.rest.request.orderitem.UpdateOrderItemDto	Entrada HTTP
+application.dto.orderitem.UpdateOrderItemRequest	presentation.rest.request.orderitem.UpdateOrderItemRequest	Entrada HTTP
+application.dto.stockimport.StockImportDto	presentation.rest.response.stockimport.StockImportDto	Saída HTTP
+application.dto.stockimport.StockImportDto.Invoice	presentation.rest.response.stockimport.StockImportDtoInvoice	Tipo extraído em arquivo próprio
+application.dto.stockimport.StockImportDto.Supplier	presentation.rest.response.stockimport.StockImportDtoSupplier	Tipo extraído em arquivo próprio
+application.dto.stockimport.StockImportItemDto	presentation.rest.response.stockimport.StockImportItemDto	Saída HTTP
+application.dto.stockimport.StockImportItemDto.Candidate	presentation.rest.response.stockimport.StockImportItemDtoCandidate	Tipo extraído em arquivo próprio
+application.dto.stockimport.StockImportItemDto.Match	presentation.rest.response.stockimport.StockImportItemDtoMatch	Tipo extraído em arquivo próprio
+application.dto.stockimport.StockImportItemDto.NewComponent	presentation.rest.response.stockimport.StockImportItemDtoNewComponent	Tipo extraído em arquivo próprio
+application.dto.stockimport.StockImportItemDto.Result	presentation.rest.response.stockimport.StockImportItemDtoResult	Tipo extraído em arquivo próprio
+application.dto.stockimport.StockImportReviewRequest	presentation.rest.request.stockimport.StockImportReviewRequest	Entrada HTTP
+application.dto.stockimport.StockImportReviewRequest.Invoice	presentation.rest.request.stockimport.StockImportReviewRequestInvoice	Tipo extraído em arquivo próprio
+application.dto.stockimport.StockImportReviewRequest.Item	presentation.rest.request.stockimport.StockImportReviewRequestItem	Tipo extraído em arquivo próprio
+application.dto.stockimport.StockImportSummaryDto	presentation.rest.response.stockimport.StockImportSummaryDto	Saída HTTP
+application.dto.storage.UploadReference	presentation.rest.request.storage.UploadReference	Entrada HTTP
+application.dto.storage.UploadRequest	presentation.rest.request.storage.UploadRequest	Entrada HTTP
+application.dto.storage.UploadTicketDto	presentation.rest.response.storage.UploadTicketDto	Saída HTTP
+application.dto.ticket.CloseTicketRequest	presentation.rest.request.ticket.CloseTicketRequest	Entrada HTTP
+application.dto.ticket.CreateTicketRequest	presentation.rest.request.ticket.CreateTicketRequest	Entrada HTTP
+application.dto.transcription.TranscribeAudioResponse	presentation.rest.response.transcription.TranscribeAudioResponse	Saída HTTP
+application.dto.user.CreateUserRequest	presentation.rest.request.user.CreateUserRequest	Entrada HTTP
+application.dto.user.CreateUserResponse	presentation.rest.response.user.CreateUserResponse	Saída HTTP
+application.dto.user.UpdateUserRequest	presentation.rest.request.user.UpdateUserRequest	Entrada HTTP
+application.dto.user.UserDto	presentation.rest.response.user.UserDto	Saída HTTP
+application.mapper.AnnouncementDtoMapper	presentation.rest.mapper.AnnouncementDtoMapper	Suporte ao módulo
+application.mapper.AuthDtoMapper	presentation.rest.mapper.AuthDtoMapper	Suporte ao módulo
+application.mapper.ChatConversationDtoMapper	presentation.rest.mapper.ChatConversationDtoMapper	Suporte ao módulo
+application.mapper.ComponentPartDtoMapper	presentation.rest.mapper.ComponentPartDtoMapper	Suporte ao módulo
+application.mapper.DashboardDtoMapper	presentation.rest.mapper.DashboardDtoMapper	Suporte ao módulo
+application.mapper.DemandDtoMapper	presentation.rest.mapper.DemandDtoMapper	Suporte ao módulo
+application.mapper.MarketAnalyticsDtoMapper	presentation.rest.mapper.MarketAnalyticsDtoMapper	Suporte ao módulo
+application.mapper.OrderDtoMapper	presentation.rest.mapper.OrderDtoMapper	Suporte ao módulo
+application.mapper.OrderItemDtoMapper	presentation.rest.mapper.OrderItemDtoMapper	Suporte ao módulo
+application.mapper.StockImportDtoMapper	presentation.rest.mapper.StockImportDtoMapper	Suporte ao módulo
+application.mapper.TranscriptionDtoMapper	presentation.rest.mapper.TranscriptionDtoMapper	Suporte ao módulo
+application.mapper.UploadDtoMapper	presentation.rest.mapper.UploadDtoMapper	Suporte ao módulo
+application.mapper.UserDtoMapper	presentation.rest.mapper.UserDtoMapper	Suporte ao módulo
+domain.enums.AnnouncementType	domain.model.announcement.AnnouncementType	Modelo ou regra de negócio
+domain.enums.ApprovalDecision	domain.model.order.ApprovalDecision	Modelo ou regra de negócio
+domain.enums.AuthProvider	application.dto.auth.AuthProvider	Entrada ou resultado da aplicação
+domain.enums.EmailEventType	domain.model.auth.EmailEventType	Modelo ou regra de negócio
+domain.enums.FilterByAnnouncement		Removido após verificação de referências
+domain.enums.InsightAttemptStatus	domain.model.insight.InsightAttemptStatus	Modelo ou regra de negócio
+domain.enums.InsightJobStatus	domain.model.insight.InsightJobStatus	Modelo ou regra de negócio
+domain.enums.OrderActor	domain.model.order.OrderActor	Modelo ou regra de negócio
+domain.enums.OrderOutcome	domain.model.order.OrderOutcome	Modelo ou regra de negócio
+domain.enums.OrderPhotoKind	domain.model.order.OrderPhotoKind	Modelo ou regra de negócio
+domain.enums.OrderStatus	domain.model.order.OrderStatus	Modelo ou regra de negócio
+domain.enums.PasswordEventStatus	domain.model.auth.PasswordEventStatus	Modelo ou regra de negócio
+domain.enums.PasswordEventType	domain.model.auth.PasswordEventType	Modelo ou regra de negócio
+domain.enums.PeriodFilter	application.dto.dashboard.PeriodFilter	Entrada ou resultado da aplicação
+domain.enums.StatusFilter	application.dto.dashboard.StatusFilter	Entrada ou resultado da aplicação
+domain.enums.StockImportFailureReason	domain.model.stockimport.StockImportFailureReason	Modelo ou regra de negócio
+domain.enums.StockImportItemAction	domain.model.stockimport.StockImportItemAction	Modelo ou regra de negócio
+domain.enums.StockImportItemWarning	domain.model.stockimport.StockImportItemWarning	Modelo ou regra de negócio
+domain.enums.StockImportMatchType	domain.model.stockimport.StockImportMatchType	Modelo ou regra de negócio
+domain.enums.StockImportSourceType	domain.model.stockimport.StockImportSourceType	Modelo ou regra de negócio
+domain.enums.StockImportStage	domain.model.stockimport.StockImportStage	Modelo ou regra de negócio
+domain.enums.StockImportStatus	domain.model.stockimport.StockImportStatus	Modelo ou regra de negócio
+domain.enums.StockImportWarning	domain.model.stockimport.StockImportWarning	Modelo ou regra de negócio
+domain.enums.UserType	domain.model.auth.UserType	Modelo ou regra de negócio
+domain.exception.AnaUnavailableException	application.exception.AnaUnavailableException	Suporte ao módulo
+domain.exception.AnnouncementNotFoundException	domain.exception.AnnouncementNotFoundException	Erro de negócio
+domain.exception.ComponentNotFoundException	domain.exception.ComponentNotFoundException	Erro de negócio
+domain.exception.ConversationBusyException	application.exception.ConversationBusyException	Suporte ao módulo
+domain.exception.ConversationMemoryUnavailableException	application.exception.ConversationMemoryUnavailableException	Suporte ao módulo
+domain.exception.ConversationNotFoundException	domain.exception.ConversationNotFoundException	Erro de negócio
+domain.exception.DeliveryStateConflictException	domain.exception.DeliveryStateConflictException	Erro de negócio
+domain.exception.FieldViolation	domain.exception.FieldViolation	Erro de negócio
+domain.exception.ImmutableOrderException	domain.exception.ImmutableOrderException	Erro de negócio
+domain.exception.InsightLeaseLostException	application.exception.InsightLeaseLostException	Suporte ao módulo
+domain.exception.InsightLlmException	application.exception.InsightLlmException	Suporte ao módulo
+domain.exception.InsightPayloadUnreadableException	application.exception.InsightPayloadUnreadableException	Suporte ao módulo
+domain.exception.InsightsDisabledException	application.exception.InsightsDisabledException	Suporte ao módulo
+domain.exception.InsuficientComponentException	domain.exception.InsufficientComponentException	Erro de negócio
+domain.exception.InvalidAnnouncementException	domain.exception.InvalidAnnouncementException	Erro de negócio
+domain.exception.InvalidAuthException	domain.exception.InvalidAuthException	Erro de negócio
+domain.exception.InvalidChatHistoryRequestException	domain.exception.InvalidChatHistoryRequestException	Erro de negócio
+domain.exception.InvalidComponentCreationException	domain.exception.InvalidComponentCreationException	Erro de negócio
+domain.exception.InvalidDeleteComponentException	domain.exception.InvalidDeleteComponentException	Erro de negócio
+domain.exception.InvalidDeleteOrderException	domain.exception.InvalidDeleteOrderException	Erro de negócio
+domain.exception.InvalidDemandException	domain.exception.InvalidDemandException	Erro de negócio
+domain.exception.InvalidLabelReadingException	domain.exception.InvalidLabelReadingException	Erro de negócio
+domain.exception.InvalidNfeXmlException	domain.exception.InvalidNfeXmlException	Erro de negócio
+domain.exception.InvalidOrderDateException	domain.exception.InvalidOrderDateException	Erro de negócio
+domain.exception.InvalidOrderItemException	domain.exception.InvalidOrderItemException	Erro de negócio
+domain.exception.InvalidOrderPhotoException	domain.exception.InvalidOrderPhotoException	Erro de negócio
+domain.exception.InvalidOrderTransitionException	domain.exception.InvalidOrderTransitionException	Erro de negócio
+domain.exception.InvalidPasswordResetException	domain.exception.InvalidPasswordResetException	Erro de negócio
+domain.exception.InvalidStockImportException	domain.exception.InvalidStockImportException	Erro de negócio
+domain.exception.InvalidTicketException	domain.exception.InvalidTicketException	Erro de negócio
+domain.exception.InvalidTokenException	domain.exception.InvalidTokenException	Erro de negócio
+domain.exception.InvalidTranscriptionException	domain.exception.InvalidTranscriptionException	Erro de negócio
+domain.exception.InvalidUpdateComponentException	domain.exception.InvalidUpdateComponentException	Erro de negócio
+domain.exception.InvalidUpdateOrderException	domain.exception.InvalidUpdateOrderException	Erro de negócio
+domain.exception.InvalidUploadException	domain.exception.InvalidUploadException	Erro de negócio
+domain.exception.InvalidUserException	domain.exception.InvalidUserException	Erro de negócio
+domain.exception.InvoiceExtractionException	application.exception.InvoiceExtractionException	Suporte ao módulo
+domain.exception.LabelReadingUnavailableException	application.exception.LabelReadingUnavailableException	Suporte ao módulo
+domain.exception.LlmOutputException	application.exception.LlmOutputException	Suporte ao módulo
+domain.exception.MailSendingException	application.exception.MailSendingException	Suporte ao módulo
+domain.exception.MarketDataUnavailableException	application.exception.MarketDataUnavailableException	Suporte ao módulo
+domain.exception.MarketSnapshotAwaitingException	application.exception.MarketSnapshotAwaitingException	Suporte ao módulo
+domain.exception.OrderBudgetEmptyException	domain.exception.OrderBudgetEmptyException	Erro de negócio
+domain.exception.OrderConcurrentUpdateException	domain.exception.OrderConcurrentUpdateException	Erro de negócio
+domain.exception.OrderItemNotFoundException	domain.exception.OrderItemNotFoundException	Erro de negócio
+domain.exception.OrderNotFoundException	domain.exception.OrderNotFoundException	Erro de negócio
+domain.exception.OrderPhotoLimitException	domain.exception.OrderPhotoLimitException	Erro de negócio
+domain.exception.OrderPhotoNotFoundException	domain.exception.OrderPhotoNotFoundException	Erro de negócio
+domain.exception.OrderStatusPatchNotAllowedException	domain.exception.OrderStatusPatchNotAllowedException	Erro de negócio
+domain.exception.PdfGenerationException	application.exception.PdfGenerationException	Suporte ao módulo
+domain.exception.StockImportComponentNotFoundException	domain.exception.StockImportComponentNotFoundException	Erro de negócio
+domain.exception.StockImportInvalidStateException	domain.exception.StockImportInvalidStateException	Erro de negócio
+domain.exception.StockImportNotFoundException	domain.exception.StockImportNotFoundException	Erro de negócio
+domain.exception.StockImportUnavailableException	application.exception.StockImportUnavailableException	Suporte ao módulo
+domain.exception.StockImportValidationException	domain.exception.StockImportValidationException	Erro de negócio
+domain.exception.StorageUnavailableException	application.exception.StorageUnavailableException	Suporte ao módulo
+domain.exception.TempFileException	application.exception.TempFileException	Suporte ao módulo
+domain.exception.TemplateLoadException	application.exception.TemplateLoadException	Suporte ao módulo
+domain.exception.TicketNotFoundException	domain.exception.TicketNotFoundException	Erro de negócio
+domain.exception.TokenGenerationException	application.exception.TokenGenerationException	Suporte ao módulo
+domain.exception.TrackingNotFoundException	domain.exception.TrackingNotFoundException	Erro de negócio
+domain.exception.TranscriptionUnavailableException	application.exception.TranscriptionUnavailableException	Suporte ao módulo
+domain.exception.UnauthorizedOrderOperation	domain.exception.UnauthorizedOrderOperationException	Erro de negócio
+domain.exception.UserNotFoundException	domain.exception.UserNotFoundException	Erro de negócio
+domain.gateway.AnaChatGateway	application.port.out.AnaChatGateway	Porta de integração
+domain.gateway.AnaConversationMemory	application.port.out.ConversationMemoryGateway	Porta de integração
+domain.gateway.AnaConversationMemory.ConversationLock	application.port.out.ConversationLock	Tipo extraído em arquivo próprio
+domain.gateway.AnaSuggestionStore	application.port.out.SuggestionStoreGateway	Porta de integração
+domain.gateway.AnnouncementGateway	domain.repository.AnnouncementRepository	Contrato de persistência
+domain.gateway.AudioTranscriptionGateway	application.port.out.AudioTranscriptionGateway	Porta de integração
+domain.gateway.ChatStreamSink	application.port.in.chat.ChatStreamSink	Porta de entrada
+domain.gateway.ComponentAliasGateway	domain.repository.ComponentAliasRepository	Contrato de persistência
+domain.gateway.ComponentGateway	domain.repository.ComponentPartRepository	Contrato de persistência
+domain.gateway.ConversationGateway	domain.repository.ConversationRepository	Contrato de persistência
+domain.gateway.ConversationListVersion	application.port.out.ConversationListVersionGateway	Porta de integração
+domain.gateway.CurrentUserAdminPort	application.port.out.CurrentUserAdminGateway	Porta de integração
+domain.gateway.CurrentUserIdPort	application.port.out.CurrentUserIdGateway	Porta de integração
+domain.gateway.DemandGateway	domain.repository.DemandRepository	Contrato de persistência
+domain.gateway.GoogleAuthGateway	application.port.out.GoogleAuthGateway	Porta de integração
+domain.gateway.InsightDraftCodec	application.port.out.InsightDraftCodecGateway	Porta de integração
+domain.gateway.InsightJobGateway	domain.repository.InsightJobRepository	Contrato de persistência
+domain.gateway.InsightMetricsGateway	application.port.out.InsightMetricsGateway	Porta de integração
+domain.gateway.InsightPublicationGateway	domain.repository.InsightPublicationRepository	Contrato de persistência
+domain.gateway.InsightsLlmGateway	application.port.out.InsightsLlmGateway	Porta de integração
+domain.gateway.InvoiceExtractionGateway	application.port.out.InvoiceExtractionGateway	Porta de integração
+domain.gateway.LabelExtractionGateway	application.port.out.LabelExtractionGateway	Porta de integração
+domain.gateway.MarketSnapshotGateway	domain.repository.MarketSnapshotRepository	Contrato de persistência
+domain.gateway.MarketViewGateway	domain.repository.MarketViewRepository	Contrato de persistência
+domain.gateway.MetricName	application.port.out.MetricName	Porta de integração
+domain.gateway.MetricsGateway	application.port.out.MetricsGateway	Porta de integração
+domain.gateway.NfeXmlGateway	application.port.out.NfeXmlGateway	Porta de integração
+domain.gateway.NotificationGateway	application.port.out.NotificationGateway	Porta de integração
+domain.gateway.ObjectStorageGateway	application.port.out.ObjectStorageGateway	Porta de integração
+domain.gateway.OrderEventPublisher	application.port.out.OrderEventPublisherGateway	Porta de integração
+domain.gateway.OrderGateway	domain.repository.OrderRepository	Contrato de persistência
+domain.gateway.OrderItemGateway	domain.repository.OrderItemRepository	Contrato de persistência
+domain.gateway.OrderPhotoGateway	domain.repository.OrderPhotoRepository	Contrato de persistência
+domain.gateway.OrderStatusEventGateway	domain.repository.OrderStatusEventRepository	Contrato de persistência
+domain.gateway.PasswordEventGateway	domain.repository.PasswordEventRepository	Contrato de persistência
+domain.gateway.PdfExportGateway	application.port.out.PdfExportGateway	Porta de integração
+domain.gateway.PdfInspectorGateway	application.port.out.PdfInspectorGateway	Porta de integração
+domain.gateway.RefreshTokenGateway	application.port.out.RefreshTokenGateway	Porta de integração
+domain.gateway.RefreshTokenGateway.RefreshTokenData	application.port.out.RefreshTokenData	Tipo extraído em arquivo próprio
+domain.gateway.ShopSnapshotLoader	application.port.in.chat.LoadShopSnapshotUseCase	Porta de entrada
+domain.gateway.StockImportDispatcher	application.port.out.StockImportDispatchGateway	Porta de integração
+domain.gateway.StockImportGateway	domain.repository.StockImportRepository	Contrato de persistência
+domain.gateway.StockManagementGateway	application.usecase.component.ManageComponentStockService	Responsabilidade extraída em tipo próprio
+domain.gateway.StockManagementGateway	domain.repository.ComponentPartRepository	Responsabilidade extraída em tipo próprio
+domain.gateway.TicketGateway	domain.repository.TicketRepository	Contrato de persistência
+domain.gateway.TicketNotificationPort	application.port.out.TicketNotificationGateway	Porta de integração
+domain.gateway.TokenGateway	application.port.out.TokenGateway	Porta de integração
+domain.gateway.UploadIntentGateway	domain.repository.UploadIntentRepository	Contrato de persistência
+domain.gateway.UserGateway	domain.repository.UserRepository	Contrato de persistência
+domain.model.AccessTokenClaims	application.dto.auth.AccessTokenClaims	Entrada ou resultado da aplicação
+domain.model.Announcement	domain.model.Announcement	Modelo ou regra de negócio
+domain.model.AudioClip	domain.model.AudioClip	Modelo ou regra de negócio
+domain.model.AudioFormat	domain.model.AudioFormat	Modelo ou regra de negócio
+domain.model.AudioFormatDetector	domain.model.AudioFormatDetector	Modelo ou regra de negócio
+domain.model.ComponentPart	domain.model.ComponentPart	Modelo ou regra de negócio
+domain.model.Demand	domain.model.Demand	Modelo ou regra de negócio
+domain.model.LabelReading	domain.model.LabelReading	Modelo ou regra de negócio
+domain.model.OrderStatusEvent	domain.model.OrderStatusEvent	Modelo ou regra de negócio
+domain.model.PaginatedResult	domain.model.PaginatedResult	Modelo ou regra de negócio
+domain.model.PasswordEvent	domain.model.PasswordEvent	Modelo ou regra de negócio
+domain.model.RefreshToken	domain.model.RefreshToken	Modelo ou regra de negócio
+domain.model.ServiceOrderDocument	application.dto.order.ServiceOrderDocument	Entrada ou resultado da aplicação
+domain.model.ServiceOrderDocument.PartInfo	application.dto.order.ServiceOrderPartInfo	Tipo extraído em arquivo próprio
+domain.model.ServiceOrderDocument.ProductInfo	application.dto.order.ServiceOrderProductInfo	Tipo extraído em arquivo próprio
+domain.model.ShopProfile	domain.model.ShopProfile	Modelo ou regra de negócio
+domain.model.Ticket	domain.model.Ticket	Modelo ou regra de negócio
+domain.model.User	domain.model.User	Modelo ou regra de negócio
+domain.model.chat.AnaReply	domain.model.chat.AnaReply	Modelo ou regra de negócio
+domain.model.chat.AnaReply.State	domain.model.chat.AnaReplyState	Tipo extraído em arquivo próprio
+domain.model.chat.AnaTurnRequest	domain.model.chat.AnaTurnRequest	Modelo ou regra de negócio
+domain.model.chat.AnaWebSearchNeed	domain.service.chat.AnaWebSearchNeed	Serviço de domínio
+domain.model.chat.AppendedMessage	domain.model.chat.AppendedMessage	Modelo ou regra de negócio
+domain.model.chat.ChatCursor	domain.model.chat.ChatCursor	Modelo ou regra de negócio
+domain.model.chat.ChatCursor.ConversationPosition	domain.model.chat.ConversationPosition	Tipo extraído em arquivo próprio
+domain.model.chat.ChatMessage	domain.model.chat.ChatMessage	Modelo ou regra de negócio
+domain.model.chat.ChatMessage.Role	domain.model.chat.ChatMessageRole	Tipo extraído em arquivo próprio
+domain.model.chat.Conversation	domain.model.chat.Conversation	Modelo ou regra de negócio
+domain.model.chat.Conversation.TitleSource	domain.model.chat.TitleSource	Tipo extraído em arquivo próprio
+domain.model.chat.ConversationKey	domain.model.chat.ConversationKey	Modelo ou regra de negócio
+domain.model.chat.ConversationPage	domain.model.chat.ConversationPage	Modelo ou regra de negócio
+domain.model.chat.ConversationTitles	domain.service.chat.ConversationTitles	Serviço de domínio
+domain.model.chat.GroundedQuestionGenerator	domain.service.chat.GroundedQuestionGenerator	Serviço de domínio
+domain.model.chat.MessagePage	domain.model.chat.MessagePage	Modelo ou regra de negócio
+domain.model.chat.QuestionSimilarity	domain.service.chat.QuestionSimilarity	Serviço de domínio
+domain.model.chat.ShopBriefingWriter	domain.service.chat.ShopBriefingWriter	Serviço de domínio
+domain.model.chat.ShopSnapshot	domain.model.chat.ShopSnapshot	Modelo ou regra de negócio
+domain.model.chat.ShopSnapshot.DemandFact	domain.model.chat.DemandFact	Tipo extraído em arquivo próprio
+domain.model.chat.ShopSnapshot.RepairFact	domain.model.chat.RepairFact	Tipo extraído em arquivo próprio
+domain.model.chat.ShopSnapshot.StockFact	domain.model.chat.StockFact	Tipo extraído em arquivo próprio
+domain.model.chat.ShopSnapshotFactory	domain.service.chat.ShopSnapshotFactory	Serviço de domínio
+domain.model.chat.StoredChatMessage	domain.model.chat.StoredChatMessage	Modelo ou regra de negócio
+domain.model.dashboard.ApplianceCount	application.dto.dashboard.ApplianceCount	Entrada ou resultado da aplicação
+domain.model.dashboard.ComponentUsage	application.dto.dashboard.ComponentUsage	Entrada ou resultado da aplicação
+domain.model.dashboard.CustomerTypePoint	application.dto.dashboard.CustomerTypePoint	Entrada ou resultado da aplicação
+domain.model.dashboard.RevenuePoint	application.dto.dashboard.RevenuePoint	Entrada ou resultado da aplicação
+domain.model.dashboard.StatusCount	application.dto.dashboard.StatusCount	Entrada ou resultado da aplicação
+domain.model.event.AnnouncementCreatedEvent	domain.model.event.AnnouncementCreatedEvent	Modelo ou regra de negócio
+domain.model.event.OrderBudgetDecidedEvent	domain.model.event.OrderBudgetDecidedEvent	Modelo ou regra de negócio
+domain.model.event.OrderStatusChangedEvent	domain.model.event.OrderStatusChangedEvent	Modelo ou regra de negócio
+domain.model.event.TicketClosedEvent	domain.model.event.TicketClosedEvent	Modelo ou regra de negócio
+domain.model.event.UserCreatedEvent	domain.model.event.UserCreatedEvent	Modelo ou regra de negócio
+domain.model.insight.InsightAttempt	domain.model.insight.InsightAttempt	Modelo ou regra de negócio
+domain.model.insight.InsightCandidate	domain.model.insight.InsightCandidate	Modelo ou regra de negócio
+domain.model.insight.InsightCandidateGenerator	domain.service.insight.InsightCandidateGenerator	Serviço de domínio
+domain.model.insight.InsightCandidateGenerator.Context	domain.service.insight.InsightCandidateGeneratorContext	Tipo extraído em arquivo próprio
+domain.model.insight.InsightCandidateGenerator.Spread	domain.service.insight.PriceSpread	Responsabilidade extraída em tipo próprio
+domain.model.insight.InsightContract	domain.model.insight.InsightContract	Modelo ou regra de negócio
+domain.model.insight.InsightDraft	domain.model.insight.InsightDraft	Modelo ou regra de negócio
+domain.model.insight.InsightDraft.Item	domain.model.insight.InsightDraftItem	Tipo extraído em arquivo próprio
+domain.model.insight.InsightDraftRequest	application.dto.insights.InsightDraftRequest	Entrada ou resultado da aplicação
+domain.model.insight.InsightDraftValidator	domain.service.insight.InsightDraftValidator	Serviço de domínio
+domain.model.insight.InsightGenerationInput	domain.model.insight.InsightGenerationInput	Modelo ou regra de negócio
+domain.model.insight.InsightGenerationSettings	domain.model.insight.InsightGenerationSettings	Modelo ou regra de negócio
+domain.model.insight.InsightInputs	domain.service.insight.InsightInputs	Serviço de domínio
+domain.model.insight.InsightJob	domain.model.insight.InsightJob	Modelo ou regra de negócio
+domain.model.insight.InsightJobSettings	domain.model.insight.InsightJobSettings	Modelo ou regra de negócio
+domain.model.insight.InsightMarketData	domain.model.insight.InsightMarketData	Modelo ou regra de negócio
+domain.model.insight.InsightMarketDataLoader	application.usecase.insights.InsightMarketDataLoader	Orquestração ou política da aplicação
+domain.model.insight.InsightMetric	domain.model.insight.InsightMetric	Modelo ou regra de negócio
+domain.model.insight.InsightMonthLabel	domain.model.insight.InsightMonthLabel	Modelo ou regra de negócio
+domain.model.insight.InsightNarrativeRenderer	domain.service.insight.InsightNarrativeRenderer	Serviço de domínio
+domain.model.insight.InsightReadState	domain.model.insight.InsightReadState	Modelo ou regra de negócio
+domain.model.insight.InsightRetryPolicy	domain.service.insight.InsightRetryPolicy	Serviço de domínio
+domain.model.insight.InsightType	domain.model.insight.InsightType	Modelo ou regra de negócio
+domain.model.insight.InsightsPayload	domain.model.insight.InsightsPayload	Modelo ou regra de negócio
+domain.model.insight.InsightsPayload.CoberturaMatch	domain.model.insight.CoberturaMatch	Tipo extraído em arquivo próprio
+domain.model.insight.InsightsPayload.Evidencia	domain.model.insight.Evidencia	Tipo extraído em arquivo próprio
+domain.model.insight.InsightsPayload.InsightItem	domain.model.insight.InsightItem	Tipo extraído em arquivo próprio
+domain.model.insight.InsightsPayload.Periodo	domain.model.insight.Periodo	Tipo extraído em arquivo próprio
+domain.model.insight.InsightsPayload.ProdutoEmAlta	domain.model.insight.ProdutoEmAlta	Tipo extraído em arquivo próprio
+domain.model.insight.LlmFailure	domain.model.insight.LlmFailure	Modelo ou regra de negócio
+domain.model.insight.LlmFailure.Kind	domain.model.insight.LlmFailureKind	Tipo extraído em arquivo próprio
+domain.model.insight.MarketInsightPublication	domain.model.insight.MarketInsightPublication	Modelo ou regra de negócio
+domain.model.insight.MetricUnit	domain.model.insight.MetricUnit	Modelo ou regra de negócio
+domain.model.insight.NewInsightJob	domain.model.insight.NewInsightJob	Modelo ou regra de negócio
+domain.model.insight.RepairRelation	domain.model.insight.RepairRelation	Modelo ou regra de negócio
+domain.model.market.ApplianceTypeDomainMap	domain.service.market.ApplianceTypeDomainMap	Serviço de domínio
+domain.model.market.MarketBrandSummary	domain.model.market.MarketBrandSummary	Modelo ou regra de negócio
+domain.model.market.MarketCategorySummary	domain.model.market.MarketCategorySummary	Modelo ou regra de negócio
+domain.model.market.MarketEvidence	domain.service.market.MarketEvidence	Serviço de domínio
+domain.model.market.MarketPriceMovement	domain.model.market.MarketPriceMovement	Modelo ou regra de negócio
+domain.model.market.MarketProductCurrent	domain.model.market.MarketProductCurrent	Modelo ou regra de negócio
+domain.model.market.MarketRisingProduct	domain.model.market.MarketRisingProduct	Modelo ou regra de negócio
+domain.model.market.MarketSlug	domain.model.market.MarketSlug	Modelo ou regra de negócio
+domain.model.market.MatchCoverage	domain.model.market.MatchCoverage	Modelo ou regra de negócio
+domain.model.market.PublishedMarketSnapshot	domain.model.market.PublishedMarketSnapshot	Modelo ou regra de negócio
+domain.model.market.RepairCatalogFactory	domain.service.market.RepairCatalogFactory	Serviço de domínio
+domain.model.market.RepairCatalogItem	domain.model.market.RepairCatalogItem	Modelo ou regra de negócio
+domain.model.market.RepairCatalogMatcher	domain.service.market.RepairCatalogMatcher	Serviço de domínio
+domain.model.market.RepairCatalogMatcher.CatalogIndex	domain.service.market.RepairCatalogIndex	Tipo extraído em arquivo próprio
+domain.model.market.RepairCatalogRow	domain.model.market.RepairCatalogRow	Modelo ou regra de negócio
+domain.model.order.Order	domain.model.order.Order	Modelo ou regra de negócio
+domain.model.order.OrderItem	domain.model.order.OrderItem	Modelo ou regra de negócio
+domain.model.order.OrderLifecycle	domain.model.order.OrderLifecycle	Modelo ou regra de negócio
+domain.model.order.OrderMessages	domain.model.order.OrderMessages	Modelo ou regra de negócio
+domain.model.order.OrderPhoto	domain.model.order.OrderPhoto	Modelo ou regra de negócio
+domain.model.order.TrackingTokens	domain.model.order.TrackingTokens	Modelo ou regra de negócio
+domain.model.stockimport.ComponentMatch	domain.model.stockimport.ComponentMatch	Modelo ou regra de negócio
+domain.model.stockimport.InvoiceExtraction	domain.model.stockimport.InvoiceExtraction	Modelo ou regra de negócio
+domain.model.stockimport.InvoiceExtraction.ExtractedItem	domain.model.stockimport.ExtractedItem	Tipo extraído em arquivo próprio
+domain.model.stockimport.InvoiceFile	domain.model.stockimport.InvoiceFile	Modelo ou regra de negócio
+domain.model.stockimport.InvoiceFileType	domain.model.stockimport.InvoiceFileType	Modelo ou regra de negócio
+domain.model.stockimport.InvoiceUpload	application.dto.stockimport.InvoiceUpload	Entrada ou resultado da aplicação
+domain.model.stockimport.ItemResult	domain.model.stockimport.ItemResult	Modelo ou regra de negócio
+domain.model.stockimport.MatchCandidate	domain.model.stockimport.MatchCandidate	Modelo ou regra de negócio
+domain.model.stockimport.NewComponentSpec	domain.model.stockimport.NewComponentSpec	Modelo ou regra de negócio
+domain.model.stockimport.StockImport	domain.model.stockimport.StockImport	Modelo ou regra de negócio
+domain.model.stockimport.StockImportItem	domain.model.stockimport.StockImportItem	Modelo ou regra de negócio
+domain.model.stockimport.StockImportReview	domain.model.stockimport.StockImportReview	Modelo ou regra de negócio
+domain.model.stockimport.StockImportReview.Item	domain.model.stockimport.StockImportReviewItem	Tipo extraído em arquivo próprio
+domain.model.ticket.CreateTicketCommand	application.dto.ticket.CreateTicketCommand	Entrada ou resultado da aplicação
+domain.model.ticket.CreateTicketResult	domain.model.ticket.CreateTicketResult	Modelo ou regra de negócio
+domain.model.ticket.DeliveryState	domain.model.ticket.DeliveryState	Modelo ou regra de negócio
+domain.model.ticket.NotificationAttempt	domain.model.ticket.NotificationAttempt	Modelo ou regra de negócio
+domain.model.ticket.NotificationOutcome	domain.model.ticket.NotificationOutcome	Modelo ou regra de negócio
+domain.model.ticket.TicketDetail	domain.model.ticket.TicketDetail	Modelo ou regra de negócio
+domain.model.ticket.TicketOrigin	domain.model.ticket.TicketOrigin	Modelo ou regra de negócio
+domain.model.ticket.TicketReceipt	domain.model.ticket.TicketReceipt	Modelo ou regra de negócio
+domain.model.ticket.TicketStatus	domain.model.ticket.TicketStatus	Modelo ou regra de negócio
+domain.model.ticket.TicketSummary	domain.model.ticket.TicketSummary	Modelo ou regra de negócio
+domain.stockimport.ComponentMatcher	domain.service.stockimport.ComponentMatcher	Serviço de domínio
+domain.stockimport.StockImportKeys	domain.model.stockimport.StockImportKeys	Modelo ou regra de negócio
+domain.stockimport.StockImportReviews	domain.service.stockimport.StockImportReviews	Serviço de domínio
+domain.stockimport.StockImportWarnings	domain.service.stockimport.StockImportWarnings	Serviço de domínio
+domain.storage.PresignedUploadUrl	application.dto.storage.PresignedUploadUrl	Entrada ou resultado da aplicação
+domain.storage.StorageArea	domain.model.storage.StorageArea	Modelo ou regra de negócio
+domain.storage.StorageBucket	domain.model.storage.StorageBucket	Modelo ou regra de negócio
+domain.storage.StorageKeys	domain.model.storage.StorageKeys	Modelo ou regra de negócio
+domain.storage.StoragePolicy	domain.model.storage.StoragePolicy	Modelo ou regra de negócio
+domain.storage.StoredObject	application.dto.storage.StoredObject	Entrada ou resultado da aplicação
+domain.storage.UploadIntent	domain.model.storage.UploadIntent	Modelo ou regra de negócio
+domain.storage.UploadIntent.Status	domain.model.storage.UploadIntentStatus	Tipo extraído em arquivo próprio
+domain.storage.UploadTicket	application.dto.storage.UploadTicket	Entrada ou resultado da aplicação
+domain.support.Deadline	domain.model.time.Deadline	Modelo ou regra de negócio
+domain.support.Durations	domain.model.time.ElapsedTime	Modelo ou regra de negócio
+domain.support.Sleeper	application.port.out.Sleeper	Porta de integração
+domain.support.Texts	domain.service.text.TextNormalization	Serviço de domínio
+domain.usecase.analytics.GetMarketAnalyticsPort	application.port.in.analytics.GetMarketAnalyticsUseCase	Porta de entrada
+domain.usecase.analytics.GetMarketAnalyticsPort.BrandHighlight	application.dto.analytics.GetMarketAnalyticsBrandHighlight	Tipo extraído em arquivo próprio
+domain.usecase.analytics.GetMarketAnalyticsPort.CategoryHighlight	application.dto.analytics.GetMarketAnalyticsCategoryHighlight	Tipo extraído em arquivo próprio
+domain.usecase.analytics.GetMarketAnalyticsPort.Output	application.dto.analytics.GetMarketAnalyticsResult	Tipo extraído em arquivo próprio
+domain.usecase.analytics.impl.GetMarketAnalyticsImpl	application.usecase.analytics.GetMarketAnalyticsService	Orquestração ou política da aplicação
+domain.usecase.announcement.AnnouncementImageUpload	application.dto.announcement.AnnouncementImageUpload	Entrada ou resultado da aplicação
+domain.usecase.announcement.AnnouncementImages	application.usecase.announcement.AnnouncementImages	Orquestração ou política da aplicação
+domain.usecase.announcement.AnnouncementOutput	application.dto.announcement.AnnouncementOutput	Entrada ou resultado da aplicação
+domain.usecase.announcement.AnnouncementOutputs	application.usecase.announcement.AnnouncementOutputs	Orquestração ou política da aplicação
+domain.usecase.announcement.CreateAnnouncementPort	application.port.in.announcement.CreateAnnouncementUseCase	Porta de entrada
+domain.usecase.announcement.CreateAnnouncementPort.Input	application.dto.announcement.CreateAnnouncementCommand	Tipo extraído em arquivo próprio
+domain.usecase.announcement.CreateAnnouncementPort.Output	application.dto.announcement.CreateAnnouncementResult	Tipo extraído em arquivo próprio
+domain.usecase.announcement.DeleteAnnouncementPort	application.port.in.announcement.DeleteAnnouncementUseCase	Porta de entrada
+domain.usecase.announcement.GetAnnouncementsPort	application.port.in.announcement.GetAnnouncementsUseCase	Porta de entrada
+domain.usecase.announcement.GetAnnouncementsPort.Output	application.dto.announcement.GetAnnouncementsResult	Tipo extraído em arquivo próprio
+domain.usecase.announcement.GetLastAnnouncementPort	application.port.in.announcement.GetLastAnnouncementUseCase	Porta de entrada
+domain.usecase.announcement.UpdateAnnouncementPort	application.port.in.announcement.UpdateAnnouncementUseCase	Porta de entrada
+domain.usecase.announcement.UpdateAnnouncementPort.Input	application.dto.announcement.UpdateAnnouncementCommand	Tipo extraído em arquivo próprio
+domain.usecase.announcement.UpdateAnnouncementPort.Output	application.dto.announcement.UpdateAnnouncementResult	Tipo extraído em arquivo próprio
+domain.usecase.announcement.impl.CreateAnnouncementImpl	application.usecase.announcement.CreateAnnouncementService	Orquestração ou política da aplicação
+domain.usecase.announcement.impl.DeleteAnnouncementImpl	application.usecase.announcement.DeleteAnnouncementService	Orquestração ou política da aplicação
+domain.usecase.announcement.impl.GetAnnouncementsImpl	application.usecase.announcement.GetAnnouncementsService	Orquestração ou política da aplicação
+domain.usecase.announcement.impl.GetLastAnnouncementImpl	application.usecase.announcement.GetLastAnnouncementService	Orquestração ou política da aplicação
+domain.usecase.announcement.impl.UpdateAnnouncementImpl	application.usecase.announcement.UpdateAnnouncementService	Orquestração ou política da aplicação
+domain.usecase.auth.AuthUserPort	application.port.in.auth.AuthUserUseCase	Porta de entrada
+domain.usecase.auth.AuthUserPort.Input	application.dto.auth.AuthUserCommand	Tipo extraído em arquivo próprio
+domain.usecase.auth.AuthUserPort.Output	application.dto.auth.AuthUserResult	Tipo extraído em arquivo próprio
+domain.usecase.auth.CreatePasswordEventPort	application.port.in.auth.CreatePasswordEventUseCase	Porta de entrada
+domain.usecase.auth.CreatePasswordEventPort.Input	application.dto.auth.CreatePasswordEventCommand	Tipo extraído em arquivo próprio
+domain.usecase.auth.RefreshTokenPort	application.port.in.auth.RefreshTokenUseCase	Porta de entrada
+domain.usecase.auth.RefreshTokenPort.Output	application.dto.auth.RefreshTokenResult	Tipo extraído em arquivo próprio
+domain.usecase.auth.ResetPasswordPort	application.port.in.auth.ResetPasswordUseCase	Porta de entrada
+domain.usecase.auth.ResetPasswordPort.Input	application.dto.auth.ResetPasswordCommand	Tipo extraído em arquivo próprio
+domain.usecase.auth.impl.AuthUserImpl	application.usecase.auth.AuthUserService	Orquestração ou política da aplicação
+domain.usecase.auth.impl.CreatePasswordEventImpl	application.usecase.auth.CreatePasswordEventService	Orquestração ou política da aplicação
+domain.usecase.auth.impl.RefreshTokenImpl	application.usecase.auth.RefreshTokenService	Orquestração ou política da aplicação
+domain.usecase.auth.impl.ResetPasswordImpl	application.usecase.auth.ResetPasswordService	Orquestração ou política da aplicação
+domain.usecase.chat.AnaChatSession	application.dto.chat.AnaChatSession	Entrada ou resultado da aplicação
+domain.usecase.chat.DeleteConversationPort	application.port.in.chat.DeleteConversationUseCase	Porta de entrada
+domain.usecase.chat.GetChatSuggestionsPort	application.port.in.chat.GetChatSuggestionsUseCase	Porta de entrada
+domain.usecase.chat.GetConversationPort	application.port.in.chat.GetConversationUseCase	Porta de entrada
+domain.usecase.chat.ListConversationMessagesPort	application.port.in.chat.ListConversationMessagesUseCase	Porta de entrada
+domain.usecase.chat.ListConversationMessagesPort.Input	application.dto.chat.ListConversationMessagesCommand	Tipo extraído em arquivo próprio
+domain.usecase.chat.ListConversationMessagesPort.Output	application.dto.chat.ListConversationMessagesResult	Tipo extraído em arquivo próprio
+domain.usecase.chat.ListConversationsPort	application.port.in.chat.ListConversationsUseCase	Porta de entrada
+domain.usecase.chat.ListConversationsPort.Input	application.dto.chat.ListConversationsCommand	Tipo extraído em arquivo próprio
+domain.usecase.chat.RenameConversationPort	application.port.in.chat.RenameConversationUseCase	Porta de entrada
+domain.usecase.chat.RenameConversationPort.Input	application.dto.chat.RenameConversationCommand	Tipo extraído em arquivo próprio
+domain.usecase.chat.SendChatMessagePort	application.port.in.chat.SendChatMessageUseCase	Porta de entrada
+domain.usecase.chat.SendChatMessagePort.Input	application.dto.chat.SendChatMessageCommand	Tipo extraído em arquivo próprio
+domain.usecase.chat.SendChatMessagePort.Output	application.dto.chat.SendChatMessageResult	Tipo extraído em arquivo próprio
+domain.usecase.chat.StreamChatMessagePort	application.port.in.chat.StreamChatMessageUseCase	Porta de entrada
+domain.usecase.chat.impl.AnaTurnPreparer	application.usecase.chat.AnaTurnPreparer	Orquestração ou política da aplicação
+domain.usecase.chat.impl.ConversationReadQuery	application.usecase.chat.ConversationReadQuery	Orquestração ou política da aplicação
+domain.usecase.chat.impl.ConversationRequests	application.usecase.chat.ConversationRequests	Orquestração ou política da aplicação
+domain.usecase.chat.impl.DeleteConversationImpl	application.usecase.chat.DeleteConversationService	Orquestração ou política da aplicação
+domain.usecase.chat.impl.GetChatSuggestionsImpl	application.usecase.chat.GetChatSuggestionsService	Orquestração ou política da aplicação
+domain.usecase.chat.impl.GetConversationImpl	application.usecase.chat.GetConversationService	Orquestração ou política da aplicação
+domain.usecase.chat.impl.ListConversationMessagesImpl	application.usecase.chat.ListConversationMessagesService	Orquestração ou política da aplicação
+domain.usecase.chat.impl.ListConversationsImpl	application.usecase.chat.ListConversationsService	Orquestração ou política da aplicação
+domain.usecase.chat.impl.RenameConversationImpl	application.usecase.chat.RenameConversationService	Orquestração ou política da aplicação
+domain.usecase.chat.impl.SendChatMessageImpl	application.usecase.chat.SendChatMessageService	Orquestração ou política da aplicação
+domain.usecase.chat.impl.StreamChatMessageImpl	application.usecase.chat.StreamChatMessageService	Orquestração ou política da aplicação
+domain.usecase.chat.impl.StreamChatMessageImpl.RecordingSink	application.usecase.chat.SessionRecordingSink	Tipo extraído em arquivo próprio
+domain.usecase.component.ComponentOutput	application.dto.component.ComponentOutput	Entrada ou resultado da aplicação
+domain.usecase.component.DeleteComponentPort	application.port.in.component.DeleteComponentUseCase	Porta de entrada
+domain.usecase.component.GetComponentByIdPort	application.port.in.component.GetComponentByIdUseCase	Porta de entrada
+domain.usecase.component.GetComponentsPort	application.port.in.component.GetComponentsUseCase	Porta de entrada
+domain.usecase.component.RegisterComponentPort	application.port.in.component.RegisterComponentUseCase	Porta de entrada
+domain.usecase.component.RegisterComponentPort.Input	application.dto.component.RegisterComponentCommand	Tipo extraído em arquivo próprio
+domain.usecase.component.UpdateComponentPort	application.port.in.component.UpdateComponentUseCase	Porta de entrada
+domain.usecase.component.UpdateComponentPort.Input	application.dto.component.UpdateComponentCommand	Tipo extraído em arquivo próprio
+domain.usecase.component.impl.DeleteComponentImpl	application.usecase.component.DeleteComponentService	Orquestração ou política da aplicação
+domain.usecase.component.impl.GetComponentByIdImpl	application.usecase.component.GetComponentByIdService	Orquestração ou política da aplicação
+domain.usecase.component.impl.GetComponentsImpl	application.usecase.component.GetComponentsService	Orquestração ou política da aplicação
+domain.usecase.component.impl.RegisterComponentImpl	application.usecase.component.RegisterComponentService	Orquestração ou política da aplicação
+domain.usecase.component.impl.UpdateComponentImpl	application.usecase.component.UpdateComponentService	Orquestração ou política da aplicação
+domain.usecase.dashboard.DashboardDateFilter	application.dto.dashboard.DashboardDateFilter	Entrada ou resultado da aplicação
+domain.usecase.dashboard.GetAverageOrderPricePort	application.port.in.dashboard.GetAverageOrderPriceUseCase	Porta de entrada
+domain.usecase.dashboard.GetAverageRepairTimePort	application.port.in.dashboard.GetAverageRepairTimeUseCase	Porta de entrada
+domain.usecase.dashboard.GetCustomerTypeEvolutionPort	application.port.in.dashboard.GetCustomerTypeEvolutionUseCase	Porta de entrada
+domain.usecase.dashboard.GetOngoingOrdersPort	application.port.in.dashboard.GetOngoingOrdersUseCase	Porta de entrada
+domain.usecase.dashboard.GetProfitMarginPort	application.port.in.dashboard.GetProfitMarginUseCase	Porta de entrada
+domain.usecase.dashboard.GetRevenueEvolutionPort	application.port.in.dashboard.GetRevenueEvolutionUseCase	Porta de entrada
+domain.usecase.dashboard.GetTopAppliancesPort	application.port.in.dashboard.GetTopAppliancesUseCase	Porta de entrada
+domain.usecase.dashboard.GetTopComponentsPort	application.port.in.dashboard.GetTopComponentsUseCase	Porta de entrada
+domain.usecase.dashboard.GetTotalRevenuePort	application.port.in.dashboard.GetTotalRevenueUseCase	Porta de entrada
+domain.usecase.dashboard.impl.GetAverageOrderPriceImpl	application.usecase.dashboard.GetAverageOrderPriceService	Orquestração ou política da aplicação
+domain.usecase.dashboard.impl.GetAverageRepairTimeImpl	application.usecase.dashboard.GetAverageRepairTimeService	Orquestração ou política da aplicação
+domain.usecase.dashboard.impl.GetCustomerTypeEvolutionImpl	application.usecase.dashboard.GetCustomerTypeEvolutionService	Orquestração ou política da aplicação
+domain.usecase.dashboard.impl.GetOngoingOrdersImpl	application.usecase.dashboard.GetOngoingOrdersService	Orquestração ou política da aplicação
+domain.usecase.dashboard.impl.GetProfitMarginImpl	application.usecase.dashboard.GetProfitMarginService	Orquestração ou política da aplicação
+domain.usecase.dashboard.impl.GetRevenueEvolutionImpl	application.usecase.dashboard.GetRevenueEvolutionService	Orquestração ou política da aplicação
+domain.usecase.dashboard.impl.GetTopAppliancesImpl	application.usecase.dashboard.GetTopAppliancesService	Orquestração ou política da aplicação
+domain.usecase.dashboard.impl.GetTopComponentsImpl	application.usecase.dashboard.GetTopComponentsService	Orquestração ou política da aplicação
+domain.usecase.dashboard.impl.GetTotalRevenueImpl	application.usecase.dashboard.GetTotalRevenueService	Orquestração ou política da aplicação
+domain.usecase.demand.CreateDemandPort	application.port.in.demand.CreateDemandUseCase	Porta de entrada
+domain.usecase.demand.CreateDemandPort.Input	application.dto.demand.CreateDemandCommand	Tipo extraído em arquivo próprio
+domain.usecase.demand.DeleteAllDemandsByOrderPort	application.port.in.demand.DeleteAllDemandsByOrderUseCase	Porta de entrada
+domain.usecase.demand.DeleteDemandPort	application.port.in.demand.DeleteDemandUseCase	Porta de entrada
+domain.usecase.demand.DemandOutput	application.dto.demand.DemandOutput	Entrada ou resultado da aplicação
+domain.usecase.demand.GetDemandsPort	application.port.in.demand.GetDemandsUseCase	Porta de entrada
+domain.usecase.demand.impl.CreateDemandImpl	application.usecase.demand.CreateDemandService	Orquestração ou política da aplicação
+domain.usecase.demand.impl.DeleteAllDemandsByOrderImpl	application.usecase.demand.DeleteAllDemandsByOrderService	Orquestração ou política da aplicação
+domain.usecase.demand.impl.DeleteDemandImpl	application.usecase.demand.DeleteDemandService	Orquestração ou política da aplicação
+domain.usecase.demand.impl.GetDemandsImpl	application.usecase.demand.GetDemandsService	Orquestração ou política da aplicação
+domain.usecase.insights.EnqueueInsightJobPort	application.port.in.insights.EnqueueInsightJobUseCase	Porta de entrada
+domain.usecase.insights.EnqueueInsightJobPort.Result	application.dto.insights.EnqueueInsightJobResult	Tipo extraído em arquivo próprio
+domain.usecase.insights.EnqueueInsightJobPort.Result.Status	application.dto.insights.EnqueueInsightJobStatus	Responsabilidade extraída em tipo próprio
+domain.usecase.insights.GetMarketInsightsPort	application.port.in.insights.GetMarketInsightsUseCase	Porta de entrada
+domain.usecase.insights.GetMarketInsightsPort.Output	application.dto.insights.GetMarketInsightsResult	Tipo extraído em arquivo próprio
+domain.usecase.insights.ProcessInsightJobsPort	application.port.in.insights.ProcessInsightJobsUseCase	Porta de entrada
+domain.usecase.insights.RequestInsightJobPort	application.port.in.insights.RequestInsightJobUseCase	Porta de entrada
+domain.usecase.insights.RunInsightJobPort	application.port.in.insights.RunInsightJobUseCase	Porta de entrada
+domain.usecase.insights.RunInsightJobPort.Outcome	application.dto.insights.RunInsightJobOutcome	Tipo extraído em arquivo próprio
+domain.usecase.insights.impl.EnqueueInsightJobImpl	application.usecase.insights.EnqueueInsightJobService	Orquestração ou política da aplicação
+domain.usecase.insights.impl.GetMarketInsightsImpl	application.usecase.insights.GetMarketInsightsService	Orquestração ou política da aplicação
+domain.usecase.insights.impl.ProcessInsightJobsImpl	application.usecase.insights.ProcessInsightJobsService	Orquestração ou política da aplicação
+domain.usecase.insights.impl.RequestInsightJobImpl	application.usecase.insights.RequestInsightJobService	Orquestração ou política da aplicação
+domain.usecase.insights.impl.RunInsightJobImpl	application.usecase.insights.RunInsightJobService	Orquestração ou política da aplicação
+domain.usecase.insights.impl.RunInsightJobImpl.Run	application.usecase.insights.InsightJobRun	Tipo extraído em arquivo próprio
+domain.usecase.order.CompleteOrderPhotoUploadPort	application.port.in.order.CompleteOrderPhotoUploadUseCase	Porta de entrada
+domain.usecase.order.CreateOrderPort	application.port.in.order.CreateOrderUseCase	Porta de entrada
+domain.usecase.order.CreateOrderPort.Appliance	application.dto.order.CreateOrderAppliance	Tipo extraído em arquivo próprio
+domain.usecase.order.CreateOrderPort.Input	application.dto.order.CreateOrderCommand	Tipo extraído em arquivo próprio
+domain.usecase.order.CreateTrackingLinkPort	application.port.in.order.CreateTrackingLinkUseCase	Porta de entrada
+domain.usecase.order.CreateTrackingLinkPort.Output	application.dto.order.CreateTrackingLinkResult	Tipo extraído em arquivo próprio
+domain.usecase.order.DecideOrderBudgetPort	application.port.in.order.DecideOrderBudgetUseCase	Porta de entrada
+domain.usecase.order.DecideOrderBudgetPort.Input	application.dto.order.DecideOrderBudgetCommand	Tipo extraído em arquivo próprio
+domain.usecase.order.DecidePublicOrderPort	application.port.in.order.DecidePublicOrderUseCase	Porta de entrada
+domain.usecase.order.DeleteOrderPhotoPort	application.port.in.order.DeleteOrderPhotoUseCase	Porta de entrada
+domain.usecase.order.DeleteOrderPort	application.port.in.order.DeleteOrderUseCase	Porta de entrada
+domain.usecase.order.ExportOrderPort	application.port.in.order.ExportOrderUseCase	Porta de entrada
+domain.usecase.order.GetOrderByIdPort	application.port.in.order.GetOrderByIdUseCase	Porta de entrada
+domain.usecase.order.GetOrdersByStatusPort	application.port.in.order.GetOrdersByStatusUseCase	Porta de entrada
+domain.usecase.order.GetOrdersPort	application.port.in.order.GetOrdersUseCase	Porta de entrada
+domain.usecase.order.GetOrdersPort.Output	application.dto.order.GetOrdersResult	Tipo extraído em arquivo próprio
+domain.usecase.order.GetPublicOrderPort	application.port.in.order.GetPublicOrderUseCase	Porta de entrada
+domain.usecase.order.ListOrderPhotosPort	application.port.in.order.ListOrderPhotosUseCase	Porta de entrada
+domain.usecase.order.LookupOrderByTokenPort	application.port.in.order.LookupOrderByTokenUseCase	Porta de entrada
+domain.usecase.order.OrderOutput	application.dto.order.OrderOutput	Entrada ou resultado da aplicação
+domain.usecase.order.OrderPartInput	application.dto.order.OrderPartInput	Entrada ou resultado da aplicação
+domain.usecase.order.OrderPartOutput	application.dto.order.OrderPartOutput	Entrada ou resultado da aplicação
+domain.usecase.order.OrderPhotoOutput	application.dto.order.OrderPhotoOutput	Entrada ou resultado da aplicação
+domain.usecase.order.PublicOrderView	application.dto.order.PublicOrderView	Entrada ou resultado da aplicação
+domain.usecase.order.PublicOrderView.Budget	application.dto.order.PublicOrderViewBudget	Tipo extraído em arquivo próprio
+domain.usecase.order.PublicOrderView.Device	application.dto.order.PublicOrderViewDevice	Tipo extraído em arquivo próprio
+domain.usecase.order.PublicOrderView.Shop	application.dto.order.PublicOrderViewShop	Tipo extraído em arquivo próprio
+domain.usecase.order.PublicOrderView.TimelineEntry	application.dto.order.PublicOrderViewTimelineEntry	Tipo extraído em arquivo próprio
+domain.usecase.order.ReadApplianceLabelPort	application.port.in.order.ReadApplianceLabelUseCase	Porta de entrada
+domain.usecase.order.RequestLabelUploadPort	application.port.in.order.RequestLabelUploadUseCase	Porta de entrada
+domain.usecase.order.RequestOrderPhotoUploadPort	application.port.in.order.RequestOrderPhotoUploadUseCase	Porta de entrada
+domain.usecase.order.RequestOrderPhotoUploadPort.Input	application.dto.order.RequestOrderPhotoUploadCommand	Tipo extraído em arquivo próprio
+domain.usecase.order.SendOrderBudgetPort	application.port.in.order.SendOrderBudgetUseCase	Porta de entrada
+domain.usecase.order.SendOrderBudgetPort.Output	application.dto.order.SendOrderBudgetResult	Tipo extraído em arquivo próprio
+domain.usecase.order.TransitionOrderPort	application.port.in.order.TransitionOrderUseCase	Porta de entrada
+domain.usecase.order.TransitionOrderPort.Input	application.dto.order.TransitionOrderCommand	Tipo extraído em arquivo próprio
+domain.usecase.order.UpdateOrderPort	application.port.in.order.UpdateOrderUseCase	Porta de entrada
+domain.usecase.order.UpdateOrderPort.Appliance	application.dto.order.UpdateOrderAppliance	Tipo extraído em arquivo próprio
+domain.usecase.order.UpdateOrderPort.Input	application.dto.order.UpdateOrderCommand	Tipo extraído em arquivo próprio
+domain.usecase.order.impl.CreateOrderImpl	application.usecase.order.CreateOrderService	Orquestração ou política da aplicação
+domain.usecase.order.impl.CreateTrackingLinkImpl	application.usecase.order.CreateTrackingLinkService	Orquestração ou política da aplicação
+domain.usecase.order.impl.DecideOrderBudgetImpl	application.usecase.order.DecideOrderBudgetService	Orquestração ou política da aplicação
+domain.usecase.order.impl.DeleteOrderImpl	application.usecase.order.DeleteOrderService	Orquestração ou política da aplicação
+domain.usecase.order.impl.ExportOrderImpl	application.usecase.order.ExportOrderService	Orquestração ou política da aplicação
+domain.usecase.order.impl.GetOrderByIdImpl	application.usecase.order.GetOrderByIdService	Orquestração ou política da aplicação
+domain.usecase.order.impl.GetOrdersByStatusImpl	application.usecase.order.GetOrdersByStatusService	Orquestração ou política da aplicação
+domain.usecase.order.impl.GetOrdersImpl	application.usecase.order.GetOrdersService	Orquestração ou política da aplicação
+domain.usecase.order.impl.LookupOrderByTokenImpl	application.usecase.order.LookupOrderByTokenService	Orquestração ou política da aplicação
+domain.usecase.order.impl.OrderAccess	application.usecase.order.OrderAccess	Orquestração ou política da aplicação
+domain.usecase.order.impl.OrderDetailsAssembler	application.usecase.order.OrderDetailsAssembler	Orquestração ou política da aplicação
+domain.usecase.order.impl.OrderLifecycleService	application.usecase.order.OrderLifecycleService	Orquestração ou política da aplicação
+domain.usecase.order.impl.OrderListingQuery	application.usecase.order.OrderListingQuery	Orquestração ou política da aplicação
+domain.usecase.order.impl.OrderPhotoUseCases	application.usecase.order.CompleteOrderPhotoUploadService	Orquestração ou política da aplicação
+domain.usecase.order.impl.OrderPhotoUseCases	application.usecase.order.DeleteOrderPhotoService	Responsabilidade extraída em tipo próprio
+domain.usecase.order.impl.OrderPhotoUseCases	application.usecase.order.ListOrderPhotosService	Responsabilidade extraída em tipo próprio
+domain.usecase.order.impl.OrderPhotoUseCases	application.usecase.order.RequestOrderPhotoUploadService	Responsabilidade extraída em tipo próprio
+domain.usecase.order.impl.PublicOrderService	application.usecase.order.DecidePublicOrderService	Responsabilidade extraída em tipo próprio
+domain.usecase.order.impl.PublicOrderService	application.usecase.order.GetPublicOrderService	Orquestração ou política da aplicação
+domain.usecase.order.impl.ReadApplianceLabelImpl	application.usecase.order.ReadApplianceLabelService	Orquestração ou política da aplicação
+domain.usecase.order.impl.ReadApplianceLabelImpl	application.usecase.order.RequestLabelUploadService	Responsabilidade extraída em tipo próprio
+domain.usecase.order.impl.SendOrderBudgetImpl	application.usecase.order.SendOrderBudgetService	Orquestração ou política da aplicação
+domain.usecase.order.impl.TransitionOrderImpl	application.usecase.order.TransitionOrderService	Orquestração ou política da aplicação
+domain.usecase.order.impl.UpdateOrderImpl	application.usecase.order.UpdateOrderService	Orquestração ou política da aplicação
+domain.usecase.order_item.CreateOrderItemPort	application.port.in.orderitem.CreateOrderItemUseCase	Porta de entrada
+domain.usecase.order_item.CreateOrderItemPort.Input	application.dto.orderitem.CreateOrderItemCommand	Tipo extraído em arquivo próprio
+domain.usecase.order_item.DeleteOrderItemPort	application.port.in.orderitem.DeleteOrderItemUseCase	Porta de entrada
+domain.usecase.order_item.GetOrderItemByIdPort	application.port.in.orderitem.GetOrderItemByIdUseCase	Porta de entrada
+domain.usecase.order_item.GetOrderItemsPort	application.port.in.orderitem.GetOrderItemsUseCase	Porta de entrada
+domain.usecase.order_item.OrderItemOutput	application.dto.orderitem.OrderItemOutput	Entrada ou resultado da aplicação
+domain.usecase.order_item.UpdateOrderItemPort	application.port.in.orderitem.UpdateOrderItemUseCase	Porta de entrada
+domain.usecase.order_item.UpdateOrderItemPort.Input	application.dto.orderitem.UpdateOrderItemCommand	Tipo extraído em arquivo próprio
+domain.usecase.order_item.impl.CreateOrderItemImpl	application.usecase.orderitem.CreateOrderItemService	Orquestração ou política da aplicação
+domain.usecase.order_item.impl.DeleteOrderItemImpl	application.usecase.orderitem.DeleteOrderItemService	Orquestração ou política da aplicação
+domain.usecase.order_item.impl.GetOrderItemByIdImpl	application.usecase.orderitem.GetOrderItemByIdService	Orquestração ou política da aplicação
+domain.usecase.order_item.impl.GetOrderItemsImpl	application.usecase.orderitem.GetOrderItemsService	Orquestração ou política da aplicação
+domain.usecase.order_item.impl.UpdateOrderItemImpl	application.usecase.orderitem.UpdateOrderItemService	Orquestração ou política da aplicação
+domain.usecase.stockimport.CancelStockImportPort	application.port.in.stockimport.CancelStockImportUseCase	Porta de entrada
+domain.usecase.stockimport.ConfirmStockImportPort	application.port.in.stockimport.ConfirmStockImportUseCase	Porta de entrada
+domain.usecase.stockimport.CreateStockImportPort	application.port.in.stockimport.CreateStockImportUseCase	Porta de entrada
+domain.usecase.stockimport.GetStockImportPort	application.port.in.stockimport.GetStockImportUseCase	Porta de entrada
+domain.usecase.stockimport.ListStockImportsPort	application.port.in.stockimport.ListStockImportsUseCase	Porta de entrada
+domain.usecase.stockimport.ProcessStockImportsPort	application.port.in.stockimport.ProcessStockImportsUseCase	Porta de entrada
+domain.usecase.stockimport.RequestStockImportUploadPort	application.port.in.stockimport.RequestStockImportUploadUseCase	Porta de entrada
+domain.usecase.stockimport.RequestStockImportUploadPort.Input	application.dto.stockimport.RequestStockImportUploadCommand	Tipo extraído em arquivo próprio
+domain.usecase.stockimport.RetryStockImportPort	application.port.in.stockimport.RetryStockImportUseCase	Porta de entrada
+domain.usecase.stockimport.RunStockImportPort	application.port.in.stockimport.RunStockImportUseCase	Porta de entrada
+domain.usecase.stockimport.UpdateStockImportPort	application.port.in.stockimport.UpdateStockImportUseCase	Porta de entrada
+domain.usecase.stockimport.impl.CancelStockImportImpl	application.usecase.stockimport.CancelStockImportService	Orquestração ou política da aplicação
+domain.usecase.stockimport.impl.ConfirmStockImportImpl	application.usecase.stockimport.ConfirmStockImportService	Orquestração ou política da aplicação
+domain.usecase.stockimport.impl.CreateStockImportImpl	application.usecase.stockimport.CreateStockImportService	Orquestração ou política da aplicação
+domain.usecase.stockimport.impl.CreateStockImportImpl	application.usecase.stockimport.RequestStockImportUploadService	Responsabilidade extraída em tipo próprio
+domain.usecase.stockimport.impl.GetStockImportImpl	application.usecase.stockimport.GetStockImportService	Orquestração ou política da aplicação
+domain.usecase.stockimport.impl.ListStockImportsImpl	application.usecase.stockimport.ListStockImportsService	Orquestração ou política da aplicação
+domain.usecase.stockimport.impl.ProcessStockImportsImpl	application.usecase.stockimport.ProcessStockImportsService	Orquestração ou política da aplicação
+domain.usecase.stockimport.impl.RetryStockImportImpl	application.usecase.stockimport.RetryStockImportService	Orquestração ou política da aplicação
+domain.usecase.stockimport.impl.RunStockImportImpl	application.usecase.stockimport.RunStockImportService	Orquestração ou política da aplicação
+domain.usecase.stockimport.impl.RunStockImportImpl.Failure	application.usecase.stockimport.RunStockImportFailure	Tipo extraído em arquivo próprio
+domain.usecase.stockimport.impl.UpdateStockImportImpl	application.usecase.stockimport.UpdateStockImportService	Orquestração ou política da aplicação
+domain.usecase.storage.StorageUploadService	application.usecase.storage.StorageUploadService	Orquestração ou política da aplicação
+domain.usecase.ticket.CloseTicketUseCase	application.port.in.ticket.CloseTicketUseCase	Porta de entrada
+domain.usecase.ticket.CreateTicketUseCase	application.port.in.ticket.CreateTicketUseCase	Porta de entrada
+domain.usecase.ticket.GetTicketUseCase	application.port.in.ticket.GetTicketUseCase	Porta de entrada
+domain.usecase.ticket.ListTicketsUseCase	application.port.in.ticket.ListTicketsUseCase	Porta de entrada
+domain.usecase.ticket.RetryTicketNotificationUseCase	application.port.in.ticket.RetryTicketNotificationUseCase	Porta de entrada
+domain.usecase.ticket.impl.CloseTicketUseCaseImpl	application.usecase.ticket.CloseTicketService	Orquestração ou política da aplicação
+domain.usecase.ticket.impl.CreateTicketUseCaseImpl	application.usecase.ticket.CreateTicketService	Orquestração ou política da aplicação
+domain.usecase.ticket.impl.GetTicketUseCaseImpl	application.usecase.ticket.GetTicketService	Orquestração ou política da aplicação
+domain.usecase.ticket.impl.ListTicketsUseCaseImpl	application.usecase.ticket.ListTicketsService	Orquestração ou política da aplicação
+domain.usecase.ticket.impl.RetryTicketNotificationUseCaseImpl	application.usecase.ticket.RetryTicketNotificationService	Orquestração ou política da aplicação
+domain.usecase.transcription.TranscribeAudioPort	application.port.in.transcription.TranscribeAudioUseCase	Porta de entrada
+domain.usecase.transcription.impl.TranscribeAudioImpl	application.usecase.transcription.TranscribeAudioService	Orquestração ou política da aplicação
+domain.usecase.user.CreateUserPort	application.port.in.user.CreateUserUseCase	Porta de entrada
+domain.usecase.user.CreateUserPort.Input	application.dto.user.CreateUserCommand	Tipo extraído em arquivo próprio
+domain.usecase.user.CreateUserPort.Output	application.dto.user.CreateUserResult	Tipo extraído em arquivo próprio
+domain.usecase.user.DeleteUserPort	application.port.in.user.DeleteUserUseCase	Porta de entrada
+domain.usecase.user.GetUserPort	application.port.in.user.GetUserUseCase	Porta de entrada
+domain.usecase.user.GetUsersPort	application.port.in.user.GetUsersUseCase	Porta de entrada
+domain.usecase.user.UpdateUserPort	application.port.in.user.UpdateUserUseCase	Porta de entrada
+domain.usecase.user.UpdateUserPort.Input	application.dto.user.UpdateUserCommand	Tipo extraído em arquivo próprio
+domain.usecase.user.UserOutput	application.dto.user.UserOutput	Entrada ou resultado da aplicação
+domain.usecase.user.impl.CreateUserImpl	application.usecase.user.CreateUserService	Orquestração ou política da aplicação
+domain.usecase.user.impl.DeleteUserImpl	application.usecase.user.DeleteUserService	Orquestração ou política da aplicação
+domain.usecase.user.impl.GetUserImpl	application.usecase.user.GetUserService	Orquestração ou política da aplicação
+domain.usecase.user.impl.GetUsersImpl	application.usecase.user.GetUsersService	Orquestração ou política da aplicação
+domain.usecase.user.impl.UpdateUserImpl	application.usecase.user.UpdateUserService	Orquestração ou política da aplicação
+infrastructure.ai.AnaAiConfig	infrastructure.config.ai.AnaAiConfig	Composição e configuração
+infrastructure.ai.AnaFinishReason	infrastructure.ai.AnaFinishReason	Integração técnica
+infrastructure.ai.AnaShopTools	application.usecase.chat.QueryShopDataService	Responsabilidade extraída em tipo próprio
+infrastructure.ai.AnaShopTools	infrastructure.ai.AnaShopTools	Integração técnica
+infrastructure.ai.AnaShopTools.AnnouncementLine	infrastructure.ai.AnnouncementLine	Tipo extraído em arquivo próprio
+infrastructure.ai.AnaShopTools.DemandLine	infrastructure.ai.DemandLine	Tipo extraído em arquivo próprio
+infrastructure.ai.AnaShopTools.ItemLine	infrastructure.ai.ItemLine	Tipo extraído em arquivo próprio
+infrastructure.ai.AnaShopTools.OrderDetail	infrastructure.ai.OrderDetail	Tipo extraído em arquivo próprio
+infrastructure.ai.AnaShopTools.OrderLine	infrastructure.ai.OrderLine	Tipo extraído em arquivo próprio
+infrastructure.ai.AnaShopTools.OrderPage	infrastructure.ai.OrderPage	Tipo extraído em arquivo próprio
+infrastructure.ai.AnaShopTools.PartLine	infrastructure.ai.PartLine	Tipo extraído em arquivo próprio
+infrastructure.ai.AnaWebSearchTool	infrastructure.ai.AnaWebSearchTool	Integração técnica
+infrastructure.ai.AnaWebSearchTool.WebResult	infrastructure.ai.WebResult	Tipo extraído em arquivo próprio
+infrastructure.ai.BudgetedToolCallingManager	infrastructure.ai.BudgetedToolCallingManager	Integração técnica
+infrastructure.ai.BudgetedToolCallingManager.ToolBudgetExceededException	infrastructure.ai.ToolBudgetExceededException	Tipo extraído em arquivo próprio
+infrastructure.ai.GeminiAudioTranscriptionAdapter	infrastructure.ai.GeminiAudioTranscriptionAdapter	Integração técnica
+infrastructure.ai.InsightCandidateJson	infrastructure.ai.InsightCandidateJson	Integração técnica
+infrastructure.ai.InsightDraftJson	infrastructure.ai.InsightDraftJson	Integração técnica
+infrastructure.ai.InsightDraftJson.Item	infrastructure.ai.InsightDraftJsonItem	Tipo extraído em arquivo próprio
+infrastructure.ai.InsightDraftSchema	infrastructure.ai.InsightDraftSchema	Integração técnica
+infrastructure.ai.InsightsAiConfig	infrastructure.config.ai.InsightsAiConfig	Composição e configuração
+infrastructure.ai.InsightsPayloadJson	infrastructure.persistence.mapper.InsightsPayloadJson	Conversão entre persistência e domínio
+infrastructure.ai.InsightsPayloadJson.CoberturaMatch	infrastructure.ai.InsightCoberturaMatchJson	Tipo extraído em arquivo próprio
+infrastructure.ai.InsightsPayloadJson.Evidencia	infrastructure.ai.InsightEvidenciaJson	Tipo extraído em arquivo próprio
+infrastructure.ai.InsightsPayloadJson.InsightItem	infrastructure.ai.InsightInsightItemJson	Tipo extraído em arquivo próprio
+infrastructure.ai.InsightsPayloadJson.Periodo	infrastructure.ai.InsightPeriodoJson	Tipo extraído em arquivo próprio
+infrastructure.ai.InsightsPayloadJson.ProdutoEmAlta	infrastructure.ai.InsightProdutoEmAltaJson	Tipo extraído em arquivo próprio
+infrastructure.ai.InvoiceExtractionJson	infrastructure.ai.InvoiceExtractionJson	Integração técnica
+infrastructure.ai.InvoiceExtractionJson.Item	infrastructure.ai.InvoiceExtractionJsonItem	Tipo extraído em arquivo próprio
+infrastructure.ai.InvoiceExtractionSchema	infrastructure.ai.InvoiceExtractionSchema	Integração técnica
+infrastructure.ai.JacksonInsightDraftCodec	infrastructure.ai.JacksonInsightDraftCodecAdapter	Integração técnica
+infrastructure.ai.LabelExtractionSchema	infrastructure.ai.LabelExtractionSchema	Integração técnica
+infrastructure.ai.LabelReadingAiConfig	infrastructure.config.ai.LabelReadingAiConfig	Composição e configuração
+infrastructure.ai.LabelReadingJson	infrastructure.ai.LabelReadingJson	Integração técnica
+infrastructure.ai.LlmErrorClassifier	infrastructure.ai.LlmErrorClassifier	Integração técnica
+infrastructure.ai.OpenAiAudioTranscriptionAdapter	infrastructure.ai.OpenAiAudioTranscriptionAdapter	Integração técnica
+infrastructure.ai.ShopBriefingAdvisor	infrastructure.ai.ShopBriefingAdvisor	Integração técnica
+infrastructure.ai.SpringAiAnaChatAdapter	infrastructure.ai.SpringAiAnaChatAdapter	Integração técnica
+infrastructure.ai.SpringAiAnaChatAdapter.StreamTurn	infrastructure.ai.StreamTurn	Tipo extraído em arquivo próprio
+infrastructure.ai.SpringAiAnaChatAdapter.TurnText	infrastructure.ai.TurnText	Tipo extraído em arquivo próprio
+infrastructure.ai.SpringAiInsightsLlmAdapter	infrastructure.ai.SpringAiInsightsLlmAdapter	Integração técnica
+infrastructure.ai.SpringAiInvoiceExtractionAdapter	infrastructure.ai.SpringAiInvoiceExtractionAdapter	Integração técnica
+infrastructure.ai.SpringAiLabelExtractionAdapter	infrastructure.ai.SpringAiLabelExtractionAdapter	Integração técnica
+infrastructure.ai.StockImportAiConfig	infrastructure.config.ai.StockImportAiConfig	Composição e configuração
+infrastructure.ai.ToolResult	infrastructure.ai.ToolResult	Integração técnica
+infrastructure.ai.ToolResult.Status	infrastructure.ai.ToolResultStatus	Tipo extraído em arquivo próprio
+infrastructure.ai.TranscriptionAiConfig	infrastructure.config.ai.TranscriptionAiConfig	Composição e configuração
+infrastructure.ai.config.AiFeatureSettings	infrastructure.config.ai.AiFeatureSettings	Composição e configuração
+infrastructure.ai.config.AiProvider	infrastructure.config.ai.AiProvider	Composição e configuração
+infrastructure.ai.config.ChatModelFactory	infrastructure.config.ai.ChatModelFactory	Composição e configuração
+infrastructure.ai.config.ConditionalOnAiFeature	infrastructure.config.ai.ConditionalOnAiFeature	Composição e configuração
+infrastructure.ai.config.ModelCapabilities	infrastructure.config.ai.ModelCapabilities	Composição e configuração
+infrastructure.ai.config.ModelCapabilities.ThinkingControl	infrastructure.config.ai.ThinkingControl	Tipo extraído em arquivo próprio
+infrastructure.ai.config.OnAiFeatureCondition	infrastructure.config.ai.OnAiFeatureCondition	Composição e configuração
+infrastructure.ai.config.ThinkingPolicy	infrastructure.config.ai.ThinkingPolicy	Composição e configuração
+infrastructure.auth.GoogleTokenVerifierAdapter	infrastructure.auth.GoogleTokenVerifierAdapter	Integração técnica
+infrastructure.auth.JwtTokenAdapter	infrastructure.auth.JwtTokenAdapter	Integração técnica
+infrastructure.auth.RefreshTokenAdapter	infrastructure.persistence.adapter.RefreshTokenRepositoryAdapter	Implementação da porta de persistência
+infrastructure.config.AsyncConfig	infrastructure.config.AsyncConfig	Composição e configuração
+infrastructure.config.ClockConfig	infrastructure.config.ClockConfig	Composição e configuração
+infrastructure.config.FirebaseConfig	infrastructure.config.FirebaseConfig	Composição e configuração
+infrastructure.config.LanStorageEndpointPostProcessor	infrastructure.config.LanStorageEndpointPostProcessor	Composição e configuração
+infrastructure.config.ObjectStorageConfig	infrastructure.config.ObjectStorageConfig	Composição e configuração
+infrastructure.config.OpenApiConfig	infrastructure.config.OpenApiConfig	Composição e configuração
+infrastructure.config.RabbitMQConfig	infrastructure.config.RabbitMQConfig	Composição e configuração
+infrastructure.config.RedisConfig	infrastructure.config.RedisConfig	Composição e configuração
+infrastructure.config.SchedulingConfig	infrastructure.config.SchedulingConfig	Composição e configuração
+infrastructure.config.SecurityConfig	infrastructure.config.SecurityConfig	Composição e configuração
+infrastructure.config.ShopProfileConfig	infrastructure.config.ShopProfileConfig	Composição e configuração
+infrastructure.gateway.AnnouncementGatewayImpl	infrastructure.persistence.adapter.AnnouncementRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.ComponentAliasGatewayImpl	infrastructure.persistence.adapter.ComponentAliasRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.ComponentGatewayImpl	infrastructure.persistence.adapter.ComponentPartRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.ConversationGatewayImpl	infrastructure.persistence.adapter.ConversationRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.DeliveryBacklog	domain.model.ticket.DeliveryBacklog	Modelo ou regra de negócio
+infrastructure.gateway.DeliveryClaim	domain.model.ticket.DeliveryClaim	Modelo ou regra de negócio
+infrastructure.gateway.DemandGatewayImpl	infrastructure.persistence.adapter.DemandRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.InsightJobGatewayImpl	infrastructure.persistence.adapter.InsightJobRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.MarketSnapshotGatewayImpl	infrastructure.persistence.adapter.MarketSnapshotRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.MarketViewGatewayImpl	infrastructure.persistence.adapter.MarketViewRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.MarketViewSql	infrastructure.persistence.adapter.MarketViewSql	Implementação da porta de persistência
+infrastructure.gateway.OrderGatewayImpl	infrastructure.persistence.adapter.OrderRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.OrderItemGatewayImpl	infrastructure.persistence.adapter.OrderItemRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.OrderPhotoGatewayImpl	infrastructure.persistence.adapter.OrderPhotoRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.OrderReportRows	infrastructure.persistence.adapter.OrderReportRows	Implementação da porta de persistência
+infrastructure.gateway.OrderStatusEventGatewayImpl	infrastructure.persistence.adapter.OrderStatusEventRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.PasswordEventGatewayImpl	infrastructure.persistence.adapter.PasswordEventRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.RedisAnaConversationMemory	infrastructure.cache.RedisAnaConversationMemoryAdapter	Integração técnica
+infrastructure.gateway.RedisAnaSuggestionStore	infrastructure.cache.RedisAnaSuggestionStoreAdapter	Integração técnica
+infrastructure.gateway.RedisConversationListVersion	infrastructure.cache.RedisConversationListVersionAdapter	Integração técnica
+infrastructure.gateway.ShopSnapshotLoaderImpl	application.usecase.chat.LoadShopSnapshotService	Orquestração ou política da aplicação
+infrastructure.gateway.StockImportGatewayImpl	infrastructure.persistence.adapter.StockImportRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.StockManagementGatewayImpl	application.usecase.component.ManageComponentStockService	Orquestração ou política da aplicação
+infrastructure.gateway.TicketDeliveryQueue	infrastructure.persistence.adapter.TicketDeliveryRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.TicketGatewayImpl	infrastructure.persistence.adapter.TicketRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.UploadIntentGatewayImpl	infrastructure.persistence.adapter.UploadIntentRepositoryAdapter	Implementação da porta de persistência
+infrastructure.gateway.UserGatewayImpl	infrastructure.persistence.adapter.UserRepositoryAdapter	Implementação da porta de persistência
+infrastructure.handler.AnnouncementExceptionHandler	presentation.rest.handler.AnnouncementExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.AuthExceptionHandler	presentation.rest.handler.AuthExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.ChatExceptionHandler	presentation.rest.handler.ChatExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.ComponentExceptionHandler	presentation.rest.handler.ComponentExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.DemandExceptionHandler	presentation.rest.handler.DemandExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.GenericExceptionHandler	presentation.rest.handler.GenericExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.GlobalExceptionHandler	presentation.rest.handler.GlobalExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.MailExceptionHandler	presentation.rest.handler.MailExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.MarketExceptionHandler	presentation.rest.handler.MarketExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.OrderExceptionHandler	presentation.rest.handler.OrderExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.OrderItemExceptionHandler	presentation.rest.handler.OrderItemExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.StockImportExceptionHandler	presentation.rest.handler.StockImportExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.StorageExceptionHandler	presentation.rest.handler.StorageExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.TicketExceptionHandler	presentation.rest.handler.TicketExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.TranscriptionExceptionHandler	presentation.rest.handler.TranscriptionExceptionHandler	Tradução de erros HTTP
+infrastructure.handler.UserExceptionHandler	presentation.rest.handler.UserExceptionHandler	Tradução de erros HTTP
+infrastructure.logging.HttpServerObservationConvention	infrastructure.logging.HttpServerObservationConvention	Integração técnica
+infrastructure.logging.MdcKeys	infrastructure.logging.MdcKeys	Integração técnica
+infrastructure.logging.MdcTaskDecorator	infrastructure.logging.MdcTaskDecorator	Integração técnica
+infrastructure.logging.RequestMdcFilter	infrastructure.logging.RequestMdcFilter	Integração técnica
+infrastructure.mapper.AnnouncementMapper	infrastructure.persistence.mapper.AnnouncementMapper	Conversão entre persistência e domínio
+infrastructure.mapper.ChatPersistenceMapper	infrastructure.persistence.mapper.ChatMapper	Conversão entre persistência e domínio
+infrastructure.mapper.ComponentPartMapper	infrastructure.persistence.mapper.ComponentPartMapper	Conversão entre persistência e domínio
+infrastructure.mapper.DemandMapper	infrastructure.persistence.mapper.DemandMapper	Conversão entre persistência e domínio
+infrastructure.mapper.InsightJobPersistenceMapper	infrastructure.persistence.mapper.InsightJobMapper	Conversão entre persistência e domínio
+infrastructure.mapper.InsightsPayloadCodec	infrastructure.persistence.mapper.InsightsPayloadCodec	Conversão entre persistência e domínio
+infrastructure.mapper.InsightsPayloadJsonMapper	infrastructure.persistence.mapper.InsightsPayloadJsonMapper	Conversão entre persistência e domínio
+infrastructure.mapper.OrderItemMapper	infrastructure.persistence.mapper.OrderItemMapper	Conversão entre persistência e domínio
+infrastructure.mapper.OrderMapper	infrastructure.persistence.mapper.OrderMapper	Conversão entre persistência e domínio
+infrastructure.mapper.PasswordEventMapper	infrastructure.persistence.mapper.PasswordEventMapper	Conversão entre persistência e domínio
+infrastructure.mapper.RefreshTokenMapper	infrastructure.persistence.mapper.RefreshTokenMapper	Conversão entre persistência e domínio
+infrastructure.mapper.StockImportPersistenceMapper	infrastructure.persistence.mapper.StockImportMapper	Conversão entre persistência e domínio
+infrastructure.mapper.TicketMapper	infrastructure.persistence.mapper.TicketMapper	Conversão entre persistência e domínio
+infrastructure.mapper.TicketSlackMapper	infrastructure.client.slack.TicketSlackMapper	Integração técnica
+infrastructure.mapper.UserMapper	infrastructure.persistence.mapper.UserMapper	Conversão entre persistência e domínio
+infrastructure.messaging.AfterCommitOrderEventPublisher	infrastructure.messaging.AfterCommitOrderEventPublisherAdapter	Integração técnica
+infrastructure.messaging.producers.NotificationProducer	infrastructure.messaging.producers.NotificationGatewayAdapter	Integração técnica
+infrastructure.metrics.AiMetrics	infrastructure.metrics.AiMetricsAdapter	Integração técnica
+infrastructure.metrics.FeatureMetrics	infrastructure.metrics.FeatureMetrics	Integração técnica
+infrastructure.metrics.MicrometerMetricsAdapter	infrastructure.metrics.MicrometerMetricsAdapter	Integração técnica
+infrastructure.metrics.MicrometerMetricsAdapter.MeterSpec	infrastructure.metrics.MeterSpec	Tipo extraído em arquivo próprio
+infrastructure.metrics.TicketLifecycleMetrics	infrastructure.metrics.TicketLifecycleMetrics	Integração técnica
+infrastructure.nfe.DomNfeXmlParser	infrastructure.nfe.DomNfeXmlGatewayAdapter	Integração técnica
+infrastructure.pdf.ITextPdfExportAdapter	infrastructure.pdf.ITextPdfExportAdapter	Integração técnica
+infrastructure.pdf.ITextPdfInspector	infrastructure.pdf.ITextPdfInspectorGatewayAdapter	Integração técnica
+infrastructure.persistence.entity.AnnouncementJpaEntity	infrastructure.persistence.entity.AnnouncementJpaEntity	Representação do banco
+infrastructure.persistence.entity.ChatConversationJpaEntity	infrastructure.persistence.entity.ChatConversationJpaEntity	Representação do banco
+infrastructure.persistence.entity.ChatMessageJpaEntity	infrastructure.persistence.entity.ChatMessageJpaEntity	Representação do banco
+infrastructure.persistence.entity.ComponentPartJpaEntity	infrastructure.persistence.entity.ComponentPartJpaEntity	Representação do banco
+infrastructure.persistence.entity.ComponentSupplierAliasJpaEntity	infrastructure.persistence.entity.ComponentSupplierAliasJpaEntity	Representação do banco
+infrastructure.persistence.entity.DemandJpaEntity	infrastructure.persistence.entity.DemandJpaEntity	Representação do banco
+infrastructure.persistence.entity.InsightAttemptJpaEntity	infrastructure.persistence.entity.InsightAttemptJpaEntity	Representação do banco
+infrastructure.persistence.entity.InsightJobJpaEntity	infrastructure.persistence.entity.InsightJobJpaEntity	Representação do banco
+infrastructure.persistence.entity.MarketInsightPublicationJpaEntity	infrastructure.persistence.entity.MarketInsightPublicationJpaEntity	Representação do banco
+infrastructure.persistence.entity.OrderItemJpaEntity	infrastructure.persistence.entity.OrderItemJpaEntity	Representação do banco
+infrastructure.persistence.entity.OrderJpaEntity	infrastructure.persistence.entity.OrderJpaEntity	Representação do banco
+infrastructure.persistence.entity.OrderPhotoJpaEntity	infrastructure.persistence.entity.OrderPhotoJpaEntity	Representação do banco
+infrastructure.persistence.entity.OrderStatusEventJpaEntity	infrastructure.persistence.entity.OrderStatusEventJpaEntity	Representação do banco
+infrastructure.persistence.entity.PasswordEventJpaEntity	infrastructure.persistence.entity.PasswordEventJpaEntity	Representação do banco
+infrastructure.persistence.entity.RefreshTokenJpaEntity	infrastructure.persistence.entity.RefreshTokenJpaEntity	Representação do banco
+infrastructure.persistence.entity.StockImportFileJpaEntity	infrastructure.persistence.entity.StockImportFileJpaEntity	Representação do banco
+infrastructure.persistence.entity.StockImportItemJpaEntity	infrastructure.persistence.entity.StockImportItemJpaEntity	Representação do banco
+infrastructure.persistence.entity.StockImportJpaEntity	infrastructure.persistence.entity.StockImportJpaEntity	Representação do banco
+infrastructure.persistence.entity.StorageUploadJpaEntity	infrastructure.persistence.entity.StorageUploadJpaEntity	Representação do banco
+infrastructure.persistence.entity.TicketDelivery	infrastructure.persistence.entity.TicketDeliveryJpaEntity	Representação do banco
+infrastructure.persistence.entity.TicketJpaEntity	infrastructure.persistence.entity.TicketJpaEntity	Representação do banco
+infrastructure.persistence.entity.UserJpaEntity	infrastructure.persistence.entity.UserJpaEntity	Representação do banco
+infrastructure.persistence.repository.AnnouncementRepository	infrastructure.persistence.repository.AnnouncementJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.ChatConversationJpaRepository	infrastructure.persistence.repository.ChatConversationJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.ChatMessageJpaRepository	infrastructure.persistence.repository.ChatMessageJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.ComponentJpaRepository	infrastructure.persistence.repository.ComponentJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.ComponentSupplierAliasJpaRepository	infrastructure.persistence.repository.ComponentSupplierAliasJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.DeliveryQueueStats	infrastructure.persistence.repository.DeliveryQueueStats	Acesso ao banco
+infrastructure.persistence.repository.DemandRepository	infrastructure.persistence.repository.DemandJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.InsightAttemptJpaRepository	infrastructure.persistence.repository.InsightAttemptJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.InsightJobJpaRepository	infrastructure.persistence.repository.InsightJobJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.MarketInsightPublicationJpaRepository	infrastructure.persistence.repository.MarketInsightPublicationJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.OrderItemJpaRepository	infrastructure.persistence.repository.OrderItemJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.OrderJpaRepository	infrastructure.persistence.repository.OrderJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.OrderPhotoJpaRepository	infrastructure.persistence.repository.OrderPhotoJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.OrderStatusEventJpaRepository	infrastructure.persistence.repository.OrderStatusEventJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.PasswordEventRepository	infrastructure.persistence.repository.PasswordEventJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.RefreshTokenRepository	infrastructure.persistence.repository.RefreshTokenJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.StockImportFileJpaRepository	infrastructure.persistence.repository.StockImportFileJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.StockImportJpaRepository	infrastructure.persistence.repository.StockImportJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.StorageUploadJpaRepository	infrastructure.persistence.repository.StorageUploadJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.TicketDeliveryRepository	infrastructure.persistence.repository.TicketDeliveryJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.TicketJpaRepository	infrastructure.persistence.repository.TicketJpaRepository	Acesso ao banco
+infrastructure.persistence.repository.UserJpaRepository	infrastructure.persistence.repository.UserJpaRepository	Acesso ao banco
+infrastructure.rest.RestHttpClient	infrastructure.client.RestHttpClient	Integração técnica
+infrastructure.rest.slack.SlackBlock	infrastructure.client.slack.SlackBlock	Integração técnica
+infrastructure.rest.slack.SlackElement	infrastructure.client.slack.SlackElement	Integração técnica
+infrastructure.rest.slack.SlackMessage	infrastructure.client.slack.SlackMessage	Integração técnica
+infrastructure.rest.slack.SlackText	infrastructure.client.slack.SlackText	Integração técnica
+infrastructure.rest.slack.SlackTicketNotifier	infrastructure.client.slack.SlackTicketNotificationGatewayAdapter	Integração técnica
+infrastructure.scheduling.ChatHistoryPurgeJob	application.usecase.chat.PurgeDeletedConversationsService	Responsabilidade extraída em tipo próprio
+infrastructure.scheduling.ChatHistoryPurgeJob	infrastructure.scheduling.ChatHistoryPurgeJob	Integração técnica
+infrastructure.scheduling.InsightJobWorker	infrastructure.scheduling.InsightJobWorker	Integração técnica
+infrastructure.scheduling.MarketSnapshotPoller	infrastructure.scheduling.MarketSnapshotPoller	Integração técnica
+infrastructure.scheduling.StockImportWorker	application.usecase.stockimport.PurgeStockImportFilesService	Responsabilidade extraída em tipo próprio
+infrastructure.scheduling.StockImportWorker	infrastructure.scheduling.StockImportWorkerAdapter	Integração técnica
+infrastructure.scheduling.StorageUploadSweeper	application.usecase.storage.PurgeAbandonedUploadsService	Responsabilidade extraída em tipo próprio
+infrastructure.scheduling.StorageUploadSweeper	infrastructure.scheduling.StorageUploadSweeper	Integração técnica
+infrastructure.scheduling.TicketNotificationWorker	application.usecase.ticket.DispatchTicketNotificationsService	Responsabilidade extraída em tipo próprio
+infrastructure.scheduling.TicketNotificationWorker	infrastructure.metrics.TicketDeliveryGatewayAdapter	Responsabilidade extraída em tipo próprio
+infrastructure.scheduling.TicketNotificationWorker	infrastructure.scheduling.TicketNotificationWorker	Integração técnica
+infrastructure.security.AuthContextFilter	infrastructure.security.AuthContextFilter	Integração técnica
+infrastructure.security.JsonAccessDeniedHandler	infrastructure.security.JsonAccessDeniedHandler	Integração técnica
+infrastructure.security.JsonAuthenticationEntryPoint	infrastructure.security.JsonAuthenticationEntryPoint	Integração técnica
+infrastructure.security.RateLimitFilter	infrastructure.security.RateLimitFilter	Integração técnica
+infrastructure.security.SecurityContextCurrentUserId	infrastructure.security.SecurityContextCurrentUserAdapter	Integração técnica
+infrastructure.security.SecurityErrorWriter	infrastructure.security.SecurityErrorWriter	Integração técnica
+infrastructure.seed.DataInitializer	infrastructure.seed.DataInitializer	Integração técnica
+infrastructure.seed.DataInitializer.DemandEntry	infrastructure.seed.DemandEntry	Tipo extraído em arquivo próprio
+infrastructure.seed.LegacyOrderStatusBackfill	infrastructure.seed.LegacyOrderStatusBackfill	Integração técnica
+infrastructure.storage.PresignedReadCache	infrastructure.storage.PresignedReadCache	Integração técnica
+infrastructure.storage.PresignedReadCache.Signed	infrastructure.storage.PresignedReadCacheSigned	Tipo extraído em arquivo próprio
+infrastructure.storage.S3ObjectStorageAdapter	infrastructure.storage.S3ObjectStorageAdapter	Integração técnica
+	application.dto.announcement.AnnouncementType	Entrada ou resultado da aplicação
+	application.dto.chat.ChatMessagePageResult	Entrada ou resultado da aplicação
+	application.dto.chat.ChatMessageResult	Entrada ou resultado da aplicação
+	application.dto.chat.ConversationResult	Entrada ou resultado da aplicação
+	application.dto.chat.ListConversationsResult	Entrada ou resultado da aplicação
+	application.dto.insights.EvidenceView	Entrada ou resultado da aplicação
+	application.dto.insights.InsightItemView	Entrada ou resultado da aplicação
+	application.dto.insights.MarketInsightsProjection	Entrada ou resultado da aplicação
+	application.dto.insights.MarketInsightsView	Entrada ou resultado da aplicação
+	application.dto.insights.MatchCoverageView	Entrada ou resultado da aplicação
+	application.dto.insights.RequestInsightJobResult	Entrada ou resultado da aplicação
+	application.dto.insights.RisingProductView	Entrada ou resultado da aplicação
+	application.dto.order.ApprovalDecision	Entrada ou resultado da aplicação
+	application.dto.order.OrderActor	Entrada ou resultado da aplicação
+	application.dto.order.OrderOutcome	Entrada ou resultado da aplicação
+	application.dto.order.OrderPhotoKind	Entrada ou resultado da aplicação
+	application.dto.order.OrderStatus	Entrada ou resultado da aplicação
+	application.dto.order.OrderStatusEventResult	Entrada ou resultado da aplicação
+	application.dto.order.PublicShopDetails	Entrada ou resultado da aplicação
+	application.dto.order.ReadApplianceLabelResult	Entrada ou resultado da aplicação
+	application.dto.stockimport.ComponentStockResult	Entrada ou resultado da aplicação
+	application.dto.stockimport.MatchCandidateResult	Entrada ou resultado da aplicação
+	application.dto.stockimport.NewComponentCommand	Entrada ou resultado da aplicação
+	application.dto.stockimport.ReviewStockImportCommand	Entrada ou resultado da aplicação
+	application.dto.stockimport.ReviewStockImportLineCommand	Entrada ou resultado da aplicação
+	application.dto.stockimport.StockImportFailureReason	Entrada ou resultado da aplicação
+	application.dto.stockimport.StockImportItemAction	Entrada ou resultado da aplicação
+	application.dto.stockimport.StockImportItemWarning	Entrada ou resultado da aplicação
+	application.dto.stockimport.StockImportLineResult	Entrada ou resultado da aplicação
+	application.dto.stockimport.StockImportMatchType	Entrada ou resultado da aplicação
+	application.dto.stockimport.StockImportResult	Entrada ou resultado da aplicação
+	application.dto.stockimport.StockImportSourceType	Entrada ou resultado da aplicação
+	application.dto.stockimport.StockImportStage	Entrada ou resultado da aplicação
+	application.dto.stockimport.StockImportStatus	Entrada ou resultado da aplicação
+	application.dto.stockimport.StockImportWarning	Entrada ou resultado da aplicação
+	application.dto.ticket.CreateTicketResult	Entrada ou resultado da aplicação
+	application.dto.ticket.Ticket	Entrada ou resultado da aplicação
+	application.dto.ticket.TicketDetail	Entrada ou resultado da aplicação
+	application.dto.ticket.TicketOrigin	Entrada ou resultado da aplicação
+	application.dto.ticket.TicketReceipt	Entrada ou resultado da aplicação
+	application.dto.ticket.TicketStatus	Entrada ou resultado da aplicação
+	application.dto.ticket.TicketSummary	Entrada ou resultado da aplicação
+	application.dto.transcription.TranscribeAudioCommand	Entrada ou resultado da aplicação
+	application.dto.user.UserType	Entrada ou resultado da aplicação
+	application.exception.ConversationCreationConflictException	Suporte ao módulo
+	application.port.in.chat.PurgeDeletedConversationsUseCase	Porta de entrada
+	application.port.in.chat.QueryShopDataUseCase	Porta de entrada
+	application.port.in.stockimport.PurgeStockImportFilesUseCase	Porta de entrada
+	application.port.in.storage.PurgeAbandonedUploadsUseCase	Porta de entrada
+	application.port.in.ticket.DispatchTicketNotificationsUseCase	Porta de entrada
+	application.port.out.DashboardReadGateway	Porta de integração
+	application.port.out.PasswordHashGateway	Porta de integração
+	application.port.out.TicketDeliveryGateway	Porta de integração
+	application.usecase.insights.InsightJobResources	Orquestração ou política da aplicação
+	application.usecase.stockimport.MatchStockComponentService	Orquestração ou política da aplicação
+	application.usecase.ticket.TicketResultMapper	Orquestração ou política da aplicação
+	application.usecase.transaction.ComponentAliasTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.ComponentPartTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.ConversationAppendTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.ConversationTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.DashboardReadTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.DemandTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.InsightJobTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.OrderItemTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.OrderPhotoTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.OrderStatusEventTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.OrderTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.RefreshTokenTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.StockImportTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.TicketDeliveryTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.TicketTransactions	Orquestração ou política da aplicação
+	application.usecase.transaction.UploadIntentTransactions	Orquestração ou política da aplicação
+	domain.exception.BusinessException	Erro de negócio
+	domain.model.AnnouncementBuilder	Modelo ou regra de negócio
+	domain.model.ComponentPartBuilder	Modelo ou regra de negócio
+	domain.model.DemandBuilder	Modelo ou regra de negócio
+	domain.model.PasswordEventBuilder	Modelo ou regra de negócio
+	domain.model.RefreshTokenBuilder	Modelo ou regra de negócio
+	domain.model.TicketBuilder	Modelo ou regra de negócio
+	domain.model.UserBuilder	Modelo ou regra de negócio
+	domain.model.market.ProductKey	Modelo ou regra de negócio
+	domain.model.order.OrderBuilder	Modelo ou regra de negócio
+	domain.model.order.OrderItemBuilder	Modelo ou regra de negócio
+	domain.model.stockimport.StockImportBuilder	Modelo ou regra de negócio
+	domain.model.stockimport.StockImportItemBuilder	Modelo ou regra de negócio
+	domain.model.ticket.TicketDelivery	Modelo ou regra de negócio
+	domain.repository.ConversationAppendRepository	Contrato de persistência
+	domain.repository.ConversationHistoryRepository	Contrato de persistência
+	domain.repository.TicketDeliveryRepository	Contrato de persistência
+	domain.service.transcription.AudioClipValidator	Serviço de domínio
+	infrastructure.auth.PasswordHashGatewayAdapter	Integração técnica
+	infrastructure.cache.CacheTypeIdResolver	Integração técnica
+	infrastructure.cache.CacheTypeResolverBuilder	Integração técnica
+	infrastructure.cache.CompatibleCacheSerializer	Integração técnica
+	infrastructure.client.slack.SlackBlockBuilder	Integração técnica
+	infrastructure.client.slack.SlackElementBuilder	Integração técnica
+	infrastructure.client.slack.SlackMessageBuilder	Integração técnica
+	infrastructure.client.slack.SlackTextBuilder	Integração técnica
+	infrastructure.config.PersistenceTransactionConfiguration	Composição e configuração
+	infrastructure.config.UseCaseCacheConfiguration	Composição e configuração
+	infrastructure.config.UseCaseCacheOperations	Composição e configuração
+	infrastructure.config.UseCaseConfiguration	Composição e configuração
+	infrastructure.persistence.entity.AnnouncementJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.ChatConversationJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.ChatMessageJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.ComponentPartJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.ComponentSupplierAliasJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.DemandJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.InsightAttemptJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.InsightJobJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.MarketInsightPublicationJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.OrderItemJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.OrderJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.OrderPhotoJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.OrderStatusEventJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.PasswordEventJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.RefreshTokenJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.StockImportFileJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.StockImportItemJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.StockImportJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.StorageUploadJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.entity.UserJpaEntityBuilder	Representação do banco
+	infrastructure.persistence.mapper.TicketDeliveryMapper	Conversão entre persistência e domínio

@@ -1,23 +1,31 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.application.controller.impl.ChatConversationController;
-import com.undercontroll.application.mapper.ChatConversationDtoMapperImpl;
+import com.undercontroll.presentation.rest.controller.ChatConversationController;
+import com.undercontroll.application.dto.chat.ListConversationMessagesCommand;
+import com.undercontroll.application.dto.chat.ListConversationMessagesResult;
+import com.undercontroll.application.dto.chat.ListConversationsCommand;
+import com.undercontroll.application.dto.chat.RenameConversationCommand;
+import com.undercontroll.presentation.rest.mapper.ChatConversationDtoMapperImpl;
+import com.undercontroll.application.port.in.chat.DeleteConversationUseCase;
+import com.undercontroll.application.port.in.chat.GetConversationUseCase;
+import com.undercontroll.application.port.in.chat.ListConversationMessagesUseCase;
+import com.undercontroll.application.port.in.chat.ListConversationsUseCase;
+import com.undercontroll.application.port.in.chat.RenameConversationUseCase;
+import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.domain.exception.ConversationNotFoundException;
 import com.undercontroll.domain.exception.InvalidChatHistoryRequestException;
-import com.undercontroll.domain.gateway.TokenGateway;
-import com.undercontroll.domain.model.chat.AnaReply;
-import com.undercontroll.domain.model.chat.ChatMessage;
+import com.undercontroll.domain.model.chat.AnaReplyState;
+import com.undercontroll.domain.model.chat.ChatMessageRole;
 import com.undercontroll.domain.model.chat.Conversation;
 import com.undercontroll.domain.model.chat.ConversationPage;
 import com.undercontroll.domain.model.chat.MessagePage;
 import com.undercontroll.domain.model.chat.StoredChatMessage;
-import com.undercontroll.domain.usecase.chat.DeleteConversationPort;
-import com.undercontroll.domain.usecase.chat.GetConversationPort;
-import com.undercontroll.domain.usecase.chat.ListConversationMessagesPort;
-import com.undercontroll.domain.usecase.chat.ListConversationsPort;
-import com.undercontroll.domain.usecase.chat.RenameConversationPort;
+import com.undercontroll.domain.model.chat.TitleSource;
 import com.undercontroll.infrastructure.config.SecurityConfig;
-import com.undercontroll.infrastructure.handler.ChatExceptionHandler;
+import com.undercontroll.presentation.rest.handler.GlobalExceptionHandler;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,13 +37,7 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
-import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
-
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -46,7 +48,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@Import({SecurityConfig.class, ChatExceptionHandler.class, ChatConversationDtoMapperImpl.class})
+@Import({SecurityConfig.class, GlobalExceptionHandler.class, ChatConversationDtoMapperImpl.class})
 @AutoConfigureMockMvc
 @WebMvcTest(ChatConversationController.class)
 class ChatConversationControllerTest {
@@ -54,21 +56,21 @@ class ChatConversationControllerTest {
     private static final String BASE = "/v1/api/chats/conversations";
     private static final Instant NOW = Instant.parse("2026-11-07T12:00:00Z");
     private static final Conversation CONVERSATION = new Conversation(
-            9L, 7, "kitchen", "Motores", Conversation.TitleSource.AUTO, "Temos 2.", 2, 2, NOW, NOW, NOW);
+            9L, 7, "kitchen", "Motores", TitleSource.AUTO, "Temos 2.", 2, 2, NOW, NOW, NOW);
 
     @Autowired
     private MockMvc mockMvc;
 
     @MockitoBean
-    private ListConversationsPort listConversationsPort;
+    private ListConversationsUseCase listConversationsPort;
     @MockitoBean
-    private GetConversationPort getConversationPort;
+    private GetConversationUseCase getConversationPort;
     @MockitoBean
-    private ListConversationMessagesPort listConversationMessagesPort;
+    private ListConversationMessagesUseCase listConversationMessagesPort;
     @MockitoBean
-    private RenameConversationPort renameConversationPort;
+    private RenameConversationUseCase renameConversationPort;
     @MockitoBean
-    private DeleteConversationPort deleteConversationPort;
+    private DeleteConversationUseCase deleteConversationPort;
     @MockitoBean
     private TokenGateway tokenGateway;
 
@@ -76,8 +78,8 @@ class ChatConversationControllerTest {
     @WithMockUser(username = "7", roles = "ADMINISTRATOR")
     @DisplayName("list returns summaries with the public id and next cursor, never cached by clients")
     void list() throws Exception {
-        when(listConversationsPort.execute(new ListConversationsPort.Input("abc", 5)))
-                .thenReturn(new ConversationPage(new ArrayList<>(List.of(CONVERSATION)), "next"));
+        when(listConversationsPort.execute(new ListConversationsCommand("abc", 5)))
+                .thenReturn(com.undercontroll.application.dto.chat.ListConversationsResult.from(new ConversationPage(new ArrayList<>(List.of(CONVERSATION)), "next")));
 
         mockMvc.perform(get(BASE).param("cursor", "abc").param("limit", "5"))
                 .andExpect(status().isOk())
@@ -95,11 +97,11 @@ class ChatConversationControllerTest {
     @DisplayName("messages carry an ETag and answer 304 when it matches")
     void messagesWithEtag() throws Exception {
         MessagePage page = new MessagePage(new ArrayList<>(List.of(
-                new StoredChatMessage(1L, 1, ChatMessage.Role.USER, "Quantos motores?", AnaReply.State.COMPLETED, null, NOW),
-                new StoredChatMessage(2L, 2, ChatMessage.Role.ASSISTANT, "Tem", AnaReply.State.PARTIAL, "canceled", NOW))),
+                new StoredChatMessage(1L, 1, ChatMessageRole.USER, "Quantos motores?", AnaReplyState.COMPLETED, null, NOW),
+                new StoredChatMessage(2L, 2, ChatMessageRole.ASSISTANT, "Tem", AnaReplyState.PARTIAL, "canceled", NOW))),
                 null);
-        when(listConversationMessagesPort.execute(new ListConversationMessagesPort.Input("kitchen", null, null)))
-                .thenReturn(new ListConversationMessagesPort.Output(CONVERSATION, page, "9-2-latest-50"));
+        when(listConversationMessagesPort.execute(new ListConversationMessagesCommand("kitchen", null, null)))
+                .thenReturn(new ListConversationMessagesResult(CONVERSATION, page, "9-2-latest-50"));
 
         mockMvc.perform(get(BASE + "/kitchen/messages"))
                 .andExpect(status().isOk())
@@ -136,8 +138,8 @@ class ChatConversationControllerTest {
     @WithMockUser(username = "7", roles = "ADMINISTRATOR")
     @DisplayName("rename returns the summary and delete returns 204")
     void renameAndDelete() throws Exception {
-        when(renameConversationPort.execute(new RenameConversationPort.Input("kitchen", "Estoque")))
-                .thenReturn(CONVERSATION);
+        when(renameConversationPort.execute(new RenameConversationCommand("kitchen", "Estoque")))
+                .thenReturn(com.undercontroll.application.dto.chat.ConversationResult.from(CONVERSATION));
 
         mockMvc.perform(patch(BASE + "/kitchen").contentType(MediaType.APPLICATION_JSON).content("{\"title\":\"Estoque\"}"))
                 .andExpect(status().isOk())

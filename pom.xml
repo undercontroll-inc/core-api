@@ -45,6 +45,12 @@
     </dependencyManagement>
     <dependencies>
         <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit</artifactId>
+            <version>1.3.0</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>
             <version>1.6.3</version>
@@ -244,19 +250,19 @@
                                 <rule>
                                     <element>PACKAGE</element>
                                     <includes>
-                                        <include>com.undercontroll.application.controller.impl</include>
-                                        <include>com.undercontroll.application.controller.sse</include>
-                                        <include>com.undercontroll.application.mapper</include>
-                                        <include>com.undercontroll.domain.gateway</include>
-                                        <include>com.undercontroll.application.dto.chat</include>
+                                        <include>com.undercontroll.presentation.rest.controller</include>
+                                        <include>com.undercontroll.presentation.rest.sse</include>
+                                        <include>com.undercontroll.presentation.rest.mapper</include>
+                                        <include>com.undercontroll.application.port.out</include>
+                                        <include>com.undercontroll.presentation.rest.response.chat</include>
                                         <include>com.undercontroll.infrastructure.ai</include>
-                                        <include>com.undercontroll.infrastructure.ai.config</include>
-                                        <include>com.undercontroll.domain.insight</include>
-                                        <include>com.undercontroll.domain.market</include>
+                                        <include>com.undercontroll.infrastructure.config.ai</include>
+                                        <include>com.undercontroll.domain.service.insight</include>
+                                        <include>com.undercontroll.domain.service.market</include>
                                         <include>com.undercontroll.domain.model</include>
                                         <include>com.undercontroll.domain.model.*</include>
-                                        <include>com.undercontroll.domain.support</include>
-                                        <include>com.undercontroll.domain.usecase.*</include>
+                                        <include>com.undercontroll.domain.service.text</include>
+                                        <include>com.undercontroll.application.usecase.*</include>
                                         <include>com.undercontroll.infrastructure.logging</include>
                                         <include>com.undercontroll.infrastructure.messaging.producers</include>
                                         <include>com.undercontroll.infrastructure.metrics</include>

@@ -1,10 +1,11 @@
 package com.undercontroll.infrastructure.config;
 
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.undercontroll.infrastructure.cache.CacheTypeResolverBuilder;
+import com.undercontroll.infrastructure.cache.CompatibleCacheSerializer;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.undercontroll.domain.usecase.chat.impl.ConversationReadQuery;
+import com.undercontroll.application.usecase.chat.ConversationReadQuery;
 import org.springframework.boot.autoconfigure.data.redis.RedisProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.cache.annotation.CachingConfigurer;
@@ -19,7 +20,6 @@ import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer;
 import org.springframework.data.redis.serializer.RedisSerializationContext;
 import org.springframework.data.redis.serializer.StringRedisSerializer;
-
 import java.time.Duration;
 
 @EnableCaching
@@ -37,13 +37,8 @@ public class RedisConfig implements CachingConfigurer {
         mapper.registerModule(new JavaTimeModule());
         mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
 
-        mapper.activateDefaultTyping(
-                mapper.getPolymorphicTypeValidator(),
-                ObjectMapper.DefaultTyping.EVERYTHING,
-                JsonTypeInfo.As.PROPERTY
-        );
-
-        return new GenericJackson2JsonRedisSerializer(mapper);
+        mapper.setDefaultTyping(new CacheTypeResolverBuilder(mapper.getPolymorphicTypeValidator()));
+        return new CompatibleCacheSerializer(mapper);
     }
 
     @Bean

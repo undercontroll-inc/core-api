@@ -1,20 +1,33 @@
 package com.undercontroll.application.controller;
 
-import com.undercontroll.domain.storage.PresignedUploadUrl;
-import java.time.Instant;
-import java.util.Map;
-import com.undercontroll.domain.model.AccessTokenClaims;
-import com.undercontroll.application.mapper.AnnouncementDtoMapperImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.application.dto.announcement.AnnouncementImageUploadDto;
+import com.undercontroll.presentation.rest.controller.AnnouncementController;
+import com.undercontroll.presentation.rest.request.announcement.AnnouncementImageUploadDto;
+import com.undercontroll.application.dto.announcement.AnnouncementOutput;
+import com.undercontroll.application.dto.announcement.CreateAnnouncementCommand;
+import com.undercontroll.presentation.rest.request.announcement.CreateAnnouncementRequest;
+import com.undercontroll.application.dto.announcement.CreateAnnouncementResult;
+import com.undercontroll.application.dto.announcement.GetAnnouncementsResult;
+import com.undercontroll.application.dto.announcement.UpdateAnnouncementCommand;
+import com.undercontroll.presentation.rest.request.announcement.UpdateAnnouncementRequest;
+import com.undercontroll.application.dto.announcement.UpdateAnnouncementResult;
+import com.undercontroll.presentation.rest.mapper.AnnouncementDtoMapperImpl;
+import com.undercontroll.application.port.in.announcement.CreateAnnouncementUseCase;
+import com.undercontroll.application.port.in.announcement.DeleteAnnouncementUseCase;
+import com.undercontroll.application.port.in.announcement.GetAnnouncementsUseCase;
+import com.undercontroll.application.port.in.announcement.GetLastAnnouncementUseCase;
+import com.undercontroll.application.port.in.announcement.UpdateAnnouncementUseCase;
+import com.undercontroll.application.port.out.TokenGateway;
 import com.undercontroll.domain.exception.InvalidAnnouncementException;
-import com.undercontroll.domain.enums.AnnouncementType;
-import com.undercontroll.domain.gateway.TokenGateway;
-import com.undercontroll.domain.usecase.announcement.*;
+import com.undercontroll.application.dto.auth.AccessTokenClaims;
+import com.undercontroll.application.dto.announcement.AnnouncementType;
+import com.undercontroll.application.dto.storage.PresignedUploadUrl;
 import com.undercontroll.infrastructure.config.SecurityConfig;
-import com.undercontroll.application.dto.announcement.CreateAnnouncementRequest;
-import com.undercontroll.application.dto.announcement.UpdateAnnouncementRequest;
-import com.undercontroll.application.controller.impl.AnnouncementController;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,11 +37,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Optional;
-
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
@@ -47,19 +55,19 @@ class AnnouncementControllerTest {
     private ObjectMapper objectMapper;
 
     @MockitoBean
-    private CreateAnnouncementPort createAnnouncement;
+    private CreateAnnouncementUseCase createAnnouncement;
 
     @MockitoBean
-    private GetAnnouncementsPort getAnnouncements;
+    private GetAnnouncementsUseCase getAnnouncements;
 
     @MockitoBean
-    private UpdateAnnouncementPort updateAnnouncement;
+    private UpdateAnnouncementUseCase updateAnnouncement;
 
     @MockitoBean
-    private DeleteAnnouncementPort deleteAnnouncement;
+    private DeleteAnnouncementUseCase deleteAnnouncement;
 
     @MockitoBean
-    private GetLastAnnouncementPort getLastAnnouncement;
+    private GetLastAnnouncementUseCase getLastAnnouncement;
 
     @MockitoBean
     private TokenGateway tokenGateway;
@@ -81,12 +89,12 @@ class AnnouncementControllerTest {
                 "New Feature", "We have a new feature available!", null, AnnouncementType.HOLIDAY
         );
 
-        CreateAnnouncementPort.Output response = new CreateAnnouncementPort.Output(
+        CreateAnnouncementResult response = new CreateAnnouncementResult(
                 1, "New Feature", "We have a new feature available!", null, AnnouncementType.HOLIDAY,
                 LocalDateTime.now(), LocalDateTime.now()
         );
 
-        when(createAnnouncement.execute(any(CreateAnnouncementPort.Input.class), anyString())).thenReturn(response);
+        when(createAnnouncement.execute(any(CreateAnnouncementCommand.class), anyString())).thenReturn(response);
 
         mockMvc.perform(post("/v1/api/announcements")
                         .header("Authorization", "Bearer admin-token")
@@ -97,7 +105,7 @@ class AnnouncementControllerTest {
                 .andExpect(jsonPath("$.title").value("New Feature"))
                 .andExpect(jsonPath("$.type").value("HOLIDAY"));
 
-        verify(createAnnouncement, times(1)).execute(any(CreateAnnouncementPort.Input.class), anyString());
+        verify(createAnnouncement, times(1)).execute(any(CreateAnnouncementCommand.class), anyString());
     }
 
     @Test
@@ -111,12 +119,12 @@ class AnnouncementControllerTest {
                 "New Feature", "We have a new feature available!", imageUpload, AnnouncementType.HOLIDAY
         );
 
-        CreateAnnouncementPort.Output response = new CreateAnnouncementPort.Output(
+        CreateAnnouncementResult response = new CreateAnnouncementResult(
                 1, "New Feature", "We have a new feature available!", uploadResponse, AnnouncementType.HOLIDAY,
                 LocalDateTime.now(), LocalDateTime.now()
         );
 
-        when(createAnnouncement.execute(any(CreateAnnouncementPort.Input.class), anyString())).thenReturn(response);
+        when(createAnnouncement.execute(any(CreateAnnouncementCommand.class), anyString())).thenReturn(response);
 
         mockMvc.perform(post("/v1/api/announcements")
                         .header("Authorization", "Bearer admin-token")
@@ -149,7 +157,7 @@ class AnnouncementControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isForbidden());
 
-        verify(createAnnouncement, never()).execute(any(CreateAnnouncementPort.Input.class), anyString());
+        verify(createAnnouncement, never()).execute(any(CreateAnnouncementCommand.class), anyString());
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -167,7 +175,7 @@ class AnnouncementControllerTest {
         );
 
         when(getAnnouncements.execute(any(), any(), any()))
-                .thenReturn(new GetAnnouncementsPort.Output(List.of(announcement1, announcement2), 2L, 1, 0, 10));
+                .thenReturn(new GetAnnouncementsResult(List.of(announcement1, announcement2), 2L, 1, 0, 10));
 
         mockMvc.perform(get("/v1/api/announcements")
                         .with(user("admin@example.com").roles("ADMINISTRATOR"))
@@ -190,7 +198,7 @@ class AnnouncementControllerTest {
     @DisplayName("GET /v1/api/announcements - should return 200 with empty list when no announcements found")
     void shouldReturn200WithEmptyListWhenNoAnnouncementsFound() throws Exception {
         when(getAnnouncements.execute(any(), any(), any()))
-                .thenReturn(new GetAnnouncementsPort.Output(List.of(), 0L, 0, 0, 10));
+                .thenReturn(new GetAnnouncementsResult(List.of(), 0L, 0, 0, 10));
 
         mockMvc.perform(get("/v1/api/announcements")
                         .with(user("admin@example.com").roles("ADMINISTRATOR"))
@@ -209,7 +217,7 @@ class AnnouncementControllerTest {
     @DisplayName("GET /v1/api/announcements - should use default pagination values when params not provided")
     void shouldUseDefaultPaginationWhenParamsNotProvided() throws Exception {
         when(getAnnouncements.execute(any(), any(), any()))
-                .thenReturn(new GetAnnouncementsPort.Output(List.of(), 0L, 0, 0, 10));
+                .thenReturn(new GetAnnouncementsResult(List.of(), 0L, 0, 0, 10));
 
         mockMvc.perform(get("/v1/api/announcements")
                         .with(user("admin@example.com").roles("ADMINISTRATOR")))
@@ -228,7 +236,7 @@ class AnnouncementControllerTest {
         );
 
         when(getAnnouncements.execute(any(), any(), any()))
-                .thenReturn(new GetAnnouncementsPort.Output(List.of(announcement), 1L, 1, 0, 10));
+                .thenReturn(new GetAnnouncementsResult(List.of(announcement), 1L, 1, 0, 10));
 
         mockMvc.perform(get("/v1/api/announcements")
                         .with(user("admin@example.com").roles("ADMINISTRATOR"))
@@ -248,7 +256,7 @@ class AnnouncementControllerTest {
     @DisplayName("GET /v1/api/announcements - should pass null type when type param is not provided")
     void shouldPassNullTypeWhenTypeParamNotProvided() throws Exception {
         when(getAnnouncements.execute(any(), any(), any()))
-                .thenReturn(new GetAnnouncementsPort.Output(List.of(), 0L, 0, 0, 10));
+                .thenReturn(new GetAnnouncementsResult(List.of(), 0L, 0, 0, 10));
 
         mockMvc.perform(get("/v1/api/announcements")
                         .with(user("admin@example.com").roles("ADMINISTRATOR")))
@@ -265,7 +273,7 @@ class AnnouncementControllerTest {
         );
 
         when(getAnnouncements.execute(any(), any(), any()))
-                .thenReturn(new GetAnnouncementsPort.Output(List.of(announcement), 1L, 1, 0, 10));
+                .thenReturn(new GetAnnouncementsResult(List.of(announcement), 1L, 1, 0, 10));
 
         mockMvc.perform(get("/v1/api/announcements")
                         .with(user("customer@example.com").roles("SCOPE_CUSTOMER"))
@@ -289,7 +297,7 @@ class AnnouncementControllerTest {
         );
 
         when(getAnnouncements.execute(any(), any(), any()))
-                .thenReturn(new GetAnnouncementsPort.Output(pageContent, 9L, 3, 0, 3));
+                .thenReturn(new GetAnnouncementsResult(pageContent, 9L, 3, 0, 3));
 
         mockMvc.perform(get("/v1/api/announcements")
                         .with(user("admin@example.com").roles("ADMINISTRATOR"))
@@ -315,12 +323,12 @@ class AnnouncementControllerTest {
                 "Updated Title", "Updated Content", null, false, AnnouncementType.HOLIDAY
         );
 
-        UpdateAnnouncementPort.Output response = new UpdateAnnouncementPort.Output(
+        UpdateAnnouncementResult response = new UpdateAnnouncementResult(
                 1, "Updated Title", "Updated Content", null, null, AnnouncementType.HOLIDAY,
                 LocalDateTime.now(), LocalDateTime.now()
         );
 
-        when(updateAnnouncement.execute(anyInt(), any(UpdateAnnouncementPort.Input.class))).thenReturn(response);
+        when(updateAnnouncement.execute(anyInt(), any(UpdateAnnouncementCommand.class))).thenReturn(response);
 
         mockMvc.perform(put("/v1/api/announcements/1")
                         .with(user("admin@example.com").roles("ADMINISTRATOR"))
@@ -331,7 +339,7 @@ class AnnouncementControllerTest {
                 .andExpect(jsonPath("$.content").value("Updated Content"))
                 .andExpect(jsonPath("$.type").value("HOLIDAY"));
 
-        verify(updateAnnouncement, times(1)).execute(anyInt(), any(UpdateAnnouncementPort.Input.class));
+        verify(updateAnnouncement, times(1)).execute(anyInt(), any(UpdateAnnouncementCommand.class));
     }
 
     @Test
@@ -343,7 +351,7 @@ class AnnouncementControllerTest {
         );
         PresignedUploadUrl uploadResponse = new PresignedUploadUrl("https://s3.example/update", "PUT", Map.of("Content-Type", "image/png"), "announcements/1/new-cover.webp", Instant.ofEpochMilli(456L));
 
-        UpdateAnnouncementPort.Output response = new UpdateAnnouncementPort.Output(
+        UpdateAnnouncementResult response = new UpdateAnnouncementResult(
                 1,
                 "Updated Title",
                 "Updated Content",
@@ -354,7 +362,7 @@ class AnnouncementControllerTest {
                 LocalDateTime.now()
         );
 
-        when(updateAnnouncement.execute(anyInt(), any(UpdateAnnouncementPort.Input.class))).thenReturn(response);
+        when(updateAnnouncement.execute(anyInt(), any(UpdateAnnouncementCommand.class))).thenReturn(response);
 
         mockMvc.perform(put("/v1/api/announcements/1")
                         .with(user("admin@example.com").roles("ADMINISTRATOR"))
@@ -379,7 +387,7 @@ class AnnouncementControllerTest {
                 "Updated Title", "Updated Content", null, true, AnnouncementType.HOLIDAY
         );
 
-        UpdateAnnouncementPort.Output response = new UpdateAnnouncementPort.Output(
+        UpdateAnnouncementResult response = new UpdateAnnouncementResult(
                 1,
                 "Updated Title",
                 "Updated Content",
@@ -390,7 +398,7 @@ class AnnouncementControllerTest {
                 LocalDateTime.now()
         );
 
-        when(updateAnnouncement.execute(anyInt(), any(UpdateAnnouncementPort.Input.class))).thenReturn(response);
+        when(updateAnnouncement.execute(anyInt(), any(UpdateAnnouncementCommand.class))).thenReturn(response);
 
         mockMvc.perform(put("/v1/api/announcements/1")
                         .with(user("admin@example.com").roles("ADMINISTRATOR"))
@@ -413,7 +421,7 @@ class AnnouncementControllerTest {
                 "Updated Title", "Updated Content", imageUpload, true, AnnouncementType.HOLIDAY
         );
 
-        when(updateAnnouncement.execute(anyInt(), any(UpdateAnnouncementPort.Input.class)))
+        when(updateAnnouncement.execute(anyInt(), any(UpdateAnnouncementCommand.class)))
                 .thenThrow(new InvalidAnnouncementException("Cannot upload and remove an image at the same time"));
 
         mockMvc.perform(put("/v1/api/announcements/1")
@@ -422,7 +430,7 @@ class AnnouncementControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest());
 
-        verify(updateAnnouncement, times(1)).execute(anyInt(), any(UpdateAnnouncementPort.Input.class));
+        verify(updateAnnouncement, times(1)).execute(anyInt(), any(UpdateAnnouncementCommand.class));
     }
 
     @Test
@@ -438,7 +446,7 @@ class AnnouncementControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isForbidden());
 
-        verify(updateAnnouncement, never()).execute(anyInt(), any(UpdateAnnouncementPort.Input.class));
+        verify(updateAnnouncement, never()).execute(anyInt(), any(UpdateAnnouncementCommand.class));
     }
 
     // ─────────────────────────────────────────────────────────────────────────

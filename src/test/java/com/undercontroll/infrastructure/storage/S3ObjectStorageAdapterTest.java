@@ -1,8 +1,12 @@
 package com.undercontroll.infrastructure.storage;
 
-import com.undercontroll.domain.exception.StorageUnavailableException;
-import com.undercontroll.domain.storage.PresignedUploadUrl;
-import com.undercontroll.domain.storage.StorageArea;
+import software.amazon.awssdk.core.ResponseBytes;
+import software.amazon.awssdk.services.s3.model.GetObjectRequest;
+import software.amazon.awssdk.services.s3.model.GetObjectResponse;
+
+import com.undercontroll.application.exception.StorageUnavailableException;
+import com.undercontroll.application.dto.storage.PresignedUploadUrl;
+import com.undercontroll.domain.model.storage.StorageArea;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -17,7 +21,6 @@ import software.amazon.awssdk.services.s3.model.NoSuchKeyException;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.S3Exception;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
-
 import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
@@ -25,7 +28,6 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.Optional;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -121,5 +123,20 @@ class S3ObjectStorageAdapterTest {
 
         assertThatThrownBy(() -> adapter.put(StorageArea.ORDER_EXPORTS, "order-exports/1.pdf", new byte[]{1}, "application/pdf"))
                 .isInstanceOf(StorageUnavailableException.class);
+    }
+
+    @Test
+    void readsOnlyTheRequestedPrefixAndRejectsOversizeDownloads() {
+        var area = StorageArea.ORDER_PHOTOS;
+        String key = "order-photos/12/sample.jpg";
+        var range = GetObjectRequest.builder().bucket("undercontroll-uploads").key(key).range("bytes=0-2").build();
+        byte[] bytes = {1, 2, 3};
+        when(s3.getObjectAsBytes(range)).thenReturn(ResponseBytes.fromByteArray(GetObjectResponse.builder().build(), bytes));
+        assertThat(adapter.readHead(area, key, 3)).containsExactly(bytes);
+        when(s3.headObject(any(HeadObjectRequest.class))).thenReturn(HeadObjectResponse.builder().contentLength(3L).build());
+        assertThatThrownBy(() -> adapter.read(area, key, 2)).hasMessage("Arquivo maior que o permitido");
+        var full = GetObjectRequest.builder().bucket("undercontroll-uploads").key(key).build();
+        when(s3.getObjectAsBytes(full)).thenReturn(ResponseBytes.fromByteArray(GetObjectResponse.builder().build(), bytes));
+        assertThat(adapter.read(area, key, 3)).containsExactly(bytes);
     }
 }

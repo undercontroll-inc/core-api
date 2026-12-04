@@ -1,6 +1,6 @@
 package com.undercontroll.domain.exception;
 
-public class StockImportNotFoundException extends RuntimeException {
+public class StockImportNotFoundException extends BusinessException {
 
     public static final String CODE = "STOCK_IMPORT_NOT_FOUND";
 

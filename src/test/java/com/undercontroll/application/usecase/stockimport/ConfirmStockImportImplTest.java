@@ -1,31 +1,29 @@
 package com.undercontroll.application.usecase.stockimport;
 
-import com.undercontroll.domain.enums.StockImportItemAction;
-import com.undercontroll.domain.enums.StockImportStatus;
 import com.undercontroll.domain.exception.StockImportComponentNotFoundException;
 import com.undercontroll.domain.exception.StockImportInvalidStateException;
-import com.undercontroll.domain.gateway.ComponentAliasGateway;
-import com.undercontroll.domain.gateway.ComponentGateway;
-import com.undercontroll.domain.gateway.StockImportGateway;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.stockimport.ItemResult;
 import com.undercontroll.domain.model.stockimport.NewComponentSpec;
 import com.undercontroll.domain.model.stockimport.StockImport;
 import com.undercontroll.domain.model.stockimport.StockImportItem;
+import com.undercontroll.domain.model.stockimport.StockImportItemAction;
 import com.undercontroll.domain.model.stockimport.StockImportReview;
-import com.undercontroll.domain.usecase.stockimport.impl.ConfirmStockImportImpl;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
-
+import com.undercontroll.domain.model.stockimport.StockImportReviewItem;
+import com.undercontroll.domain.model.stockimport.StockImportStatus;
+import com.undercontroll.domain.repository.ComponentAliasRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.StockImportRepository;
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -41,17 +39,17 @@ class ConfirmStockImportImplTest {
 
     private static final Instant NOW = Instant.parse("2026-11-06T12:00:00Z");
 
-    private StockImportGateway gateway;
-    private ComponentGateway components;
-    private ComponentAliasGateway aliases;
-    private ConfirmStockImportImpl confirm;
+    private StockImportRepository gateway;
+    private ComponentPartRepository components;
+    private ComponentAliasRepository aliases;
+    private ConfirmStockImportService confirm;
 
     @BeforeEach
     void setUp() {
-        gateway = mock(StockImportGateway.class);
-        components = mock(ComponentGateway.class);
-        aliases = mock(ComponentAliasGateway.class);
-        confirm = new ConfirmStockImportImpl(gateway, components, aliases, Clock.fixed(NOW, ZoneOffset.UTC));
+        gateway = mock(StockImportRepository.class);
+        components = mock(ComponentPartRepository.class);
+        aliases = mock(ComponentAliasRepository.class);
+        confirm = new ConfirmStockImportService(gateway, components, aliases, Clock.fixed(NOW, ZoneOffset.UTC));
         when(gateway.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
     }
 
@@ -76,12 +74,12 @@ class ConfirmStockImportImplTest {
 
     private static StockImportReview review(Integer componentId) {
         return new StockImportReview(null, null, null, null, null, List.of(
-                new StockImportReview.Item(10L, "Resistor 10k", new BigDecimal("100"), "UN", new BigDecimal("0.15"),
+                new StockImportReviewItem(10L, "Resistor 10k", new BigDecimal("100"), "UN", new BigDecimal("0.15"),
                         StockImportItemAction.ADD_TO_EXISTING, componentId, true, null),
-                new StockImportReview.Item(11L, "Motor 220V", new BigDecimal("2.000"), "PC", new BigDecimal("89.90"),
+                new StockImportReviewItem(11L, "Motor 220V", new BigDecimal("2.000"), "PC", new BigDecimal("89.90"),
                         StockImportItemAction.CREATE_NEW, null, false,
                         new NewComponentSpec("Motor liquidificador 220V", "Arno", "Motores", null)),
-                new StockImportReview.Item(12L, "Frete", BigDecimal.ONE, null, null,
+                new StockImportReviewItem(12L, "Frete", BigDecimal.ONE, null, null,
                         StockImportItemAction.IGNORE, null, false, null)));
     }
 
@@ -98,7 +96,7 @@ class ConfirmStockImportImplTest {
             return part;
         });
 
-        StockImport confirmed = confirm.execute(1L, review(5));
+        StockImport confirmed = confirm.confirmImport(1L, review(5));
 
         assertEquals(StockImportStatus.CONFIRMED, confirmed.status());
         assertEquals(NOW, confirmed.confirmedAt());
@@ -126,7 +124,7 @@ class ConfirmStockImportImplTest {
         when(components.existsById(9)).thenReturn(false);
 
         StockImportComponentNotFoundException ex = assertThrows(StockImportComponentNotFoundException.class,
-                () -> confirm.execute(1L, review(9)));
+                () -> confirm.confirmImport(1L, review(9)));
 
         assertEquals("items[0].componentId", ex.violations().getFirst().field());
         verify(components, never()).addStock(anyInt(), eq(100L), any());
@@ -138,7 +136,7 @@ class ConfirmStockImportImplTest {
     void alreadyConfirmed() {
         when(gateway.findByIdForUpdate(1L)).thenReturn(Optional.of(ready().toBuilder().status(StockImportStatus.CONFIRMED).build()));
 
-        assertThrows(StockImportInvalidStateException.class, () -> confirm.execute(1L, review(5)));
+        assertThrows(StockImportInvalidStateException.class, () -> confirm.confirmImport(1L, review(5)));
         verify(components, never()).addStock(any(), eq(100L), any());
     }
 }

@@ -2,14 +2,16 @@ package com.undercontroll.infrastructure.ai;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.undercontroll.domain.exception.LabelReadingUnavailableException;
-import com.undercontroll.domain.gateway.LabelExtractionGateway;
+import com.undercontroll.application.exception.LabelReadingUnavailableException;
+import com.undercontroll.application.port.out.LabelExtractionGateway;
 import com.undercontroll.domain.model.LabelReading;
 import com.undercontroll.domain.model.insight.LlmFailure;
+import com.undercontroll.domain.model.insight.LlmFailureKind;
 import com.undercontroll.domain.model.stockimport.InvoiceFile;
-import com.undercontroll.domain.support.Durations;
-import com.undercontroll.infrastructure.ai.config.AiFeatureSettings;
+import com.undercontroll.domain.model.time.ElapsedTime;
+import com.undercontroll.infrastructure.config.ai.AiFeatureSettings;
 import com.undercontroll.infrastructure.metrics.FeatureMetrics;
+import java.nio.charset.StandardCharsets;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatResponse;
@@ -18,8 +20,6 @@ import org.springframework.ai.model.tool.StructuredOutputChatOptions;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.util.MimeType;
-
-import java.nio.charset.StandardCharsets;
 
 @Slf4j
 public class SpringAiLabelExtractionAdapter implements LabelExtractionGateway {
@@ -68,16 +68,16 @@ public class SpringAiLabelExtractionAdapter implements LabelExtractionGateway {
                     ? null : response.getResult().getMetadata().getFinishReason();
             String content = response == null || response.getResult() == null ? null : response.getResult().getOutput().getText();
             if (content == null || content.isBlank()) {
-                metrics.record(LlmFailure.Kind.INVALID_OUTPUT.name(), finishReason, started);
+                metrics.record(LlmFailureKind.INVALID_OUTPUT.name(), finishReason, started);
                 throw new LabelReadingUnavailableException();
             }
             LabelReading reading = objectMapper.readValue(content, LabelReadingJson.class).toDomain();
             metrics.record("success", finishReason, started);
             log.info("Label reading provider={} model={} isLabel={} durationMs={}", settings.provider().label(),
-                    settings.model(), reading.isLabel(), Durations.millisSince(started));
+                    settings.model(), reading.isLabel(), ElapsedTime.millisSince(started));
             return reading;
         } catch (JsonProcessingException ex) {
-            metrics.record(LlmFailure.Kind.INVALID_OUTPUT.name(), finishReason, started);
+            metrics.record(LlmFailureKind.INVALID_OUTPUT.name(), finishReason, started);
             throw new LabelReadingUnavailableException(ex);
         } catch (LabelReadingUnavailableException ex) {
             throw ex;
@@ -85,7 +85,7 @@ public class SpringAiLabelExtractionAdapter implements LabelExtractionGateway {
             LlmFailure failure = LlmErrorClassifier.classify(ex);
             metrics.record(failure.kind().name(), null, started);
             log.warn("Label reading failed kind={} status={} durationMs={}", failure.kind(), failure.httpStatus(),
-                    Durations.millisSince(started));
+                    ElapsedTime.millisSince(started));
             throw new LabelReadingUnavailableException(ex);
         }
     }

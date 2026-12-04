@@ -1,21 +1,16 @@
 package com.undercontroll.domain.model.chat;
 
-public record AnaReply(String content, State state, String reason) {
-
-    public enum State {
-        COMPLETED,
-        PARTIAL
-    }
+public record AnaReply(String content, AnaReplyState state, String reason) {
 
     public static AnaReply completed(String content) {
-        return new AnaReply(content, State.COMPLETED, null);
+        return new AnaReply(content, AnaReplyState.COMPLETED, null);
     }
 
     public static AnaReply partial(String content, String reason) {
-        return new AnaReply(content, State.PARTIAL, reason);
+        return new AnaReply(content, AnaReplyState.PARTIAL, reason);
     }
 
     public boolean isCompleted() {
-        return state == State.COMPLETED;
+        return state == AnaReplyState.COMPLETED;
     }
 }

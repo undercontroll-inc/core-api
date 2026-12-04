@@ -1,23 +1,22 @@
 package com.undercontroll.infrastructure.nfe;
 
 import com.undercontroll.domain.exception.InvalidNfeXmlException;
+import com.undercontroll.domain.model.stockimport.ExtractedItem;
 import com.undercontroll.domain.model.stockimport.InvoiceExtraction;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.OffsetDateTime;
-
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DomNfeXmlParserTest {
 
-    private final DomNfeXmlParser parser = new DomNfeXmlParser();
+    private final DomNfeXmlGatewayAdapter parser = new DomNfeXmlGatewayAdapter();
 
     @Test
     @DisplayName("parses supplier, header, items and access key from an NF-e 4.00 nfeProc")
@@ -33,7 +32,7 @@ class DomNfeXmlParserTest {
         assertEquals("35261112345678000195550010000012341000012345", extraction.accessKey());
         assertEquals(0, new BigDecimal("204.80").compareTo(extraction.total()));
         assertEquals(2, extraction.items().size());
-        InvoiceExtraction.ExtractedItem motor = extraction.items().get(1);
+        ExtractedItem motor = extraction.items().get(1);
         assertEquals("MOT-LIQ-220", motor.supplierCode());
         assertEquals("Motor liquidificador 220V", motor.description());
         assertEquals(0, new BigDecimal("2").compareTo(motor.quantity()));

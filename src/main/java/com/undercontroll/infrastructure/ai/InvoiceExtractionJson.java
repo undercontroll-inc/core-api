@@ -2,8 +2,8 @@ package com.undercontroll.infrastructure.ai;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.undercontroll.domain.model.stockimport.ExtractedItem;
 import com.undercontroll.domain.model.stockimport.InvoiceExtraction;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -21,27 +21,15 @@ public record InvoiceExtractionJson(
         @JsonProperty("issued_at") String issuedAt,
         @JsonProperty("access_key") String accessKey,
         @JsonProperty("total") BigDecimal total,
-        @JsonProperty("items") List<Item> items
+        @JsonProperty("items") List<InvoiceExtractionJsonItem> items
 ) {
 
     static final ZoneOffset BRASILIA = ZoneOffset.ofHours(-3);
 
-    @JsonIgnoreProperties(ignoreUnknown = true)
-    public record Item(
-            @JsonProperty("supplier_code") String supplierCode,
-            @JsonProperty("description") String description,
-            @JsonProperty("quantity") BigDecimal quantity,
-            @JsonProperty("unit") String unit,
-            @JsonProperty("unit_price") BigDecimal unitPrice,
-            @JsonProperty("total") BigDecimal total,
-            @JsonProperty("confidence") Double confidence
-    ) {
-    }
-
     public InvoiceExtraction toDomain() {
-        List<InvoiceExtraction.ExtractedItem> extracted = items == null ? List.of() : items.stream()
+        List<ExtractedItem> extracted = items == null ? List.of() : items.stream()
                 .limit(InvoiceExtractionSchema.MAX_ITEMS)
-                .map(item -> new InvoiceExtraction.ExtractedItem(
+                .map(item -> new ExtractedItem(
                         item.supplierCode(),
                         item.description(),
                         item.quantity(),

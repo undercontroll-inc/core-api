@@ -1,23 +1,20 @@
 package com.undercontroll.infrastructure.persistence.adapter;
 
 import com.undercontroll.domain.exception.ComponentNotFoundException;
-import com.undercontroll.domain.exception.InsuficientComponentException;
+import com.undercontroll.domain.exception.InsufficientComponentException;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.infrastructure.persistence.entity.ComponentPartJpaEntity;
-import com.undercontroll.infrastructure.gateway.StockManagementGatewayImpl;
-import com.undercontroll.infrastructure.mapper.ComponentPartMapper;
+import com.undercontroll.infrastructure.persistence.mapper.ComponentPartMapper;
 import com.undercontroll.infrastructure.persistence.repository.ComponentJpaRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
-import org.mockito.InjectMocks;
+import com.undercontroll.application.usecase.component.ManageComponentStockService;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -31,14 +28,14 @@ class StockManagementAdapterTest {
     @Mock
     private ComponentPartMapper componentPartMapper;
 
-    @InjectMocks
-    private StockManagementGatewayImpl stockManagementAdapter;
+    private ManageComponentStockService stockManagementAdapter;
 
     private ComponentPart component;
     private ComponentPartJpaEntity componentJpaEntity;
 
     @BeforeEach
     void setUp() {
+        stockManagementAdapter = new ManageComponentStockService(new ComponentPartRepositoryAdapter(componentJpaRepository, componentPartMapper));
         component = new ComponentPart();
         component.setId(1);
         component.setName("Resistor 10K");
@@ -88,8 +85,8 @@ class StockManagementAdapterTest {
     void testDecreaseStock_ShouldThrowException_WhenInsufficientStock() {
         when(componentJpaRepository.findById(1)).thenReturn(Optional.of(componentJpaEntity));
 
-        InsuficientComponentException exception = assertThrows(
-                InsuficientComponentException.class,
+        InsufficientComponentException exception = assertThrows(
+                InsufficientComponentException.class,
                 () -> stockManagementAdapter.decreaseStock(1, 150)
         );
 
@@ -123,8 +120,8 @@ class StockManagementAdapterTest {
     @Test
     @DisplayName("Deve lançar exceção quando estoque for insuficiente")
     void testValidateStockAvailability_ShouldThrowException_WhenStockInsufficient() {
-        InsuficientComponentException exception = assertThrows(
-                InsuficientComponentException.class,
+        InsufficientComponentException exception = assertThrows(
+                InsufficientComponentException.class,
                 () -> stockManagementAdapter.validateStockAvailability(component, 150)
         );
 
