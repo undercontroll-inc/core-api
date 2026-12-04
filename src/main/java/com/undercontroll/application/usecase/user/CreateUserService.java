@@ -34,7 +34,22 @@ public class CreateUserService implements CreateUserUseCase {
     @Override
     public CreateUserResult execute(CreateUserCommand request) {
         try {
-            validateCreateUserRequest(request);
+            User user = User.builder()
+                    .name(request.name())
+                    .email(request.email())
+                    .lastName(request.lastName())
+                    .password(request.password())
+                    .address(request.address())
+                    .cpf(request.cpf())
+                    .CEP(request.CEP())
+                    .phone(request.phone())
+                    .avatarUrl(request.avatarUrl())
+                    .hasWhatsApp(request.hasWhatsApp())
+                    .alreadyRecurrent(request.alreadyRecurrent())
+                    .inFirstLogin(request.inFirstLogin())
+                    .userType(request.userType() == null ? null : request.userType().toDomain())
+                    .build();
+            user.validateRegistration();
 
             Optional<User> existingUserByEmail = userGateway.findByEmail(request.email());
             if (existingUserByEmail.isPresent()) {
@@ -64,21 +79,7 @@ public class CreateUserService implements CreateUserUseCase {
                             ).getValue()
             );
 
-            User user = User.builder()
-                    .name(request.name())
-                    .email(request.email())
-                    .lastName(request.lastName())
-                    .password(password)
-                    .address(request.address())
-                    .cpf(request.cpf())
-                    .CEP(request.CEP())
-                    .phone(request.phone())
-                    .avatarUrl(request.avatarUrl())
-                    .hasWhatsApp(request.hasWhatsApp())
-                    .alreadyRecurrent(request.alreadyRecurrent())
-                    .inFirstLogin(request.inFirstLogin())
-                    .userType(request.userType() == null ? null : request.userType().toDomain())
-                    .build();
+            user.setPassword(password);
 
             User createdUser = userGateway.save(user);
 
@@ -106,27 +107,6 @@ public class CreateUserService implements CreateUserUseCase {
         } catch (InvalidUserException e) {
             metricsGateway.increment(MetricName.ACCOUNT_CREATION_FAILED);
             throw e;
-        }
-    }
-
-    private void validateCreateUserRequest(CreateUserCommand request) {
-        if (request.name() == null || request.name().trim().isEmpty()) {
-            throw new InvalidUserException("User name cannot be empty");
-        }
-        if (request.CEP() == null || request.CEP().isEmpty()) {
-            throw new InvalidUserException("CEP cannot be empty");
-        }
-        if (request.phone() == null || request.phone().isEmpty()) {
-            throw new InvalidUserException("Phone number cannot be empty");
-        }
-        if (request.address() == null || request.address().trim().isEmpty()) {
-            throw new InvalidUserException("User address cannot be empty");
-        }
-        if (request.lastName() == null || request.lastName().trim().isEmpty()) {
-            throw new InvalidUserException("User last name cannot be empty");
-        }
-        if (request.password() == null || request.password().trim().isEmpty()) {
-            throw new InvalidUserException("User password cannot be empty");
         }
     }
 }

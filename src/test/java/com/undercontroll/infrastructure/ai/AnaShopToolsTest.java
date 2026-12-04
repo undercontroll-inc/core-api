@@ -19,7 +19,8 @@ import java.util.stream.IntStream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
+import org.junit.jupiter.api.BeforeEach;
+import com.undercontroll.application.usecase.chat.QueryShopDataService;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.ai.support.ToolCallbacks;
@@ -48,8 +49,12 @@ class AnaShopToolsTest {
     @Mock
     private AnnouncementRepository announcementGateway;
 
-    @InjectMocks
     private AnaShopTools tools;
+
+    @BeforeEach
+    void wireShopQueries() {
+        tools = new AnaShopTools(new QueryShopDataService(orderGateway, componentGateway, announcementGateway));
+    }
 
     @Test
     @DisplayName("getOrder uses the detail graph and caps items and demands")

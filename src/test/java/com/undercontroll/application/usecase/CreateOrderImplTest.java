@@ -10,7 +10,7 @@ import com.undercontroll.application.port.in.demand.CreateDemandUseCase;
 import com.undercontroll.application.port.out.CurrentUserAdminGateway;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
-import com.undercontroll.application.port.out.StockManagementGateway;
+import com.undercontroll.application.usecase.component.ManageComponentStockService;
 import com.undercontroll.application.usecase.order.CreateOrderService;
 import com.undercontroll.application.usecase.order.OrderDetailsAssembler;
 import com.undercontroll.domain.exception.InsufficientComponentException;
@@ -48,7 +48,7 @@ class CreateOrderImplTest {
     private UserRepository userGateway;
 
     @Mock
-    private StockManagementGateway stockManagementGateway;
+    private ManageComponentStockService stockManagementGateway;
 
     @Mock
     private CreateDemandUseCase createDemandPort;

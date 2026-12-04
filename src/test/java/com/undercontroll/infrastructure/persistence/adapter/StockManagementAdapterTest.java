@@ -11,7 +11,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
-import org.mockito.InjectMocks;
+import com.undercontroll.application.usecase.component.ManageComponentStockService;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.Optional;
@@ -28,14 +28,14 @@ class StockManagementAdapterTest {
     @Mock
     private ComponentPartMapper componentPartMapper;
 
-    @InjectMocks
-    private StockManagementRepositoryAdapter stockManagementAdapter;
+    private ManageComponentStockService stockManagementAdapter;
 
     private ComponentPart component;
     private ComponentPartJpaEntity componentJpaEntity;
 
     @BeforeEach
     void setUp() {
+        stockManagementAdapter = new ManageComponentStockService(new ComponentPartRepositoryAdapter(componentJpaRepository, componentPartMapper));
         component = new ComponentPart();
         component.setId(1);
         component.setName("Resistor 10K");

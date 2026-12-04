@@ -9,7 +9,7 @@ import com.undercontroll.application.port.in.order.CreateOrderUseCase;
 import com.undercontroll.application.port.out.CurrentUserAdminGateway;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
-import com.undercontroll.application.port.out.StockManagementGateway;
+import com.undercontroll.application.usecase.component.ManageComponentStockService;
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.domain.model.User;
@@ -36,7 +36,7 @@ public class CreateOrderService implements CreateOrderUseCase {
 
     private final OrderRepository orderGateway;
     private final UserRepository userGateway;
-    private final StockManagementGateway stockManagementGateway;
+    private final ManageComponentStockService stockManagementGateway;
     private final CreateDemandUseCase createDemandPort;
     private final MetricsGateway metricsGateway;
     private final CurrentUserAdminGateway currentUserAdminPort;

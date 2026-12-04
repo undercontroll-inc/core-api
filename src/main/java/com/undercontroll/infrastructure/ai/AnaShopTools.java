@@ -8,12 +8,10 @@ import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.model.order.Order;
 import com.undercontroll.domain.model.order.OrderItem;
 import com.undercontroll.domain.model.order.OrderStatus;
-import com.undercontroll.domain.repository.AnnouncementRepository;
-import com.undercontroll.domain.repository.ComponentPartRepository;
-import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.service.text.TextNormalization;
 import java.util.List;
 import java.util.Locale;
+import com.undercontroll.application.port.in.chat.QueryShopDataUseCase;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
@@ -27,9 +25,7 @@ public class AnaShopTools {
 
     public static final int LIMIT = 15;
 
-    private final OrderRepository orderGateway;
-    private final ComponentPartRepository componentGateway;
-    private final AnnouncementRepository announcementGateway;
+    private final QueryShopDataUseCase shopData;
 
     @Tool(name = "get_order", description = """
             Detalhe de um conserto/pedido pelo id, com itens, peças pedidas, total e loja.
@@ -43,7 +39,7 @@ public class AnaShopTools {
             return ToolResult.invalidInput("Informe o número do pedido.");
         }
         try {
-            return orderGateway.findDetailById(orderId)
+            return shopData.order(orderId)
                     .map(AnaShopTools::toOrderDetail)
                     .map(ToolResult::ok)
                     .orElseGet(() -> ToolResult.notFound("Pedido " + orderId + " não encontrado."));
@@ -67,7 +63,7 @@ public class AnaShopTools {
         }
         int pageNumber = page == null || page < 1 ? 1 : page;
         try {
-            PaginatedResult<Order> result = orderGateway.findPageByStatusIn(statuses, pageNumber - 1, LIMIT);
+            PaginatedResult<Order> result = shopData.orders(statuses, pageNumber - 1, LIMIT);
             if (result.totalElements() == 0) {
                 return ToolResult.notFound("Nenhum conserto nessa situação.");
             }
@@ -103,14 +99,7 @@ public class AnaShopTools {
             @ToolParam(required = false, description = "Categoria da peça; vazio se o nome já foi informado") String category
     ) {
         try {
-            List<ComponentPart> parts;
-            if (name != null && !name.isBlank()) {
-                parts = componentGateway.searchByName(name, LIMIT);
-            } else if (category != null && !category.isBlank()) {
-                parts = componentGateway.searchByCategory(category, LIMIT);
-            } else {
-                parts = componentGateway.findLowestStock(LIMIT);
-            }
+            List<ComponentPart> parts = shopData.parts(name, category, LIMIT);
             if (parts.isEmpty()) {
                 return ToolResult.notFound("Nenhuma peça encontrada no estoque para essa busca.");
             }
@@ -126,7 +115,7 @@ public class AnaShopTools {
             """)
     public ToolResult<AnnouncementLine> getLastAnnouncement() {
         try {
-            return announcementGateway.findLastAnnouncement()
+            return shopData.latestAnnouncement()
                     .map(AnaShopTools::toAnnouncementLine)
                     .map(ToolResult::ok)
                     .orElseGet(() -> ToolResult.notFound("Nenhum aviso publicado."));

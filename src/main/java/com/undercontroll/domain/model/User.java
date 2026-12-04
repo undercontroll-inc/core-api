@@ -3,6 +3,7 @@ package com.undercontroll.domain.model;
 import com.undercontroll.domain.model.auth.UserType;
 import java.time.LocalDateTime;
 import java.util.Objects;
+import com.undercontroll.domain.exception.InvalidUserException;
 
 public class User {
     private Integer id;
@@ -20,6 +21,27 @@ public class User {
     private Boolean hasWhatsApp;
     private LocalDateTime createdAt;
     private UserType userType;
+
+    public void validateRegistration() {
+        if (name == null || name.trim().isEmpty()) {
+            throw new InvalidUserException("User name cannot be empty");
+        }
+        if (CEP == null || CEP.isEmpty()) {
+            throw new InvalidUserException("CEP cannot be empty");
+        }
+        if (phone == null || phone.isEmpty()) {
+            throw new InvalidUserException("Phone number cannot be empty");
+        }
+        if (address == null || address.trim().isEmpty()) {
+            throw new InvalidUserException("User address cannot be empty");
+        }
+        if (lastName == null || lastName.trim().isEmpty()) {
+            throw new InvalidUserException("User last name cannot be empty");
+        }
+        if (password == null || password.trim().isEmpty()) {
+            throw new InvalidUserException("User password cannot be empty");
+        }
+    }
 
     public String fullName() {
         String joined = String.join(" ", Objects.toString(name, ""), Objects.toString(lastName, "")).trim();

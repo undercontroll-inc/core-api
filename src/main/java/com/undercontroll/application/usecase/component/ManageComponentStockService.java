@@ -1,40 +1,24 @@
-package com.undercontroll.infrastructure.persistence.adapter;
+package com.undercontroll.application.usecase.component;
 
 import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.exception.ComponentNotFoundException;
-import com.undercontroll.application.port.out.StockManagementGateway;
-import com.undercontroll.infrastructure.persistence.mapper.ComponentPartMapper;
-import com.undercontroll.infrastructure.persistence.entity.ComponentPartJpaEntity;
-import com.undercontroll.infrastructure.persistence.repository.ComponentJpaRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
+import com.undercontroll.domain.repository.ComponentPartRepository;
 import java.util.Optional;
 
 @Slf4j
-@Repository
+@Service
 @RequiredArgsConstructor
-public class StockManagementRepositoryAdapter implements StockManagementGateway {
+public class ManageComponentStockService {
 
-    private final ComponentJpaRepository componentJpaRepository;
-    private final ComponentPartMapper componentPartMapper;
+    private final ComponentPartRepository components;
 
-    @Override
     public Optional<ComponentPart> findComponentById(Integer componentId) {
-        return componentJpaRepository.findById(componentId)
-                .map(componentPartMapper::toDomain);
+        return components.findById(componentId);
     }
 
-    @Override
-    public ComponentPart save(ComponentPart component) {
-        ComponentPartJpaEntity jpaEntity = componentPartMapper.toEntityWithId(component);
-        ComponentPartJpaEntity savedEntity = componentJpaRepository.save(jpaEntity);
-        return componentPartMapper.toDomain(savedEntity);
-    }
-
-    @Override
-    @CacheEvict(value = {"components", "componentsByCategory", "componentsByName", "component"}, allEntries = true)
     public void decreaseStock(Integer componentId, Integer quantity) {
         log.info("Attempting to decrease stock for component {} by {} units", componentId, quantity);
 
@@ -45,14 +29,12 @@ public class StockManagementRepositoryAdapter implements StockManagementGateway 
                 });
 
         component.decreaseStock(quantity);
-        save(component);
+        components.save(component);
 
         log.info("Stock decreased successfully for component {}. New quantity: {}",
                 componentId, component.getQuantity());
     }
 
-    @Override
-    @CacheEvict(value = {"components", "componentsByCategory", "componentsByName", "component"}, allEntries = true)
     public void increaseStock(Integer componentId, Integer quantity) {
         log.info("Attempting to increase stock for component {} by {} units", componentId, quantity);
 
@@ -63,13 +45,12 @@ public class StockManagementRepositoryAdapter implements StockManagementGateway 
                 });
 
         component.increaseStock(quantity);
-        save(component);
+        components.save(component);
 
         log.info("Stock increased successfully for component {}. New quantity: {}",
                 componentId, component.getQuantity());
     }
 
-    @Override
     public void validateStockAvailability(ComponentPart component, Integer requiredQuantity) {
         component.requireStock(requiredQuantity);
     }

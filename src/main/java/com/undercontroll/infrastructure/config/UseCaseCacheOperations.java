@@ -24,6 +24,7 @@ import com.undercontroll.application.usecase.stockimport.ConfirmStockImportServi
 import com.undercontroll.application.usecase.user.DeleteUserService;
 import com.undercontroll.application.usecase.user.GetUserService;
 import com.undercontroll.application.usecase.user.UpdateUserService;
+import com.undercontroll.application.usecase.component.ManageComponentStockService;
 import java.lang.reflect.Method;
 import java.util.Collection;
 import java.util.HashMap;
@@ -40,6 +41,10 @@ final class UseCaseCacheOperations implements CacheOperationSource {
     private final Map<Class<?>, Map<String, Collection<CacheOperation>>> operations = new HashMap<>();
 
     UseCaseCacheOperations() {
+        register(ManageComponentStockService.class, "decreaseStock",
+                evict("components", "componentsByCategory", "componentsByName", "component"));
+        register(ManageComponentStockService.class, "increaseStock",
+                evict("components", "componentsByCategory", "componentsByName", "component"));
         register(GetMarketAnalyticsService.class, "execute",
                 read("marketAnalytics", "'current'", "", "#result.bucketKey() == null"));
         register(CreateAnnouncementService.class, "execute",
