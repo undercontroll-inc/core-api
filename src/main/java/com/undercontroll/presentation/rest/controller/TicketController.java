@@ -2,7 +2,7 @@ package com.undercontroll.presentation.rest.controller;
 
 import lombok.extern.slf4j.Slf4j;
 import com.undercontroll.presentation.rest.request.ticket.CreateTicketRequest;
-import com.undercontroll.domain.model.ticket.TicketReceipt;
+import com.undercontroll.application.dto.ticket.TicketReceipt;
 import com.undercontroll.application.port.in.ticket.CreateTicketUseCase;
 import io.micrometer.core.instrument.MeterRegistry;
 import lombok.RequiredArgsConstructor;

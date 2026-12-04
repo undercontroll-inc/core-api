@@ -4,7 +4,7 @@ import com.undercontroll.domain.exception.InvalidTicketException;
 import com.undercontroll.domain.exception.UserNotFoundException;
 import com.undercontroll.domain.model.Ticket;
 import com.undercontroll.application.dto.ticket.CreateTicketCommand;
-import com.undercontroll.domain.model.ticket.CreateTicketResult;
+import com.undercontroll.application.dto.ticket.CreateTicketResult;
 import com.undercontroll.domain.model.ticket.TicketOrigin;
 import com.undercontroll.domain.model.ticket.TicketStatus;
 import com.undercontroll.domain.support.Texts;
@@ -33,10 +33,10 @@ public class CreateTicketService implements CreateTicketUseCase {
 
         if (command.clientReportId() != null) {
             var existing = ticketGateway.existing(userId, command.clientReportId());
-            if (existing.isPresent()) return existing.get();
+            if (existing.isPresent()) return TicketResultMapper.created(existing.get());
         }
 
-        var origin = command.origin() == null ? TicketOrigin.MANUAL : command.origin();
+        var origin = command.origin() == null ? TicketOrigin.MANUAL : TicketOrigin.valueOf(command.origin().name());
 
         String content = command.content();
 
@@ -52,11 +52,11 @@ public class CreateTicketService implements CreateTicketUseCase {
             throw new InvalidTicketException("Update your profile with a phone number or email before reporting");
         }
 
-        return ticketGateway.open(Ticket.builder().id(UUID.randomUUID()).clientReportId(command.clientReportId())
+        return TicketResultMapper.created(ticketGateway.open(Ticket.builder().id(UUID.randomUUID()).clientReportId(command.clientReportId())
                 .origin(origin).status(TicketStatus.OPEN).openedAt(clock.instant().truncatedTo(ChronoUnit.MICROS)).userId(userId)
                 .userEmail(user.getEmail()).userPhone(user.getPhone()).os(command.os())
                 .appVersion(command.appVersion()).deviceModel(command.deviceModel())
-                .screenOpened(command.screenOpened()).content(content).stackTrace(trace).build());
+                .screenOpened(command.screenOpened()).content(content).stackTrace(trace).build()));
     }
 
 }

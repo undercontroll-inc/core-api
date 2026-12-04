@@ -3,7 +3,7 @@ package com.undercontroll.application.dto.ticket;
 import com.undercontroll.domain.support.Texts;
 import java.util.UUID;
 import java.util.regex.Pattern;
-import com.undercontroll.domain.model.ticket.TicketOrigin;
+
 
 public record CreateTicketCommand(String content, String screenOpened, String os, String deviceModel, String appVersion,
                                   String stackTrace, TicketOrigin origin, UUID clientReportId) {

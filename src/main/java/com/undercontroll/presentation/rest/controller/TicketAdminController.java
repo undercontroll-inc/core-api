@@ -1,9 +1,9 @@
 package com.undercontroll.presentation.rest.controller;
 
 import com.undercontroll.presentation.rest.request.ticket.CloseTicketRequest;
-import com.undercontroll.domain.model.ticket.TicketDetail;
-import com.undercontroll.domain.model.ticket.TicketStatus;
-import com.undercontroll.domain.model.ticket.TicketSummary;
+import com.undercontroll.application.dto.ticket.TicketDetail;
+import com.undercontroll.application.dto.ticket.TicketStatus;
+import com.undercontroll.application.dto.ticket.TicketSummary;
 import com.undercontroll.application.port.in.ticket.CloseTicketUseCase;
 import com.undercontroll.application.port.in.ticket.GetTicketUseCase;
 import com.undercontroll.application.port.in.ticket.ListTicketsUseCase;

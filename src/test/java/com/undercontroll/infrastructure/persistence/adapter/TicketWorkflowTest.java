@@ -64,7 +64,7 @@ class TicketWorkflowTest {
         var service = new CreateTicketService(ticketGateway, userGateway, user::getId, Clock.systemUTC());
         var manual = new CreateTicketCommand("Cannot open order", "Orders", "Android", null, "1", null, null, UUID.randomUUID());
         var automatic = new CreateTicketCommand(null, null, "Android", null, "1",
-                "Authorization: Bearer hidden-secret\nerror: password=hidden-secret", TicketOrigin.AUTOMATIC, UUID.randomUUID());
+                "Authorization: Bearer hidden-secret\nerror: password=hidden-secret", com.undercontroll.application.dto.ticket.TicketOrigin.AUTOMATIC, UUID.randomUUID());
 
         transaction.executeWithoutResult(tx -> {
             service.execute(manual);

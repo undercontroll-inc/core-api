@@ -2,7 +2,7 @@ package com.undercontroll.application.usecase.ticket;
 
 import com.undercontroll.domain.exception.InvalidTicketException;
 import com.undercontroll.domain.repository.TicketRepository;
-import com.undercontroll.domain.model.ticket.TicketStatus;
+import com.undercontroll.application.dto.ticket.TicketStatus;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
@@ -16,7 +16,7 @@ class ListTicketsServiceTest {
         var repository = mock(TicketRepository.class);
         var service = new ListTicketsService(repository);
         assertThat(service.execute(TicketStatus.CLOSED, 2, 100)).isEmpty();
-        verify(repository).list(TicketStatus.CLOSED, 2, 100);
+        verify(repository).list(com.undercontroll.domain.model.ticket.TicketStatus.CLOSED, 2, 100);
     }
 
     @Test

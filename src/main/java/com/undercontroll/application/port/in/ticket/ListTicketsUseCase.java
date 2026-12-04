@@ -1,7 +1,7 @@
 package com.undercontroll.application.port.in.ticket;
 
-import com.undercontroll.domain.model.ticket.TicketStatus;
-import com.undercontroll.domain.model.ticket.TicketSummary;
+import com.undercontroll.application.dto.ticket.TicketStatus;
+import com.undercontroll.application.dto.ticket.TicketSummary;
 import java.util.List;
 
 public interface ListTicketsUseCase {

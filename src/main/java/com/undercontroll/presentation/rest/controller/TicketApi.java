@@ -1,7 +1,7 @@
 package com.undercontroll.presentation.rest.controller;
 
 import com.undercontroll.presentation.rest.request.ticket.CreateTicketRequest;
-import com.undercontroll.domain.model.ticket.TicketReceipt;
+import com.undercontroll.application.dto.ticket.TicketReceipt;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;

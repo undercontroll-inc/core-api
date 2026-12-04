@@ -2,7 +2,7 @@ package com.undercontroll.application.usecase.ticket;
 
 import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.domain.repository.TicketRepository;
-import com.undercontroll.domain.model.ticket.TicketDetail;
+import com.undercontroll.application.dto.ticket.TicketDetail;
 import com.undercontroll.application.port.in.ticket.CloseTicketUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -19,6 +19,6 @@ public class CloseTicketService implements CloseTicketUseCase {
 
     @Override
     public TicketDetail execute(UUID id, String resolution) {
-        return ticketGateway.close(id, currentUserIdPort.require(), resolution, clock.instant());
+        return TicketResultMapper.detail(ticketGateway.close(id, currentUserIdPort.require(), resolution, clock.instant()));
     }
 }
