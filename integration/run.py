@@ -55,6 +55,13 @@ def wait_for(description, check, timeout=180):
     raise RuntimeError("Timeout waiting for " + description)
 
 
+def report(message):
+    print(message, flush=True)
+    if os.environ.get("RUNNER_TEMP"):
+        with (Path(os.environ["RUNNER_TEMP"]) / "mobile-integration.log").open("a") as artifact:
+            artifact.write(message + "\n")
+
+
 def db(sql):
     return run(*COMPOSE, "exec", "-T", "db", "psql", "-U", "postgres", "-At", "-v", "ON_ERROR_STOP=1",
                input=sql, stdout=subprocess.PIPE).stdout.strip()
@@ -76,7 +83,7 @@ def exercise(app):
     migrated = db("select version from flyway_schema_history where success order by installed_rank").splitlines()
     if set(migrated) != versions:
         raise RuntimeError(f"Flyway expected {sorted(versions)}, got {migrated}")
-    print("Validated Flyway versions:", ", ".join(migrated), flush=True)
+    report("Validated Flyway versions: " + ", ".join(migrated))
     db(f"""CREATE EXTENSION IF NOT EXISTS pgcrypto;
         INSERT INTO "user" (name,email,password,user_type,in_first_login)
         VALUES ('Operator','operator@example.test',crypt('{PASSWORD}',gen_salt('bf')),'ADMINISTRATOR',false);""")
@@ -119,7 +126,7 @@ def exercise(app):
 
 
 def diagnostics():
-    compose("ps", "-a")
+    report(output(*COMPOSE, "ps", "-a", "--format", "{{.Service}} {{.State}} {{.Status}}"))
     for name in ("api", "grafana"):
         logs = output(*COMPOSE, "logs", "--no-color", "--no-log-prefix", name)
         for line in logs.splitlines():
@@ -127,10 +134,10 @@ def diagnostics():
                 event = json.loads(line)
                 log = event.get("log", {})
                 if log.get("level") in ("WARN", "ERROR"):
-                    print("API diagnostic:", log.get("level"), log.get("logger"), event.get("error", {}).get("type", ""))
+                    report("API diagnostic: " + " ".join(str(value) for value in (log.get("level"), log.get("logger"), event.get("error", {}).get("type", ""))))
             elif name == "grafana" and "level=error" in line:
                 source = re.search(r"logger=([\w.:-]+)", line)
-                print("Grafana error:", source.group(1) if source else "unknown logger")
+                report("Grafana error: " + (source.group(1) if source else "unknown logger"))
 
 
 def terminate(signum, frame):
@@ -146,6 +153,7 @@ def main():
         temp = Path(directory)
         os.environ.update(INTEGRATION_PASSWORD=PASSWORD, INTEGRATION_TEMP=directory,
                           COMPOSE_PROJECT_NAME="core-it-"+secrets.token_hex(5))
+        report("Disposable stack: " + os.environ["COMPOSE_PROJECT_NAME"])
         fixture(temp)
         app = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else temp / "app"
         if len(sys.argv) == 1:
@@ -154,6 +162,7 @@ def main():
             run("git", "fetch", "--depth=1", "https://github.com/undercontroll-inc/app.git",
                 (ROOT/"integration/app.sha").read_text().strip(), cwd=app)
             run("git", "checkout", "--detach", "FETCH_HEAD", cwd=app)
+        report("App revision: " + output("git", "rev-parse", "HEAD", cwd=app))
         run(sys.executable, "integration/check-alerts.py")
         run("./mvnw", "-q", "-DskipTests", "package")
         try:
