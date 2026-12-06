@@ -133,6 +133,7 @@ services:
     ports:
       - "127.0.0.1:${GRAFANA_PORT:-3001}:3000"
     environment:
+      GRAFANA_OPS_SLACK_URL: ${GRAFANA_OPS_SLACK_URL:-}
       GF_SERVER_ROOT_URL: ${GRAFANA_PUBLIC_URL:-http://localhost:${GRAFANA_PORT:-3001}}
       ALERT_ENVIRONMENT: ${ALERT_ENVIRONMENT:-local}
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
@@ -142,6 +143,7 @@ services:
         target: /etc/grafana/provisioning/datasources/prometheus.yml
     volumes:
       - ./observability/grafana/alerting/rules.yaml:/etc/grafana/provisioning/alerting/rules.yaml:ro
+      - ./observability/grafana/slack/notifications${GRAFANA_OPS_SLACK_URL:+-slack}.yml:/etc/grafana/provisioning/alerting/notifications.yml:ro
       - grafana-data:/var/lib/grafana
       - ./observability/grafana/tracing.yml:/etc/grafana/provisioning/datasources/tracing.yml:ro
       - ./observability/grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/local.yml:ro

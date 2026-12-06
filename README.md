@@ -198,13 +198,13 @@ O teste compara o histórico do Flyway com as migrações do projeto, autentica 
 
 O Grafana do Compose provisiona o grupo **core-operations**, na pasta **Operação**. As regras monitoram indisponibilidade por 2 minutos, erros 5xx acima de 5%, p95 acima de 2 segundos, espera com timeout no pool PostgreSQL e atraso superior a 10 minutos na entrega de tickets. Erros e latência exigem ao menos 50 requisições em 5 minutos e persistência por 5 e 10 minutos, respectivamente. Os dashboards **Serviços** e **Entrega** contêm os painéis de investigação.
 
-Para receber abertura e resolução no Slack, configure `GRAFANA_OPS_SLACK_URL` pelo ambiente ou arquivo local de secrets. Use um webhook dedicado às operações. Configure `ALERT_ENVIRONMENT` e `GRAFANA_PUBLIC_URL` com o nome do ambiente e a URL do Grafana acessível à equipe. Suba a stack com o provisionamento da política de notificações:
+Para receber abertura e resolução no Slack, configure `GRAFANA_OPS_SLACK_URL` pelo ambiente ou arquivo local de secrets. Use um webhook dedicado às operações. Configure `ALERT_ENVIRONMENT` e `GRAFANA_PUBLIC_URL` com o nome do ambiente e a URL do Grafana acessível à equipe. O Compose da raiz ativa o envio quando a URL está preenchida. Para aplicar uma alteração no webhook, rode:
 
 ```sh
-docker compose -f docker-compose.yml -f observability/slack.compose.yml up -d grafana
+docker compose up -d grafana
 ```
 
-A política provisionada gerencia a árvore de notificações da organização 1 nesse Grafana. Ela agrupa os eventos do Core por serviço, ambiente e alerta. O job de integração usa o notificador Slack do Grafana com um receptor HTTP descartável e confirma as duas mensagens ao parar e reiniciar a API. Para conferir só as expressões e os limites com amostras controladas, execute `python3 integration/check-alerts.py`.
+A política provisionada gerencia a árvore de notificações da organização 1 nesse Grafana. Com a URL vazia, o Compose restaura a política padrão do Grafana local. Com Slack ativo, a política agrupa os eventos do Core por serviço, ambiente e alerta. O job de integração usa o notificador Slack do Grafana com um receptor HTTP descartável e confirma as duas mensagens ao parar e reiniciar a API. Para conferir só as expressões e os limites com amostras controladas, execute `python3 integration/check-alerts.py`.
 
 #### Configurar o Slack na máquina local
 
@@ -219,7 +219,7 @@ A política provisionada gerencia a árvore de notificações da organização 1
 3. Inicie a infraestrutura com o webhook do Grafana:
 
    ```sh
-   docker compose -f docker-compose.yml -f observability/slack.compose.yml up -d
+   docker compose up -d
    ```
 
 4. Para enviar chamados ao Slack, configure `SLACK_WEBHOOK_URL` no ambiente da execução da API pela IDE. Para executar pelo Maven com o arquivo `.env` acima, rode na raiz do Core:

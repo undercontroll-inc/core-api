@@ -1,23 +1,6 @@
 apiVersion: 1
-contactPoints:
+resetPolicies:
+  - 1
+deleteContactPoints:
   - orgId: 1
-    name: core-ops-slack
-    receivers:
-      - uid: core-ops-slack
-        type: slack
-        disableResolveMessage: false
-        settings:
-          url: $GRAFANA_OPS_SLACK_URL
-          title: '{{ .Status }} | {{ .CommonLabels.environment }} | {{ .CommonLabels.alertname }}'
-          text: '{{ range .Alerts }}{{ .Annotations.description }} {{ .DashboardURL }}{{ end }}'
-policies:
-  - orgId: 1
-    receiver: grafana-default-email
-    group_by: [grafana_folder, alertname]
-    routes:
-      - receiver: core-ops-slack
-        object_matchers: [[service, '=', core-api]]
-        group_by: [service, environment, alertname]
-        group_wait: 5s
-        group_interval: 15s
-        repeat_interval: 4h
+    uid: core-ops-slack

@@ -1,6 +1,0 @@
-services:
-  grafana:
-    environment:
-      GRAFANA_OPS_SLACK_URL: ${GRAFANA_OPS_SLACK_URL:?Configure the dedicated Grafana operations webhook}
-    volumes:
-      - ./observability/grafana/slack/notifications.yml:/etc/grafana/provisioning/alerting/notifications.yml:ro

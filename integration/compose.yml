@@ -61,7 +61,7 @@ services:
       - ../observability/grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/local.yml:ro
       - ./datasource.yml:/etc/grafana/provisioning/datasources/prometheus.yml:ro
       - ../observability/grafana/alerting/rules.yaml:/etc/grafana/provisioning/alerting/rules.yaml:ro
-      - ../observability/grafana/slack/notifications.yml:/etc/grafana/provisioning/alerting/notifications.yml:ro
+      - ../observability/grafana/slack/notifications-slack.yml:/etc/grafana/provisioning/alerting/notifications.yml:ro
   receiver:
     image: python:3.13-alpine
     command: ["python", "/receiver.py"]
