@@ -1,7 +1,6 @@
 package com.undercontroll.infrastructure.config;
 
 import com.undercontroll.application.usecase.transaction.DashboardReadTransactions;
-import com.undercontroll.application.usecase.transaction.ComponentAliasTransactions;
 import com.undercontroll.application.usecase.transaction.ComponentPartTransactions;
 import com.undercontroll.application.usecase.transaction.ConversationTransactions;
 import com.undercontroll.application.usecase.transaction.ConversationAppendTransactions;
@@ -12,11 +11,9 @@ import com.undercontroll.application.usecase.transaction.OrderPhotoTransactions;
 import com.undercontroll.application.usecase.transaction.OrderStatusEventTransactions;
 import com.undercontroll.application.usecase.transaction.OrderTransactions;
 import com.undercontroll.application.usecase.transaction.RefreshTokenTransactions;
-import com.undercontroll.application.usecase.transaction.StockImportTransactions;
 import com.undercontroll.application.usecase.transaction.TicketDeliveryTransactions;
 import com.undercontroll.application.usecase.transaction.TicketTransactions;
 import com.undercontroll.application.usecase.transaction.UploadIntentTransactions;
-import com.undercontroll.infrastructure.persistence.adapter.ComponentAliasRepositoryAdapter;
 import com.undercontroll.infrastructure.persistence.adapter.ComponentPartRepositoryAdapter;
 import com.undercontroll.infrastructure.persistence.adapter.ConversationRepositoryAdapter;
 import com.undercontroll.infrastructure.persistence.adapter.DemandRepositoryAdapter;
@@ -26,7 +23,6 @@ import com.undercontroll.infrastructure.persistence.adapter.OrderPhotoRepository
 import com.undercontroll.infrastructure.persistence.adapter.OrderRepositoryAdapter;
 import com.undercontroll.infrastructure.persistence.adapter.OrderStatusEventRepositoryAdapter;
 import com.undercontroll.infrastructure.persistence.adapter.RefreshTokenRepositoryAdapter;
-import com.undercontroll.infrastructure.persistence.adapter.StockImportRepositoryAdapter;
 import com.undercontroll.infrastructure.persistence.adapter.TicketDeliveryRepositoryAdapter;
 import com.undercontroll.infrastructure.persistence.adapter.TicketRepositoryAdapter;
 import com.undercontroll.infrastructure.persistence.adapter.UploadIntentRepositoryAdapter;
@@ -41,12 +37,6 @@ public class PersistenceTransactionConfiguration {
     @Primary
     DashboardReadTransactions dashboardReadTransactions(OrderRepositoryAdapter adapter) {
         return new DashboardReadTransactions(adapter);
-    }
-
-    @Bean
-    @Primary
-    ComponentAliasTransactions componentAliasTransactions(ComponentAliasRepositoryAdapter adapter) {
-        return new ComponentAliasTransactions(adapter);
     }
 
     @Bean
@@ -101,12 +91,6 @@ public class PersistenceTransactionConfiguration {
     @Primary
     RefreshTokenTransactions refreshTokenTransactions(RefreshTokenRepositoryAdapter adapter) {
         return new RefreshTokenTransactions(adapter);
-    }
-
-    @Bean
-    @Primary
-    StockImportTransactions stockImportTransactions(StockImportRepositoryAdapter adapter) {
-        return new StockImportTransactions(adapter);
     }
 
     @Bean

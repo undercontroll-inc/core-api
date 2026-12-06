@@ -1,13 +1,11 @@
 package com.undercontroll.domain.model.storage;
 
-import com.undercontroll.domain.model.stockimport.InvoiceFileType;
 import java.time.Duration;
 import java.util.EnumSet;
-import static com.undercontroll.domain.model.stockimport.InvoiceFileType.JPEG;
-import static com.undercontroll.domain.model.stockimport.InvoiceFileType.PDF;
-import static com.undercontroll.domain.model.stockimport.InvoiceFileType.PNG;
-import static com.undercontroll.domain.model.stockimport.InvoiceFileType.WEBP;
-import static com.undercontroll.domain.model.stockimport.InvoiceFileType.XML;
+import static com.undercontroll.domain.model.storage.StorageFileType.JPEG;
+import static com.undercontroll.domain.model.storage.StorageFileType.PDF;
+import static com.undercontroll.domain.model.storage.StorageFileType.PNG;
+import static com.undercontroll.domain.model.storage.StorageFileType.WEBP;
 
 public enum StorageArea {
 
@@ -15,10 +13,11 @@ public enum StorageArea {
             5L * 1024 * 1024, Duration.ofMinutes(5), Duration.ofMinutes(60), false)),
     ORDER_PHOTOS(new StoragePolicy(StorageBucket.UPLOADS, "order-photos", EnumSet.of(JPEG, PNG, WEBP),
             10L * 1024 * 1024, Duration.ofMinutes(5), Duration.ofMinutes(15), false)),
-    LABEL_SCANS(new StoragePolicy(StorageBucket.UPLOADS, "label-scans", EnumSet.of(JPEG, PNG, WEBP),
-            10L * 1024 * 1024, Duration.ofMinutes(5), Duration.ZERO, false)),
-    STOCK_IMPORTS(new StoragePolicy(StorageBucket.UPLOADS, "stock-imports", EnumSet.of(JPEG, PNG, WEBP, PDF, XML),
-            10L * 1024 * 1024, Duration.ofMinutes(5), Duration.ZERO, false)),
+    // Retain persisted area names so the sweeper can clean up historical uploads.
+    LABEL_SCANS(new StoragePolicy(StorageBucket.UPLOADS, "label-scans", EnumSet.noneOf(StorageFileType.class),
+            10L * 1024 * 1024, Duration.ZERO, Duration.ZERO, false)),
+    STOCK_IMPORTS(new StoragePolicy(StorageBucket.UPLOADS, "stock-imports", EnumSet.noneOf(StorageFileType.class),
+            10L * 1024 * 1024, Duration.ZERO, Duration.ZERO, false)),
     ORDER_EXPORTS(new StoragePolicy(StorageBucket.EXPORTS, "order-exports", EnumSet.of(PDF),
             20L * 1024 * 1024, Duration.ZERO, Duration.ofMinutes(5), true));
 
@@ -44,13 +43,12 @@ public enum StorageArea {
         return key != null && key.startsWith(policy.prefix() + "/") && !key.contains("..");
     }
 
-    public static String extension(InvoiceFileType type) {
+    public static String extension(StorageFileType type) {
         return switch (type) {
             case JPEG -> "jpg";
             case PNG -> "png";
             case WEBP -> "webp";
             case PDF -> "pdf";
-            case XML -> "xml";
         };
     }
 }

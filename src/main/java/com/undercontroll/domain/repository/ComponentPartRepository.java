@@ -10,8 +10,6 @@ public interface ComponentPartRepository {
 
     boolean existsById(Integer id);
 
-    Optional<ComponentPart> addStock(Integer id, long quantity, Double price);
-
     void deleteById(Integer id);
 
     Optional<ComponentPart> findById(Integer id);

@@ -14,6 +14,7 @@ import com.undercontroll.application.dto.storage.UploadTicket;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -79,6 +80,15 @@ class StorageUploadServiceTest {
         assertThrows(InvalidUploadException.class, () -> service.request(StorageArea.ORDER_PHOTOS, "image/jpeg", 0L, null, "12", null));
         assertThrows(InvalidUploadException.class, () -> service.request(StorageArea.ORDER_PHOTOS, "image/jpeg", 11L * 1024 * 1024, null, "12", null));
         assertThrows(IllegalArgumentException.class, () -> service.request(StorageArea.ORDER_PHOTOS, "image/jpeg", 6L, null, "../x", null));
+    }
+
+    @Test
+    void retiredAreasCannotIssueNewUploadTickets() {
+        for (StorageArea area : List.of(StorageArea.LABEL_SCANS, StorageArea.STOCK_IMPORTS)) {
+            assertThrows(IllegalStateException.class, () -> service.request(area, "image/jpeg", 6L, null, null, null));
+        }
+        verify(storage, never()).presignUpload(any(), anyString(), anyString(), anyLong());
+        verify(intents, never()).save(any());
     }
 
     @Test

@@ -5,7 +5,6 @@ import com.undercontroll.presentation.rest.request.order.CreateOrderRequest;
 import com.undercontroll.application.dto.order.CreateTrackingLinkResult;
 import com.undercontroll.presentation.rest.response.order.GetAllOrdersResponse;
 import com.undercontroll.application.dto.order.GetOrdersResult;
-import com.undercontroll.presentation.rest.response.order.LabelReadingResponse;
 import com.undercontroll.presentation.rest.response.order.OrderEnrichedDto;
 import com.undercontroll.application.dto.order.OrderOutput;
 import com.undercontroll.presentation.rest.response.order.OrderPhotoDto;
@@ -20,7 +19,6 @@ import com.undercontroll.application.dto.order.UpdateOrderAppliance;
 import com.undercontroll.application.dto.order.UpdateOrderCommand;
 import com.undercontroll.presentation.rest.request.order.UpdateOrderRequest;
 import com.undercontroll.presentation.rest.request.orderitem.UpdateOrderItemDto;
-import com.undercontroll.application.dto.order.ReadApplianceLabelResult;
 import com.undercontroll.application.dto.order.OrderStatusEventResult;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -53,9 +51,4 @@ public interface OrderDtoMapper {
     OrderStatusEventDto toDto(OrderStatusEventResult event);
 
     PublicOrderDto toDto(PublicOrderView view);
-
-    default LabelReadingResponse toResponse(ReadApplianceLabelResult reading) {
-        return new LabelReadingResponse(reading.isLabel(), reading.type(), reading.brand(), reading.model(),
-                reading.serial(), reading.voltage(), reading.confidence());
-    }
 }

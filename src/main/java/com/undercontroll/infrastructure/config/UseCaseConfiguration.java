@@ -1,36 +1,26 @@
 package com.undercontroll.infrastructure.config;
 
 import com.undercontroll.application.port.in.chat.LoadShopSnapshotUseCase;
-import com.undercontroll.application.port.in.stockimport.RunStockImportUseCase;
 import com.undercontroll.application.port.out.AnaChatGateway;
 import com.undercontroll.application.port.out.AudioTranscriptionGateway;
 import com.undercontroll.application.port.out.ConversationListVersionGateway;
 import com.undercontroll.application.port.out.ConversationMemoryGateway;
 import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.application.port.out.InsightsLlmGateway;
-import com.undercontroll.application.port.out.InvoiceExtractionGateway;
-import com.undercontroll.application.port.out.LabelExtractionGateway;
-import com.undercontroll.application.port.out.NfeXmlGateway;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
-import com.undercontroll.application.port.out.Sleeper;
 import com.undercontroll.application.port.out.SuggestionStoreGateway;
 import com.undercontroll.application.usecase.chat.AnaTurnPreparer;
 import com.undercontroll.application.usecase.chat.GetChatSuggestionsService;
 import com.undercontroll.application.usecase.order.GetPublicOrderService;
-import com.undercontroll.application.usecase.stockimport.MatchStockComponentService;
-import com.undercontroll.application.usecase.stockimport.ProcessStockImportsService;
-import com.undercontroll.application.usecase.stockimport.RunStockImportService;
 import com.undercontroll.application.usecase.transcription.TranscribeAudioService;
 import com.undercontroll.domain.model.ShopProfile;
 import com.undercontroll.domain.repository.ConversationRepository;
 import com.undercontroll.domain.repository.OrderPhotoRepository;
 import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.repository.OrderStatusEventRepository;
-import com.undercontroll.domain.repository.StockImportRepository;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.function.Supplier;
-import java.util.random.RandomGenerator;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -50,31 +40,6 @@ public class UseCaseConfiguration {
             @Value("${undercontroll.public.link-ttl-after-delivery:60d}") Duration linkTtlAfterDelivery
     ) {
         return new GetPublicOrderService(orderGateway, statusEvents, photos, storage, shop, clock, linkTtlAfterDelivery);
-    }
-
-    @Bean
-    RunStockImportService runStockImportService(
-            StockImportRepository stockImportGateway,
-            Supplier<InvoiceExtractionGateway> invoiceExtractionGateway,
-            NfeXmlGateway nfeXmlGateway,
-            ObjectStorageGateway storage,
-            MatchStockComponentService componentMatcher,
-            Sleeper sleeper,
-            RandomGenerator random,
-            Clock clock,
-            @Value("${undercontroll.ai.stock-import.job-deadline:90s}") Duration deadline
-    ) {
-        return new RunStockImportService(stockImportGateway, invoiceExtractionGateway, nfeXmlGateway, storage, componentMatcher, sleeper, random, clock, deadline);
-    }
-
-    @Bean
-    ProcessStockImportsService processStockImportsService(
-            StockImportRepository stockImportGateway,
-            RunStockImportUseCase runStockImportPort,
-            @Value("${undercontroll.ai.stock-import.lease-duration:3m}") Duration leaseDuration,
-            Clock clock
-    ) {
-        return new ProcessStockImportsService(stockImportGateway, runStockImportPort, leaseDuration, clock);
     }
 
     @Bean
@@ -124,16 +89,6 @@ public class UseCaseConfiguration {
 
     @Bean
     Supplier<InsightsLlmGateway> insightsLlmGatewayProvider(ObjectProvider<InsightsLlmGateway> gateway) {
-        return gateway::getIfAvailable;
-    }
-
-    @Bean
-    Supplier<InvoiceExtractionGateway> invoiceExtractionGatewayProvider(ObjectProvider<InvoiceExtractionGateway> gateway) {
-        return gateway::getIfAvailable;
-    }
-
-    @Bean
-    Supplier<LabelExtractionGateway> labelExtractionGatewayProvider(ObjectProvider<LabelExtractionGateway> gateway) {
         return gateway::getIfAvailable;
     }
 }

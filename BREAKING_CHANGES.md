@@ -1,5 +1,9 @@
 # Breaking API changes
 
+## Invoice import and appliance label reading
+
+The stock invoice import routes under `/v1/api/stock-imports` and the appliance label reading routes under `/v1/api/orders/label-reading` have been removed. Enter stock items and appliance details manually. Existing inventory, order photos and QR tracking links are preserved.
+
 ## Customer registration and access
 
 - Public `POST /v1/api/users` creates a customer with their submitted password. With an administrator bearer token the same endpoint creates a customer whose initial password is the supplied phone number. First-login and privilege flags are server-controlled.

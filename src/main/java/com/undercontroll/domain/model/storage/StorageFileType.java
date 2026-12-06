@@ -1,4 +1,4 @@
-package com.undercontroll.domain.model.stockimport;
+package com.undercontroll.domain.model.storage;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
@@ -6,20 +6,17 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
-public enum InvoiceFileType {
-    JPEG("image/jpeg", StockImportSourceType.IMAGE, Set.of("image/jpeg", "image/jpg", "image/pjpeg")),
-    PNG("image/png", StockImportSourceType.IMAGE, Set.of("image/png")),
-    WEBP("image/webp", StockImportSourceType.IMAGE, Set.of("image/webp")),
-    PDF("application/pdf", StockImportSourceType.PDF, Set.of("application/pdf")),
-    XML("application/xml", StockImportSourceType.NFE_XML, Set.of("application/xml", "text/xml"));
+public enum StorageFileType {
+    JPEG("image/jpeg", Set.of("image/jpeg", "image/jpg", "image/pjpeg")),
+    PNG("image/png", Set.of("image/png")),
+    WEBP("image/webp", Set.of("image/webp")),
+    PDF("application/pdf", Set.of("application/pdf"));
 
     private final String mimeType;
-    private final StockImportSourceType sourceType;
     private final Set<String> aliases;
 
-    InvoiceFileType(String mimeType, StockImportSourceType sourceType, Set<String> aliases) {
+    StorageFileType(String mimeType, Set<String> aliases) {
         this.mimeType = mimeType;
-        this.sourceType = sourceType;
         this.aliases = aliases;
     }
 
@@ -27,11 +24,7 @@ public enum InvoiceFileType {
         return mimeType;
     }
 
-    public StockImportSourceType sourceType() {
-        return sourceType;
-    }
-
-    public static Optional<InvoiceFileType> fromMimeType(String mimeType) {
+    public static Optional<StorageFileType> fromMimeType(String mimeType) {
         if (mimeType == null) {
             return Optional.empty();
         }
@@ -39,7 +32,7 @@ public enum InvoiceFileType {
         return Arrays.stream(values()).filter(type -> type.aliases.contains(normalized)).findFirst();
     }
 
-    public static Optional<InvoiceFileType> detect(byte[] content) {
+    public static Optional<StorageFileType> detect(byte[] content) {
         if (content == null || content.length < 4) {
             return Optional.empty();
         }
@@ -55,21 +48,7 @@ public enum InvoiceFileType {
         if (ascii(content, 0, Math.min(content.length, 1024)).contains("%PDF-")) {
             return Optional.of(PDF);
         }
-        if (looksLikeXml(content)) {
-            return Optional.of(XML);
-        }
         return Optional.empty();
-    }
-
-    private static boolean looksLikeXml(byte[] content) {
-        int start = 0;
-        if (content.length >= 3 && (content[0] & 0xFF) == 0xEF && (content[1] & 0xFF) == 0xBB && (content[2] & 0xFF) == 0xBF) {
-            start = 3;
-        }
-        while (start < content.length && Character.isWhitespace(content[start])) {
-            start++;
-        }
-        return start < content.length && content[start] == '<';
     }
 
     private static String ascii(byte[] content, int offset, int length) {

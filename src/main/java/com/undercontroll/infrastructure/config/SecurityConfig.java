@@ -80,8 +80,6 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/v1/public/**").permitAll()
                         .requestMatchers(
                                 "/v1/api/orders/lookup",
-                                "/v1/api/orders/label-reading",
-                                "/v1/api/orders/label-reading/**",
                                 "/v1/api/orders/*/transitions",
                                 "/v1/api/orders/*/budget/**",
                                 "/v1/api/orders/*/tracking-link",
@@ -112,7 +110,6 @@ public class SecurityConfig {
                         .requestMatchers("/v1/api/orders/*/items/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/v1/api/orders/*/demands/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/v1/api/components/**").hasRole("ADMINISTRATOR")
-                        .requestMatchers("/v1/api/stock-imports/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/v1/api/service-orders/**").hasRole("ADMINISTRATOR")
                         .anyRequest().hasAnyRole("CUSTOMER", "ADMINISTRATOR")
                 )

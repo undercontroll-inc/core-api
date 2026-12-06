@@ -198,24 +198,6 @@ undercontroll:
       timeout: ${TRANSCRIPTION_TIMEOUT:60s}
       thinking: ${TRANSCRIPTION_THINKING:minimal}
       max-duration: 180s
-    label-reading:
-      provider: ${LABEL_READING_PROVIDER:${INSIGHTS_PROVIDER:none}}
-      model: ${LABEL_READING_MODEL:gemini-3.6-flash}
-      timeout: ${LABEL_READING_TIMEOUT:20s}
-      temperature: 0.0
-      max-output-tokens: 1024
-      thinking: ${LABEL_READING_THINKING:default}
-    stock-import:
-      provider: ${STOCK_IMPORT_PROVIDER:${INSIGHTS_PROVIDER:none}}
-      model: ${STOCK_IMPORT_MODEL:gemini-3.6-flash}
-      timeout: ${STOCK_IMPORT_TIMEOUT:60s}
-      temperature: 0.0
-      max-output-tokens: 16384
-      thinking: ${STOCK_IMPORT_THINKING:low}
-      job-deadline: 90s
-      lease-duration: 3m
-      worker-interval: 5s
-      file-retention: 30d
   shop:
     name: "Comercial Irmãos Pelluci"
     phone: ${SHOP_PHONE:"+551123417100"}

@@ -3,7 +3,7 @@ package com.undercontroll.application.usecase.storage;
 import com.undercontroll.application.port.out.CurrentUserIdGateway;
 import com.undercontroll.application.port.out.ObjectStorageGateway;
 import com.undercontroll.domain.exception.InvalidUploadException;
-import com.undercontroll.domain.model.stockimport.InvoiceFileType;
+import com.undercontroll.domain.model.storage.StorageFileType;
 import com.undercontroll.domain.repository.UploadIntentRepository;
 import com.undercontroll.application.dto.storage.PresignedUploadUrl;
 import com.undercontroll.domain.model.storage.StorageArea;
@@ -39,7 +39,7 @@ public class StorageUploadService {
         if (!area.clientWritable()) {
             throw new IllegalStateException(area + " does not accept client uploads");
         }
-        InvoiceFileType type = InvoiceFileType.fromMimeType(mediaType(contentType))
+        StorageFileType type = StorageFileType.fromMimeType(mediaType(contentType))
                 .filter(area.policy()::allows)
                 .orElseThrow(() -> new InvalidUploadException("Tipo de arquivo não aceito: " + contentType));
         if (sizeBytes == null || sizeBytes <= 0) {
@@ -82,7 +82,7 @@ public class StorageUploadService {
         if (stored.get().size() != intent.sizeBytes() || stored.get().size() > area.policy().maxBytes()) {
             reject(intent, now, "O tamanho do arquivo enviado não confere");
         }
-        Optional<InvoiceFileType> detected = InvoiceFileType.detect(storage.readHead(area, intent.objectKey(), MAGIC_BYTES));
+        Optional<StorageFileType> detected = StorageFileType.detect(storage.readHead(area, intent.objectKey(), MAGIC_BYTES));
         if (detected.isEmpty() || !detected.get().mimeType().equals(intent.contentType())) {
             reject(intent, now, "O conteúdo do arquivo não confere com o tipo informado");
         }

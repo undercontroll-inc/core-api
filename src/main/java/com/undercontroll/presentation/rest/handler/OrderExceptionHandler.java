@@ -2,14 +2,12 @@ package com.undercontroll.presentation.rest.handler;
 
 import com.undercontroll.presentation.rest.response.common.ExceptionHandlerResponse;
 import com.undercontroll.presentation.rest.response.common.ExceptionHandlerResponseFieldError;
-import com.undercontroll.application.exception.LabelReadingUnavailableException;
 import com.undercontroll.application.exception.PdfGenerationException;
 import com.undercontroll.application.exception.TempFileException;
 import com.undercontroll.application.exception.TemplateLoadException;
 import com.undercontroll.domain.exception.ImmutableOrderException;
 import com.undercontroll.domain.exception.InsufficientComponentException;
 import com.undercontroll.domain.exception.InvalidDeleteOrderException;
-import com.undercontroll.domain.exception.InvalidLabelReadingException;
 import com.undercontroll.domain.exception.InvalidOrderDateException;
 import com.undercontroll.domain.exception.InvalidOrderPhotoException;
 import com.undercontroll.domain.exception.InvalidOrderTransitionException;
@@ -165,18 +163,5 @@ public class OrderExceptionHandler extends GenericExceptionHandler {
             OrderPhotoNotFoundException ex, HttpServletRequest request
     ) {
         return buildErrorResponse(HttpStatus.NOT_FOUND, ex.getMessage(), request.getRequestURI(), OrderPhotoNotFoundException.CODE);
-    }
-
-    public ResponseEntity<ExceptionHandlerResponse> handleInvalidLabel(
-            InvalidLabelReadingException ex, HttpServletRequest request
-    ) {
-        return buildErrorResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), request.getRequestURI(), InvalidLabelReadingException.CODE);
-    }
-
-    public ResponseEntity<ExceptionHandlerResponse> handleLabelUnavailable(
-            LabelReadingUnavailableException ex, HttpServletRequest request
-    ) {
-        return buildErrorResponse(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage(), request.getRequestURI(),
-                LabelReadingUnavailableException.CODE, ex.getCause());
     }
 }

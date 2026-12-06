@@ -20,7 +20,6 @@ import com.undercontroll.application.usecase.order.DeleteOrderService;
 import com.undercontroll.application.usecase.order.OrderLifecycleService;
 import com.undercontroll.application.usecase.order.OrderListingQuery;
 import com.undercontroll.application.usecase.order.UpdateOrderService;
-import com.undercontroll.application.usecase.stockimport.ConfirmStockImportService;
 import com.undercontroll.application.usecase.user.DeleteUserService;
 import com.undercontroll.application.usecase.user.GetUserService;
 import com.undercontroll.application.usecase.user.UpdateUserService;
@@ -89,8 +88,6 @@ final class UseCaseCacheOperations implements CacheOperationSource {
                 read("orders", "#userId + '-' + #page + '-' + #size + '-' + #includeTechnical", "", ""));
         register(UpdateOrderService.class, "execute",
                 evict("orders", "ordersByUser", "order", "orderParts", "dashboardMetrics"));
-        register(ConfirmStockImportService.class, "execute",
-                evict("components", "componentsByCategory", "componentsByName", "component"));
         register(DeleteUserService.class, "execute",
                 evict("users", "customers", "user"));
         register(GetUserService.class, "execute",

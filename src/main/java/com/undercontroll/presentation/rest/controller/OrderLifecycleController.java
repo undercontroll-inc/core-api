@@ -2,7 +2,6 @@ package com.undercontroll.presentation.rest.controller;
 
 import com.undercontroll.presentation.rest.request.order.BudgetDecisionRequest;
 import com.undercontroll.application.dto.order.DecideOrderBudgetCommand;
-import com.undercontroll.presentation.rest.response.order.LabelReadingResponse;
 import com.undercontroll.presentation.rest.response.order.OrderEnrichedDto;
 import com.undercontroll.presentation.rest.response.order.OrderLookupResponse;
 import com.undercontroll.presentation.rest.response.order.OrderPhotoDto;
@@ -12,8 +11,6 @@ import com.undercontroll.presentation.rest.response.order.SendBudgetResponse;
 import com.undercontroll.presentation.rest.response.order.TrackingLinkResponse;
 import com.undercontroll.application.dto.order.TransitionOrderCommand;
 import com.undercontroll.presentation.rest.request.order.TransitionOrderRequest;
-import com.undercontroll.presentation.rest.request.storage.UploadReference;
-import com.undercontroll.presentation.rest.request.storage.UploadRequest;
 import com.undercontroll.presentation.rest.response.storage.UploadTicketDto;
 import com.undercontroll.presentation.rest.mapper.OrderDtoMapper;
 import com.undercontroll.presentation.rest.mapper.UploadDtoMapper;
@@ -23,8 +20,6 @@ import com.undercontroll.application.port.in.order.DecideOrderBudgetUseCase;
 import com.undercontroll.application.port.in.order.DeleteOrderPhotoUseCase;
 import com.undercontroll.application.port.in.order.ListOrderPhotosUseCase;
 import com.undercontroll.application.port.in.order.LookupOrderByTokenUseCase;
-import com.undercontroll.application.port.in.order.ReadApplianceLabelUseCase;
-import com.undercontroll.application.port.in.order.RequestLabelUploadUseCase;
 import com.undercontroll.application.port.in.order.RequestOrderPhotoUploadUseCase;
 import com.undercontroll.application.port.in.order.SendOrderBudgetUseCase;
 import com.undercontroll.application.port.in.order.TransitionOrderUseCase;
@@ -44,10 +39,8 @@ public class OrderLifecycleController implements OrderLifecycleApi {
     private final DecideOrderBudgetUseCase decideOrderBudgetPort;
     private final CreateTrackingLinkUseCase createTrackingLinkPort;
     private final LookupOrderByTokenUseCase lookupOrderByTokenPort;
-    private final ReadApplianceLabelUseCase readApplianceLabelPort;
     private final RequestOrderPhotoUploadUseCase requestOrderPhotoUploadPort;
     private final CompleteOrderPhotoUploadUseCase completeOrderPhotoUploadPort;
-    private final RequestLabelUploadUseCase requestLabelUploadPort;
     private final UploadDtoMapper uploadMapper;
     private final ListOrderPhotosUseCase listOrderPhotosPort;
     private final DeleteOrderPhotoUseCase deleteOrderPhotoPort;
@@ -80,18 +73,6 @@ public class OrderLifecycleController implements OrderLifecycleApi {
     @Override
     public ResponseEntity<OrderLookupResponse> lookup(String token) {
         return ResponseEntity.ok(new OrderLookupResponse(lookupOrderByTokenPort.execute(token)));
-    }
-
-    @Override
-    public ResponseEntity<UploadTicketDto> requestLabelUpload(UploadRequest request) {
-        UploadRequest body = request == null ? new UploadRequest(null, null, null) : request;
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(uploadMapper.toDto(requestLabelUploadPort.execute(body.contentType(), body.sizeBytes())));
-    }
-
-    @Override
-    public ResponseEntity<LabelReadingResponse> readLabel(UploadReference request) {
-        return ResponseEntity.ok(mapper.toResponse(readApplianceLabelPort.execute(request == null ? null : request.uploadId())));
     }
 
     @Override

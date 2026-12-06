@@ -7,7 +7,6 @@ import com.undercontroll.application.dto.order.OrderPhotoOutput;
 import com.undercontroll.application.dto.order.RequestOrderPhotoUploadCommand;
 import com.undercontroll.application.dto.order.SendOrderBudgetResult;
 import com.undercontroll.application.dto.order.TransitionOrderCommand;
-import com.undercontroll.application.exception.LabelReadingUnavailableException;
 import com.undercontroll.presentation.rest.mapper.ComponentPartDtoMapperImpl;
 import com.undercontroll.presentation.rest.mapper.OrderDtoMapperImpl;
 import com.undercontroll.presentation.rest.mapper.OrderItemDtoMapperImpl;
@@ -19,20 +18,16 @@ import com.undercontroll.application.port.in.order.DecideOrderBudgetUseCase;
 import com.undercontroll.application.port.in.order.DeleteOrderPhotoUseCase;
 import com.undercontroll.application.port.in.order.ListOrderPhotosUseCase;
 import com.undercontroll.application.port.in.order.LookupOrderByTokenUseCase;
-import com.undercontroll.application.port.in.order.ReadApplianceLabelUseCase;
-import com.undercontroll.application.port.in.order.RequestLabelUploadUseCase;
 import com.undercontroll.application.port.in.order.RequestOrderPhotoUploadUseCase;
 import com.undercontroll.application.port.in.order.SendOrderBudgetUseCase;
 import com.undercontroll.application.port.in.order.TransitionOrderUseCase;
 import com.undercontroll.application.port.out.TokenGateway;
-import com.undercontroll.domain.exception.InvalidLabelReadingException;
 import com.undercontroll.domain.exception.InvalidOrderTransitionException;
 import com.undercontroll.domain.exception.InvalidUploadException;
 import com.undercontroll.domain.exception.OrderBudgetEmptyException;
 import com.undercontroll.domain.exception.OrderConcurrentUpdateException;
 import com.undercontroll.domain.exception.OrderNotFoundException;
 import com.undercontroll.domain.exception.OrderPhotoLimitException;
-import com.undercontroll.domain.model.LabelReading;
 import com.undercontroll.application.dto.order.OrderStatusEventResult;
 import com.undercontroll.application.dto.order.ApprovalDecision;
 import com.undercontroll.application.dto.order.OrderActor;
@@ -93,10 +88,8 @@ class OrderLifecycleControllerTest {
     @MockitoBean private DecideOrderBudgetUseCase decideOrderBudgetPort;
     @MockitoBean private CreateTrackingLinkUseCase createTrackingLinkPort;
     @MockitoBean private LookupOrderByTokenUseCase lookupOrderByTokenPort;
-    @MockitoBean private ReadApplianceLabelUseCase readApplianceLabelPort;
     @MockitoBean private RequestOrderPhotoUploadUseCase requestOrderPhotoUploadPort;
     @MockitoBean private CompleteOrderPhotoUploadUseCase completeOrderPhotoUploadPort;
-    @MockitoBean private RequestLabelUploadUseCase requestLabelUploadPort;
     @MockitoBean private ListOrderPhotosUseCase listOrderPhotosPort;
     @MockitoBean private DeleteOrderPhotoUseCase deleteOrderPhotoPort;
     @MockitoBean private TokenGateway tokenGateway;
@@ -178,35 +171,6 @@ class OrderLifecycleControllerTest {
     private static UploadTicket ticket(String key) {
         return new UploadTicket(UPLOAD, new PresignedUploadUrl("http://minio:9000/undercontroll-uploads/" + key + "?X-Amz-Signature=x",
                 "PUT", Map.of("Content-Type", "image/jpeg", "Content-Length", "183442"), key, NOW.plusSeconds(300)));
-    }
-
-    @Test
-    @WithMockUser(roles = "ADMINISTRATOR")
-    @DisplayName("label reading: upload ticket, then 200 with fields, 400 invalid, 503 unavailable")
-    void labelReading() throws Exception {
-        when(requestLabelUploadPort.execute("image/jpeg", 183442L)).thenReturn(ticket("label-scans/7/a.jpg"));
-        when(readApplianceLabelPort.execute(UPLOAD))
-                .thenReturn(new com.undercontroll.application.dto.order.ReadApplianceLabelResult(true, "liquidificador", "Arno", "LN50", "SN123", "127V", 0.92))
-                .thenThrow(new InvalidLabelReadingException("Upload não encontrado"))
-                .thenThrow(new LabelReadingUnavailableException());
-        String body = "{\"uploadId\":\"" + UPLOAD + "\"}";
-
-        mockMvc.perform(post("/v1/api/orders/label-reading/uploads").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"contentType\":\"image/jpeg\",\"sizeBytes\":183442}"))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.uploadId").value(UPLOAD.toString()))
-                .andExpect(jsonPath("$.method").value("PUT"))
-                .andExpect(jsonPath("$.headers['Content-Length']").value("183442"));
-        mockMvc.perform(post("/v1/api/orders/label-reading").contentType(MediaType.APPLICATION_JSON).content(body))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.isLabel").value(true))
-                .andExpect(jsonPath("$.voltage").value("127V"));
-        mockMvc.perform(post("/v1/api/orders/label-reading").contentType(MediaType.APPLICATION_JSON).content(body))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.code").value("LABEL_READING_INVALID"));
-        mockMvc.perform(post("/v1/api/orders/label-reading").contentType(MediaType.APPLICATION_JSON).content(body))
-                .andExpect(status().isServiceUnavailable())
-                .andExpect(jsonPath("$.code").value("LABEL_READING_UNAVAILABLE"));
     }
 
     @Test

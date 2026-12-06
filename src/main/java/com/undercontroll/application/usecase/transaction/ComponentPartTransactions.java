@@ -28,12 +28,6 @@ public class ComponentPartTransactions implements ComponentPartRepository {
 
     @Override
     @Transactional
-    public Optional<ComponentPart> addStock(Integer id, long quantity, Double price) {
-        return operations.addStock(id, quantity, price);
-    }
-
-    @Override
-    @Transactional
     public void deleteById(Integer id) {
         operations.deleteById(id);
     }
