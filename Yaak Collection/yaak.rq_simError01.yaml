@@ -1,0 +1,33 @@
+type: http_request
+model: http_request
+id: rq_simError01
+createdAt: 2026-10-17T23:00:00.000000
+updatedAt: 2026-10-17T23:00:00.000000
+workspaceId: wk_ucCoreApi1
+folderId: fl_ucAuthed01
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: Returns HTTP 500 intentionally. Requires an administrator session.
+headers: []
+method: POST
+name: Simulate server error
+sortPriority: 2000.0
+url: ${[ base_url ]}/v1/api/admin/diagnostics/server-error
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0

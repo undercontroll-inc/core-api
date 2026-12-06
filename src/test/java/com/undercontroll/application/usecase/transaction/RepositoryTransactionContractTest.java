@@ -15,7 +15,7 @@ class RepositoryTransactionContractTest {
     @ParameterizedTest
     @ValueSource(classes = {OrderTransactions.class, DashboardReadTransactions.class, ComponentPartTransactions.class, DemandTransactions.class,
             OrderItemTransactions.class, OrderPhotoTransactions.class, OrderStatusEventTransactions.class,
-            ComponentAliasTransactions.class, RefreshTokenTransactions.class})
+            RefreshTokenTransactions.class})
     void forwardsRepositoryOperationArgumentsAndResults(Class<?> decorator) throws Exception {
         Class<?> port = decorator.getInterfaces()[0];
         for (Method operation : port.getMethods()) {

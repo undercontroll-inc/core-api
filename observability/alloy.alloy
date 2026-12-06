@@ -3,8 +3,6 @@ local.file_match "services" {
   path_targets = [
     { __path__ = "/logs/host/core-api.json", service_name = "core-api", environment = "local" },
     { __path__ = "/logs/host/notification-api.json", service_name = "notification-api", environment = "local" },
-    { __path__ = "/logs/core/core-api.json", service_name = "core-api", environment = "local" },
-    { __path__ = "/logs/notification/notification-api.json", service_name = "notification-api", environment = "local" },
   ]
 }
 loki.source.file "services" {

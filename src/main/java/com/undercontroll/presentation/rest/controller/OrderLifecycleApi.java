@@ -2,7 +2,6 @@ package com.undercontroll.presentation.rest.controller;
 
 import com.undercontroll.presentation.rest.controller.doc.DocumentedErrorResponse;
 import com.undercontroll.presentation.rest.request.order.BudgetDecisionRequest;
-import com.undercontroll.presentation.rest.response.order.LabelReadingResponse;
 import com.undercontroll.presentation.rest.response.order.OrderEnrichedDto;
 import com.undercontroll.presentation.rest.response.order.OrderLookupResponse;
 import com.undercontroll.presentation.rest.response.order.OrderPhotoDto;
@@ -10,8 +9,6 @@ import com.undercontroll.presentation.rest.request.order.PhotoUploadRequest;
 import com.undercontroll.presentation.rest.response.order.SendBudgetResponse;
 import com.undercontroll.presentation.rest.response.order.TrackingLinkResponse;
 import com.undercontroll.presentation.rest.request.order.TransitionOrderRequest;
-import com.undercontroll.presentation.rest.request.storage.UploadReference;
-import com.undercontroll.presentation.rest.request.storage.UploadRequest;
 import com.undercontroll.presentation.rest.response.storage.UploadTicketDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -31,7 +28,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-@Tag(name = "Order lifecycle", description = "Status transitions, budget approval, tracking link, photos and label reading")
+@Tag(name = "Order lifecycle", description = "Status transitions, budget approval, tracking link and photos")
 @SecurityRequirement(name = "Bearer Authentication")
 @RequestMapping(value = "/v1/api/orders", produces = MediaType.APPLICATION_JSON_VALUE)
 public interface OrderLifecycleApi {
@@ -72,24 +69,6 @@ public interface OrderLifecycleApi {
             content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
     @GetMapping("/lookup")
     ResponseEntity<OrderLookupResponse> lookup(@RequestParam String token);
-
-    @Operation(summary = "Get a presigned URL to upload a label photo (step 1 of label reading)")
-    @ApiResponse(responseCode = "201", description = "Upload ticket",
-            content = @Content(schema = @Schema(implementation = UploadTicketDto.class)))
-    @ApiResponse(responseCode = "400", description = "Type not JPEG/PNG/WEBP or over 10MB (code LABEL_READING_INVALID)",
-            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
-    @ApiResponse(responseCode = "503", description = "Label reading disabled (code LABEL_READING_UNAVAILABLE)",
-            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
-    @PostMapping(value = "/label-reading/uploads", consumes = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<UploadTicketDto> requestLabelUpload(@RequestBody UploadRequest request);
-
-    @Operation(summary = "Read the uploaded label with AI (step 2: after the PUT)")
-    @ApiResponse(responseCode = "400", description = "Upload missing, expired or content does not match (code LABEL_READING_INVALID)",
-            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
-    @ApiResponse(responseCode = "503", description = "Label reading disabled or failed (code LABEL_READING_UNAVAILABLE)",
-            content = @Content(schema = @Schema(implementation = DocumentedErrorResponse.class)))
-    @PostMapping(value = "/label-reading", consumes = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<LabelReadingResponse> readLabel(@RequestBody UploadReference request);
 
     @Operation(summary = "Get a presigned URL to upload an order photo (max 6 per order)")
     @ApiResponse(responseCode = "201", description = "Upload ticket",

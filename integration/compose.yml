@@ -1,0 +1,69 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${INTEGRATION_PASSWORD:?}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+  rabbit:
+    image: rabbitmq:3-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: integration
+      RABBITMQ_DEFAULT_PASS: ${INTEGRATION_PASSWORD:?}
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 3s
+      timeout: 4s
+      retries: 45
+  api:
+    image: eclipse-temurin:21-jre-alpine
+    command: ["java", "-Xmx512m", "-jar", "/run/core.jar"]
+    ports: ["127.0.0.1::8080"]
+    depends_on:
+      db: {condition: service_healthy}
+      rabbit: {condition: service_healthy}
+      redis: {condition: service_started}
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://db:5432/postgres
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${INTEGRATION_PASSWORD:?}
+      RABBITMQ_HOST: rabbit
+      RABBITMQ_USER: integration
+      RABBITMQ_PASSWORD: ${INTEGRATION_PASSWORD:?}
+      REDIS_HOST: redis
+      JWT_SECRET: ${INTEGRATION_PASSWORD:?}
+      S3_UPLOAD_BUCKET: integration-upload
+      S3_EXPORT_BUCKET: integration-export
+      MANAGEMENT_HEALTH_MAIL_ENABLED: "false"
+      SPRING_FLYWAY_CLEAN_DISABLED: "true"
+    volumes:
+      - ../target/core-0.0.1-SNAPSHOT.jar:/run/core.jar:ro
+      - ${INTEGRATION_TEMP:?}/firebase.json:/opt/app/firebase-service-account.json:ro
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+  grafana:
+    image: grafana/grafana:12.3.0
+    ports: ["127.0.0.1::3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${INTEGRATION_PASSWORD:?}
+      GRAFANA_OPS_SLACK_URL: http://receiver:8080/slack
+      ALERT_ENVIRONMENT: integration
+    volumes:
+      - ../observability/dashboards:/var/lib/grafana/dashboards:ro
+      - ../observability/grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/local.yml:ro
+      - ./datasource.yml:/etc/grafana/provisioning/datasources/prometheus.yml:ro
+      - ../observability/grafana/alerting/rules.yaml:/etc/grafana/provisioning/alerting/rules.yaml:ro
+      - ../observability/grafana/slack/notifications-slack.yml:/etc/grafana/provisioning/alerting/notifications.yml:ro
+  receiver:
+    image: python:3.13-alpine
+    command: ["python", "/receiver.py"]
+    volumes: ["./receiver.py:/receiver.py:ro"]
+    ports: ["127.0.0.1::8080"]

@@ -5,12 +5,10 @@ import com.undercontroll.application.exception.AnaUnavailableException;
 import com.undercontroll.application.exception.ConversationBusyException;
 import com.undercontroll.application.exception.InsightPayloadUnreadableException;
 import com.undercontroll.application.exception.InsightsDisabledException;
-import com.undercontroll.application.exception.LabelReadingUnavailableException;
 import com.undercontroll.application.exception.MailSendingException;
 import com.undercontroll.application.exception.MarketDataUnavailableException;
 import com.undercontroll.application.exception.MarketSnapshotAwaitingException;
 import com.undercontroll.application.exception.PdfGenerationException;
-import com.undercontroll.application.exception.StockImportUnavailableException;
 import com.undercontroll.application.exception.StorageUnavailableException;
 import com.undercontroll.application.exception.TempFileException;
 import com.undercontroll.application.exception.TemplateLoadException;
@@ -29,13 +27,11 @@ import com.undercontroll.domain.exception.InvalidComponentCreationException;
 import com.undercontroll.domain.exception.InvalidDeleteComponentException;
 import com.undercontroll.domain.exception.InvalidDeleteOrderException;
 import com.undercontroll.domain.exception.InvalidDemandException;
-import com.undercontroll.domain.exception.InvalidLabelReadingException;
 import com.undercontroll.domain.exception.InvalidOrderDateException;
 import com.undercontroll.domain.exception.InvalidOrderItemException;
 import com.undercontroll.domain.exception.InvalidOrderPhotoException;
 import com.undercontroll.domain.exception.InvalidOrderTransitionException;
 import com.undercontroll.domain.exception.InvalidPasswordResetException;
-import com.undercontroll.domain.exception.InvalidStockImportException;
 import com.undercontroll.domain.exception.InvalidTicketException;
 import com.undercontroll.domain.exception.InvalidTokenException;
 import com.undercontroll.domain.exception.InvalidTranscriptionException;
@@ -50,15 +46,10 @@ import com.undercontroll.domain.exception.OrderNotFoundException;
 import com.undercontroll.domain.exception.OrderPhotoLimitException;
 import com.undercontroll.domain.exception.OrderPhotoNotFoundException;
 import com.undercontroll.domain.exception.OrderStatusPatchNotAllowedException;
-import com.undercontroll.domain.exception.StockImportComponentNotFoundException;
-import com.undercontroll.domain.exception.StockImportInvalidStateException;
-import com.undercontroll.domain.exception.StockImportNotFoundException;
-import com.undercontroll.domain.exception.StockImportValidationException;
 import com.undercontroll.domain.exception.TicketNotFoundException;
 import com.undercontroll.domain.exception.TrackingNotFoundException;
 import com.undercontroll.domain.exception.UnauthorizedOrderOperationException;
 import com.undercontroll.domain.exception.UserNotFoundException;
-import com.undercontroll.presentation.rest.controller.StockImportController;
 import com.undercontroll.presentation.rest.controller.TicketAdminController;
 import com.undercontroll.presentation.rest.controller.TicketController;
 import com.undercontroll.presentation.rest.response.common.ExceptionHandlerResponse;
@@ -98,7 +89,6 @@ public class GlobalExceptionHandler extends GenericExceptionHandler {
     private final MarketExceptionHandler marketErrors = new MarketExceptionHandler();
     private final OrderExceptionHandler orderErrors = new OrderExceptionHandler();
     private final OrderItemExceptionHandler orderItemErrors = new OrderItemExceptionHandler();
-    private final StockImportExceptionHandler stockImportErrors = new StockImportExceptionHandler();
     private final StorageExceptionHandler storageErrors = new StorageExceptionHandler();
     private final TicketExceptionHandler ticketErrors = new TicketExceptionHandler();
     private final TranscriptionExceptionHandler transcriptionErrors = new TranscriptionExceptionHandler();
@@ -127,9 +117,6 @@ public class GlobalExceptionHandler extends GenericExceptionHandler {
             HttpMediaTypeNotSupportedException e,
             HttpServletRequest request
     ) {
-        if (handles(request, StockImportController.class)) {
-            return stockImportErrors.handleMediaType(e, request);
-        }
         return this.buildErrorResponse(
                 HttpStatus.UNSUPPORTED_MEDIA_TYPE,
                 "Content-Type " + e.getContentType() + " is not supported here; supported: " + e.getSupportedMediaTypes(),
@@ -176,9 +163,6 @@ public class GlobalExceptionHandler extends GenericExceptionHandler {
     public ResponseEntity<ExceptionHandlerResponse> handleMalformed(Exception ex, HttpServletRequest request) {
         if (handles(request, TicketController.class) || handles(request, TicketAdminController.class)) {
             return ticketErrors.malformed(ex, request);
-        }
-        if (handles(request, StockImportController.class)) {
-            return stockImportErrors.handleUnreadable(ex, request);
         }
         return handleUnexpectedException(ex, request);
     }
@@ -378,16 +362,6 @@ public class GlobalExceptionHandler extends GenericExceptionHandler {
         return orderErrors.handlePhotoNotFound(ex, request);
     }
 
-    @ExceptionHandler(InvalidLabelReadingException.class)
-    public ResponseEntity<ExceptionHandlerResponse> handleInvalidLabel(InvalidLabelReadingException ex, HttpServletRequest request) {
-        return orderErrors.handleInvalidLabel(ex, request);
-    }
-
-    @ExceptionHandler(LabelReadingUnavailableException.class)
-    public ResponseEntity<ExceptionHandlerResponse> handleLabelUnavailable(LabelReadingUnavailableException ex, HttpServletRequest request) {
-        return orderErrors.handleLabelUnavailable(ex, request);
-    }
-
     @ExceptionHandler(OrderItemNotFoundException.class)
     public ResponseEntity<ExceptionHandlerResponse> handleOrderItemNotFound(OrderItemNotFoundException ex, HttpServletRequest request) {
         return orderItemErrors.handleOrderItemNotFound(ex, request);
@@ -396,54 +370,6 @@ public class GlobalExceptionHandler extends GenericExceptionHandler {
     @ExceptionHandler(InvalidOrderItemException.class)
     public ResponseEntity<ExceptionHandlerResponse> handleInvalidOrderItem(InvalidOrderItemException ex, HttpServletRequest request) {
         return orderItemErrors.handleInvalidOrderItem(ex, request);
-    }
-
-    @ExceptionHandler(InvalidStockImportException.class)
-    public ResponseEntity<ExceptionHandlerResponse> handleInvalid(InvalidStockImportException ex, HttpServletRequest request) {
-        if (!(handles(request, StockImportController.class))) {
-            return handleUnexpectedException(ex, request);
-        }
-        return stockImportErrors.handleInvalid(ex, request);
-    }
-
-    @ExceptionHandler(StockImportValidationException.class)
-    public ResponseEntity<ExceptionHandlerResponse> handleValidation(StockImportValidationException ex, HttpServletRequest request) {
-        if (!(handles(request, StockImportController.class))) {
-            return handleUnexpectedException(ex, request);
-        }
-        return stockImportErrors.handleValidation(ex, request);
-    }
-
-    @ExceptionHandler(StockImportNotFoundException.class)
-    public ResponseEntity<ExceptionHandlerResponse> handleNotFound(StockImportNotFoundException ex, HttpServletRequest request) {
-        if (!(handles(request, StockImportController.class))) {
-            return handleUnexpectedException(ex, request);
-        }
-        return stockImportErrors.handleNotFound(ex, request);
-    }
-
-    @ExceptionHandler(StockImportInvalidStateException.class)
-    public ResponseEntity<ExceptionHandlerResponse> handleState(StockImportInvalidStateException ex, HttpServletRequest request) {
-        if (!(handles(request, StockImportController.class))) {
-            return handleUnexpectedException(ex, request);
-        }
-        return stockImportErrors.handleState(ex, request);
-    }
-
-    @ExceptionHandler(StockImportComponentNotFoundException.class)
-    public ResponseEntity<ExceptionHandlerResponse> handleComponent(StockImportComponentNotFoundException ex, HttpServletRequest request) {
-        if (!(handles(request, StockImportController.class))) {
-            return handleUnexpectedException(ex, request);
-        }
-        return stockImportErrors.handleComponent(ex, request);
-    }
-
-    @ExceptionHandler(StockImportUnavailableException.class)
-    public ResponseEntity<ExceptionHandlerResponse> handleUnavailable(StockImportUnavailableException ex, HttpServletRequest request) {
-        if (!(handles(request, StockImportController.class))) {
-            return handleUnexpectedException(ex, request);
-        }
-        return stockImportErrors.handleUnavailable(ex, request);
     }
 
     @ExceptionHandler(InvalidUploadException.class)

@@ -32,18 +32,6 @@ public class ComponentPartRepositoryAdapter implements ComponentPartRepository {
     }
 
     @Override
-    public Optional<ComponentPart> addStock(Integer id, long quantity, Double price) {
-        return componentJpaRepository.findByIdForUpdate(id).map(entity -> {
-            long current = entity.getQuantity() == null ? 0L : entity.getQuantity();
-            entity.setQuantity(current + quantity);
-            if (price != null) {
-                entity.setPrice(price);
-            }
-            return componentPartMapper.toDomain(entity);
-        });
-    }
-
-    @Override
     public void deleteById(Integer id) {
         componentJpaRepository.deleteById(id);
     }

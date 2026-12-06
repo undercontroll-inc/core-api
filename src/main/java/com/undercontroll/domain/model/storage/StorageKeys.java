@@ -1,6 +1,5 @@
 package com.undercontroll.domain.model.storage;
 
-import com.undercontroll.domain.model.stockimport.InvoiceFileType;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
@@ -11,7 +10,7 @@ public final class StorageKeys {
     private StorageKeys() {
     }
 
-    public static String generate(StorageArea area, String owner, InvoiceFileType type) {
+    public static String generate(StorageArea area, String owner, StorageFileType type) {
         if (owner == null || !SEGMENT.matcher(owner).matches()) {
             throw new IllegalArgumentException("Invalid storage key segment");
         }
