@@ -74,6 +74,7 @@ class DataInitializerTest {
     void seeds() {
         when(userGateway.findByEmail(DataInitializer.ADMIN_EMAIL)).thenReturn(Optional.empty());
         when(encoder.encode("secret")).thenReturn("hashed");
+        when(encoder.encode("11987654325")).thenReturn("hashed-phone");
         when(userGateway.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
         when(componentGateway.save(any(ComponentPart.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
@@ -81,7 +82,13 @@ class DataInitializerTest {
 
         ArgumentCaptor<User> users = ArgumentCaptor.forClass(User.class);
         verify(userGateway, times(6)).save(users.capture());
-        assertThat(users.getAllValues()).allMatch(user -> "hashed".equals(user.getPassword()));
+        assertThat(users.getAllValues()).filteredOn(user -> Boolean.TRUE.equals(user.getInFirstLogin()))
+                .singleElement().satisfies(user -> {
+                    assertThat(user.getPhone()).isEqualTo("11987654325");
+                    assertThat(user.getPassword()).isEqualTo("hashed-phone");
+                });
+        assertThat(users.getAllValues()).filteredOn(user -> Boolean.FALSE.equals(user.getInFirstLogin()))
+                .hasSize(5).allMatch(user -> "hashed".equals(user.getPassword()));
         verify(componentGateway, times(7)).save(any(ComponentPart.class));
         verify(announcementGateway).save(any());
         ArgumentCaptor<Order> orders = ArgumentCaptor.forClass(Order.class);

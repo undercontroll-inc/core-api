@@ -1,18 +1,15 @@
 package com.undercontroll.application.usecase;
 
-import com.undercontroll.application.dto.auth.CreatePasswordEventCommand;
+import com.undercontroll.application.port.out.CurrentUserAdminGateway;
 import com.undercontroll.application.dto.user.CreateUserCommand;
 import com.undercontroll.application.dto.user.CreateUserResult;
-import com.undercontroll.application.port.in.auth.CreatePasswordEventUseCase;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
 import com.undercontroll.application.port.out.NotificationGateway;
 import com.undercontroll.application.port.out.PasswordHashGateway;
 import com.undercontroll.application.usecase.user.CreateUserService;
 import com.undercontroll.domain.exception.InvalidUserException;
-import com.undercontroll.domain.model.PasswordEvent;
 import com.undercontroll.domain.model.User;
-import com.undercontroll.domain.model.auth.PasswordEventType;
 import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.model.event.UserCreatedEvent;
 import com.undercontroll.domain.repository.UserRepository;
@@ -36,7 +33,7 @@ class CreateUserImplTest {
     private UserRepository userGateway;
 
     @Mock
-    private CreatePasswordEventUseCase createPasswordEventPort;
+    private CurrentUserAdminGateway administrator;
 
     @Mock
     private PasswordHashGateway passwordEncoder;
@@ -71,13 +68,8 @@ class CreateUserImplTest {
         when(userGateway.findByEmail(request.email())).thenReturn(Optional.empty());
         when(userGateway.findByPhone(request.phone())).thenReturn(Optional.empty());
         when(userGateway.findByCpf(request.cpf())).thenReturn(Optional.empty());
-        when(createPasswordEventPort.execute(any(CreatePasswordEventCommand.class)))
-                .thenReturn(PasswordEvent.builder()
-                        .type(PasswordEventType.CREATE)
-                        .value("generated-pass")
-                        .userPhone(request.phone())
-                        .build());
-        when(passwordEncoder.encode("generated-pass")).thenReturn("encoded-generated-pass");
+        when(administrator.isAdministrator()).thenReturn(true);
+        when(passwordEncoder.encode(request.phone())).thenReturn("encoded-password");
 
         LocalDateTime createdAt = LocalDateTime.of(2026, 3, 30, 10, 30);
         User savedUser = User.builder()
@@ -120,18 +112,8 @@ class CreateUserImplTest {
                 "03143000"
         );
 
-        when(userGateway.findByEmail(request.email())).thenReturn(Optional.empty());
-        when(userGateway.findByPhone(request.phone())).thenReturn(Optional.empty());
-        when(userGateway.findByCpf(request.cpf())).thenReturn(Optional.empty());
-        when(passwordEncoder.encode(request.password())).thenReturn("encoded-admin-pass");
-        User savedUser = User.builder()
-                .name(request.name())
-                .email(request.email())
-                .userType(UserType.ADMINISTRATOR)
-                .createdAt(LocalDateTime.now())
-                .build();
-        when(userGateway.save(any(User.class))).thenReturn(savedUser);
-        useCase.execute(request);
+        assertThrows(InvalidUserException.class, () -> useCase.execute(request));
+        verify(userGateway, never()).save(any());
 
         verify(notificationGateway, never()).handleUserCreated(any(UserCreatedEvent.class));
     }

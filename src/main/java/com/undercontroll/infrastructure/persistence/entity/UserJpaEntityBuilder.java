@@ -23,6 +23,7 @@ public final class UserJpaEntityBuilder {
     private Boolean hasWhatsApp;
     private LocalDateTime createdAt;
     private UserType userType;
+    private long sessionVersion;
 
     UserJpaEntityBuilder() {}
 
@@ -42,6 +43,7 @@ public final class UserJpaEntityBuilder {
                 avatarUrl,
                 hasWhatsApp,
                 createdAt,
-                userType);
+                userType,
+                sessionVersion);
     }
 }

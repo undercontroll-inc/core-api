@@ -4,6 +4,6 @@ import com.undercontroll.application.dto.auth.ResetPasswordCommand;
 
 public interface ResetPasswordUseCase {
 
-    void execute(Integer userId, ResetPasswordCommand input, String token);
+    void execute(Integer userId, ResetPasswordCommand input);
 
 }

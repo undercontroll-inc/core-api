@@ -59,7 +59,7 @@ public class AuthContextFilter extends OncePerRequestFilter {
 
             log.debug("User id: {} resolved with roles: {}", userId, role);
 
-            SimpleGrantedAuthority authority = new SimpleGrantedAuthority("ROLE_" + role);
+            SimpleGrantedAuthority authority = new SimpleGrantedAuthority(claims.passwordChangeRequired() ? "PASSWORD_CHANGE_REQUIRED" : "ROLE_" + role);
 
             UsernamePasswordAuthenticationToken auth =
                     new UsernamePasswordAuthenticationToken(userId, null, List.of(authority));

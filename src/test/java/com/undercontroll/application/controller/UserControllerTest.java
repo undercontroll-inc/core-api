@@ -1,5 +1,6 @@
 package com.undercontroll.application.controller;
 
+import com.undercontroll.application.port.in.user.PromoteUserUseCase;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.undercontroll.presentation.rest.controller.UserController;
 import com.undercontroll.application.dto.auth.ResetPasswordCommand;
@@ -62,6 +63,9 @@ class UserControllerTest {
 
     @MockitoBean
     private DeleteUserUseCase deleteUserPort;
+
+    @MockitoBean
+    private PromoteUserUseCase promoteUser;
 
     @MockitoBean
     private ResetPasswordUseCase resetPasswordPort;
@@ -240,7 +244,7 @@ class UserControllerTest {
     void shouldResetPasswordSuccessfully() throws Exception {
         mockTokenPortWithRole("CUSTOMER");
 
-        ResetPasswordRequest request = new ResetPasswordRequest("newPassword123", false);
+        ResetPasswordRequest request = new ResetPasswordRequest("newPassword123", null);
 
         mockMvc.perform(patch("/v1/api/users/1/password")
                         .header("Authorization", "Bearer mock-customer-token")
@@ -248,7 +252,7 @@ class UserControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk());
 
-        verify(resetPasswordPort, times(1)).execute(eq(1), any(ResetPasswordCommand.class), eq("mock-customer-token"));
+        verify(resetPasswordPort, times(1)).execute(eq(1), any(ResetPasswordCommand.class));
     }
 
     @Test
@@ -256,7 +260,7 @@ class UserControllerTest {
     void administratorShouldResetPasswordSuccessfully() throws Exception {
         mockTokenPortWithRole("ADMINISTRATOR");
 
-        ResetPasswordRequest request = new ResetPasswordRequest("newAdminPassword123", true);
+        ResetPasswordRequest request = new ResetPasswordRequest("newAdminPassword123", null);
 
         mockMvc.perform(patch("/v1/api/users/2/password")
                         .header("Authorization", "Bearer mock-admin-token")
@@ -264,7 +268,7 @@ class UserControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk());
 
-        verify(resetPasswordPort, times(1)).execute(eq(2), any(ResetPasswordCommand.class), eq("mock-admin-token"));
+        verify(resetPasswordPort, times(1)).execute(eq(2), any(ResetPasswordCommand.class));
     }
 
     @Test

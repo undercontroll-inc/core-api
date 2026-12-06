@@ -2,7 +2,6 @@ package com.undercontroll.infrastructure.persistence.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.time.Instant;
 
 @Entity
@@ -34,6 +33,7 @@ public class RefreshTokenJpaEntity {
 
     @Column(nullable = false)
     private boolean revoked;
+    private long sessionVersion;
 
     public static RefreshTokenJpaEntityBuilder builder() {
         return new RefreshTokenJpaEntityBuilder();

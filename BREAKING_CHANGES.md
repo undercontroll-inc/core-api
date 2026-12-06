@@ -1,5 +1,13 @@
 # Breaking API changes
 
+## Customer registration and access
+
+- Public `POST /v1/api/users` creates a customer with their submitted password. With an administrator bearer token the same endpoint creates a customer whose initial password is the supplied phone number. First-login and privilege flags are server-controlled.
+- A first-login session can only change its own password on protected routes. Login returns the user ID, first name, role and first-login flag. `PATCH /v1/api/users/{id}/password` accepts `newPassword` and additionally requires `currentPassword` after first login. On success, sign in again.
+- Customers can read and edit only their own profile. Profile edits reject password, first-login changes and role changes. A blank legacy password or an unchanged role is accepted. Only staff can set the recurring-customer flag.
+- An administrator grants access with a bodyless `PATCH /v1/api/users/{id}/role` (204). A user with an initial password must change it first. Existing grants are idempotent.
+- Drain old API instances and apply Flyway V10 and V11 before enabling traffic on the new release. Older instances do not check session versions. V11 scans the BCrypt hashes of legacy customers whose first-login flag was false or missing and marks matching phone passwords as pending, invalidating those sessions. Allow time for one BCrypt comparison per candidate. Versionless tokens for existing accounts start at version zero. Password changes and grants invalidate prior access and refresh tokens. Verify existing administrators through an independent source before rollout, since earlier public registration accepted administrator roles.
+
 This document lists every contract change from the REST semantics refactor. Use it to update consumers (especially `frontend`). Frontend call sites already identified:
 
 - `frontend/src/services/UserService.js`

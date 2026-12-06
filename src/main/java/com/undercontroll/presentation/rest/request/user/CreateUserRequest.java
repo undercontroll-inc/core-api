@@ -17,7 +17,7 @@ public record CreateUserRequest(
         @Schema(description = "User last name", example = "Silva")
         String lastName,
 
-        @Schema(description = "User password", example = "SecurePassword123!", format = "password")
+        @Schema(description = "Password for public registration. Omit when registering a customer as staff", example = "SecurePassword123!", format = "password")
         String password,
 
         @Schema(description = "Full address", example = "123 Flower Street - Sao Paulo/SP")
@@ -29,7 +29,7 @@ public record CreateUserRequest(
         @Schema(description = "Profile picture URL", example = "https://example.com/avatar.jpg")
         String avatarUrl,
 
-        @Schema(description = "User type", example = "CUSTOMER", allowableValues = {"CUSTOMER", "ADMINISTRATOR"})
+        @Schema(description = "Optional legacy field. Only CUSTOMER is accepted", example = "CUSTOMER", allowableValues = {"CUSTOMER"})
         UserType userType,
 
         @Schema(description = "Whether the user has WhatsApp", example = "true")
@@ -38,7 +38,7 @@ public record CreateUserRequest(
         @Schema(description = "Whether the user is a recurring customer", example = "false")
         Boolean alreadyRecurrent,
 
-        @Schema(description = "Whether this is the user's first login", example = "true")
+        @Schema(description = "Legacy field ignored. The server determines first login", deprecated = true)
         Boolean inFirstLogin,
 
         @Schema(description = "Postal code", example = "01234-567")

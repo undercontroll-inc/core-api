@@ -43,7 +43,7 @@ class RefreshTokenAdapterTest {
         when(refreshTokenRepository.save(any(RefreshTokenJpaEntity.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        String token = adapter.createRefreshToken(7, "user@example.com", UserType.CUSTOMER);
+        String token = adapter.createRefreshToken(7, "user@example.com", UserType.CUSTOMER, 0L);
 
         assertThat(token).isNotBlank();
         verify(refreshTokenRepository, never()).revokeAllByUserId(7);

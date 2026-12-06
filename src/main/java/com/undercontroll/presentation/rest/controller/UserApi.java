@@ -1,5 +1,7 @@
 package com.undercontroll.presentation.rest.controller;
 
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+
 import com.undercontroll.presentation.rest.controller.doc.DeleteApiResponses;
 import com.undercontroll.presentation.rest.controller.doc.GetApiResponses;
 import com.undercontroll.presentation.rest.controller.doc.PatchApiResponses;
@@ -22,12 +24,12 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping(value = "/v1/api/users")
 public interface UserApi {
 
-    @Operation(summary = "Create a new user")
+    @Operation(summary = "Create a customer. Public registration uses the supplied password. Staff registration uses the phone for first login.")
     @PostApiResponses
     @PostMapping
     ResponseEntity<CreateUserResponse> createUser(@RequestBody CreateUserRequest request);
 
-    @Operation(summary = "Update a user")
+    @Operation(summary = "Edit own profile or edit as administrator. Role and password changes require dedicated operations.")
     @PatchApiResponses
     @SecurityRequirement(name = "Bearer Authentication")
     @PatchMapping("/{userId}")
@@ -57,13 +59,18 @@ public interface UserApi {
     @DeleteMapping("/{userId}")
     ResponseEntity<Void> deleteUser(@PathVariable @Parameter(example = "1") Integer userId);
 
-    @Operation(summary = "Change a user's password")
+    @Operation(summary = "Grant administrator access to an existing user (administrator only)")
+    @ApiResponse(responseCode = "204", description = "Administrative access granted or already present")
+    @SecurityRequirement(name = "Bearer Authentication")
+    @PatchMapping("/{userId}/role")
+    ResponseEntity<Void> promoteUser(@PathVariable Integer userId);
+
+    @Operation(summary = "Change own password. Current password is required after first login. Sign in again on success.")
     @PatchApiResponses
     @SecurityRequirement(name = "Bearer Authentication")
     @PatchMapping("/{userId}/password")
     ResponseEntity<Void> changePassword(
             @RequestBody ResetPasswordRequest request,
-            @PathVariable @Parameter(example = "1") Integer userId,
-            @RequestHeader("Authorization") String authHeader
+            @PathVariable @Parameter(example = "1") Integer userId
     );
 }

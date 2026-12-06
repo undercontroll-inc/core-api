@@ -37,6 +37,11 @@ public class UserRepositoryAdapter implements UserRepository {
     }
 
     @Override
+    public Optional<User> findByIdForUpdate(Integer id) {
+        return userJpaRepository.findByIdForUpdate(id).map(userMapper::toDomain);
+    }
+
+    @Override
     public Optional<User> findByEmail(String email) {
         return userJpaRepository.findUserByEmail(email).map(userMapper::toDomain);
     }

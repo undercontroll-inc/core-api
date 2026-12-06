@@ -2,7 +2,7 @@ package com.undercontroll.application.usecase.user;
 
 import com.undercontroll.application.dto.user.UpdateUserCommand;
 import com.undercontroll.application.dto.user.UserOutput;
-import com.undercontroll.application.port.out.PasswordHashGateway;
+import com.undercontroll.application.port.out.CurrentUserAdminGateway;
 import com.undercontroll.domain.exception.InvalidUserException;
 import com.undercontroll.domain.exception.UserNotFoundException;
 import com.undercontroll.domain.model.User;
@@ -29,7 +29,10 @@ class UserUseCasesTest {
     private UserRepository userGateway;
 
     @Mock
-    private PasswordHashGateway passwordEncoder;
+    private CurrentUserAdminGateway administrator;
+
+    @Mock
+    private UserAccessPolicy access;
 
     private static User user(int id, String name) {
         return User.builder().id(id).name(name).email(name + "@x.com").password("hash").userType(UserType.CUSTOMER).build();
@@ -40,7 +43,7 @@ class UserUseCasesTest {
     void getUser() {
         when(userGateway.findById(1)).thenReturn(Optional.of(user(1, "ana")));
         when(userGateway.findById(2)).thenReturn(Optional.empty());
-        GetUserService useCase = new GetUserService(userGateway);
+        GetUserService useCase = new GetUserService(access, userGateway);
 
         UserOutput output = useCase.execute(1).orElseThrow();
 
@@ -66,11 +69,11 @@ class UserUseCasesTest {
     @DisplayName("update overwrites only provided fields")
     void update() {
         User existing = user(1, "ana");
-        when(userGateway.findById(1)).thenReturn(Optional.of(existing));
-        when(passwordEncoder.encode("new")).thenReturn("encoded-new");
+        when(userGateway.findByIdForUpdate(1)).thenReturn(Optional.of(existing));
+        when(administrator.isAdministrator()).thenReturn(true);
 
-        new UpdateUserService(userGateway, passwordEncoder).execute(1, new UpdateUserCommand(
-                "Ana", "Souza", "new", "Rua 2", "123", "1198", "avatar", "01000-000", true, false, false, com.undercontroll.application.dto.user.UserType.ADMINISTRATOR
+        new UpdateUserService(userGateway, access, administrator).execute(1, new UpdateUserCommand(
+                "Ana", "Souza", null, "Rua 2", "123", "1198", "avatar", "01000-000", true, false, null, com.undercontroll.application.dto.user.UserType.CUSTOMER
         ));
 
         assertEquals("Ana", existing.getName());
@@ -79,9 +82,9 @@ class UserUseCasesTest {
         assertEquals("01000-000", existing.getCEP());
         assertEquals("1198", existing.getPhone());
         assertEquals("avatar", existing.getAvatarUrl());
-        assertEquals(UserType.ADMINISTRATOR, existing.getUserType());
+        assertEquals(UserType.CUSTOMER, existing.getUserType());
         assertEquals(true, existing.getAlreadyRecurrent());
-        assertEquals("encoded-new", existing.getPassword());
+        assertEquals("hash", existing.getPassword());
         verify(userGateway).save(existing);
     }
 
@@ -89,23 +92,24 @@ class UserUseCasesTest {
     @DisplayName("update keeps the stored hash when the password is blank")
     void updateKeepsPasswordWhenBlank() {
         User existing = user(1, "ana");
-        when(userGateway.findById(1)).thenReturn(Optional.of(existing));
+        when(userGateway.findByIdForUpdate(1)).thenReturn(Optional.of(existing));
 
-        new UpdateUserService(userGateway, passwordEncoder).execute(1, new UpdateUserCommand(
+        new UpdateUserService(userGateway, access, administrator).execute(1, new UpdateUserCommand(
                 null, null, " ", null, null, null, null, null, null, null, null, null
         ));
 
         assertEquals("hash", existing.getPassword());
-        verifyNoInteractions(passwordEncoder);
+        verifyNoInteractions(administrator);
     }
 
     @Test
     @DisplayName("update and delete fail for unknown users")
     void unknownUser() {
+        when(userGateway.findByIdForUpdate(9)).thenReturn(Optional.empty());
         when(userGateway.findById(9)).thenReturn(Optional.empty());
         UpdateUserCommand input = new UpdateUserCommand(null, null, null, null, null, null, null, null, null, null, null, null);
 
-        assertThrows(UserNotFoundException.class, () -> new UpdateUserService(userGateway, passwordEncoder).execute(9, input));
+        assertThrows(UserNotFoundException.class, () -> new UpdateUserService(userGateway, access, administrator).execute(9, input));
         assertThrows(UserNotFoundException.class, () -> new DeleteUserService(userGateway).execute(9));
         assertThrows(InvalidUserException.class, () -> new DeleteUserService(userGateway).execute(null));
     }

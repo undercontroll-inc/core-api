@@ -4,7 +4,7 @@ import com.undercontroll.domain.model.auth.UserType;
 
 public interface RefreshTokenGateway {
 
-    String createRefreshToken(Integer userId, String userEmail, UserType userType);
+    String createRefreshToken(Integer userId, String userEmail, UserType userType, long sessionVersion);
 
     RefreshTokenData consumeRefreshToken(String token);
 

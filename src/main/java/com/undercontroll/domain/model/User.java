@@ -21,6 +21,7 @@ public class User {
     private Boolean hasWhatsApp;
     private LocalDateTime createdAt;
     private UserType userType;
+    private long sessionVersion;
 
     public void validateRegistration() {
         if (name == null || name.trim().isEmpty()) {
@@ -55,6 +56,14 @@ public class User {
     @Override
     public java.lang.String toString() {
         return "User(id=" + this.getId() + ", name=" + this.getName() + ", lastName=" + this.getLastName() + ", email=" + this.getEmail() + ", password=" + this.getPassword() + ", address=" + this.getAddress() + ", cpf=" + this.getCpf() + ", CEP=" + this.getCEP() + ", phone=" + this.getPhone() + ", alreadyRecurrent=" + this.getAlreadyRecurrent() + ", inFirstLogin=" + this.getInFirstLogin() + ", avatarUrl=" + this.getAvatarUrl() + ", hasWhatsApp=" + this.getHasWhatsApp() + ", createdAt=" + this.getCreatedAt() + ", userType=" + this.getUserType() + ")";
+    }
+
+    public long getSessionVersion() {
+        return sessionVersion;
+    }
+
+    public void invalidateSessions() {
+        sessionVersion++;
     }
 
     public Integer getId() {
@@ -177,7 +186,8 @@ public class User {
         this.userType = userType;
     }
 
-    public User(final Integer id, final String name, final String lastName, final String email, final String password, final String address, final String cpf, final String CEP, final String phone, final Boolean alreadyRecurrent, final Boolean inFirstLogin, final String avatarUrl, final Boolean hasWhatsApp, final LocalDateTime createdAt, final UserType userType) {
+    public User(final Integer id, final String name, final String lastName, final String email, final String password, final String address, final String cpf, final String CEP, final String phone, final Boolean alreadyRecurrent, final Boolean inFirstLogin, final String avatarUrl, final Boolean hasWhatsApp, final LocalDateTime createdAt, final UserType userType, final long sessionVersion) {
+        this.sessionVersion = sessionVersion;
         this.id = id;
         this.name = name;
         this.lastName = lastName;

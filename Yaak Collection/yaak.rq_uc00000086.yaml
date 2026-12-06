@@ -1,0 +1,37 @@
+type: http_request
+model: http_request
+id: rq_uc00000086
+createdAt: 2026-09-06T22:00:00.000000
+updatedAt: 2026-09-06T22:00:00.000000
+workspaceId: wk_ucCoreApi1
+folderId: fl_ucUsers001
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ""
+headers:
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: ct00000086
+method: PATCH
+name: Grant administrator role
+sortPriority: 6000.0
+url: ${[ base_url ]}/v1/api/users/${[ user_id ]}/role
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0

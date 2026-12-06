@@ -2,7 +2,10 @@ package com.undercontroll.application.usecase.user;
 
 import com.undercontroll.application.dto.user.UpdateUserCommand;
 import com.undercontroll.application.port.in.user.UpdateUserUseCase;
-import com.undercontroll.application.port.out.PasswordHashGateway;
+import com.undercontroll.application.port.out.CurrentUserAdminGateway;
+import com.undercontroll.domain.exception.InvalidUserException;
+import com.undercontroll.domain.exception.UserAccessDeniedException;
+import org.springframework.transaction.annotation.Transactional;
 import com.undercontroll.domain.exception.UserNotFoundException;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.repository.UserRepository;
@@ -15,11 +18,14 @@ import org.springframework.stereotype.Service;
 public class UpdateUserService implements UpdateUserUseCase {
 
     private final UserRepository userGateway;
-    private final PasswordHashGateway passwordEncoder;
+    private final UserAccessPolicy access;
+    private final CurrentUserAdminGateway administrator;
 
     @Override
+    @Transactional
     public void execute(Integer userId, UpdateUserCommand request) {
-        Optional<User> user = userGateway.findById(userId);
+        access.requireOwnerOrAdministrator(userId);
+        Optional<User> user = userGateway.findByIdForUpdate(userId);
 
         if (user.isEmpty()) {
             throw new UserNotFoundException("Could not find the user to update with id: %d".formatted(userId));
@@ -27,6 +33,13 @@ public class UpdateUserService implements UpdateUserUseCase {
 
         User userFound = user.get();
 
+        if ((request.password() != null && !request.password().isBlank()) || request.inFirstLogin() != null
+                || (request.userType() != null && request.userType().toDomain() != userFound.getUserType())) {
+            throw new InvalidUserException("Use the dedicated operation to change credentials or role");
+        }
+        if (request.alreadyRecurrent() != null && !administrator.isAdministrator()) {
+            throw new UserAccessDeniedException();
+        }
         if (request.name() != null) {
             userFound.setName(request.name());
         }
@@ -36,14 +49,8 @@ public class UpdateUserService implements UpdateUserUseCase {
         if (request.address() != null) {
             userFound.setAddress(request.address());
         }
-        if (request.userType() != null) {
-            userFound.setUserType(request.userType().toDomain());
-        }
         if (request.cpf() != null) {
             userFound.setCpf(request.cpf());
-        }
-        if (request.password() != null && !request.password().isBlank()) {
-            userFound.setPassword(passwordEncoder.encode(request.password()));
         }
         if (request.hasWhatsApp() != null) {
             userFound.setHasWhatsApp(request.hasWhatsApp());
@@ -53,9 +60,6 @@ public class UpdateUserService implements UpdateUserUseCase {
         }
         if (request.alreadyRecurrent() != null) {
             userFound.setAlreadyRecurrent(request.alreadyRecurrent());
-        }
-        if (request.inFirstLogin() != null) {
-            userFound.setInFirstLogin(request.inFirstLogin());
         }
         if (request.phone() != null) {
             userFound.setPhone(request.phone());

@@ -12,6 +12,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class GetUserService implements GetUserUseCase {
 
+    private final UserAccessPolicy access;
     private final UserRepository userGateway;
 
     @Override
@@ -20,6 +21,7 @@ public class GetUserService implements GetUserUseCase {
             throw new InvalidUserException("User ID cannot be null");
         }
 
+        access.requireOwnerOrAdministrator(userId);
         return userGateway.findById(userId).map(UserOutput::from);
     }
 }

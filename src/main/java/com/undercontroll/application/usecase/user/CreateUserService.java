@@ -1,9 +1,8 @@
 package com.undercontroll.application.usecase.user;
 
-import com.undercontroll.application.dto.auth.CreatePasswordEventCommand;
+import com.undercontroll.application.port.out.CurrentUserAdminGateway;
 import com.undercontroll.application.dto.user.CreateUserCommand;
 import com.undercontroll.application.dto.user.CreateUserResult;
-import com.undercontroll.application.port.in.auth.CreatePasswordEventUseCase;
 import com.undercontroll.application.port.in.user.CreateUserUseCase;
 import com.undercontroll.application.port.out.MetricName;
 import com.undercontroll.application.port.out.MetricsGateway;
@@ -11,7 +10,6 @@ import com.undercontroll.application.port.out.NotificationGateway;
 import com.undercontroll.application.port.out.PasswordHashGateway;
 import com.undercontroll.domain.exception.InvalidUserException;
 import com.undercontroll.domain.model.User;
-import com.undercontroll.domain.model.auth.PasswordEventType;
 import com.undercontroll.domain.model.auth.UserType;
 import com.undercontroll.domain.model.event.UserCreatedEvent;
 import com.undercontroll.domain.repository.UserRepository;
@@ -26,7 +24,7 @@ import org.springframework.stereotype.Service;
 public class CreateUserService implements CreateUserUseCase {
 
     private final UserRepository userGateway;
-    private final CreatePasswordEventUseCase createPasswordEventPort;
+    private final CurrentUserAdminGateway administrator;
     private final PasswordHashGateway passwordEncoder;
     private final MetricsGateway metricsGateway;
     private final NotificationGateway notificationGateway;
@@ -34,20 +32,24 @@ public class CreateUserService implements CreateUserUseCase {
     @Override
     public CreateUserResult execute(CreateUserCommand request) {
         try {
+            if (request.userType() == com.undercontroll.application.dto.user.UserType.ADMINISTRATOR) {
+                throw new InvalidUserException("Administrative access requires a separate grant");
+            }
+            boolean staffRegistration = administrator.isAdministrator();
             User user = User.builder()
                     .name(request.name())
                     .email(request.email())
                     .lastName(request.lastName())
-                    .password(request.password())
+                    .password(staffRegistration ? request.phone() : request.password())
                     .address(request.address())
                     .cpf(request.cpf())
                     .CEP(request.CEP())
                     .phone(request.phone())
                     .avatarUrl(request.avatarUrl())
                     .hasWhatsApp(request.hasWhatsApp())
-                    .alreadyRecurrent(request.alreadyRecurrent())
-                    .inFirstLogin(request.inFirstLogin())
-                    .userType(request.userType() == null ? null : request.userType().toDomain())
+                    .alreadyRecurrent(staffRegistration && Boolean.TRUE.equals(request.alreadyRecurrent()))
+                    .inFirstLogin(staffRegistration)
+                    .userType(UserType.CUSTOMER)
                     .build();
             user.validateRegistration();
 
@@ -66,30 +68,13 @@ public class CreateUserService implements CreateUserUseCase {
                 throw new InvalidUserException("CPF is already in use");
             }
 
-            String password = passwordEncoder.encode(
-                    request.userType().toDomain().equals(UserType.ADMINISTRATOR)
-                            ? request.password()
-                            : createPasswordEventPort.execute(
-                                    new CreatePasswordEventCommand(
-                                            PasswordEventType.CREATE,
-                                            null,
-                                            request.phone(),
-                                            null
-                                    )
-                            ).getValue()
-            );
-
-            user.setPassword(password);
+            user.setPassword(passwordEncoder.encode(user.getPassword()));
 
             User createdUser = userGateway.save(user);
 
-            if (UserType.CUSTOMER.equals(createdUser.getUserType())) {
-                notificationGateway.handleUserCreated(new UserCreatedEvent(
-                        createdUser.getName(),
-                        createdUser.getEmail(),
-                        createdUser.getCreatedAt()
-                ));
-            }
+            notificationGateway.handleUserCreated(new UserCreatedEvent(
+                    createdUser.getName(), createdUser.getEmail(), createdUser.getCreatedAt()
+            ));
 
             metricsGateway.increment(MetricName.ACCOUNT_CREATED);
             log.info("User created userId={} type={}", createdUser.getId(), createdUser.getUserType());

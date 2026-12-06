@@ -14,6 +14,7 @@ public final class RefreshTokenJpaEntityBuilder {
     private String userRole;
     private Instant expiresAt;
     private boolean revoked;
+    private long sessionVersion;
 
     RefreshTokenJpaEntityBuilder() {}
 
@@ -25,6 +26,7 @@ public final class RefreshTokenJpaEntityBuilder {
                 userEmail,
                 userRole,
                 expiresAt,
-                revoked);
+                revoked,
+                sessionVersion);
     }
 }
