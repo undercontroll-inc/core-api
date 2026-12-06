@@ -15,8 +15,12 @@ import com.undercontroll.application.usecase.user.GetUsersService;
 import com.undercontroll.application.usecase.user.PromoteUserService;
 import com.undercontroll.application.usecase.user.UpdateUserService;
 import com.undercontroll.application.usecase.user.UserAccessPolicy;
+import com.undercontroll.domain.model.ComponentPart;
 import com.undercontroll.domain.model.User;
 import com.undercontroll.domain.model.auth.UserType;
+import com.undercontroll.domain.repository.AnnouncementRepository;
+import com.undercontroll.domain.repository.ComponentPartRepository;
+import com.undercontroll.domain.repository.OrderRepository;
 import com.undercontroll.domain.repository.UserRepository;
 import com.undercontroll.infrastructure.auth.JwtTokenAdapter;
 import com.undercontroll.infrastructure.auth.PasswordHashGatewayAdapter;
@@ -25,6 +29,7 @@ import com.undercontroll.infrastructure.persistence.adapter.RefreshTokenReposito
 import com.undercontroll.infrastructure.persistence.adapter.UserRepositoryAdapter;
 import com.undercontroll.infrastructure.persistence.mapper.UserMapperImpl;
 import com.undercontroll.infrastructure.security.SecurityContextCurrentUserAdapter;
+import com.undercontroll.infrastructure.seed.DataInitializer;
 import com.undercontroll.presentation.rest.controller.AuthController;
 import com.undercontroll.presentation.rest.controller.UserController;
 import com.undercontroll.presentation.rest.mapper.AuthDtoMapperImpl;
@@ -48,8 +53,12 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.transaction.annotation.Transactional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -73,6 +82,26 @@ class UserAccessIntegrationTest {
     @MockitoBean GoogleAuthGateway google;
     @MockitoBean MetricsGateway metrics;
     @MockitoBean NotificationGateway notifications;
+
+    @Test
+    @Transactional
+    void seededAdminCanListUsersImmediatelyAndPendingCustomerMustChangePassword() throws Exception {
+        var parts = mock(ComponentPartRepository.class);
+        when(parts.save(any(ComponentPart.class)))
+                .thenAnswer(call -> call.getArgument(0));
+        new DataInitializer(users, parts, mock(AnnouncementRepository.class),
+                mock(OrderRepository.class), passwords, PASSWORD).init();
+
+        var admin = login("admin@undercontroll.com", PASSWORD);
+        assertThat(admin.at("/user/inFirstLogin").isBoolean()).isTrue();
+        assertThat(admin.at("/user/inFirstLogin").booleanValue()).isFalse();
+        send(get(USERS), access(admin), null).andExpect(status().isOk());
+
+        var pending = login("furquimmsw@gmail.com", "11987654325");
+        assertThat(pending.at("/user/inFirstLogin").booleanValue()).isTrue();
+        send(get(USERS + "/" + pending.at("/user/id").intValue()), access(pending), null)
+                .andExpect(status().isForbidden());
+    }
 
     @Test
     void registrationOwnershipAndAdministrativeGrant() throws Exception {

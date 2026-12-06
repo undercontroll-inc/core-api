@@ -35,6 +35,12 @@ docker compose up -d postgres redis rabbitmq minio minio-init
 
 No PowerShell, use `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"`. O perfil usa PostgreSQL em `localhost:5432`, Redis em `localhost:6379`, RabbitMQ em `localhost:5672` e MinIO em `localhost:9000`. Para substituir os valores locais, configure as variáveis no ambiente da IDE ou do processo Maven. O Docker Compose lê o arquivo `.env` da raiz automaticamente.
 
+### Contas de desenvolvimento
+
+Para popular uma base nova, defina `DEV_SEED_PASSWORD` no ambiente da API antes de iniciar com o perfil `dev`. O administrador `admin@undercontroll.com` entra com essa senha e já pode executar operações administrativas. O cliente de exemplo `furquimmsw@gmail.com` entra com o telefone `11987654325` e precisa trocá-lo por uma senha própria. Os outros quatro clientes usam `DEV_SEED_PASSWORD` e já concluíram o primeiro acesso.
+
+O seed só executa quando a senha está configurada e o administrador de exemplo ainda não existe. Bases de desenvolvimento já populadas preservam as credenciais existentes.
+
 ## 2) Gerando o artefato e executando o `.jar`
 
 ```powershell

@@ -82,11 +82,12 @@ public class DataInitializer {
                 .build();
         userGateway.save(admin);
 
+        String firstLoginPhone = "11987654325";
         User lucas = User.builder()
                 .name("Lucas").lastName("Furquim")
-                .email("furquimmsw@gmail.com").password(defaultPassword)
+                .email("furquimmsw@gmail.com").password(encoder.encode(firstLoginPhone))
                 .address("Rua dos Bobos, 0").cpf("55555555555").CEP("01310500")
-                .phone("11987654325").alreadyRecurrent(false).inFirstLogin(true)
+                .phone(firstLoginPhone).alreadyRecurrent(false).inFirstLogin(true)
                 .avatarUrl("https://i.pravatar.cc/150?img=9")
                 .hasWhatsApp(true).userType(UserType.CUSTOMER)
                 .build();
