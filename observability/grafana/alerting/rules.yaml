@@ -1,0 +1,353 @@
+{
+  "apiVersion": 1,
+  "groups": [
+    {
+      "orgId": 1,
+      "name": "core-operations",
+      "folder": "Operação",
+      "interval": "30s",
+      "rules": [
+        {
+          "uid": "core-availability",
+          "title": "API indisponível",
+          "condition": "B",
+          "for": "2m",
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "annotations": {
+            "summary": "API indisponível",
+            "description": "Condição sustentada por 2m. Conferir processo, conectividade do Prometheus e último deploy.",
+            "__dashboardUid__": "uc-services",
+            "__panelId__": "1"
+          },
+          "labels": {
+            "service": "core-api",
+            "environment": "$ALERT_ENVIRONMENT",
+            "severity": "critical"
+          },
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "(max(up{job=\"core-api\"}) or vector(0)) == bool 0",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 600
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "type": "query",
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "reducer": {
+                      "type": "last"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "uid": "core-errors",
+          "title": "Erros HTTP acima de 5%",
+          "condition": "B",
+          "for": "5m",
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "annotations": {
+            "summary": "Erros HTTP acima de 5%",
+            "description": "Condição sustentada por 5m. Localizar rotas com 5xx e consultar logs da API.",
+            "__dashboardUid__": "uc-services",
+            "__panelId__": "3"
+          },
+          "labels": {
+            "service": "core-api",
+            "environment": "$ALERT_ENVIRONMENT",
+            "severity": "critical"
+          },
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "((sum(increase(http_server_requests_seconds_count{job=\"core-api\",uri!~\"/actuator.*\",status=~\"5..\"}[5m])) / sum(increase(http_server_requests_seconds_count{job=\"core-api\",uri!~\"/actuator.*\"}[5m])) > bool 0.05) and (sum(increase(http_server_requests_seconds_count{job=\"core-api\",uri!~\"/actuator.*\"}[5m])) >= 50)) or vector(0)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 600
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "type": "query",
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "reducer": {
+                      "type": "last"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "uid": "core-latency",
+          "title": "Latência p95 acima de 2 segundos",
+          "condition": "B",
+          "for": "10m",
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "annotations": {
+            "summary": "Latência p95 acima de 2 segundos",
+            "description": "Condição sustentada por 10m. Verificar as rotas lentas e os traces correspondentes.",
+            "__dashboardUid__": "uc-services",
+            "__panelId__": "4"
+          },
+          "labels": {
+            "service": "core-api",
+            "environment": "$ALERT_ENVIRONMENT",
+            "severity": "warning"
+          },
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "((histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"core-api\",uri!~\"/actuator.*|/.*stream.*\"}[5m]))) > bool 2) and (sum(increase(http_server_requests_seconds_count{job=\"core-api\",uri!~\"/actuator.*|/.*stream.*\"}[5m])) >= 50)) or vector(0)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 600
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "type": "query",
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "reducer": {
+                      "type": "last"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "uid": "core-pool",
+          "title": "Pool de conexões com espera e timeout",
+          "condition": "B",
+          "for": "0s",
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "annotations": {
+            "summary": "Pool de conexões com espera e timeout",
+            "description": "Condição sustentada por 5m. Conferir saturação do pool, disponibilidade do PostgreSQL e consultas demoradas.",
+            "__dashboardUid__": "uc-services",
+            "__panelId__": "9"
+          },
+          "labels": {
+            "service": "core-api",
+            "environment": "$ALERT_ENVIRONMENT",
+            "severity": "critical"
+          },
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "max((min_over_time(hikaricp_connections_pending{job=\"core-api\"}[5m]) > bool 0) * (increase(hikaricp_connections_timeout_total{job=\"core-api\"}[5m]) > bool 0) and (hikaricp_connections_pending{job=\"core-api\"} offset 5m > 0)) or vector(0)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 600
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "type": "query",
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "reducer": {
+                      "type": "last"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "uid": "core-tickets",
+          "title": "Entrega de tickets atrasada",
+          "condition": "B",
+          "for": "5m",
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "annotations": {
+            "summary": "Entrega de tickets atrasada",
+            "description": "Condição sustentada por 5m. Conferir o worker, tentativas de entrega e o destino das notificações.",
+            "__dashboardUid__": "uc-delivery",
+            "__panelId__": "5"
+          },
+          "labels": {
+            "service": "core-api",
+            "environment": "$ALERT_ENVIRONMENT",
+            "severity": "warning"
+          },
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "max((ticket_delivery_pending{job=\"core-api\"} > bool 0) * (ticket_delivery_oldest_seconds{job=\"core-api\"} > bool 600)) or vector(0)",
+                "instant": true,
+                "range": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 600
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "type": "query",
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0.5
+                      ]
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "reducer": {
+                      "type": "last"
+                    },
+                    "query": {
+                      "params": [
+                        "B"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

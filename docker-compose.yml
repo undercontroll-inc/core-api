@@ -186,12 +186,15 @@ services:
     ports:
       - "127.0.0.1:${GRAFANA_PORT:-3001}:3000"
     environment:
+      GF_SERVER_ROOT_URL: ${GRAFANA_PUBLIC_URL:-http://localhost:${GRAFANA_PORT:-3001}}
+      ALERT_ENVIRONMENT: ${ALERT_ENVIRONMENT:-local}
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
     configs:
       - source: grafana-prometheus
         target: /etc/grafana/provisioning/datasources/prometheus.yml
     volumes:
+      - ./observability/grafana/alerting/rules.yaml:/etc/grafana/provisioning/alerting/rules.yaml:ro
       - grafana-data:/var/lib/grafana
       - ./observability/grafana/tracing.yml:/etc/grafana/provisioning/datasources/tracing.yml:ro
       - ./observability/grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/local.yml:ro

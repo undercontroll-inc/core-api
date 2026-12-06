@@ -189,3 +189,19 @@ Em relatos manuais, envie a descrição (até 4.000 caracteres). Em falhas autom
 Configure `SLACK_WEBHOOK_URL` para o canal privado de suporte. O deploy usa o secret de mesmo nome no GitHub Actions. A entrega acontece após o commit e usa o protocolo para correlacionar mensagens repetidas. Consulte `ticket.delivery.pending`, `ticket.delivery.oldest.seconds` e `ticket.delivery.failed` no Micrometer para acompanhar acúmulo e falhas definitivas. A duração e a contagem das tentativas estão em `ticket.delivery.attempt`, por resultado. A abertura expõe `ticket.open.duration` e `ticket.opened` por origem.
 
 Com o papel ADMINISTRATOR, liste chamados em `GET /v1/api/tickets?status=OPEN&page=0&size=20` (até 100 por página) e consulte o protocolo em `GET /v1/api/tickets/{id}`. Se a entrega estiver em `FAILED`, corrija a causa e use `POST /v1/api/tickets/{id}/slack-retry`. Para fechar, envie `{"resolution":"Descrição da solução"}` a `POST /v1/api/tickets/{id}/close`. A primeira resolução fica registrada com o administrador e o horário. O suporte faz o retorno pelo telefone ou e-mail registrado no chamado.
+
+### Integração do app e alertas operacionais
+
+Execute `python3 integration/run.py` com Docker Compose, Java 21, Python 3, OpenSSL, Node 22.13+ e Bun 1.3.3. O comando baixa o commit do app registrado em `integration/app.sha`, executa as suítes do cliente e sobe uma API com o perfil de produção em uma rede descartável. Para desenvolver contra outro checkout, passe seu caminho como argumento. Portas locais são alocadas automaticamente. O banco PostgreSQL 16, os volumes e as credenciais pertencem à execução.
+
+O teste compara o histórico do Flyway com as migrações do projeto, autentica o operador e cria e consulta uma ordem pelos serviços do app. Um proxy interrompe o refresh antes do envio e depois da rotação para verificar os dois resultados possíveis. Uma interrupção temporária preserva a sessão. Se a API rejeitar o token já consumido, será necessário entrar novamente.
+
+O Grafana do Compose provisiona o grupo **core-operations**, na pasta **Operação**. As regras monitoram indisponibilidade por 2 minutos, erros 5xx acima de 5%, p95 acima de 2 segundos, espera com timeout no pool PostgreSQL e atraso superior a 10 minutos na entrega de tickets. Erros e latência exigem ao menos 50 requisições em 5 minutos e persistência por 5 e 10 minutos, respectivamente. Os dashboards **Serviços** e **Entrega** contêm os painéis de investigação.
+
+Para receber abertura e resolução no Slack, configure `GRAFANA_OPS_SLACK_URL` pelo ambiente ou arquivo local de secrets. Use um webhook dedicado às operações. Configure `ALERT_ENVIRONMENT` e `GRAFANA_PUBLIC_URL` com o nome do ambiente e a URL do Grafana acessível à equipe. Suba a stack com o provisionamento da política de notificações:
+
+```sh
+docker compose -f docker-compose.yml -f observability/slack.compose.yml up -d grafana
+```
+
+A política provisionada gerencia a árvore de notificações da organização 1 nesse Grafana. Ela agrupa os eventos do Core por serviço, ambiente e alerta. O job de integração usa o notificador Slack do Grafana com um receptor HTTP descartável e confirma as duas mensagens ao parar e reiniciar a API. Para conferir só as expressões e os limites com amostras controladas, execute `python3 integration/check-alerts.py`.
