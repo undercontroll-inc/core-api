@@ -205,3 +205,37 @@ docker compose -f docker-compose.yml -f observability/slack.compose.yml up -d gr
 ```
 
 A política provisionada gerencia a árvore de notificações da organização 1 nesse Grafana. Ela agrupa os eventos do Core por serviço, ambiente e alerta. O job de integração usa o notificador Slack do Grafana com um receptor HTTP descartável e confirma as duas mensagens ao parar e reiniciar a API. Para conferir só as expressões e os limites com amostras controladas, execute `python3 integration/check-alerts.py`.
+
+#### Configurar o Slack na máquina local
+
+1. No app do Slack, abra **Incoming Webhooks**, ative a funcionalidade e clique em **Add New Webhook to Workspace**. Escolha o canal e copie a URL. Repita para o canal de operações. [Guia do Slack](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/)
+2. Na raiz do **core-api**, ao lado de `docker-compose.yml`, crie ou edite o arquivo `.env` (ignorado pelo Git). Preencha as duas linhas com as URLs copiadas:
+
+   ```dotenv
+   SLACK_WEBHOOK_URL=https://hooks.slack.com/services/SUBSTITUA/PELO/WEBHOOK_DE_SUPORTE
+   GRAFANA_OPS_SLACK_URL=https://hooks.slack.com/services/SUBSTITUA/PELO/WEBHOOK_DE_OPERACOES
+   ```
+
+3. Aplique as variáveis e compile a versão local da API:
+
+   ```sh
+   docker compose -f docker-compose.yml -f observability/slack.compose.yml up -d --build app grafana mailpit
+   ```
+
+**Testar o canal de suporte.** No app em modo de desenvolvimento, entre em uma conta com e-mail ou telefone, toque no avatar, escolha **Relatar um problema** e toque em **DEV · Simular erro e enviar stack trace**. O backend retorna o protocolo e encaminha o chamado ao canal de suporte. O protocolo confirma que o chamado foi salvo. Um administrador pode consultar o estado da entrega em `GET /v1/api/tickets/{id}`.
+
+**Testar o canal de operações.** Com uma sessão administrativa, envie `POST /v1/api/admin/diagnostics/server-error` sem corpo. A requisição **Simulate server error** também está disponível no Bruno e no Yaak. O retorno esperado é HTTP 500. O Grafana avalia a taxa de erros do serviço: mais de 5% de respostas 5xx, com pelo menos 50 requisições nos últimos 5 minutos, por 5 minutos consecutivos. Para exercitar a regra em uma instância local com pouco tráfego, use um token administrativo recém-emitido. O exemplo abaixo é para zsh e para ao receber qualquer status diferente de 500:
+
+```zsh
+read -rs 'ADMIN_TOKEN?Token do administrador: '; echo
+for i in {1..180}; do
+  status_code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+    -H "Authorization: Bearer $ADMIN_TOKEN" \
+    http://localhost:8080/v1/api/admin/diagnostics/server-error) || break
+  [[ "$status_code" == 500 ]] || { echo "HTTP $status_code"; break; }
+  sleep 3
+done
+unset ADMIN_TOKEN
+```
+
+Acompanhe **Alerting → Alert rules → Operação** no Grafana local. O canal recebe a abertura após a condição persistir e a resolução depois que os erros saírem da janela de avaliação.

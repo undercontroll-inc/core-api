@@ -97,6 +97,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE, ANNOUNCEMENTS).hasRole("ADMINISTRATOR")
                         .requestMatchers(HttpMethod.POST, "/v1/api/tickets").hasAnyRole("CUSTOMER", "ADMINISTRATOR")
                         .requestMatchers("/v1/api/tickets", "/v1/api/tickets/**").hasRole("ADMINISTRATOR")
+                        .requestMatchers("/v1/api/admin/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/v1/api/dashboard/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/v1/api/analytics/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/v1/api/insights/**").hasRole("ADMINISTRATOR")

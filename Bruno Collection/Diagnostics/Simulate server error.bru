@@ -1,0 +1,15 @@
+meta {
+  name: Simulate server error
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/v1/api/admin/diagnostics/server-error
+  body: none
+  auth: inherit
+}
+
+docs {
+  Returns HTTP 500 intentionally to exercise the API error metrics. Requires an administrator session.
+}
