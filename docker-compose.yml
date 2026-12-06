@@ -80,57 +80,6 @@ services:
       (mc ilm rule ls local/undercontroll-uploads 2>/dev/null | grep -q label-scans || mc ilm rule add --expire-days 1 --prefix label-scans/ local/undercontroll-uploads)
       "
 
-  app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: undercontroll-test-app
-    depends_on:
-      postgres:
-        condition: service_healthy
-      rabbitmq:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    environment:
-      OTLP_TRACES_ENABLED: ${OTLP_TRACES_ENABLED:-true}
-      OTLP_TRACES_ENDPOINT: http://alloy:4318/v1/traces
-      TRACE_SAMPLING: ${TRACE_SAMPLING:-1.0}
-      LOGGING_STRUCTURED_FORMAT_CONSOLE: ecs
-      LOGGING_STRUCTURED_FORMAT_FILE: ecs
-      LOGGING_STRUCTURED_ECS_SERVICE_NAME: core-api
-      LOGGING_STRUCTURED_ECS_SERVICE_ENVIRONMENT: local
-      LOGGING_FILE_NAME: /app/logs/core-api.json
-      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
-      SPRING_PROFILES_ACTIVE: prod
-      DB_URL: jdbc:postgresql://postgres:5432/undercontroll
-      PROMETHEUS_EXPORT_ENABLED: ${PROMETHEUS_EXPORT_ENABLED:-true}
-      S3_UPLOAD_BUCKET: ${S3_UPLOAD_BUCKET:-undercontroll-uploads}
-      S3_EXPORT_BUCKET: ${S3_EXPORT_BUCKET:-undercontroll-exports}
-      DB_DRIVER: org.postgresql.Driver
-      DB_USERNAME: undercontroll
-      DB_PASSWORD: undercontroll
-      REDIS_HOST: redis
-      REDIS_PASSWORD: redis
-      RABBITMQ_HOST: rabbitmq
-      RABBITMQ_PORT: "5672"
-      RABBITMQ_USER: rabbitmq
-      RABBITMQ_PASSWORD: rabbitmq
-      JWT_SECRET: test-secret-only-for-local-migration-testing
-      MAIL_HOST: mailpit
-      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: "false"
-      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: "false"
-      MAIL_PORT: "1025"
-      MAIL_USERNAME: test
-      MAIL_PASSWORD: test
-      ACCESS_KEY_ID: test
-      SECRET_ACCESS_KEY: test
-      SESSION_TOKEN: test
-    ports:
-      - "8080:8080"
-    volumes:
-      - core-logs:/app/logs
-      - ./src/main/resources/firebase-service-account.json:/opt/app/firebase-service-account.json:ro
   loki:
     image: grafana/loki:3.5.7
     command: ["-config.file=/etc/loki/local.yml", "-config.expand-env=true"]
@@ -158,8 +107,6 @@ services:
       - /:/host:ro,rslave
       - ./observability/alloy.alloy:/etc/alloy/config.alloy:ro
       - ./target/observability:/logs/host:ro
-      - core-logs:/logs/core:ro
-      - notification-logs:/logs/notification:ro
       - alloy-data:/var/lib/alloy
     depends_on: [loki, tempo]
   mailpit:
@@ -203,43 +150,6 @@ services:
       - prometheus
       - alloy
 
-  notification:
-    build:
-      context: ../notification-api
-      dockerfile: Dockerfile
-    container_name: undercontroll-test-notification
-    depends_on:
-      mailpit:
-        condition: service_healthy
-      app:
-        condition: service_healthy
-      rabbitmq:
-        condition: service_healthy
-    environment:
-      OTLP_TRACES_ENABLED: ${OTLP_TRACES_ENABLED:-true}
-      OTLP_TRACES_ENDPOINT: http://alloy:4318/v1/traces
-      TRACE_SAMPLING: ${TRACE_SAMPLING:-1.0}
-      LOGGING_STRUCTURED_FORMAT_CONSOLE: ecs
-      LOGGING_STRUCTURED_FORMAT_FILE: ecs
-      LOGGING_STRUCTURED_ECS_SERVICE_NAME: notification-api
-      LOGGING_STRUCTURED_ECS_SERVICE_ENVIRONMENT: local
-      LOGGING_FILE_NAME: /app/logs/notification-api.json
-      SPRING_PROFILES_ACTIVE: prod
-      RABBITMQ_HOST: rabbitmq
-      RABBITMQ_PORT: "5672"
-      RABBITMQ_USER: rabbitmq
-      RABBITMQ_PASSWORD: rabbitmq
-      MAIN_SERVICE_HOST: app:8080
-      MAIL_HOST: mailpit
-      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: "false"
-      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: "false"
-      MAIL_PORT: "1025"
-      MAIL_USERNAME: test
-      MAIL_PASSWORD: test
-    volumes:
-      - notification-logs:/app/logs
-    ports:
-      - "8081:8081"
 
 configs:
   prometheus-config:
@@ -250,11 +160,11 @@ configs:
         - job_name: core-api
           metrics_path: /actuator/prometheus
           static_configs:
-            - targets: ["${PROMETHEUS_TARGET:-app:8080}"]
+            - targets: ["${PROMETHEUS_TARGET:-host.docker.internal:8080}"]
         - job_name: notification-api
           metrics_path: /actuator/prometheus
           static_configs:
-            - targets: ["${NOTIFICATION_PROMETHEUS_TARGET:-notification:8081}"]
+            - targets: ["${NOTIFICATION_PROMETHEUS_TARGET:-host.docker.internal:8081}"]
         - job_name: rabbitmq
           metric_relabel_configs:
             - source_labels: [__name__]
@@ -286,8 +196,6 @@ volumes:
   tempo-data:
   loki-data:
   alloy-data:
-  core-logs:
-  notification-logs:
   prometheus-data:
   grafana-data:
   postgres-data:

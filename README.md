@@ -96,15 +96,15 @@ docker run --rm -p 8080:8080 --env-file .env undercontroll-core
 
 ### Observabilidade local
 
-Com os checkouts `core-api` e `notification-api` lado a lado, rode a partir do Core:
+Para iniciar toda a infraestrutura local, rode na raiz do Core:
 
 ```sh
-docker compose up -d --build app notification grafana
+docker compose up -d
 ```
 
-O Grafana provisiona quatro dashboards na pasta **Undercontroll**, além de Prometheus, Loki e Tempo em **Explore**. Acesse [Grafana](http://localhost:3001), [alvos do Prometheus](http://localhost:9090/targets) e a [caixa SMTP de teste](http://localhost:8025). O primeiro acesso do Grafana usa `admin` / `admin`, salvo configuração em `.env`. Para trabalhar apenas com o Core, use `docker compose up -d --build app grafana mailpit`.
+O Grafana provisiona quatro dashboards na pasta **Undercontroll**, além de Prometheus, Loki e Tempo em **Explore**. Acesse [Grafana](http://localhost:3001), [alvos do Prometheus](http://localhost:9090/targets) e a [caixa SMTP de teste](http://localhost:8025). O primeiro acesso do Grafana usa `admin` / `admin`, salvo configuração em `.env`.
 
-**IDE/Maven.** Defina `PROMETHEUS_TARGET=host.docker.internal:8080` e `NOTIFICATION_PROMETHEUS_TARGET=host.docker.internal:8081` no `.env` do Compose. Execute `docker compose up -d postgres redis rabbitmq mailpit grafana` e inicie os serviços com perfil `dev`, a partir da raiz de cada repositório. Após mudar alvos ou intervalo, aplique com `docker compose up -d --force-recreate prometheus`. Ambos exportam traces para o Alloy em `localhost:4318` e gravam logs JSON rotativos em `core-api/target/observability`. Se alterar `OBS_LOG_DIR`, ajuste também a montagem de leitura do Alloy. Containers gravam em volumes próprios. Ao executar o mesmo serviço em dois modos, pare a outra instância, especialmente o consumidor RabbitMQ.
+**IDE/Maven.** Inicie o Core com o perfil `dev` conforme a seção 1. Se precisar da Notification API, inicie-a no respectivo repositório. O Prometheus acessa as APIs da máquina em `host.docker.internal:8080` e `host.docker.internal:8081`. Se o seu `.env` ainda aponta para `app:8080` ou `notification:8081`, remova essas substituições para usar os novos padrões. As APIs enviam traces ao Alloy em `localhost:4318`. O Alloy lê os logs locais em `core-api/target/observability`.
 
 **Investigar um cadastro.** Faça `POST /v1/api/users` para um cliente de teste, guarde o `X-Request-Id` da resposta e procure em **Explore → Loki**:
 
@@ -118,7 +118,7 @@ Abra **Trace** na linha para ver os spans HTTP e AMQP. Em Tempo, use **Logs for 
 
 **Leitura dos painéis.** Disponibilidade zero significa falha no scrape. Uma série de negócio pode ainda não existir antes do primeiro evento. Taxas, médias e percentis precisam de amostras no intervalo. A resolução conta uma vez por chamado fechado. Os painéis de negócio usam contadores do processo e representam o tráfego observado pelo Prometheus.
 
-**Configuração.** O perfil dev e o Compose usam amostragem de traces de 100%. `TRACE_SAMPLING`, `OTLP_TRACES_ENABLED` e `OTLP_TRACES_ENDPOINT` controlam o envio. A configuração base deixa o exportador desligado. Loki e Tempo usam volumes locais e sete dias de retenção por padrão (`OBS_RETENTION`). Para pausar a coleta local, use `docker compose stop grafana prometheus alloy tempo loki`.
+**Configuração.** O perfil dev usa amostragem de traces de 100%. `TRACE_SAMPLING`, `OTLP_TRACES_ENABLED` e `OTLP_TRACES_ENDPOINT` controlam o envio. A configuração base deixa o exportador desligado. Loki e Tempo usam volumes locais e sete dias de retenção por padrão (`OBS_RETENTION`). Para pausar a coleta local, use `docker compose stop grafana prometheus alloy tempo loki`.
 
 ## Variáveis de ambiente mais importantes
 
@@ -216,10 +216,16 @@ A política provisionada gerencia a árvore de notificações da organização 1
    GRAFANA_OPS_SLACK_URL=https://hooks.slack.com/services/SUBSTITUA/PELO/WEBHOOK_DE_OPERACOES
    ```
 
-3. Aplique as variáveis e compile a versão local da API:
+3. Inicie a infraestrutura com o webhook do Grafana:
 
    ```sh
-   docker compose -f docker-compose.yml -f observability/slack.compose.yml up -d --build app grafana mailpit
+   docker compose -f docker-compose.yml -f observability/slack.compose.yml up -d
+   ```
+
+4. Para enviar chamados ao Slack, configure `SLACK_WEBHOOK_URL` no ambiente da execução da API pela IDE. Para executar pelo Maven com o arquivo `.env` acima, rode na raiz do Core:
+
+   ```sh
+   ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev '-Dspring-boot.run.arguments=--spring.config.import=optional:file:./.env[.properties]'
    ```
 
 **Testar o canal de suporte.** No app em modo de desenvolvimento, entre em uma conta com e-mail ou telefone, toque no avatar, escolha **Relatar um problema** e toque em **DEV · Simular erro e enviar stack trace**. O backend retorna o protocolo e encaminha o chamado ao canal de suporte. O protocolo confirma que o chamado foi salvo. Um administrador pode consultar o estado da entrega em `GET /v1/api/tickets/{id}`.
