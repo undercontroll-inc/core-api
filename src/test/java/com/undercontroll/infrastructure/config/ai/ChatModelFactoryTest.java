@@ -1,5 +1,7 @@
 package com.undercontroll.infrastructure.config.ai;
 
+import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.genai.types.HttpOptions;
 import io.micrometer.observation.ObservationRegistry;
 import org.junit.jupiter.api.DisplayName;
@@ -14,6 +16,7 @@ import org.springframework.beans.factory.support.StaticListableBeanFactory;
 import java.time.Duration;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.mockStatic;
 
 class ChatModelFactoryTest {
 
@@ -99,8 +102,13 @@ class ChatModelFactoryTest {
                 new StaticListableBeanFactory().getBeanProvider(ObservationRegistry.class),
                 "", "project", "us-central1", "", "https://api.openai.com");
 
-        assertThat(factory.geminiClient(AiFeatureSettings.transcription("transcription", "gemini", "", TIMEOUT, "minimal"))
-                .vertexAI()).isTrue();
+        var credential = GoogleCredentials.create(new AccessToken("unit-test", null));
+        try (var defaults = mockStatic(GoogleCredentials.class)) {
+            defaults.when(GoogleCredentials::getApplicationDefault).thenReturn(credential);
+            try (var client = factory.geminiClient(AiFeatureSettings.transcription("transcription", "gemini", "", TIMEOUT, "minimal"))) {
+                assertThat(client.vertexAI()).isTrue();
+            }
+        }
     }
 
     @Test
